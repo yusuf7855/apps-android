@@ -1,0 +1,131 @@
+{
+  "@@locale": "tr",
+  "commonContinue": "Devam et",
+  "commonGetStarted": "Hadi başlayalım",
+  "commonSkip": "Atla",
+  "commonClose": "Kapat",
+  "commonCancel": "Vazgeç",
+  "commonSave": "Kaydet",
+  "commonDelete": "Sil",
+  "commonEdit": "Düzenle",
+  "commonDone": "Tamam",
+  "commonOk": "Tamam",
+  "commonRetry": "Tekrar dene",
+  "commonCopy": "Kopyala",
+  "commonShare": "Paylaş",
+  "commonToday": "Bugün",
+  "commonYesterday": "Dün",
+  "commonSomethingWentWrong": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+  "commonNoConnection": "Bağlantı yok. İnternetini kontrol edip tekrar dene.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Premium'u Aç",
+  "paywallSubtitle": "Her şey sınırsız, reklam yok, tüm özellikler açık.",
+  "paywallMostPopular": "En popüler",
+  "paywallBestValue": "En avantajlı",
+  "paywallSavePercent": "%{percent} tasarruf",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Haftalık",
+  "paywallMonthly": "Aylık",
+  "paywallAnnual": "Yıllık",
+  "paywallLifetime": "Ömür boyu",
+  "paywallPerWeek": "haftalık {price}",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "Tek seferlik ödeme",
+  "paywallCta": "Devam et",
+  "paywallCtaLifetime": "Sonsuza dek aç",
+  "paywallRestore": "Satın alımları geri yükle",
+  "paywallRestored": "Satın alımların geri yüklendi. Tekrar hoş geldin!",
+  "paywallNothingToRestore": "Bu hesapta önceki bir satın alım bulunamadı.",
+  "paywallFailed": "Satın alma tamamlanamadı.",
+  "paywallPending": "Satın alman onay bekliyor.",
+  "paywallUnavailable": "Satın alma şu anda kullanılamıyor.",
+  "paywallDisclaimer": "Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmedikçe otomatik olarak yenilenir. Mağaza hesap ayarlarından istediğin zaman yönetebilir veya iptal edebilirsin.",
+  "paywallTerms": "Kullanım Koşulları",
+  "paywallPrivacy": "Gizlilik Politikası",
+  "paywallPremiumActive": "Premium aktif",
+  "paywallThanks": "Teşekkürler! Premium artık açık.",
+  "paywallLoading": "Planlar yükleniyor…",
+  "paywallDebugNote": "Test modu: gerçek ödeme alınmaz.",
+  "settingsTitle": "Ayarlar",
+  "settingsPremiumTitle": "Premium'a geç",
+  "settingsPremiumSubtitle": "Reklamları kaldır, her şeyin kilidini aç",
+  "settingsPremiumActiveSubtitle": "Desteğin için teşekkürler!",
+  "settingsAppearance": "Görünüm",
+  "settingsTheme": "Tema",
+  "settingsThemeSystem": "Sistem",
+  "settingsThemeLight": "Açık",
+  "settingsThemeDark": "Koyu",
+  "settingsLanguage": "Dil",
+  "settingsLanguageSystem": "Sistem varsayılanı",
+  "settingsHaptics": "Titreşim geri bildirimi",
+  "settingsData": "Veri",
+  "settingsBackup": "Yedekle ve geri yükle",
+  "settingsBackupSubtitle": "Verilerini bir kodla yeni telefonuna taşı",
+  "settingsSupport": "Destek",
+  "settingsRate": "Uygulamayı değerlendir",
+  "settingsShare": "Arkadaşına öner",
+  "settingsShareText": "{appName} kullanıyorum ve çok memnunum. Sen de dene: {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Geri bildirim gönder",
+  "settingsMoreApps": "Diğer uygulamalarımız",
+  "settingsPrivacy": "Gizlilik",
+  "settingsAnalytics": "Anonim kullanım verisi paylaş",
+  "settingsAnalyticsSubtitle": "Uygulamayı geliştirmemize yardım eder. Kişisel veri içermez.",
+  "settingsPrivacyOptions": "Reklam gizlilik tercihleri",
+  "settingsRestore": "Satın alımları geri yükle",
+  "settingsVersion": "Sürüm {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Geliştirici",
+  "settingsDebugPremium": "Premium'u simüle et",
+  "backupTitle": "Yedekle ve geri yükle",
+  "backupIntro": "Şifreli bir yedek oluştur ve sana özel bir kod al. Bu kodu herhangi bir telefona girerek verilerini geri yükleyebilirsin.",
+  "backupCreate": "Yedek oluştur",
+  "backupCreated": "Yedek oluşturuldu",
+  "backupCodeHint": "Bu kodu güvenli bir yere kaydet. Kodu bilen herkes bu yedeği geri yükleyebilir ve kaybolan kodu kurtaramayız.",
+  "backupCopied": "Kod kopyalandı",
+  "backupRestoreTitle": "Kodla geri yükle",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Geri yükle",
+  "backupRestoreConfirmTitle": "Mevcut veriler değiştirilsin mi?",
+  "backupRestoreConfirmBody": "Geri yükleme, bu cihazdaki verilerin yerine yedektekileri koyar.",
+  "backupRestoreSuccess": "Verilerin geri yüklendi.",
+  "backupInvalidCode": "Bu kod geçerli değil. Kontrol edip tekrar dene.",
+  "backupNotFound": "Bu koda ait bir yedek bulunamadı.",
+  "backupUnavailable": "Yedekleme bu sürümde kullanılamıyor.",
+  "updateTitle": "Güncelleme gerekli",
+  "updateBody": "Önemli iyileştirmeler içeren yeni bir sürüm var. Devam etmek için lütfen güncelle.",
+  "updateAction": "Şimdi güncelle",
+  "adsWatchToUnlock": "Kilidi açmak için kısa bir reklam izle",
+  "adsNotReady": "Şu anda reklam yok. Birazdan tekrar dene.",
+  "adsRewardGranted": "Kilit açıldı! Keyfini çıkar.",
+  "notificationsPermissionDenied": "Bildirimler kapalı. Sistem ayarlarından açabilirsin.",
+  "notificationsChannelName": "Hatırlatıcılar",
+  "notificationsChannelDescription": "Serini korumana yardım eden günlük hatırlatıcılar."
+}

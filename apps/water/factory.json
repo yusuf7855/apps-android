@@ -1,0 +1,13 @@
+{
+  "appId": "water",
+  "bundleId": "com.appfactory.water",
+  "defaultLocale": "en",
+  "displayName": { "en": "Drop", "tr": "Damla" },
+  "admob": {
+    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+    "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
+  "icon": { "glyph": "drop", "colors": ["#38BDF8", "#2563EB"] },
+  "splash": { "light": "#F6F7FB", "dark": "#0E1015" }
+}

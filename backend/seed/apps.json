@@ -1,0 +1,36 @@
+[
+  {
+    "id": "habit",
+    "name": { "en": "Streak", "tr": "Seri" },
+    "tagline": { "en": "Build habits that stick", "tr": "Kalıcı alışkanlıklar edin" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.habit",
+    "color": "#7C5CFF",
+    "order": 1,
+    "active": true,
+    "promote": true,
+    "config": {
+      "habit": { "freeLimit": 4 },
+      "ads": { "interstitialEveryN": 4, "interstitialMinSeconds": 120, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
+  },
+  {
+    "id": "water",
+    "name": { "en": "Drop", "tr": "Damla" },
+    "tagline": { "en": "Drink water, feel better", "tr": "Su iç, daha iyi hisset" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.water",
+    "color": "#0EA5E9",
+    "order": 2,
+    "active": true,
+    "promote": true,
+    "config": {
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 6 }
+    }
+  }
+]

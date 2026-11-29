@@ -1,0 +1,12 @@
+# dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#F6F7FB"
+  color_dark: "#0E1015"
+  image: assets/branding/splash.png
+  image_dark: assets/branding/splash.png
+  android_12:
+    image: assets/branding/splash_android12.png
+    image_dark: assets/branding/splash_android12.png
+    color: "#F6F7FB"
+    color_dark: "#0E1015"
+  web: false

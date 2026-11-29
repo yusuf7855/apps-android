@@ -1,0 +1,17 @@
+.env
+.dart_tool/
+build/
+**/build/
+*.iml
+.idea/
+.vscode/
+**/android/key.properties
+**/android/app/upload-keystore.jks
+**/*.keystore
+**/ios/Pods/
+**/ios/.symlinks/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/.dart_tool/
+**/pubspec_overrides.yaml
+.DS_Store

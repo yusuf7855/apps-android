@@ -1,0 +1,334 @@
+import 'dart:convert';
+
+import 'package:app_core/app_core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:sembast/sembast.dart' as sb;
+import 'package:sembast/sembast_memory.dart';
+
+const _info = PlatformInfo(
+  platform: 'android',
+  version: '1.0.0',
+  buildNumber: 5,
+  osVersion: 'Android 15',
+  deviceModel: 'Pixel',
+);
+
+Future<LocalDb> _memoryDb() async {
+  final db = await newDatabaseFactoryMemory().openDatabase('test.db');
+  return LocalDb(db);
+}
+
+void main() {
+  group('Dates', () {
+    test('dayKey roundtrip and DST-safe addDays', () {
+      final d = DateTime(2026, 3, 29); // DST change in Europe
+      expect(Dates.dayKey(d), '20260329');
+      expect(Dates.parseDayKey('20260329'), d);
+      expect(Dates.addDays(d, 1), DateTime(2026, 3, 30));
+      expect(
+        Dates.daysBetween(DateTime(2026, 3, 28), DateTime(2026, 3, 31)),
+        3,
+      );
+    });
+
+    test('startOfWeek is Monday', () {
+      expect(Dates.startOfWeek(DateTime(2026, 11, 29)), DateTime(2026, 11, 23));
+    });
+  });
+
+  group('InterstitialPolicy', () {
+    test('respects grace sessions, frequency and interval', () {
+      var now = DateTime(2026);
+      var sessions = 1;
+      final policy = InterstitialPolicy(
+        everyNActions: 3,
+        minInterval: const Duration(seconds: 60),
+        graceSessions: 1,
+        sessionCount: () => sessions,
+        clock: () => now,
+      );
+      expect(policy.registerAction(), isFalse); // grace session
+      sessions = 2;
+      expect(policy.registerAction(), isFalse); // 2 < 3
+      expect(policy.registerAction(), isTrue); // 3rd action
+      policy.markShown();
+      for (var i = 0; i < 2; i++) {
+        expect(policy.registerAction(), isFalse);
+      }
+      expect(policy.registerAction(), isFalse); // interval not passed
+      now = now.add(const Duration(seconds: 61));
+      expect(policy.registerAction(), isTrue);
+    });
+  });
+
+  group('RemoteConfig', () {
+    test('deepMerge merges nested maps', () {
+      final merged = deepMerge(
+        {
+          'ads': {'enabled': true, 'interstitialEveryN': 4},
+          'x': 1,
+        },
+        {
+          'ads': {'interstitialEveryN': 6},
+        },
+      );
+      expect(merged['ads'], {'enabled': true, 'interstitialEveryN': 6});
+      expect(merged['x'], 1);
+    });
+
+    test('typed accessors and dot-path values', () {
+      final rc = RemoteConfig(
+        deepMerge(kCoreRemoteDefaults, {
+          'habit': {'freeLimit': 7},
+          'minBuild': {'android': 9},
+          'portfolio': [
+            {
+              'id': 'water',
+              'name': {'en': 'Drop', 'tr': 'Damla'},
+              'androidPackage': 'com.x.water',
+              'color': '#0EA5E9',
+            },
+            {'bad': true},
+          ],
+        }),
+      );
+      expect(rc.ads.interstitialEveryN, 4);
+      expect(rc.value('habit.freeLimit', 5), 7);
+      expect(rc.value('habit.missing', 5), 5);
+      expect(rc.requiresUpdate(_info), isTrue);
+      expect(rc.portfolio, hasLength(1));
+      expect(rc.portfolio.first.name('tr'), 'Damla');
+      expect(
+        rc.portfolio.first.storeUrl('android'),
+        'https://play.google.com/store/apps/details?id=com.x.water',
+      );
+    });
+  });
+
+  group('KvStore', () {
+    test('persists and reloads values', () async {
+      final db = await _memoryDb();
+      final kv = await KvStore.open(db.database);
+      await kv.set('a', 1);
+      await kv.set('b', 'x');
+      await kv.set('c', DateTime.fromMillisecondsSinceEpoch(1000));
+      await kv.increment('a');
+      final again = await KvStore.open(db.database);
+      expect(again.getInt('a'), 2);
+      expect(again.getString('b'), 'x');
+      expect(again.getDate('c'), DateTime.fromMillisecondsSinceEpoch(1000));
+      await again.set('b', null);
+      expect(again.contains('b'), isFalse);
+    });
+  });
+
+  group('Backup', () {
+    test('codes normalize confusable characters', () {
+      final code = BackupCode.generate();
+      expect(code, hasLength(16));
+      expect(BackupCode.normalize(BackupCode.format(code).toLowerCase()), code);
+      expect(BackupCode.normalize('OOOO-IIII-LLLL-0000'), '0000111111110000');
+      expect(BackupCode.normalize('too-short'), isNull);
+      expect(BackupCode.normalize('UUUU-UUUU-UUUU-UUUU'), isNull);
+    });
+
+    test('encrypt/decrypt roundtrip; wrong code fails', () async {
+      final code = BackupCode.generate();
+      final payload = await BackupCrypto.encrypt('habit', code, '{"a":1}');
+      expect(await BackupCrypto.decrypt('habit', code, payload), '{"a":1}');
+      expect(
+        () => BackupCrypto.decrypt('habit', BackupCode.generate(), payload),
+        throwsA(anything),
+      );
+      expect(
+        await BackupCrypto.lookupId('habit', code),
+        isNot(await BackupCrypto.lookupId('water', code)),
+      );
+    });
+
+    test('full create + restore through a fake server', () async {
+      final server = <String, String>{};
+      final client = MockClient((req) async {
+        if (req.method == 'POST' && req.url.path == '/v1/backups') {
+          final body = jsonDecode(req.body) as Map;
+          server[body['id'] as String] = body['payload'] as String;
+          return http.Response('{"ok":true}', 201);
+        }
+        final id = req.url.pathSegments.last;
+        final payload = server[id];
+        return payload == null
+            ? http.Response('{"error":"not found"}', 404)
+            : http.Response(jsonEncode({'payload': payload}), 200);
+      });
+      final api = ApiClient(
+        baseUrl: 'https://api.test',
+        appId: 'habit',
+        info: _info,
+        client: client,
+      );
+      final db = await _memoryDb();
+      final store = db.docs('habits');
+      await store.record('h1').put(db.database, {'name': 'Read'});
+      final service = BackupService(
+        db: db,
+        api: api,
+        appId: 'habit',
+        stores: ['habits'],
+      );
+      final code = await service.createBackup();
+      expect(server, hasLength(1));
+
+      await store.record('h1').delete(db.database);
+      await store.record('h2').put(db.database, {'name': 'Other'});
+      await service.restore(code.toLowerCase());
+      final records = await store.find(db.database);
+      expect(records.map((r) => r.key), ['h1']);
+      expect(records.first.value['name'], 'Read');
+
+      expect(
+        () => service.restore('0000-0000-0000-0000'),
+        throwsA(
+          isA<BackupException>().having(
+            (e) => e.error,
+            'error',
+            BackupError.notFound,
+          ),
+        ),
+      );
+    });
+  });
+
+  group('AnalyticsService', () {
+    test('queues offline and flushes in batches', () async {
+      final batches = <Map<String, Object?>>[];
+      final client = MockClient((req) async {
+        batches.add(jsonDecode(req.body) as Map<String, Object?>);
+        return http.Response('{"accepted":1}', 200);
+      });
+      final db = await _memoryDb();
+      final analytics = AnalyticsService(
+        db: db.database,
+        api: ApiClient(
+          baseUrl: 'https://api.test',
+          appId: 'habit',
+          info: _info,
+          client: client,
+        ),
+        info: _info,
+        installId: 'install-1',
+        locale: () => 'tr-TR',
+        enabled: () => true,
+        batchSize: 2,
+      );
+      await analytics.log('habit_created', {
+        'emoji': '🔥',
+        'n': 1,
+        'skip': null,
+      });
+      await analytics.log('Invalid Name');
+      await analytics.log('checkin');
+      await analytics.log('checkin');
+      expect(await analytics.pendingCount(), 3);
+      await analytics.flush();
+      expect(await analytics.pendingCount(), 0);
+      expect(batches, hasLength(2));
+      final first = batches.first;
+      expect(first['installId'], 'install-1');
+      final events = first['events']! as List;
+      expect((events.first as Map)['props'], {'emoji': '🔥', 'n': 1});
+    });
+
+    test('keeps events when the server is unreachable', () async {
+      final db = await _memoryDb();
+      final analytics = AnalyticsService(
+        db: db.database,
+        api: ApiClient(
+          baseUrl: 'https://api.test',
+          appId: 'habit',
+          info: _info,
+          client: MockClient((_) async => throw Exception('offline')),
+        ),
+        info: _info,
+        installId: 'i',
+        locale: () => 'en',
+        enabled: () => true,
+      );
+      await analytics.log('checkin');
+      await analytics.flush();
+      expect(await analytics.pendingCount(), 1);
+    });
+  });
+
+  group('Sessions & review', () {
+    test('review is asked only for engaged users, with cooldown', () async {
+      final db = await _memoryDb();
+      final kv = await KvStore.open(db.database);
+      final session = SessionTracker(kv);
+      final review = ReviewService(
+        kv: kv,
+        session: session,
+        remote: () => const RemoteConfig(kCoreRemoteDefaults),
+        links: const StoreLinks(
+          privacyPolicyUrl: 'p',
+          termsUrl: 't',
+          supportEmail: 's',
+        ),
+        log: (_, _) {},
+      );
+      await session.startSession();
+      expect(review.isEligible(), isFalse);
+      for (var i = 0; i < 4; i++) {
+        await session.startSession();
+      }
+      expect(review.isEligible(), isFalse); // installed today
+      expect(
+        review.isEligible(now: DateTime.now().add(const Duration(days: 3))),
+        isTrue,
+      );
+      await kv.set('review_prompt_last', DateTime.now());
+      expect(
+        review.isEligible(now: DateTime.now().add(const Duration(days: 3))),
+        isFalse,
+      );
+    });
+  });
+
+  group('Purchases', () {
+    test('premium state is cached across restarts', () async {
+      final db = await _memoryDb();
+      final kv = await KvStore.open(db.database);
+      final store = FakePurchaseService(kv, simulateDelay: false);
+      expect(store.isPremium, isFalse);
+      final products = await store.loadProducts();
+      expect(products.map((p) => p.period), contains(ProductPeriod.annual));
+      final annual = products.firstWhere(
+        (p) => p.period == ProductPeriod.annual,
+      );
+      expect(annual.weeklyPrice, closeTo(7.69, 0.01));
+      expect(await store.purchase(annual), PurchaseOutcome.success);
+      final reopened = FakePurchaseService(await KvStore.open(db.database));
+      expect(reopened.isPremium, isTrue);
+    });
+  });
+
+  test('DocStore streams react to changes', () async {
+    final db = await _memoryDb();
+    final docs = DocStore<String>(
+      db,
+      'items',
+      fromMap: (id, m) => m['v']! as String,
+      toMap: (v) => {'v': v},
+    );
+    final emissions = <List<String>>[];
+    final sub = docs
+        .watchAll(finder: sb.Finder(sortOrders: [sb.SortOrder('v')]))
+        .listen(emissions.add);
+    await docs.put('1', 'b');
+    await docs.put('2', 'a');
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await sub.cancel();
+    expect(emissions.last, ['a', 'b']);
+  });
+}

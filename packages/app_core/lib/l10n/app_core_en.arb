@@ -1,0 +1,131 @@
+{
+  "@@locale": "en",
+  "commonContinue": "Continue",
+  "commonGetStarted": "Get started",
+  "commonSkip": "Skip",
+  "commonClose": "Close",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonDone": "Done",
+  "commonOk": "OK",
+  "commonRetry": "Try again",
+  "commonCopy": "Copy",
+  "commonShare": "Share",
+  "commonToday": "Today",
+  "commonYesterday": "Yesterday",
+  "commonSomethingWentWrong": "Something went wrong. Please try again.",
+  "commonNoConnection": "No connection. Check your internet and try again.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Unlock Premium",
+  "paywallSubtitle": "Everything unlimited, no ads, all features.",
+  "paywallMostPopular": "Most popular",
+  "paywallBestValue": "Best value",
+  "paywallSavePercent": "Save {percent}%",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Weekly",
+  "paywallMonthly": "Monthly",
+  "paywallAnnual": "Yearly",
+  "paywallLifetime": "Lifetime",
+  "paywallPerWeek": "{price} / week",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "One-time payment",
+  "paywallCta": "Continue",
+  "paywallCtaLifetime": "Unlock forever",
+  "paywallRestore": "Restore purchases",
+  "paywallRestored": "Purchases restored. Welcome back!",
+  "paywallNothingToRestore": "No previous purchase found for this account.",
+  "paywallFailed": "The purchase could not be completed.",
+  "paywallPending": "Your purchase is pending approval.",
+  "paywallUnavailable": "Purchases are not available right now.",
+  "paywallDisclaimer": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel anytime in your store account settings.",
+  "paywallTerms": "Terms of Use",
+  "paywallPrivacy": "Privacy Policy",
+  "paywallPremiumActive": "Premium is active",
+  "paywallThanks": "Thank you! Premium is now unlocked.",
+  "paywallLoading": "Loading plans…",
+  "paywallDebugNote": "Test mode: no real payment will be taken.",
+  "settingsTitle": "Settings",
+  "settingsPremiumTitle": "Go Premium",
+  "settingsPremiumSubtitle": "Remove ads and unlock everything",
+  "settingsPremiumActiveSubtitle": "Thanks for supporting us!",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System default",
+  "settingsHaptics": "Haptic feedback",
+  "settingsData": "Data",
+  "settingsBackup": "Backup & restore",
+  "settingsBackupSubtitle": "Move your data to a new phone with a code",
+  "settingsSupport": "Support",
+  "settingsRate": "Rate the app",
+  "settingsShare": "Share with a friend",
+  "settingsShareText": "I'm using {appName} and love it. Try it: {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Send feedback",
+  "settingsMoreApps": "More apps from us",
+  "settingsPrivacy": "Privacy",
+  "settingsAnalytics": "Share anonymous usage data",
+  "settingsAnalyticsSubtitle": "Helps us improve. No personal data.",
+  "settingsPrivacyOptions": "Ad privacy choices",
+  "settingsRestore": "Restore purchases",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Developer",
+  "settingsDebugPremium": "Simulate premium",
+  "backupTitle": "Backup & restore",
+  "backupIntro": "Create an encrypted backup and get a personal code. Enter the code on any phone to restore your data.",
+  "backupCreate": "Create backup",
+  "backupCreated": "Backup created",
+  "backupCodeHint": "Keep this code somewhere safe. Anyone with the code can restore this backup, and we cannot recover a lost code.",
+  "backupCopied": "Code copied",
+  "backupRestoreTitle": "Restore from code",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Restore",
+  "backupRestoreConfirmTitle": "Replace current data?",
+  "backupRestoreConfirmBody": "Restoring replaces the data on this device with the backup.",
+  "backupRestoreSuccess": "Your data has been restored.",
+  "backupInvalidCode": "This code is not valid. Check it and try again.",
+  "backupNotFound": "No backup found for this code.",
+  "backupUnavailable": "Backup is not available in this version.",
+  "updateTitle": "Update required",
+  "updateBody": "A new version with important improvements is available. Please update to continue.",
+  "updateAction": "Update now",
+  "adsWatchToUnlock": "Watch a short ad to unlock",
+  "adsNotReady": "No ad available right now. Try again in a moment.",
+  "adsRewardGranted": "Unlocked! Enjoy.",
+  "notificationsPermissionDenied": "Notifications are turned off. You can enable them in system settings.",
+  "notificationsChannelName": "Reminders",
+  "notificationsChannelDescription": "Daily reminders that help you keep your streak."
+}

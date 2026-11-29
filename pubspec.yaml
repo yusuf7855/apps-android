@@ -1,0 +1,14 @@
+name: app_factory_workspace
+description: Workspace root for the app factory (shared core + all apps).
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/app_core
+  - apps/habit
+  - apps/water
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
