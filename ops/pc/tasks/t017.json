@@ -4,9 +4,9 @@
   "type": "emulator",
   "app": "habit",
   "notes": "Reklamlı uygulama; açılış ve banner.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T16:45:00Z",
   "started_at": "2026-11-30T16:48:17Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-11-30T16:55:56Z",
+  "summary": "Seri (habit) release APK (62 MB, main 66e8188) emülatörde (API 36) açıldı, çökme yok. am start 4,5 sn; 15 sn sonra süreç çalışıyor ve ön planda. Onboarding düzgün (İngilizce: 'Build habits that stick', Skip/Continue). Banner: ilk açılışta onboarding gösterildiği için ana ekrana ve banner'a bu adımlarla (dokunma yok) ulaşılamadı, banner görülmedi; logcat'te reklam/UMP hatası yok. Banner testi için DEMO_DATA/onboarding atlama ile derleme ya da dokunma adımı gerekir. Ekran: results/t017/android.png"
 }
