@@ -230,6 +230,15 @@ void main() {
     final events = await _events(tester, services);
     expect(events.firstWhere((e) => e.$1 == 'fast_end').$2['completed'], false);
 
+    // Free users get 7 days of stats; longer ranges open the paywall.
+    await tester.tap(find.text('History'));
+    await _pump(tester, 20);
+    expect(find.text('0%'), findsNothing);
+    expect(find.text('0% (0/1)'), findsOneWidget);
+    await tester.tap(find.text('30 days'));
+    await _pump(tester, 20);
+    expect(find.text('Unlock Premium'), findsOneWidget);
+
     await _unmount(tester);
   });
 

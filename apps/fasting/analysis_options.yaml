@@ -6,6 +6,7 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - web/**
   errors:
     # Generated localizations still reference the framework delegates.
     deprecated_member_use: ignore
