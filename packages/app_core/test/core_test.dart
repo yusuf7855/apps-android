@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:app_core/app_core.dart';
@@ -360,6 +361,29 @@ void main() {
         config.supportedLocales,
       );
     });
+  });
+
+  testWidgets('opening a sheet dismisses a toast first', (tester) async {
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (c) {
+              ctx = c;
+              return const SizedBox.expand();
+            },
+          ),
+        ),
+      ),
+    );
+    showToast(ctx, 'Saved');
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Saved'), findsOneWidget);
+    unawaited(showAppSheet<void>(ctx, builder: (_) => const Text('Sheet')));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Sheet'), findsOneWidget);
+    expect(find.text('Saved'), findsNothing);
   });
 
   test('portfolio links point at the backend legal pages', () {

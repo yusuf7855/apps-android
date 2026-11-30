@@ -116,18 +116,24 @@ void showToast(BuildContext context, String message, {IconData? icon}) {
     );
 }
 
+/// Opens a bottom sheet. A toast still on screen is dismissed first: in a
+/// shell it belongs to the outer scaffold and would cover the sheet's
+/// buttons.
 Future<T?> showAppSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
-}) => showModalBottomSheet<T>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  builder: (c) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),
-    child: builder(c),
-  ),
-);
+}) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (c) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),
+      child: builder(c),
+    ),
+  );
+}
 
 Future<bool> showConfirmDialog(
   BuildContext context, {

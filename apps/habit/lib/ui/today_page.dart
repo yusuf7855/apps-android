@@ -51,119 +51,123 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     final scheduled = visible.where((h) => h.isScheduledOn(selected)).toList();
     final resting = visible.where((h) => !h.isScheduledOn(selected)).toList();
 
-    return ConfettiOverlay(
-      controller: _confetti,
-      child: AppPage(
-        overline: DateFormat.MMMMEEEEd(locale).format(today),
-        title: '${_greeting(l10n)} 👋',
-        actions: [
-          if (habits.length >= 2)
-            CircleIconButton(
-              icon: Icons.swap_vert_rounded,
-              tooltip: l10n.reorderHabits,
-              onPressed: () => showReorderHabitsSheet(context),
-            ),
-        ],
-        floatingActionButton: habits.isEmpty
-            ? null
-            : AddHabitButton(onPressed: () => startAddHabit(context, ref)),
-        slivers: [
-          if (loading)
-            const SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else if (habits.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: EmptyState(
-                emoji: '🌱',
-                title: l10n.emptyTitle,
-                message: l10n.emptyBody,
-                actionLabel: l10n.addHabit,
-                onAction: () => startAddHabit(context, ref),
+    // Check-in toasts show in this page's own scaffold, which lifts the
+    // add button above them instead of covering it.
+    return ScaffoldMessenger(
+      child: ConfettiOverlay(
+        controller: _confetti,
+        child: AppPage(
+          overline: DateFormat.MMMMEEEEd(locale).format(today),
+          title: '${_greeting(l10n)} 👋',
+          actions: [
+            if (habits.length >= 2)
+              CircleIconButton(
+                icon: Icons.swap_vert_rounded,
+                tooltip: l10n.reorderHabits,
+                onPressed: () => showReorderHabitsSheet(context),
               ),
-            )
-          else ...[
-            SliverToBoxAdapter(
-              child: Padding(
+          ],
+          floatingActionButton: habits.isEmpty
+              ? null
+              : AddHabitButton(onPressed: () => startAddHabit(context, ref)),
+          slivers: [
+            if (loading)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (habits.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyState(
+                  emoji: '🌱',
+                  title: l10n.emptyTitle,
+                  message: l10n.emptyBody,
+                  actionLabel: l10n.addHabit,
+                  onAction: () => startAddHabit(context, ref),
+                ),
+              )
+            else ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.page,
+                    Space.md,
+                    Space.page,
+                    0,
+                  ),
+                  child: Column(
+                    children: [
+                      _ProgressHero(day: selected, today: today),
+                      const Gap(Space.md),
+                      _WeekStrip(today: today, selected: selected),
+                    ],
+                  ),
+                ),
+              ),
+              SliverPadding(
                 padding: const EdgeInsets.fromLTRB(
                   Space.page,
-                  Space.md,
+                  Space.lg,
                   Space.page,
                   0,
                 ),
-                child: Column(
-                  children: [
-                    _ProgressHero(day: selected, today: today),
-                    const Gap(Space.md),
-                    _WeekStrip(today: today, selected: selected),
-                  ],
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                Space.page,
-                Space.lg,
-                Space.page,
-                0,
-              ),
-              sliver: SliverList.separated(
-                itemCount: scheduled.length,
-                separatorBuilder: (_, _) => const Gap(Space.sm),
-                itemBuilder: (context, i) =>
-                    HabitCard(
-                          key: ValueKey(scheduled[i].id),
-                          habit: scheduled[i],
-                          day: selected,
-                          confetti: _confetti,
-                        )
-                        .animate()
-                        .fadeIn(
-                          delay: Motion.stagger * i,
-                          duration: Motion.slow,
-                        )
-                        .slideY(begin: 0.12, curve: Motion.emphasized),
-              ),
-            ),
-            if (scheduled.isEmpty)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.xl),
-                  child: Text(
-                    l10n.todayNothingScheduled,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ),
-              ),
-            if (resting.isNotEmpty) ...[
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.page),
-                sliver: SliverToBoxAdapter(
-                  child: SectionHeader('😴  ${l10n.restDay}'),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.separated(
-                  itemCount: resting.length,
+                  itemCount: scheduled.length,
                   separatorBuilder: (_, _) => const Gap(Space.sm),
-                  itemBuilder: (context, i) => Opacity(
-                    opacity: 0.6,
-                    child: HabitCard(
-                      key: ValueKey('rest-${resting[i].id}'),
-                      habit: resting[i],
-                      day: selected,
-                      confetti: _confetti,
+                  itemBuilder: (context, i) =>
+                      HabitCard(
+                            key: ValueKey(scheduled[i].id),
+                            habit: scheduled[i],
+                            day: selected,
+                            confetti: _confetti,
+                          )
+                          .animate()
+                          .fadeIn(
+                            delay: Motion.stagger * i,
+                            duration: Motion.slow,
+                          )
+                          .slideY(begin: 0.12, curve: Motion.emphasized),
+                ),
+              ),
+              if (scheduled.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.xl),
+                    child: Text(
+                      l10n.todayNothingScheduled,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
                 ),
-              ),
+              if (resting.isNotEmpty) ...[
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
+                  sliver: SliverToBoxAdapter(
+                    child: SectionHeader('😴  ${l10n.restDay}'),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
+                  sliver: SliverList.separated(
+                    itemCount: resting.length,
+                    separatorBuilder: (_, _) => const Gap(Space.sm),
+                    itemBuilder: (context, i) => Opacity(
+                      opacity: 0.6,
+                      child: HabitCard(
+                        key: ValueKey('rest-${resting[i].id}'),
+                        habit: resting[i],
+                        day: selected,
+                        confetti: _confetti,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ],
-        ],
+        ),
       ),
     );
   }
