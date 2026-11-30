@@ -225,6 +225,48 @@ def draw_tempo(draw, size, color, width_ratio=0.085):
         fill=color)
 
 
+def draw_piggy(draw, size, color):
+    """Piggy bank with a coin dropping into its slot (budget / savings
+    apps): a bold filled silhouette with the eye, the slot and the coin's
+    rim cut out."""
+    s = size
+    clear = (0, 0, 0, 0)
+    dy = 0.035  # optical centring: the coin sits above the body
+
+    def box(x0, y0, x1, y1):
+        return [s * x0, s * (y0 + dy), s * x1, s * (y1 + dy)]
+
+    def brush(px, py, d):
+        draw.ellipse([px - d / 2, py - d / 2, px + d / 2, py + d / 2], fill=color)
+
+    # Legs, ear and snout first; the body goes over them.
+    for x in (0.27, 0.53):
+        draw.rounded_rectangle(box(x, 0.66, x + 0.115, 0.83), radius=s * 0.04, fill=color)
+    # The ear: a triangle with rounded corners (the inner triangle grown by
+    # a round brush along its edges).
+    ear = [(s * x, s * (y + dy)) for x, y in [(0.565, 0.40), (0.65, 0.265), (0.70, 0.42)]]
+    draw.polygon(ear, fill=color)
+    for (x0, y0), (x1, y1) in zip(ear, ear[1:] + ear[:1]):
+        for i in range(41):
+            brush(x0 + (x1 - x0) * i / 40, y0 + (y1 - y0) * i / 40, s * 0.05)
+    draw.rounded_rectangle(box(0.73, 0.475, 0.875, 0.645), radius=s * 0.05, fill=color)
+    draw.rectangle(box(0.70, 0.475, 0.78, 0.645), fill=color)
+    draw.ellipse(box(0.155, 0.32, 0.795, 0.78), fill=color)
+    # Tail: a short curl on the left (round brush, like the line glyphs).
+    for i in range(161):
+        a = math.radians(-10 - i * 1.5)
+        brush(s * 0.13 + s * 0.04 * math.cos(a), s * (0.47 + dy) + s * 0.04 * math.sin(a), s * 0.042)
+    # Eye and coin slot.
+    e = s * 0.03
+    draw.ellipse([s * 0.655 - e, s * (0.475 + dy) - e, s * 0.655 + e, s * (0.475 + dy) + e], fill=clear)
+    draw.rounded_rectangle(box(0.37, 0.375, 0.55, 0.415), radius=s * 0.02, fill=clear)
+    # The coin above the slot, with its rim.
+    cx, cy, r = s * 0.46, s * (0.175 + dy), s * 0.105
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
+    ri = r * 0.62
+    draw.ellipse([cx - ri, cy - ri, cx + ri, cy + ri], outline=clear, width=int(s * 0.022))
+
+
 GLYPHS = {
     'check': draw_check,
     'drop': draw_drop,
@@ -233,6 +275,7 @@ GLYPHS = {
     'smile': draw_smile,
     'moon': draw_moon,
     'tempo': draw_tempo,
+    'piggy': draw_piggy,
 }
 
 
