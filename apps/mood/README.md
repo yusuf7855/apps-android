@@ -1,17 +1,17 @@
-# mood_app
+# Hal / Hue — Ruh hali günlüğü
 
-A new Flutter project.
+app_core üzerine kurulu portföy uygulaması. Genel bilgi için kök [README](../../README.md).
 
-## Getting Started
+```bash
+flutter run                                      # normal
+flutter run --dart-define=DEMO_DATA=true         # örnek verilerle (ekran görüntüsü / demo)
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080   # yerel arka uç (Android emülatör)
+flutter test
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Uygulamaya özel kod: `lib/` (`config.dart` = mağaza/reklam/satın alma ayarları)
+- Yerel ayarlar: `factory.json` → `dart run tools/configure_app.dart apps/mood` (kökten)
+- İkon/splash: `python3 ../../tools/generate_icons.py .` → `dart run flutter_launcher_icons` → `dart run flutter_native_splash:create`
+- Mağaza metinleri: `store/listing.md`
+- Uzak ayarlar: `mood.freeTags` (ücretsiz özel etkinlik sayısı), `mood.freeHistoryMonths` (takvimde renkli görünen ay sayısı, bu ay dahil)
+- Gizlilik: günlük içeriği (ruh hali, etkinlikler, notlar) cihazda ve kullanıcının şifreli yedeğinde kalır; analitik olaylar yalnızca `has_note` / `tag_count` gibi içeriksiz alanlar taşır.

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../services/mood_reminders.dart';
 
 class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.shell});
@@ -12,6 +13,7 @@ class HomeShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(moodReminderSyncProvider);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
@@ -27,9 +29,19 @@ class HomeShell extends ConsumerWidget {
             },
             destinations: [
               NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: l10n.navHome,
+                icon: const Icon(Icons.sentiment_satisfied_outlined),
+                selectedIcon: const Icon(Icons.sentiment_satisfied_rounded),
+                label: l10n.navToday,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.calendar_month_outlined),
+                selectedIcon: const Icon(Icons.calendar_month_rounded),
+                label: l10n.navCalendar,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.insights_outlined),
+                selectedIcon: const Icon(Icons.insights_rounded),
+                label: l10n.navInsights,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),
