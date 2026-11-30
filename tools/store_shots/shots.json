@@ -43,11 +43,11 @@
   "sleep": {
     "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
     "shots": [
-      { "route": "/", "theme": "light", "caption": { "tr": "Uykunu iki dokunuşla kaydet 🌙", "en": "Track your sleep in two taps 🌙" } },
-      { "route": "/", "theme": "light", "caption": { "tr": "Geceni puanla, etkileyenleri ekle", "en": "Rate each night, tag what played a part" }, "clicks": [[195, 505]], "wait": 2500 },
-      { "route": "/insights", "theme": "light", "caption": { "tr": "Haftan ve hedefin bir bakışta", "en": "Your week against your goal" } },
-      { "route": "/insights", "theme": "dark", "caption": { "tr": "Uykunu ne etkiliyor?", "en": "See what affects your sleep" }, "scroll": 9200 },
-      { "route": "/settings", "theme": "dark", "caption": { "tr": "Nazik bir yatma hatırlatıcısı", "en": "A gentle bedtime reminder" }, "scroll": 3200 }
+      {"route": "/", "theme": "light", "caption": {"tr": "Uykunu iki dokunuşla kaydet 🌙", "en": "Track your sleep in two taps 🌙", "de": "Schlaf mit zwei Tipps erfassen 🌙", "es": "Registra tu sueño con dos toques 🌙", "fr": "Note ton sommeil en deux gestes 🌙", "pt": "Registre seu sono com dois toques 🌙", "id": "Catat tidurmu dengan dua ketuk 🌙"}},
+      {"route": "/", "theme": "light", "caption": {"tr": "Geceni puanla, etkileyenleri ekle", "en": "Rate each night, tag what played a part", "de": "Nächte bewerten, Einflüsse markieren", "es": "Puntúa la noche y marca qué influyó", "fr": "Note ta nuit et ce qui a joué", "pt": "Avalie a noite e marque o que influiu", "id": "Nilai malammu, tandai pengaruhnya"}, "clicks": [[195, 505]], "wait": 2500},
+      {"route": "/insights", "theme": "light", "caption": {"tr": "Haftan ve hedefin bir bakışta", "en": "Your week against your goal", "de": "Deine Woche im Vergleich zum Ziel", "es": "Tu semana frente a tu meta", "fr": "Ta semaine face à ton objectif", "pt": "Sua semana comparada à meta", "id": "Minggumu dibanding target"}},
+      {"route": "/insights", "theme": "dark", "caption": {"tr": "Uykunu ne etkiliyor?", "en": "See what affects your sleep", "de": "Sieh, was deinen Schlaf beeinflusst", "es": "Descubre qué afecta a tu sueño", "fr": "Découvre ce qui influence ton sommeil", "pt": "Descubra o que afeta seu sono", "id": "Temukan yang memengaruhi tidurmu"}, "scroll": 9200},
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Nazik bir yatma hatırlatıcısı", "en": "A gentle bedtime reminder", "de": "Eine sanfte Schlafenszeit-Erinnerung", "es": "Un suave recordatorio para dormir", "fr": "Un doux rappel pour aller dormir", "pt": "Um lembrete gentil para dormir", "id": "Pengingat tidur yang lembut"}, "scroll": 3200}
     ]
   },
   "kids": {

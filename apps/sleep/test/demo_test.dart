@@ -17,7 +17,7 @@ double _score(TagImpact i) =>
 /// [now] with [seed]: a tag on the wrong side of "what affects your sleep",
 /// or a week that looks implausible.
 List<String> _problems(DateTime now, int seed) {
-  final all = buildDemoNights(now: now, tr: true, seed: seed);
+  final all = buildDemoNights(now: now, lang: 'tr', seed: seed);
   final today = Dates.today(now);
   final problems = <String>[];
   final impacts = {
@@ -82,13 +82,13 @@ void main() {
 
   test('ten weeks of nights, last night logged, nothing in the future', () {
     final now = DateTime(2026, 11, 30, 14, 30);
-    final nights = buildDemoNights(now: now, tr: false);
+    final nights = buildDemoNights(now: now, lang: 'en');
     expect(nights.length, inInclusiveRange(62, 70));
     expect(nights.every((n) => !n.isOpen && !n.wake!.isAfter(now)), isTrue);
     expect(nights.where((n) => n.dayKey == '20261130'), hasLength(1));
     expect(nights.where((n) => n.hasNote), isNotEmpty);
     // Before the usual wake-up, last night isn't there yet.
-    final early = buildDemoNights(now: DateTime(2026, 11, 30, 6), tr: false);
+    final early = buildDemoNights(now: DateTime(2026, 11, 30, 6), lang: 'en');
     expect(early.where((n) => n.dayKey == '20261130'), isEmpty);
     expect(
       early.every((n) => !n.wake!.isAfter(DateTime(2026, 11, 30, 6))),

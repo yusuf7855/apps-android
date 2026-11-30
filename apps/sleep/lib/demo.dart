@@ -14,9 +14,9 @@ import 'state/providers.dart';
 Future<void> seedSleepDemo(CoreServices services) async {
   if (services.kv.getBool('demo_seeded')) return;
   final repo = SleepRepository(services.db);
-  final tr = PlatformDispatcher.instance.locale.languageCode == 'tr';
+  final lang = PlatformDispatcher.instance.locale.languageCode;
   await repo.saveProfile(const SleepProfile());
-  final nights = buildDemoNights(now: DateTime.now(), tr: tr);
+  final nights = buildDemoNights(now: DateTime.now(), lang: lang);
   await repo.nights.putAll({for (final n in nights) n.id: n});
   await services.kv.set('settings_onboarding_done', true);
   await services.kv.set('demo_seeded', true);
@@ -40,10 +40,11 @@ const _effects = <String, ({int bed, int wake, double quality})>{
 };
 
 /// The demo nights: the 69 nights before last night (a few skipped early
-/// on) plus last night, unless that would end in the future.
+/// on) plus last night, unless that would end in the future. Notes are in
+/// [lang] (English for languages without demo text).
 List<Night> buildDemoNights({
   required DateTime now,
-  required bool tr,
+  required String lang,
   int seed = kDemoSeed,
 }) {
   final random = Random(seed);
@@ -55,27 +56,7 @@ List<Night> buildDemoNights({
     return sqrt(-2 * log(u)) * cos(2 * pi * v);
   }
 
-  final notes = tr
-      ? const [
-          'Akşam yürüyüşü iyi geldi, hemen uyudum 🌙',
-          'Komşular gece geç saate kadar gürültü yaptı.',
-          'Yatakta telefona fazla daldım.',
-          'Öğleden sonra ikinci kahve hataydı ☕',
-          'Pencere açık uyudum, serin ve sessizdi.',
-          'Toplantı stresi, kafam bir türlü susmadı.',
-          'Hafta sonu uzun bir uyku, çok dinlendim.',
-          'Yogadan sonra derin uyudum 🧘',
-        ]
-      : const [
-          'Evening walk helped, out like a light 🌙',
-          'Neighbours were loud until late.',
-          'Scrolled in bed for way too long.',
-          'That second afternoon coffee was a mistake ☕',
-          'Window open, cool and quiet.',
-          'Work stress, my mind kept racing.',
-          'Long weekend lie-in, felt so rested.',
-          'Slept deeply after yoga 🧘',
-        ];
+  final notes = _demoNotes[lang] ?? _demoNotes['en']!;
 
   final nights = <Night>[];
   var noteIndex = 0;
@@ -152,11 +133,92 @@ List<Night> buildDemoNights({
         wake: lastWake,
         quality: SleepQuality.great.value,
         tags: const ['exercise'],
-        note: tr
-            ? 'Akşam yürüyüşü, yatakta telefon yok. Harika uyudum ✨'
-            : 'Evening walk, no phone in bed. Slept great ✨',
+        note: _demoLastNote[lang] ?? _demoLastNote['en']!,
       ),
     );
   }
   return nights;
 }
+
+const _demoNotes = {
+  'en': [
+    'Evening walk helped, out like a light 🌙',
+    'Neighbours were loud until late.',
+    'Scrolled in bed for way too long.',
+    'That second afternoon coffee was a mistake ☕',
+    'Window open, cool and quiet.',
+    'Work stress, my mind kept racing.',
+    'Long weekend lie-in, felt so rested.',
+    'Slept deeply after yoga 🧘',
+  ],
+  'tr': [
+    'Akşam yürüyüşü iyi geldi, hemen uyudum 🌙',
+    'Komşular gece geç saate kadar gürültü yaptı.',
+    'Yatakta telefona fazla daldım.',
+    'Öğleden sonra ikinci kahve hataydı ☕',
+    'Pencere açık uyudum, serin ve sessizdi.',
+    'Toplantı stresi, kafam bir türlü susmadı.',
+    'Hafta sonu uzun bir uyku, çok dinlendim.',
+    'Yogadan sonra derin uyudum 🧘',
+  ],
+  'de': [
+    'Der Abendspaziergang hat geholfen, sofort eingeschlafen 🌙',
+    'Die Nachbarn waren bis spät laut.',
+    'Viel zu lange im Bett aufs Handy geschaut.',
+    'Der zweite Kaffee am Nachmittag war ein Fehler ☕',
+    'Fenster offen, kühl und ruhig.',
+    'Stress bei der Arbeit, der Kopf kam nicht zur Ruhe.',
+    'Am Wochenende lange ausgeschlafen, sehr erholt.',
+    'Nach dem Yoga tief geschlafen 🧘',
+  ],
+  'es': [
+    'El paseo de la tarde ayudó, caí rendido 🌙',
+    'Los vecinos hicieron ruido hasta tarde.',
+    'Demasiado rato con el móvil en la cama.',
+    'El segundo café de la tarde fue un error ☕',
+    'Ventana abierta, fresco y tranquilo.',
+    'Estrés del trabajo, la cabeza no paraba.',
+    'Fin de semana para dormir largo, muy descansado.',
+    'Dormí profundamente después del yoga 🧘',
+  ],
+  'fr': [
+    "La balade du soir m'a aidé, endormi aussitôt 🌙",
+    'Les voisins ont fait du bruit tard.',
+    'Trop de temps sur le téléphone au lit.',
+    "Le deuxième café de l'après-midi, une erreur ☕",
+    'Fenêtre ouverte, frais et calme.',
+    "Stress au travail, impossible de m'apaiser.",
+    'Grasse matinée le week-end, bien reposé.',
+    'Sommeil profond après le yoga 🧘',
+  ],
+  'pt': [
+    'A caminhada à noite ajudou, apaguei na hora 🌙',
+    'Os vizinhos fizeram barulho até tarde.',
+    'Fiquei tempo demais no celular na cama.',
+    'O segundo café da tarde foi um erro ☕',
+    'Janela aberta, fresco e silencioso.',
+    'Estresse no trabalho, a mente não parava.',
+    'Dormi até tarde no fim de semana, bem descansado.',
+    'Dormi profundamente depois da ioga 🧘',
+  ],
+  'id': [
+    'Jalan sore membantu, langsung tertidur 🌙',
+    'Tetangga berisik sampai larut malam.',
+    'Terlalu lama main ponsel di kasur.',
+    'Kopi kedua sore hari itu sebuah kesalahan ☕',
+    'Jendela terbuka, sejuk dan tenang.',
+    'Stres kerja, pikiran terus berputar.',
+    'Tidur panjang di akhir pekan, sangat segar.',
+    'Tidur nyenyak setelah yoga 🧘',
+  ],
+};
+
+const _demoLastNote = {
+  'en': 'Evening walk, no phone in bed. Slept great ✨',
+  'tr': 'Akşam yürüyüşü, yatakta telefon yok. Harika uyudum ✨',
+  'de': 'Abendspaziergang, kein Handy im Bett. Super geschlafen ✨',
+  'es': 'Paseo por la tarde, sin móvil en la cama. Dormí genial ✨',
+  'fr': 'Balade du soir, pas de téléphone au lit. Super nuit ✨',
+  'pt': 'Caminhada à noite, sem celular na cama. Dormi muito bem ✨',
+  'id': 'Jalan sore, tanpa ponsel di kasur. Tidur nyenyak ✨',
+};
