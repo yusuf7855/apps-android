@@ -4,9 +4,9 @@
   "type": "emulator",
   "app": "mood",
   "notes": "main 66e8188 veya sonrası.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T16:45:00Z",
   "started_at": "2026-11-30T16:45:35Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-11-30T16:48:17Z",
+  "summary": "Düzeltme çalışıyor: Hal release APK (62 MB, main 66e8188) emülatörde (API 36) açıldı, çökme yok. am start 2,2 sn; 15 sn sonra süreç çalışıyor ve ön planda. Onboarding düzgün (emülatör dili İngilizce: 'Notice how you feel', Skip/Continue). Ekran: results/t016/android.png"
 }
