@@ -54,6 +54,8 @@
   "archivedEmpty": "No archived habits.",
   "details": "Details",
   "habitsSection": "Habits",
+  "reorderHabits": "Reorder habits",
+  "reorderHint": "Drag to change the order on your Today screen.",
 
   "limitTitle": "You've reached the free limit",
   "limitBody": "The free plan includes {limit} active habits. Go Premium for unlimited habits, or watch a short ad to unlock one more slot.",

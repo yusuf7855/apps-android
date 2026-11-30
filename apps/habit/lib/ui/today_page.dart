@@ -10,6 +10,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/check_in.dart';
 import '../state/providers.dart';
 import 'habit_actions.dart';
+import 'reorder_habits_sheet.dart';
 
 class TodayPage extends ConsumerStatefulWidget {
   const TodayPage({super.key});
@@ -55,6 +56,14 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       child: AppPage(
         overline: DateFormat.MMMMEEEEd(locale).format(today),
         title: '${_greeting(l10n)} 👋',
+        actions: [
+          if (habits.length >= 2)
+            CircleIconButton(
+              icon: Icons.swap_vert_rounded,
+              tooltip: l10n.reorderHabits,
+              onPressed: () => showReorderHabitsSheet(context),
+            ),
+        ],
         floatingActionButton: habits.isEmpty
             ? null
             : AddHabitButton(onPressed: () => startAddHabit(context, ref)),

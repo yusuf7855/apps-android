@@ -1,0 +1,131 @@
+{
+  "@@locale": "de",
+  "commonContinue": "Weiter",
+  "commonGetStarted": "Los geht's",
+  "commonSkip": "Überspringen",
+  "commonClose": "Schließen",
+  "commonCancel": "Abbrechen",
+  "commonSave": "Speichern",
+  "commonDelete": "Löschen",
+  "commonEdit": "Bearbeiten",
+  "commonDone": "Fertig",
+  "commonOk": "OK",
+  "commonRetry": "Erneut versuchen",
+  "commonCopy": "Kopieren",
+  "commonShare": "Teilen",
+  "commonToday": "Heute",
+  "commonYesterday": "Gestern",
+  "commonSomethingWentWrong": "Da ist etwas schiefgelaufen. Bitte versuche es noch einmal.",
+  "commonNoConnection": "Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Premium freischalten",
+  "paywallSubtitle": "Alles unbegrenzt, ohne Werbung, alle Funktionen.",
+  "paywallMostPopular": "Am beliebtesten",
+  "paywallBestValue": "Bestes Angebot",
+  "paywallSavePercent": "{percent} % sparen",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Wöchentlich",
+  "paywallMonthly": "Monatlich",
+  "paywallAnnual": "Jährlich",
+  "paywallLifetime": "Lebenslang",
+  "paywallPerWeek": "{price} / Woche",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "Einmalzahlung",
+  "paywallCta": "Weiter",
+  "paywallCtaLifetime": "Für immer freischalten",
+  "paywallRestore": "Käufe wiederherstellen",
+  "paywallRestored": "Käufe wiederhergestellt. Willkommen zurück!",
+  "paywallNothingToRestore": "Für dieses Konto wurde kein früherer Kauf gefunden.",
+  "paywallFailed": "Der Kauf konnte nicht abgeschlossen werden.",
+  "paywallPending": "Dein Kauf wartet noch auf Bestätigung.",
+  "paywallUnavailable": "Käufe sind gerade nicht verfügbar.",
+  "paywallDisclaimer": "Abos verlängern sich automatisch, wenn sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Du kannst sie jederzeit in den Einstellungen deines Store-Kontos verwalten oder kündigen.",
+  "paywallTerms": "Nutzungsbedingungen",
+  "paywallPrivacy": "Datenschutzerklärung",
+  "paywallPremiumActive": "Premium ist aktiv",
+  "paywallThanks": "Danke! Premium ist jetzt freigeschaltet.",
+  "paywallLoading": "Tarife werden geladen…",
+  "paywallDebugNote": "Testmodus: Es wird nichts abgebucht.",
+  "settingsTitle": "Einstellungen",
+  "settingsPremiumTitle": "Premium holen",
+  "settingsPremiumSubtitle": "Werbung entfernen und alles freischalten",
+  "settingsPremiumActiveSubtitle": "Danke für deine Unterstützung!",
+  "settingsAppearance": "Darstellung",
+  "settingsTheme": "Design",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Hell",
+  "settingsThemeDark": "Dunkel",
+  "settingsLanguage": "Sprache",
+  "settingsLanguageSystem": "Systemsprache",
+  "settingsHaptics": "Haptisches Feedback",
+  "settingsData": "Daten",
+  "settingsBackup": "Sichern & wiederherstellen",
+  "settingsBackupSubtitle": "Nimm deine Daten per Code aufs neue Handy mit",
+  "settingsSupport": "Support",
+  "settingsRate": "App bewerten",
+  "settingsShare": "Mit Freunden teilen",
+  "settingsShareText": "Ich nutze {appName} und bin begeistert. Probier's aus: {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Feedback senden",
+  "settingsMoreApps": "Weitere Apps von uns",
+  "settingsPrivacy": "Datenschutz",
+  "settingsAnalytics": "Anonyme Nutzungsdaten teilen",
+  "settingsAnalyticsSubtitle": "Hilft uns, besser zu werden. Keine persönlichen Daten.",
+  "settingsPrivacyOptions": "Datenschutz bei Werbung",
+  "settingsRestore": "Käufe wiederherstellen",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Entwickler",
+  "settingsDebugPremium": "Premium simulieren",
+  "backupTitle": "Sichern & wiederherstellen",
+  "backupIntro": "Erstelle eine verschlüsselte Sicherung und erhalte einen persönlichen Code. Gib ihn auf einem beliebigen Handy ein, um deine Daten wiederherzustellen.",
+  "backupCreate": "Sicherung erstellen",
+  "backupCreated": "Sicherung erstellt",
+  "backupCodeHint": "Bewahre diesen Code sicher auf. Jeder, der ihn kennt, kann diese Sicherung wiederherstellen, und einen verlorenen Code können wir nicht ersetzen.",
+  "backupCopied": "Code kopiert",
+  "backupRestoreTitle": "Mit Code wiederherstellen",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Wiederherstellen",
+  "backupRestoreConfirmTitle": "Aktuelle Daten ersetzen?",
+  "backupRestoreConfirmBody": "Beim Wiederherstellen werden die Daten auf diesem Gerät durch die Sicherung ersetzt.",
+  "backupRestoreSuccess": "Deine Daten wurden wiederhergestellt.",
+  "backupInvalidCode": "Dieser Code ist ungültig. Prüfe ihn und versuche es noch einmal.",
+  "backupNotFound": "Zu diesem Code gibt es keine Sicherung.",
+  "backupUnavailable": "Sicherungen sind in dieser Version nicht verfügbar.",
+  "updateTitle": "Update erforderlich",
+  "updateBody": "Eine neue Version mit wichtigen Verbesserungen ist da. Bitte aktualisiere die App, um fortzufahren.",
+  "updateAction": "Jetzt aktualisieren",
+  "adsWatchToUnlock": "Kurze Werbung ansehen und freischalten",
+  "adsNotReady": "Gerade ist keine Werbung verfügbar. Versuche es gleich noch einmal.",
+  "adsRewardGranted": "Freigeschaltet! Viel Spaß.",
+  "notificationsPermissionDenied": "Mitteilungen sind deaktiviert. Du kannst sie in den Systemeinstellungen aktivieren.",
+  "notificationsChannelName": "Erinnerungen",
+  "notificationsChannelDescription": "Tägliche Erinnerungen, damit deine Serie nicht reißt."
+}

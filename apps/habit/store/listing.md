@@ -29,7 +29,7 @@ Küçük adımlar, büyük değişimler. Seri ile her gün yapmak istediğin şe
 
 ✨ ŞIK VE HIZLI
 • Animasyonlu, modern tasarım; açık ve koyu tema
-• Türkçe ve İngilizce
+• 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
 PREMIUM: Sınırsız alışkanlık, reklamsız kullanım, 30 günlük trendler ve tüm renkler.
 
@@ -74,3 +74,48 @@ Small steps, big changes. Streak makes it effortless to check off the things you
 PREMIUM: Unlimited habits, no ads, 30-day trends and all colors.
 
 Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+
+---
+
+## Español (es-ES, es-MX)
+
+**App name (30):** Racha: Hábitos y Rutinas
+**Subtitle – iOS (30):** Seguimiento diario de metas
+**Short description – Play (80):** Marca tus hábitos con un toque, haz crecer tu racha y cumple tus metas. 🔥
+**Keywords – iOS (100):** objetivos,planificador,motivación,disciplina,recordatorio,productividad,constancia,autocuidado
+
+---
+
+## Português (pt-BR)
+
+**App name (30):** Streak: Hábitos e Rotina
+**Subtitle – iOS (30):** Planner diário de metas
+**Short description – Play (80):** Marque seus hábitos com um toque, aumente sua sequência e alcance suas metas 🔥
+**Keywords – iOS (100):** rastreador,objetivos,motivação,disciplina,lembrete,produtividade,autocuidado,constância,sequência
+
+---
+
+## Deutsch (de-DE)
+
+**App name (30):** Streak: Gewohnheiten & Ziele
+**Subtitle – iOS (30):** Routinen täglich abhaken
+**Short description – Play (80):** Hake Gewohnheiten per Tipp ab, lass deine Serie wachsen und erreiche Ziele 🔥
+**Keywords – iOS (100):** habit,tracker,gewohnheitstracker,tagesplaner,motivation,disziplin,erinnerung,produktivität,serie
+
+---
+
+## Français (fr-FR)
+
+**App name (30):** Streak : Suivi d'habitudes
+**Subtitle – iOS (30):** Routine et objectifs du jour
+**Short description – Play (80):** Coche tes habitudes d'un geste, fais grandir ta série, atteins tes objectifs 🔥
+**Keywords – iOS (100):** habit,tracker,planificateur,motivation,discipline,rappel,productivité,quotidien,série,bien-être
+
+---
+
+## Bahasa Indonesia (id)
+
+**App name (30):** Streak: Pelacak Kebiasaan
+**Subtitle – iOS (30):** Rutinitas & target harian
+**Short description – Play (80):** Centang kebiasaanmu sekali ketuk, perpanjang runtunan, dan capai targetmu. 🔥
+**Keywords – iOS (100):** habit,tracker,jadwal,motivasi,disiplin,pengingat,produktivitas,tujuan,planner,runtunan,produktif

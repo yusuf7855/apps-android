@@ -18,7 +18,15 @@ class AppConfig {
     required this.links,
     required this.onboarding,
     required this.paywallFeatures,
-    this.supportedLocales = const [Locale('en'), Locale('tr')],
+    this.supportedLocales = const [
+      Locale('en'),
+      Locale('tr'),
+      Locale('es'),
+      Locale('pt'),
+      Locale('de'),
+      Locale('fr'),
+      Locale('id'),
+    ],
     this.backupStores = const [],
     this.remoteDefaults = const {},
     this.showPaywallAfterOnboarding = true,
@@ -46,6 +54,9 @@ class AppConfig {
   /// Bullet points shown on the paywall.
   final List<PaywallFeature> Function(BuildContext context) paywallFeatures;
 
+  /// Languages the app offers. A locale is only used when the app's own
+  /// localization delegates support it too (`FactoryApp.effectiveLocales`),
+  /// so an app that ships fewer ARB files never lacks a translation.
   final List<Locale> supportedLocales;
 
   /// Names of the [LocalDb] document stores included in backups.

@@ -96,6 +96,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get drinksUnlocked => 'Tüm içecekler 24 saatliğine açıldı!';
 
   @override
+  String get cupSizeTitle => 'Bardak boyutu';
+
+  @override
+  String get cupSizeHint =>
+      'Bu hızlı ekleme düğmesinin ne kadar ekleyeceğini seç.';
+
+  @override
+  String get cupSizesReset => 'Varsayılan boyutlara dön';
+
+  @override
+  String get editEntry => 'Kaydı düzenle';
+
+  @override
+  String get entryTime => 'Saat';
+
+  @override
+  String get entryUpdated => 'Kayıt güncellendi';
+
+  @override
   String get historyTitle => 'Geçmiş';
 
   @override

@@ -1,0 +1,131 @@
+{
+  "@@locale": "id",
+  "commonContinue": "Lanjutkan",
+  "commonGetStarted": "Ayo mulai",
+  "commonSkip": "Lewati",
+  "commonClose": "Tutup",
+  "commonCancel": "Batal",
+  "commonSave": "Simpan",
+  "commonDelete": "Hapus",
+  "commonEdit": "Ubah",
+  "commonDone": "Selesai",
+  "commonOk": "OK",
+  "commonRetry": "Coba lagi",
+  "commonCopy": "Salin",
+  "commonShare": "Bagikan",
+  "commonToday": "Hari ini",
+  "commonYesterday": "Kemarin",
+  "commonSomethingWentWrong": "Terjadi kesalahan. Silakan coba lagi.",
+  "commonNoConnection": "Tidak ada koneksi. Periksa internetmu, lalu coba lagi.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Buka Premium",
+  "paywallSubtitle": "Semua tanpa batas, tanpa iklan, dengan semua fitur.",
+  "paywallMostPopular": "Paling populer",
+  "paywallBestValue": "Paling hemat",
+  "paywallSavePercent": "Hemat {percent}%",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Mingguan",
+  "paywallMonthly": "Bulanan",
+  "paywallAnnual": "Tahunan",
+  "paywallLifetime": "Seumur hidup",
+  "paywallPerWeek": "{price} / minggu",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "Sekali bayar",
+  "paywallCta": "Lanjutkan",
+  "paywallCtaLifetime": "Buka selamanya",
+  "paywallRestore": "Pulihkan pembelian",
+  "paywallRestored": "Pembelian dipulihkan. Selamat datang kembali!",
+  "paywallNothingToRestore": "Tidak ada pembelian sebelumnya di akun ini.",
+  "paywallFailed": "Pembelian tidak dapat diselesaikan.",
+  "paywallPending": "Pembelianmu sedang menunggu persetujuan.",
+  "paywallUnavailable": "Pembelian sedang tidak tersedia.",
+  "paywallDisclaimer": "Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di pengaturan akun toko aplikasimu.",
+  "paywallTerms": "Ketentuan Penggunaan",
+  "paywallPrivacy": "Kebijakan Privasi",
+  "paywallPremiumActive": "Premium aktif",
+  "paywallThanks": "Terima kasih! Premium sudah terbuka.",
+  "paywallLoading": "Memuat paket…",
+  "paywallDebugNote": "Mode uji: tidak ada pembayaran sungguhan.",
+  "settingsTitle": "Pengaturan",
+  "settingsPremiumTitle": "Upgrade ke Premium",
+  "settingsPremiumSubtitle": "Hapus iklan dan buka semua fitur",
+  "settingsPremiumActiveSubtitle": "Terima kasih atas dukunganmu!",
+  "settingsAppearance": "Tampilan",
+  "settingsTheme": "Tema",
+  "settingsThemeSystem": "Sistem",
+  "settingsThemeLight": "Terang",
+  "settingsThemeDark": "Gelap",
+  "settingsLanguage": "Bahasa",
+  "settingsLanguageSystem": "Bahasa sistem",
+  "settingsHaptics": "Getaran",
+  "settingsData": "Data",
+  "settingsBackup": "Cadangkan & pulihkan",
+  "settingsBackupSubtitle": "Pindahkan datamu ke ponsel baru dengan kode",
+  "settingsSupport": "Bantuan",
+  "settingsRate": "Beri rating",
+  "settingsShare": "Bagikan ke teman",
+  "settingsShareText": "Aku pakai {appName} dan suka banget. Coba deh: {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Kirim masukan",
+  "settingsMoreApps": "Aplikasi lain dari kami",
+  "settingsPrivacy": "Privasi",
+  "settingsAnalytics": "Bagikan data penggunaan anonim",
+  "settingsAnalyticsSubtitle": "Membantu kami jadi lebih baik. Tanpa data pribadi.",
+  "settingsPrivacyOptions": "Pilihan privasi iklan",
+  "settingsRestore": "Pulihkan pembelian",
+  "settingsVersion": "Versi {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Pengembang",
+  "settingsDebugPremium": "Simulasikan Premium",
+  "backupTitle": "Cadangkan & pulihkan",
+  "backupIntro": "Buat cadangan terenkripsi dan dapatkan kode pribadi. Masukkan kode itu di ponsel mana pun untuk memulihkan datamu.",
+  "backupCreate": "Buat cadangan",
+  "backupCreated": "Cadangan dibuat",
+  "backupCodeHint": "Simpan kode ini di tempat aman. Siapa pun yang punya kode ini bisa memulihkan cadangannya, dan kami tidak bisa mengembalikan kode yang hilang.",
+  "backupCopied": "Kode disalin",
+  "backupRestoreTitle": "Pulihkan dengan kode",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Pulihkan",
+  "backupRestoreConfirmTitle": "Ganti data saat ini?",
+  "backupRestoreConfirmBody": "Pemulihan akan mengganti data di perangkat ini dengan data dari cadangan.",
+  "backupRestoreSuccess": "Datamu berhasil dipulihkan.",
+  "backupInvalidCode": "Kode ini tidak valid. Periksa lalu coba lagi.",
+  "backupNotFound": "Tidak ada cadangan untuk kode ini.",
+  "backupUnavailable": "Pencadangan tidak tersedia di versi ini.",
+  "updateTitle": "Perlu pembaruan",
+  "updateBody": "Versi baru dengan peningkatan penting sudah tersedia. Perbarui aplikasi untuk melanjutkan.",
+  "updateAction": "Perbarui sekarang",
+  "adsWatchToUnlock": "Tonton iklan singkat untuk membuka",
+  "adsNotReady": "Belum ada iklan yang tersedia. Coba lagi sebentar lagi.",
+  "adsRewardGranted": "Terbuka! Selamat menikmati.",
+  "notificationsPermissionDenied": "Notifikasi dimatikan. Kamu bisa mengaktifkannya di pengaturan sistem.",
+  "notificationsChannelName": "Pengingat",
+  "notificationsChannelDescription": "Pengingat harian agar runtunanmu tetap terjaga."
+}

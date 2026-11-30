@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../config/app_config.dart';
 import '../l10n/gen/core_localizations.dart';
 import '../providers.dart';
 import '../theme/app_theme.dart';
@@ -16,6 +17,19 @@ class FactoryApp extends ConsumerStatefulWidget {
 
   /// The app's own generated localization delegates.
   final List<LocalizationsDelegate<Object?>> localizationsDelegates;
+
+  /// [AppConfig.supportedLocales] that all of the app's delegates support.
+  ///
+  /// The core default lists every language core is translated into; an app
+  /// with fewer ARB files would otherwise resolve to a locale its
+  /// `AppLocalizations` cannot load.
+  List<Locale> effectiveLocales(AppConfig config) {
+    final locales = [
+      for (final locale in config.supportedLocales)
+        if (localizationsDelegates.every((d) => d.isSupported(locale))) locale,
+    ];
+    return locales.isEmpty ? config.supportedLocales : locales;
+  }
 
   @override
   ConsumerState<FactoryApp> createState() => _FactoryAppState();
@@ -117,7 +131,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
       themeMode: settings.themeMode,
       themeAnimationDuration: const Duration(milliseconds: 350),
       locale: settings.locale,
-      supportedLocales: config.supportedLocales,
+      supportedLocales: widget.effectiveLocales(config),
       localizationsDelegates: [
         ...widget.localizationsDelegates,
         CoreLocalizations.delegate,

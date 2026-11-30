@@ -2,7 +2,15 @@
   "appId": "habit",
   "bundleId": "com.appfactory.habit",
   "defaultLocale": "en",
-  "displayName": { "en": "Streak", "tr": "Seri" },
+  "displayName": {
+    "en": "Streak",
+    "tr": "Seri",
+    "es": "Racha",
+    "pt": "Streak",
+    "de": "Streak",
+    "fr": "Streak",
+    "id": "Streak"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"

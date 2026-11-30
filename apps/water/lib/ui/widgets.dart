@@ -21,6 +21,7 @@ class QuickAddButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onTap,
+    this.onLongPress,
     this.emoji,
     this.icon,
   });
@@ -29,12 +30,14 @@ class QuickAddButton extends StatelessWidget {
   final String? emoji;
   final IconData? icon;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AppCard(
       onTap: onTap,
+      onLongPress: onLongPress,
       semanticLabel: label,
       padding: const EdgeInsets.symmetric(vertical: Space.md, horizontal: 4),
       child: Column(
@@ -60,12 +63,16 @@ class IntakeTile extends StatelessWidget {
     required this.label,
     required this.name,
     required this.onDelete,
+    this.onTap,
   });
 
   final Intake intake;
   final String label;
   final String name;
   final VoidCallback onDelete;
+
+  /// Opens the editor (amount and time).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -82,18 +89,23 @@ class IntakeTile extends StatelessWidget {
         color: theme.colorScheme.error.withValues(alpha: 0.12),
         child: Icon(Icons.delete_rounded, color: theme.colorScheme.error),
       ),
-      child: ListTile(
-        leading: IconBubble(
-          emoji: intake.type.emoji,
-          color: theme.colorScheme.primary,
-          size: 40,
-        ),
-        title: Text(label),
-        subtitle: Text('$name · $time'),
-        trailing: IconButton(
-          tooltip: CoreLocalizations.of(context).commonDelete,
-          icon: const Icon(Icons.close_rounded),
-          onPressed: onDelete,
+      // Own Material so the tap ripple paints above the card's background.
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          onTap: onTap,
+          leading: IconBubble(
+            emoji: intake.type.emoji,
+            color: theme.colorScheme.primary,
+            size: 40,
+          ),
+          title: Text(label),
+          subtitle: Text('$name · $time'),
+          trailing: IconButton(
+            tooltip: CoreLocalizations.of(context).commonDelete,
+            icon: const Icon(Icons.close_rounded),
+            onPressed: onDelete,
+          ),
         ),
       ),
     );

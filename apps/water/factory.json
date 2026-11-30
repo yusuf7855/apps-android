@@ -2,7 +2,15 @@
   "appId": "water",
   "bundleId": "com.appfactory.water",
   "defaultLocale": "en",
-  "displayName": { "en": "Drop", "tr": "Damla" },
+  "displayName": {
+    "en": "Drop",
+    "tr": "Damla",
+    "es": "Drop",
+    "pt": "Drop",
+    "de": "Drop",
+    "fr": "Drop",
+    "id": "Drop"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"

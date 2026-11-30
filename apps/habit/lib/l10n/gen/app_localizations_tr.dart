@@ -169,6 +169,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get habitsSection => 'Alışkanlıklar';
 
   @override
+  String get reorderHabits => 'Alışkanlıkları sırala';
+
+  @override
+  String get reorderHint =>
+      'Bugün ekranındaki sırayı değiştirmek için sürükle.';
+
+  @override
   String get limitTitle => 'Ücretsiz sınıra ulaştın';
 
   @override
