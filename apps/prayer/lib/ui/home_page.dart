@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sembast/sembast.dart';
-import 'package:uuid/uuid.dart';
 
 import '../l10n/gen/app_localizations.dart';
 
@@ -73,7 +72,7 @@ class HomePage extends ConsumerWidget {
       ),
     );
     if (text == null || text.trim().isEmpty) return;
-    final id = const Uuid().v4();
+    final id = DateTime.now().microsecondsSinceEpoch.toString();
     await ref
         .read(itemStoreProvider)
         .put(id, Item(id, text.trim(), DateTime.now()));
