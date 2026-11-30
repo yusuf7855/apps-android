@@ -4,9 +4,9 @@
   "type": "emulator",
   "app": "fasting",
   "notes": "main 66e8188 veya sonrası: R8 düzeltmesi (proguard-rules.pro). Çökme bitti mi?",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T16:45:00Z",
   "started_at": "2026-11-30T16:42:10Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-11-30T16:45:35Z",
+  "summary": "Düzeltme çalışıyor: Pencere release APK (62 MB, main 66e8188) emülatörde (API 36) açıldı, çökme yok. am start 3,4 sn; 15 sn sonra süreç çalışıyor ve uygulama ön planda. Onboarding düzgün (emülatör dili İngilizce: 'Fasting, made simple', Skip/Continue). Bildirim izni isteği onboarding sonrası olduğundan bu adımlarla görülmedi. Not: belgedeki 'am start -n <bundleId>/.MainActivity' bu uygulamada tutmaz, activity com.appfactory.fasting_app.MainActivity; 'cmd package resolve-activity --brief <bundleId>' ile bulunuyor. Ekran: results/t015/android.png"
 }
