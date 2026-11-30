@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:app_core/app_core.dart';
@@ -362,6 +363,29 @@ void main() {
     });
   });
 
+  testWidgets('opening a sheet dismisses a toast first', (tester) async {
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (c) {
+              ctx = c;
+              return const SizedBox.expand();
+            },
+          ),
+        ),
+      ),
+    );
+    showToast(ctx, 'Saved');
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Saved'), findsOneWidget);
+    unawaited(showAppSheet<void>(ctx, builder: (_) => const Text('Sheet')));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Sheet'), findsOneWidget);
+    expect(find.text('Saved'), findsNothing);
+  });
+
   test('portfolio links point at the backend legal pages', () {
     const links = StoreLinks.portfolio(
       appId: 'habit',
@@ -389,6 +413,102 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 50));
     await sub.cancel();
     expect(emissions.last, ['a', 'b']);
+  });
+
+  group('Notifications', () {
+    const channel = NotificationChannel(
+      id: 'adhan',
+      name: 'Adhan',
+      description: 'At prayer time',
+      sound: 'adhan',
+    );
+    final at = DateTime(2027, 2, 20, 18, 5);
+
+    test('the fake remembers what is pending, by id', () async {
+      final fake = FakeNotificationService();
+      await fake.schedule(
+        AppNotification(
+          id: 1,
+          at: at,
+          title: 'Maghrib',
+          body: 'Istanbul 18:05',
+          channel: channel,
+          exact: true,
+          payload: 'prayer:maghrib',
+        ),
+      );
+      await fake.scheduleOnce(id: 2, at: at, title: 'Old', body: 'API');
+      // The same id replaces what was pending.
+      await fake.schedule(
+        AppNotification(id: 1, at: at, title: 'Maghrib', body: '18:06'),
+      );
+      expect(await fake.pendingIds(), {1, 2});
+      expect(fake.pending[1]!.body, '18:06');
+      expect(fake.pending[1]!.exact, isFalse);
+      expect(fake.pending[2]!.title, 'Old');
+      await fake.cancel(2);
+      expect(fake.pending.keys, [1]);
+      await fake.cancelAll();
+      expect(await fake.pendingIds(), isEmpty);
+    });
+
+    test('exact alarms: state, request, taps and the launch payload', () async {
+      final fake = FakeNotificationService(
+        exact: ExactAlarms.denied,
+        launchPayload: 'verse:2:186',
+      );
+      expect(await fake.exactAlarms(), ExactAlarms.denied);
+      expect(await fake.requestExactAlarms(), ExactAlarms.allowed);
+      expect(fake.exactRequests, 1);
+      final off = FakeNotificationService(
+        enabled: false,
+        grantOnRequest: false,
+      );
+      expect(await off.areEnabled(), isFalse);
+      expect(await off.requestPermission(), isFalse);
+      off.grantOnRequest = true;
+      expect(await off.requestPermission(), isTrue);
+      expect((off.permissionRequests, await off.areEnabled()), (2, true));
+      expect(await fake.takeLaunchPayload(), 'verse:2:186');
+      expect(await fake.takeLaunchPayload(), isNull);
+      final taps = <String>[];
+      final sub = fake.taps.listen(taps.add);
+      fake.tap('prayer:isha');
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
+      expect(taps, ['prayer:isha']);
+    });
+
+    test(
+      'noop schedules nothing that fires and reports no exact alarms',
+      () async {
+        final noop = NoopNotificationService();
+        await noop.schedule(
+          AppNotification(id: 7, at: at, title: 't', body: 'b'),
+        );
+        expect(await noop.pendingIds(), {7});
+        expect(await noop.exactAlarms(), ExactAlarms.unsupported);
+        expect(await noop.takeLaunchPayload(), isNull);
+      },
+    );
+
+    test('notifications and channels compare by value', () {
+      AppNotification n() => AppNotification(
+        id: 1,
+        at: at,
+        title: 't',
+        body: 'b',
+        channel: channel,
+        bigText: true,
+        subtitle: 's',
+      );
+      expect(n(), n());
+      expect(n().hashCode, n().hashCode);
+      expect(
+        n() == AppNotification(id: 1, at: at, title: 't', body: 'b'),
+        isFalse,
+      );
+    });
   });
 }
 

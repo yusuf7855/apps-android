@@ -11,6 +11,14 @@
 //     flutter_local_notifications), release signing from key.properties
 //   * INTERNET in the main manifest (Flutter only adds it for debug!)
 //   * POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, VIBRATE
+//   * `"exactAlarms": true` → SCHEDULE_EXACT_ALARM, for notifications that
+//     must come on the minute (prayer times). The user grants it in the
+//     system settings; without it the app falls back to inexact timing.
+//     Never USE_EXACT_ALARM: Play only allows it for alarm/calendar apps.
+//   * `"location": {"usageDescription": "…"}` → ACCESS_COARSE_LOCATION
+//     (approximate, one-shot: enough to find the city)
+//   * `"notificationSounds": ["chime"]` → keeps res/raw/chime.* through
+//     resource shrinking (it is only referenced by name from Dart)
 //   * scheduled-notification + boot receivers (reminders survive reboots)
 //   * AdMob APPLICATION_ID meta-data (the app crashes on start without it)
 //   * localized app name, monochrome notification icon, predictive back
@@ -18,6 +26,10 @@
 // iOS
 //   * bundle identifier, display name, supported localizations
 //   * GADApplicationIdentifier, SKAdNetworkItems, ATT usage description
+//   * `"location"` → NSLocationWhenInUseUsageDescription, plus the "always"
+//     key with the same text: the location plugin's binary references that
+//     API and App Store processing flags a build without the key (the app
+//     never asks for "always")
 //   * ITSAppUsesNonExemptEncryption=false (skips the export prompt)
 //   * portrait-only on iPhone
 //   * notification center delegate in AppDelegate (foreground banners)
@@ -70,6 +82,23 @@ class AppFactoryConfig {
   /// `"ads": false` in factory.json (apps for children): no AdMob app id,
   /// no ATT prompt text, no SKAdNetwork ids.
   bool get usesAds => json['ads'] != false;
+
+  /// `"exactAlarms": true`: SCHEDULE_EXACT_ALARM on Android.
+  bool get exactAlarms => json['exactAlarms'] == true;
+
+  /// `"location": {"usageDescription": "…"}`: coarse location (Android) and
+  /// the purpose string (iOS). `null` = the app doesn't use location.
+  String? get locationUsage {
+    final location = json['location'];
+    if (location is! Map) return null;
+    return location['usageDescription'] as String? ??
+        'Your location is used to find your city.';
+  }
+
+  /// Raw resources played as notification sounds (`res/raw/<name>.*`).
+  List<String> get notificationSounds => [
+    for (final s in json['notificationSounds'] as List? ?? const []) '$s',
+  ];
 
   String get trackingDescription =>
       json['trackingDescription'] as String? ??
@@ -192,11 +221,14 @@ plugins {''');
             '        android:enableOnBackInvokedCallback="true"',
       );
     }
-    const permissions = [
+    final permissions = [
       'android.permission.INTERNET',
       'android.permission.POST_NOTIFICATIONS',
       'android.permission.RECEIVE_BOOT_COMPLETED',
       'android.permission.VIBRATE',
+      if (cfg.exactAlarms) 'android.permission.SCHEDULE_EXACT_ALARM',
+      if (cfg.locationUsage != null)
+        'android.permission.ACCESS_COARSE_LOCATION',
     ];
     for (final p in permissions) {
       if (!s.contains('"$p"')) {
@@ -205,6 +237,23 @@ plugins {''');
           '    <uses-permission android:name="$p"/>\n    <application',
         );
       }
+    }
+    if (cfg.locationUsage != null && !s.contains('GeolocatorLocationService')) {
+      // The location plugin declares a location foreground service we never
+      // start; Play asks apps declaring one for a justification and a video.
+      if (!s.contains('xmlns:tools=')) {
+        s = s.replaceFirst(
+          'xmlns:android="http://schemas.android.com/apk/res/android"',
+          'xmlns:android="http://schemas.android.com/apk/res/android"\n'
+              '    xmlns:tools="http://schemas.android.com/tools"',
+        );
+      }
+      s = s.replaceFirst('    </application>', '''
+        <!-- One-shot location only: drop the plugin's foreground service. -->
+        <service
+            android:name="com.baseflow.geolocator.GeolocatorLocationService"
+            tools:node="remove"/>
+    </application>''');
     }
     if (cfg.usesAds) {
       if (!s.contains('com.google.android.gms.ads.APPLICATION_ID')) {
@@ -298,14 +347,19 @@ plugins {''');
   }
 
   void _notificationIcon() {
-    // Release builds shrink resources and would strip this icon, because it
-    // is only referenced by name from Dart → reminders would never show.
+    // Release builds shrink resources and would strip this icon (and the
+    // notification sounds), because they are only referenced by name from
+    // Dart → reminders would never show (or play the system sound).
+    final keep = [
+      '@drawable/ic_stat_notify',
+      for (final sound in cfg.notificationSounds) '@raw/$sound',
+    ];
     write(
       'android/app/src/main/res/raw/keep.xml',
       '''
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_notify" />
+    tools:keep="${keep.join(',')}" />
 '''
           .trimLeft(),
     );
@@ -382,6 +436,10 @@ class IosPatcher extends Patcher {
         'NSUserTrackingUsageDescription',
         cfg.trackingDescription,
       );
+    }
+    if (cfg.locationUsage case final usage?) {
+      s = _setString(s, 'NSLocationWhenInUseUsageDescription', usage);
+      s = _setString(s, 'NSLocationAlwaysAndWhenInUseUsageDescription', usage);
     }
     s = _setBlock(s, 'ITSAppUsesNonExemptEncryption', '<false/>');
     final locales = cfg.displayName.keys

@@ -13,6 +13,8 @@ app_factory/
 ├── apps/mood/              Uygulama 5: Hal — Ruh hali günlüğü
 ├── apps/sleep/             Uygulama 6: Uyku — Manuel uyku takibi
 ├── apps/focus/             Uygulama 7: Odak — Odak zamanlayıcı (Pomodoro)
+├── apps/budget/            Uygulama 8: Kumbara — Bütçe ve harcama takibi
+├── apps/prayer/            Uygulama 9: Vakit — Namaz vakitleri, vakit bildirimi, günün ayeti, Ramazan
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -35,8 +37,10 @@ app_factory/
 | **Hal / Hue** | Ruh hali günlüğü: animasyonlu yüzlerle tek dokunuşla kayıt, etkinlik + not, renkli takvim ve piksel piksel yıl, haftalık grafik, seri, günlük hatırlatıcı | Reklam + abonelik/ömür boyu (tüm geçmiş renkli, "seni ne iyi hissettiriyor", 90 gün/yıl eğilimi, sınırsız özel etkinlik) |
 | **Uyku / Drift** | Manuel uyku takibi: "Yatıyorum" / "Uyandım", saat çarklarıyla geçmiş gece, ay evresi kalite ölçeği + etiketler + not, hedef çizgili haftalık grafik, yatış düzeni, uyku borcu, seri, yatma hatırlatıcısı ve sabah hatırlatması | Reklam + abonelik/ömür boyu ("uykunu ne etkiliyor", 30/90 gün analiz) |
 | **Odak / Tempo** | Odak zamanlayıcı (Pomodoro): büyük animasyonlu kadran, başlat/duraklat/atla/bitir, 25/5 dk ve her 4 oturumda 15 dk uzun mola, otomatik mola, emojili etiketler, günlük hedef + seri, hedef çizgili günlük grafik, etikete göre odak, elle oturum ekleme/düzenleme, oturum ve mola bildirimleri (uygulama kapalıyken de doğru) | Reklam + abonelik/ömür boyu (özel süreler, sınırsız etiket, 30/90 gün istatistik, en verimli saatler) |
+| **Kumbara / Thrift** | Bütçe ve harcama: üç dokunuşla harcama (büyük tuş takımı, son kategori seçili), gelir, geçmiş güne kayıt, bütçeye karşı halka + "günde X harcayabilirsin", maaş gününe göre ay (1–28), kategoriye göre dağılım, son 6 ay grafiği, geçen ayın aynı günleriyle karşılaştırma, 10 hazır + özel kategori, akşam hatırlatıcısı, her para birimi (kesirsiz IDR/JPY dahil) | Reklam + abonelik/ömür boyu (sınırsız özel kategori, kategori başına aylık limit) |
+| **Vakit / Salah** | Namaz vakitleri (Diyanet dahil 21 yöntem, cihazda, internetsiz), sonraki vakte geri sayım ve günün saatine göre gökyüzü, vakit bildirimleri + ön hatırlatma, Ramazan modu (iftar/sahur geri sayımı, imsakiye, sahur alarmı, iftar duası, bayram), günün ayeti (Arapça + meal), kıble açısı, 35 bin şehirlik çevrimdışı arama | Yalnızca ikincil sayfalarda banner + abonelik/ömür boyu (sınırsız favori ayet, günde 3 ayet, reklamsız); vakitler, bildirimler ve Ramazan her zaman ücretsiz |
 
-Seri, Damla, Pencere, Hal, Uyku ve Odak 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara ve Vakit 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
 ![Pofuduk](docs/screenshots/kids_overview.png)
 
@@ -55,6 +59,14 @@ Seri, Damla, Pencere, Hal, Uyku ve Odak 7 dilde (TR, EN, ES, PT, DE, FR, ID); Po
 ![Odak](docs/screenshots/focus_overview.png)
 
 *Odak: çalışan oturum, oturumu düzenleme, istatistik (açık, EN) ve en verimli saatler (koyu, TR). Sayaç yalnızca mutlak zamanları saklar (başlangıç, süre, duraklatmalar); uygulama kapalıyken biten oturum planlanan anda tamamlanır ve "Sen yokken" kartında gösterilir, mola kendiliğinden başlar, yeni odak oturumu ise yalnızca uygulama açıkken. Oturum başladığı güne yazılır; süreler gerçek geçen zamandır (yaz saati gecesi de 25 dk). Ücretsiz özel etiket sayısı, istatistik aralığı ve en verimli saatler uzaktan ayarlanır (`focus.freeCustomLabels`, `focus.freeHistoryDays`, `focus.freeBestHours`); oturumlar listede hiçbir zaman gizlenmez. Oturumlar ve etiketler cihazda ve şifreli yedekte kalır, etiket adları analitiğe gitmez.*
+
+![Kumbara](docs/screenshots/budget_overview.png)
+
+*Kumbara: bu ay, harcama ekleme, istatistik (açık, EN) ve kategoriye göre dağılım (koyu, TR). Tutarlar para biriminin en küçük biriminde tam sayı olarak saklanır (asla double değil); ondalık sayısı ISO tablosundan gelir, rupi gibi kesirsiz birimlerde tuş takımında ondalık yerine `000` tuşu çıkar. Para birimi değişince tutarlar çevrilmez, aynı rakamla yeniden etiketlenir. Dönem "ay başlangıcı" gününden (1–28, maaş günü) bir sonrakine kadar sürer ve yalnızca tarih bileşenleriyle hesaplanır. Ücretsiz özel kategori sayısı uzaktan ayarlanır (`budget.freeCustomCategories`); geçiş reklamı yalnızca istatistikten çıkarken, harcama kaydederken asla. Kayıtlar, notlar ve kategoriler cihazda ve şifreli yedekte kalır; analitiğe tutar, not ya da kategori adı gitmez.*
+
+![Vakit](docs/screenshots/prayer_overview.png)
+
+*Vakit: bugün (Londra, açık, EN), Ramazan'da iftara geri sayım (İstanbul, koyu, TR), imsakiye ve günün ayeti (açık, EN). Diyanet yöntemi kendi motorumuz ve resmî 2026 cetvelleriyle (25 şehir × 365 gün) ±1 dakika test edildi; diğer yöntemler `adhan_dart` + adhan-js test tabloları. Vakitler seçili şehrin saat diliminde gösterilir. Bildirimler saf bir planlayıcıdan gelir (iOS'ta 64 bildirim sınırı, Android'de tam zamanlı alarm izni `SCHEDULE_EXACT_ALARM`). Geçiş/açılış reklamı ve açılış paywall'ı yok; ücretsiz favori sayısı uzaktan ayarlanır (`prayer.freeFavorites`). Şehir ve konum analitiğe gitmez. Kaynaklar ve lisanslar: `apps/prayer/ASSETS.md`.*
 
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
@@ -133,6 +145,8 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 (cd apps/sleep && TZ=Europe/Berlin flutter test test/models_test.dart)   # + TZ=America/New_York: DST gecesi 7 / 9 saat
 (cd apps/focus && flutter test)             # sayaç motoru (mutlak zamanlar: duraklat/devam, uygulama kapalıyken biten aşama, 4'te bir uzun mola, gece yarısı/DST), gün toplamları, seri, etiket toplamları, saat dağılımı, bildirim planı + başlat→duraklat→devam→bitir→mola→geçmiş, atla/bitir, hedef kutlaması, düzenle/sil/geri al/elle ekle, premium kapıları → paywall
 (cd apps/focus && TZ=Europe/Berlin flutter test test/timer_test.dart test/models_test.dart)   # + TZ=America/New_York: 01:50 + 25 dk = 03:15
+(cd apps/budget && flutter test)            # para (kuruş/IDR tam sayı, tuş takımı, biçim, para birimi değişimi), maaş günü dönemleri (ay uzunlukları, artık yıl, DST), toplamlar, günlük harcanabilir, aynı günlerle karşılaştırma, demo hikâyesi (7 dil × 7 gün), 7 dilde tüm anahtarlar + onboarding→paywall→hatırlatıcı, üç dokunuşla ekle→toplamlar, düzenle/sil/geri al, gelir + aşım, 3 ücretsiz özel kategori → paywall, limitler, istatistik + geçiş reklamı yeri, para birimi/maaş günü/hatırlatıcı, küçük ekran + büyük yazı + Almanca taşma yok
+(cd apps/prayer && flutter test)            # Diyanet motoru resmî 2026 cetvellerine karşı (25 şehir × 365 gün, ±1 dk), adhan-js test tabloları, yüksek enlem/kutup günleri, saat dilimleri, Hicri + Ramazan tablosu, şehir arama, günün ayeti, bildirim planlayıcı (iOS bütçesi, iftar, sahur, kimlikler), 7 dil eksiksiz + kurulum→şehir→bildirim izni→ayet→favori sınırı → paywall akışları
 (cd backend && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
 # Uygulama istemcilerinin gerçek sunucuya karşı sözleşme testi:
@@ -144,10 +158,10 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 | Kontrol | Sonuç |
 |---|---|
 | `flutter analyze` (core + 2 uygulama + araçlar) | ✅ 0 sorun |
-| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39, Odak 54 |
+| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39, Odak 54, Kumbara 84, Vakit 97 |
 | Arka uç entegrasyon testleri (gerçek MongoDB 8) | ✅ 12 |
 | İstemci ↔ sunucu sözleşme testi (yedek, analitik, uzak ayar) | ✅ 3 |
-| Android release APK (Seri + Damla + Pencere + Hal + Uyku + Odak) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
+| Android release APK (Seri + Damla + Pencere + Hal + Uyku + Odak + Vakit) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
 | `tools/new_app.dart` ile sıfırdan uygulama üretme | ✅ üretilen uygulama analiz + test geçti |
 | iOS derlemesi | ⏳ Mac gerekir (CI'da `workflow_dispatch` ile `macos-latest` işi hazır) |
 | Gerçek reklam / satın alma | ⏳ AdMob + RevenueCat hesapları ve gerçek cihaz gerekir (debug'da test reklamları + mağaza simülatörü çalışır) |

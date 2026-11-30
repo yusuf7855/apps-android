@@ -6,6 +6,8 @@ environment:
   sdk: ^3.14.0
 
 workspace:
+  - apps/budget
+  - apps/prayer
   - apps/focus
   - packages/app_core
   - packages/app_ads

@@ -1,0 +1,21 @@
+{
+  "appId": "budget",
+  "bundleId": "com.appfactory.budget",
+  "defaultLocale": "en",
+  "displayName": {
+    "en": "Thrift",
+    "tr": "Kumbara",
+    "es": "Thrift",
+    "pt": "Thrift",
+    "de": "Thrift",
+    "fr": "Thrift",
+    "id": "Thrift"
+  },
+  "admob": {
+    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+    "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
+  "icon": { "glyph": "piggy", "colors": ["#10B981", "#0F766E"] },
+  "splash": { "light": "#F6F7FB", "dark": "#0E1015" }
+}
