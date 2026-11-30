@@ -1,0 +1,29 @@
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: Process: com.appfactory.fasting, PID: 3972
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider androidx.startup.InitializationProvider: dn: java.lang.RuntimeException: Failed to create an instance of androidx.work.impl.WorkDatabase
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: Caused by: dn: java.lang.RuntimeException: Failed to create an instance of androidx.work.impl.WorkDatabase
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at hm3.o(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:104)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at hm3.k(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:86)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at androidx.startup.InitializationProvider.onCreate(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:57)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.content.ContentProvider.attachInfo(ContentProvider.java:2649)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.content.ContentProvider.attachInfo(ContentProvider.java:2618)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8642)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	... 11 more
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: Caused by: java.lang.RuntimeException: Failed to create an instance of androidx.work.impl.WorkDatabase
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at be2.<init>(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:584)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at be2.c(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:44)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at androidx.work.WorkManagerInitializer.b(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:25)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	at hm3.o(r8-map-id-c4e53e569f36417643cdfee2f2ea2f4590ed99209b91de01ea39fc065f6a0a2c:90)
+11-30 19:13:01.711  3972  3972 E AndroidRuntime: 	... 16 more

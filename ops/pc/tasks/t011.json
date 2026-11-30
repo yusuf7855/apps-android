@@ -4,9 +4,9 @@
   "type": "emulator",
   "app": "fasting",
   "notes": "Bildirim izni isteği düzgün mü bak.",
-  "status": "yapiliyor",
+  "status": "hata",
   "created_at": "2026-11-30T12:40:00Z",
   "started_at": "2026-11-30T13:09:21Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-11-30T16:13:50Z",
+  "summary": "Pencere Android'de AÇILIŞTA ÇÖKÜYOR (release APK, main 8941c82, emülatör API 36 arm64). FATAL: 'Unable to get provider androidx.startup.InitializationProvider ... Failed to create an instance of androidx.work.impl.WorkDatabase'. Uygulama hiç açılmıyor, ekran görüntüsünde ana ekran var. Muhtemel neden: R8/minify release'te WorkManager'ın Room sınıfını (WorkDatabase_Impl) siliyor; keep kuralı ya da bağımlılık sürüm uyumsuzluğu. WorkManager bir eklentiden dolaylı geliyor (büyük olasılıkla AdMob/play-services-ads). Diğer uygulamaların release APK'sı da kontrol edilmeli. Bildirim izni kontrol edilemedi. Yığın: results/t011/logcat.txt. Ortam notları: (1) Depo klasörü adında ':' var (C:devapps-android), Gradle bu yüzden classpath'i bölüyor; Android derlemeleri ~/appfactory-pc/build kopyasından yapılıyor. (2) AGP lint JDK 17'de çöküyor (List.removeLast), JDK 21 gerekli; PC_CALISANI.md'deki temurin@17 tarifi 21 olmalı. (3) 'adb shell monkey' uygulamayı başlatmadı; 'am start -n <paket>/<activity>' kullanıldı."
 }
