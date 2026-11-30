@@ -68,6 +68,14 @@ jobs:
             echo "RUN=sshpass -f $HOME/.ssh/pass $SSH" >> "$GITHUB_ENV"
           fi
 
+      # Compile on GitHub, not on the server (Dart AOT needs ~1 GB RAM).
+      - name: Build API image
+        if: env.MODE != 'report'
+        run: |
+          docker build -t apps-android-api:latest backend
+          docker save apps-android-api:latest | gzip > api-image.tar.gz
+          ls -lh api-image.tar.gz
+
       - name: Upload backend files
         run: |
           code=0; $RUN "root@$HOST" 'mkdir -p /opt/apps-android' || code=$?
@@ -75,8 +83,11 @@ jobs:
             echo "::error::Sunucu girişi reddetti (kod $code). SERVER_PASSWORD'u kontrol et ya da SERVER_SSH_KEY ekle."
           fi
           [ "$code" = 0 ] || exit "$code"
+          files="backend deploy docker-compose.yml .env.example"
+          if [ -f api-image.tar.gz ]; then files="$files api-image.tar.gz"; fi
+          # shellcheck disable=SC2086
           rsync -az --exclude .dart_tool --exclude build -e "$RUN" \
-            backend deploy docker-compose.yml .env.example "root@$HOST:/opt/apps-android/"
+            $files "root@$HOST:/opt/apps-android/"
 
       # The repo is public, so are its Actions logs. Only the one-line status
       # lines are printed in clear; the full report (ports, service logs) is

@@ -58,17 +58,49 @@ fi
 
 # ---------------------------------------------------------------- 1. state
 say "1. Sunucu durumu"
-. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-unknown OS}"
-echo "CPU: $(nproc)  RAM: $(free -h | awk '/^Mem/{print $2" (boş "$7")"}')"
-df -h / | awk 'NR==2{print "Disk /: "$2" (dolu "$5")"}'
+. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-unknown OS} ($(uname -m))"
+echo "CPU: $(nproc)  RAM: $(free -h | awk '/^Mem/{print $2" (kullanılabilir "$7")"}')  Swap: $(free -h | awk '/^Swap/{print $2}')"
+df -h / | awk 'NR==2{print "Disk /: "$2" (dolu "$5", boş "$4")"}'
 uptime
+echo "Son açılışlar:"
+journalctl --list-boots --no-pager 2>/dev/null | tail -n 3 | sed 's/^/  /'
 echo
-echo "Dinlenen portlar:"
-ss -H -ltnp 2>/dev/null | awk '{split($4,a,":"); port=a[length(a)]; print "  "port"  "$6}' | sort -n -u
+echo "Dinlenen portlar (port  adres  program):"
+LISTEN=$(ss -H -ltnp 2>/dev/null | awk '{
+  proc = $6; for (i = 7; i <= NF; i++) proc = proc " " $i
+  name = proc; if (match(proc, /\(\("[^"]+"/)) name = substr(proc, RSTART + 3, RLENGTH - 4)
+  n = split($4, a, ":"); port = a[n]; addr = substr($4, 1, length($4) - length(port) - 1)
+  print port "\t" addr "\t" name }' | sort -n -u)
+echo "$LISTEN" | awk -F'\t' '{printf "  %-6s %-24s %s\n", $1, $2, $3}'
+
+# Databases / caches reachable from the internet are the classic way servers
+# get wiped or ransomed.
+FW="kapalı"
+if have ufw && ufw status 2>/dev/null | grep -q "Status: active"; then
+  FW="ufw açık"
+elif iptables -S INPUT 2>/dev/null | head -n 1 | grep -qE -- '-P INPUT (DROP|REJECT)'; then
+  FW="iptables (varsayılan: engelle)"
+fi
+echo "Güvenlik duvarı: $FW"
+echo "$LISTEN" | awk -F'\t' '
+  $3 ~ /^(mongod|redis-server|mysqld|mariadbd|postgres|memcached|elasticsearch|clickhouse)/ &&
+  $2 !~ /^(127\.|\[::1\]|localhost)/ {print $3 "\t" $2 ":" $1}' | while IFS=$'\t' read -r name where; do
+  warn "$name tüm ağlara açık dinliyor ($where). Güvenlik duvarı: $FW — internetten erişilebiliyorsa risklidir."
+done
 
 # ------------------------------------------------------- 2. failing things
 say "2. Hata veren servisler"
 FAILED_UNITS=$(systemctl list-units --state=failed --no-legend --plain 2>/dev/null | awk '{print $1}')
+# Units stuck in a crash/restart loop that systemd has not marked failed yet.
+LOOPING_UNITS=$(systemctl list-units --type=service --all --no-legend --plain 2>/dev/null |
+  awk '$4 == "auto-restart" {print $1}')
+for u in $(systemctl list-units --type=service --state=running --no-legend --plain 2>/dev/null | awk '{print $1}'); do
+  n=$(systemctl show -p NRestarts --value "$u" 2>/dev/null)
+  if [ "${n:-0}" -ge 5 ] 2>/dev/null; then
+    warn "systemd: $u çalışıyor ama bu açılıştan beri $n kez çöküp yeniden başladı"
+  fi
+done
+
 CRASHING=""
 if have docker && docker info >/dev/null 2>&1; then
   for id in $(docker ps -aq); do
@@ -80,38 +112,139 @@ if have docker && docker info >/dev/null 2>&1; then
     if [ "$status" = "restarting" ] || [ "$restarts" -ge 5 ] ||
       { [ "$status" = "exited" ] && [ "$exitcode" != "0" ] && [ "$policy" != "no" ] && [ -n "$policy" ]; }; then
       CRASHING="$CRASHING $name"
+    elif [ "$status" = "exited" ] && [ "$exitcode" != "0" ]; then
+      warn "docker: $name daha önce hata ile kapanmış (kod $exitcode), zaten durmuş; dokunulmadı"
     fi
   done
-fi
-PM2_ERRORED=""
-if have pm2; then
-  PM2_ERRORED=$(pm2 jlist 2>/dev/null | python3 -c '
-import json,sys
-try:
-    for p in json.load(sys.stdin):
-        env=p.get("pm2_env",{})
-        if env.get("status")=="errored" or env.get("restart_time",0)>=15 and env.get("status")!="online":
-            print(p["name"])
-except Exception: pass' 2>/dev/null | tr '\n' ' ')
+  echo "Docker konteynerleri:"
+  docker ps -a --format '  {{.Names}}\t{{.Status}}' 2>/dev/null
 fi
 
-if [ -z "$FAILED_UNITS$CRASHING$PM2_ERRORED" ]; then
-  ok "Hata veren servis yok"
+# pm2: find every running pm2 daemon (any user, nvm or global install).
+PM2_BAD=""   # lines: user|PM2_HOME|node|pm2-bin|pm_id|name
+PM2_FOUND=0
+pm2_run() { # user home node bin args...
+  local user=$1 home=$2 node=$3 bin=$4
+  shift 4
+  if [ "$user" = root ]; then
+    PM2_HOME=$home "$node" "$bin" "$@"
+  else
+    runuser -u "$user" -- env PM2_HOME="$home" "$node" "$bin" "$@"
+  fi
+}
+while read -r pid user; do
+  [ -n "$pid" ] || continue
+  PM2_FOUND=1
+  home=$(ps -o args= -p "$pid" | sed -n 's/.*God Daemon (\(.*\)).*/\1/p')
+  penv=$(tr '\0' '\n' <"/proc/$pid/environ" 2>/dev/null)
+  [ -n "$home" ] || home=$(echo "$penv" | sed -n 's/^PM2_HOME=//p')
+  node=$(readlink -f "/proc/$pid/exe")
+  launched=$(echo "$penv" | sed -n 's/^_=//p' | grep '/pm2$')
+  nodedir=$(dirname "$node")
+  bin=""
+  for c in "$launched" "$nodedir/pm2" "$nodedir/../lib/node_modules/pm2/bin/pm2" \
+    "$(command -v pm2 2>/dev/null)" /usr/lib/node_modules/pm2/bin/pm2 \
+    /usr/local/lib/node_modules/pm2/bin/pm2; do
+    if [ -n "$c" ] && [ -e "$c" ]; then bin=$(readlink -f "$c"); break; fi
+  done
+  if [ -z "$bin" ] || [ -z "$home" ]; then
+    warn "pm2 ($user) çalışıyor ama komutu bulunamadı; kontrol edilemedi"
+    continue
+  fi
+  echo "pm2 uygulamaları ($user):"
+  rows=$(pm2_run "$user" "$home" "$node" "$bin" jlist </dev/null 2>/dev/null | python3 -c '
+import json, sys, time
+raw = sys.stdin.read()
+apps = None
+for i in [i for i, ch in enumerate(raw) if ch == "["]:
+    try:
+        apps = json.loads(raw[i:raw.rindex("]") + 1])
+        break
+    except Exception:
+        pass
+if not isinstance(apps, list):
+    sys.exit(0)
+now = time.time() * 1000
+for p in apps:
+    env = p.get("pm2_env", {})
+    st = env.get("status", "?")
+    rs = env.get("restart_time", 0)
+    up = (now - env.get("pm_uptime", now)) / 1000
+    mem = (p.get("monit") or {}).get("memory", 0) // 1048576
+    bad = st in ("errored", "waiting restart") or (rs >= 10 and up < 120 and st != "stopped")
+    print("%s|%s|%s|%d|%d|%d|%s|%s" % (p.get("pm_id"), p.get("name"), st, rs, up, mem,
+                                       "BAD" if bad else "", env.get("pm_err_log_path", "")))
+')
+  while IFS='|' read -r id name st rs up mem bad errlog; do
+    [ -n "$id" ] || continue
+    printf '  %-4s %-28s %-16s yeniden başlama: %-5s açık: %ss  bellek: %sMB\n' "$id" "$name" "$st" "$rs" "$up" "$mem"
+    if [ "$bad" = BAD ]; then
+      warn "pm2: $name ($user) hata veriyor: durum $st, $rs yeniden başlama"
+      PM2_BAD="$PM2_BAD$user|$home|$node|$bin|$id|$name
+"
+      if [ -f "$errlog" ]; then tail -n 8 "$errlog" | cut -c1-300 | sed 's/^/      /'; fi
+    fi
+  done <<<"$rows"
+done < <(ps -eo pid=,user=,args= | awk '/PM2 v[0-9.]+: God Daemon/ {print $1, $2}')
+[ "$PM2_FOUND" = 1 ] || echo "pm2 çalışmıyor."
+
+if [ -z "$FAILED_UNITS$LOOPING_UNITS$CRASHING$PM2_BAD" ]; then
+  ok "Durmuş/çöken servis yok (systemd, docker, pm2)"
 fi
 for u in $FAILED_UNITS; do
   warn "systemd: $u (failed)"
+  journalctl -u "$u" -n 8 --no-pager 2>/dev/null | sed 's/^/      /'
+done
+for u in $LOOPING_UNITS; do
+  warn "systemd: $u sürekli çöküp yeniden başlıyor"
   journalctl -u "$u" -n 8 --no-pager 2>/dev/null | sed 's/^/      /'
 done
 for c in $CRASHING; do
   warn "docker: $c ($(docker inspect -f '{{.State.Status}}, {{.RestartCount}} yeniden başlatma' "$c"))"
   docker logs --tail 8 "$c" 2>&1 | sed 's/^/      /'
 done
-for p in $PM2_ERRORED; do
-  warn "pm2: $p (errored)"
+
+# Sites whose backend is down show up as upstream errors in nginx's log.
+if have nginx; then
+  if nginx -t >/dev/null 2>&1; then
+    ok "nginx yapılandırması geçerli"
+  else
+    warn "nginx yapılandırma testi hata veriyor:"
+    nginx -t 2>&1 | tail -n 4 | sed 's/^/      /'
+  fi
+  today=$(date +%Y/%m/%d)
+  UP=$(for f in /var/log/nginx/*error*.log; do [ -f "$f" ] && tail -n 20000 "$f"; done 2>/dev/null |
+    grep "^$today" |
+    sed -nE 's/.*\[(error|crit|alert|emerg)\] [0-9]+#[0-9]+: (\*[0-9]+ )?([^,]*).*upstream: "([^"]+)".*/\4  \3/p' |
+    sed -E 's#(https?://[^/ ]+)/[^ ]*#\1#; s/ while [a-z].*$//' | sort | uniq -c | sort -rn | head -n 10)
+  if [ -n "$UP" ]; then
+    warn "nginx bugün arka uca ulaşamadı (site çalışmıyor olabilir):"
+    echo "$UP" | sed 's/^/      /'
+    for port in $(echo "$UP" | grep -oE ':[0-9]+  ' | tr -d ': ' | sort -u); do
+      echo "$LISTEN" | awk -F'\t' -v p="$port" '$1 == p {f = 1} END {exit !f}' ||
+        warn "port $port'ta çalışan program yok: nginx'in yönlendirdiği uygulama kapalı"
+    done
+  else
+    ok "nginx bugün arka uç hatası kaydetmedi"
+  fi
+fi
+
+# Out-of-memory kills (this boot and the previous one).
+for b in 0 -1; do
+  oom=$(journalctl -k -b "$b" --no-pager 2>/dev/null | grep -oE 'Killed process [0-9]+ \([^)]+\)' |
+    sed -E 's/.*\((.*)\)/\1/' | sort | uniq -c | sort -rn | head -n 5 | tr -s ' ' | tr '\n' ',')
+  [ "$b" = 0 ] && label="bu açılışta" || label="önceki açılışta"
+  if [ -n "$oom" ]; then warn "Bellek yetmediği için kapatılan süreçler ($label): ${oom%,}"; fi
 done
 
+echo "Bu açılıştaki hata kayıtları (program başına):"
+journalctl -p err -b --no-pager -o short-unix 2>/dev/null | grep -v "^--" | awk '{print $3}' |
+  sed -E 's/\[[0-9]+\]//; s/:$//' | sort | uniq -c | sort -rn | head -n 8 | sed 's/^/  /'
+echo "En çok bellek kullananlar:"
+ps -eo pid,user,%cpu,%mem,etime,comm --sort=-%mem | head -n 8 | sed 's/^/  /'
+
 if [ "$MODE" = "all" ]; then
-  for u in $FAILED_UNITS; do
+  for u in $FAILED_UNITS $LOOPING_UNITS; do
     systemctl stop "$u" 2>/dev/null
     if systemctl is-enabled --quiet "$u" 2>/dev/null; then systemctl disable "$u" 2>/dev/null; fi
     systemctl reset-failed "$u" 2>/dev/null
@@ -121,10 +254,17 @@ if [ "$MODE" = "all" ]; then
     docker update --restart=no "$c" >/dev/null && docker stop "$c" >/dev/null
     ok "durduruldu: $c (geri başlatmak: docker start $c)"
   done
-  for p in $PM2_ERRORED; do
-    pm2 stop "$p" >/dev/null && ok "durduruldu: pm2 $p (geri başlatmak: pm2 restart $p)"
-  done
-  if have pm2 && [ -n "$PM2_ERRORED" ]; then pm2 save >/dev/null 2>&1; fi
+  saved=""
+  while IFS='|' read -r user home node bin id name; do
+    [ -n "$id" ] || continue
+    pm2_run "$user" "$home" "$node" "$bin" stop "$id" </dev/null >/dev/null 2>&1 &&
+      ok "durduruldu: pm2 $name (geri başlatmak: pm2 restart $name)"
+    case " $saved " in *" $user "*) ;; *)
+      pm2_run "$user" "$home" "$node" "$bin" save </dev/null >/dev/null 2>&1
+      saved="$saved $user"
+      ;;
+    esac
+  done <<<"$PM2_BAD"
 fi
 
 if [ "$MODE" = "report" ]; then
@@ -210,8 +350,16 @@ fi
 
 # ---------------------------------------------------------------- 6. start
 say "6. Arka ucu başlat (MongoDB + API)"
+BUILD="--build"
+if [ -f "$APP_DIR/api-image.tar.gz" ] && [ "$(uname -m)" = x86_64 ]; then
+  # Prebuilt by the deploy workflow: no compiler run on this server.
+  if docker load -i "$APP_DIR/api-image.tar.gz" >/dev/null; then
+    BUILD="--no-build"
+    ok "API imajı yüklendi (GitHub'da derlendi)"
+  fi
+fi
 # shellcheck disable=SC2086
-docker compose -p apps-android $PROFILE up -d --build 2>&1 | tail -n 5
+docker compose -p apps-android $PROFILE up -d $BUILD 2>&1 | tail -n 5
 healthy=0
 for _ in $(seq 1 60); do
   if curl -fsS --max-time 3 http://127.0.0.1:$API_PORT/health >/dev/null 2>&1; then
@@ -246,6 +394,10 @@ EOF
   if [ -d /etc/nginx/sites-enabled ]; then ln -sf "$conf" /etc/nginx/sites-enabled/portfolio-api.conf; fi
   if nginx -t >/dev/null 2>&1; then
     systemctl reload nginx && ok "nginx: $DOMAIN → API"
+    if ! have certbot && [ -x /snap/bin/certbot ]; then PATH="$PATH:/snap/bin"; fi
+    if ! have certbot; then
+      apt-get install -y -qq certbot python3-certbot-nginx >/dev/null 2>&1
+    fi
     if have certbot; then
       certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos \
         --register-unsafely-without-email --redirect >/dev/null 2>&1 &&
