@@ -16,3 +16,6 @@ build/
 **/pubspec_overrides.yaml
 .DS_Store
 dist/
+
+# Claude Code agent worktrees
+.claude/worktrees/
