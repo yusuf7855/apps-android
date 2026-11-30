@@ -119,7 +119,35 @@ def draw_timer(draw, size, color, width_ratio=0.085):
     draw.pieslice([cx - inner, cy - inner, cx + inner, cy + inner], -90, 30, fill=color)
 
 
-GLYPHS = {'check': draw_check, 'drop': draw_drop, 'bear': draw_bear, 'timer': draw_timer}
+def draw_smile(draw, size, color, width_ratio=0.085):
+    """Smiling face in a ring (mood / journal apps)."""
+    s = size
+    w = int(s * width_ratio)
+    # Ring, same stroke as the check glyph.
+    r = s * 0.36
+    cx = cy = s / 2
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=w)
+    # Eyes: slightly tall ovals.
+    ex, ey = s * 0.075, s * 0.098
+    for x in (0.41, 0.59):
+        draw.ellipse([s * x - ex / 2, s * 0.425 - ey / 2,
+                      s * x + ex / 2, s * 0.425 + ey / 2], fill=color)
+    # Smile: a round brush swept along an elliptic arc (round caps, no
+    # polyline joint artifacts).
+    mx, my, rx, ry = s * 0.5, s * 0.5, s * 0.15, s * 0.125
+    for i in range(0, 273):
+        a = math.radians(22 + i * 0.5)
+        px, py = mx + rx * math.cos(a), my + ry * math.sin(a)
+        draw.ellipse([px - w / 2, py - w / 2, px + w / 2, py + w / 2], fill=color)
+
+
+GLYPHS = {
+    'check': draw_check,
+    'drop': draw_drop,
+    'bear': draw_bear,
+    'timer': draw_timer,
+    'smile': draw_smile,
+}
 
 
 def glyph_layer(size, glyph, color=(255, 255, 255, 255), scale=1.0):
