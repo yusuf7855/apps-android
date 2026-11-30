@@ -3,12 +3,30 @@ import 'dart:io';
 
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prayer_app/config.dart';
 import 'package:prayer_app/data/fold.dart';
 import 'package:prayer_app/data/hijri.dart';
 import 'package:prayer_app/data/places.dart';
 import 'package:prayer_app/data/verses.dart';
+import 'package:prayer_app/state/providers.dart';
 
 void main() {
+  test('remote defaults: no full-screen ads, no launch paywall', () {
+    final remote = RemoteConfig(
+      deepMerge(kCoreRemoteDefaults, appConfig.remoteDefaults),
+    );
+    expect(remote.ads.banner, isTrue);
+    expect(remote.ads.interstitial, isFalse);
+    expect(remote.ads.appOpen, isFalse);
+    expect(remote.paywallLaunchEveryNSessions, 0);
+    expect(appConfig.showPaywallAfterOnboarding, isFalse);
+    expect(appConfig.kidsMode, isFalse);
+    expect(
+      (remote.raw['prayer']! as Map)['freeFavorites'],
+      kDefaultFreeFavorites,
+    );
+  });
+
   group('Hijri and Ramadan', () {
     test('today in Umm al-Qura, and the user adjustment', () {
       final today = DateTime(2026, 11, 30);

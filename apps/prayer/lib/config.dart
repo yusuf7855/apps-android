@@ -32,6 +32,9 @@ final appConfig = AppConfig(
     'prayer': {'freeFavorites': kDefaultFreeFavorites},
     // No full-screen ads in a worship app, ever.
     'ads': {'interstitial': false, 'appOpen': false},
+    // No paywall at launch either; premium is offered where it helps
+    // (favourites limit, extra daily verses, settings).
+    'paywall': {'launchEveryNSessions': 0},
   },
   // Worship first: no paywall right after the welcome, and the city is
   // the first question (notifications are asked once it's chosen).
