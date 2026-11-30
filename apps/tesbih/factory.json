@@ -2,7 +2,15 @@
   "appId": "tesbih",
   "bundleId": "com.appfactory.tesbih",
   "defaultLocale": "en",
-  "displayName": { "en": "Tasbih", "tr": "Tesbih" },
+  "displayName": {
+    "en": "Tasbih",
+    "tr": "Tesbih",
+    "es": "Tasbih",
+    "pt": "Tasbih",
+    "de": "Tasbih",
+    "fr": "Tasbih",
+    "id": "Tasbih"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"
