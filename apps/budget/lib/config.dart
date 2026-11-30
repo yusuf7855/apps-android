@@ -1,13 +1,15 @@
 import 'package:app_core/app_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/models.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'state/providers.dart';
 
-/// Fill in AdMob unit ids, RevenueCat keys and store links before release.
-final appConfig = AppConfig(
+/// See apps/habit/lib/config.dart for what to fill in before release.
+final budgetConfig = AppConfig(
   appId: 'budget',
   appName: 'Thrift',
-  seedColor: const Color(0xFF10B981),
+  seedColor: const Color(0xFF0F9F75),
   gradient: const [Color(0xFF10B981), Color(0xFF0F766E)],
   ads: const AdConfig(),
   purchases: const PurchaseConfig(
@@ -20,12 +22,21 @@ final appConfig = AppConfig(
     termsUrl: 'https://example.com/budget/terms',
     supportEmail: 'support@example.com',
   ),
-  backupStores: const ['items'],
+  // Entries, own categories and settings (budget, currency, limits) are in
+  // the encrypted backup; nothing else leaves the device.
+  backupStores: const [
+    BudgetRepository.storeEntries,
+    BudgetRepository.storeCategories,
+    BudgetRepository.storeProfile,
+  ],
+  remoteDefaults: const {
+    'budget': {'freeCustomCategories': kDefaultFreeCustomCategories},
+  },
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [
       OnboardingPageData(
-        emoji: '✨',
+        emoji: '🐷',
         title: l10n.onboarding1Title,
         body: l10n.onboarding1Body,
       ),
@@ -35,7 +46,7 @@ final appConfig = AppConfig(
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🔒',
+        emoji: '📅',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),
@@ -44,9 +55,10 @@ final appConfig = AppConfig(
   paywallFeatures: (context) {
     final l10n = AppLocalizations.of(context);
     return [
-      PaywallFeature(Icons.all_inclusive_rounded, l10n.paywallF1),
-      PaywallFeature(Icons.block_rounded, l10n.paywallF2),
-      PaywallFeature(Icons.workspace_premium_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.category_rounded, l10n.paywallF1),
+      PaywallFeature(Icons.speed_rounded, l10n.paywallF2),
+      PaywallFeature(Icons.block_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.favorite_rounded, l10n.paywallF4),
     ];
   },
 );

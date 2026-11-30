@@ -1,143 +1,356 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sembast/sembast.dart';
-import 'package:uuid/uuid.dart';
 
+import '../data/models.dart';
+import '../data/money.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../state/providers.dart';
+import 'budget_settings_section.dart';
+import 'entry_page.dart';
+import 'format.dart';
+import 'widgets.dart';
 
-/// Starter feature: a simple list stored in the local document database.
-/// Replace it with the app's real feature.
-class Item {
-  const Item(this.id, this.text, this.createdAt);
-  final String id;
-  final String text;
-  final DateTime createdAt;
-
-  Map<String, Object?> toMap() => {
-    'text': text,
-    'createdAt': createdAt.millisecondsSinceEpoch,
-  };
-
-  static Item fromMap(String id, Map<String, Object?> m) => Item(
-    id,
-    m['text'] as String? ?? '',
-    DateTime.fromMillisecondsSinceEpoch((m['createdAt'] as num?)?.toInt() ?? 0),
-  );
-}
-
-final itemStoreProvider = Provider<DocStore<Item>>(
-  (ref) => DocStore<Item>(
-    ref.watch(localDbProvider),
-    'items',
-    fromMap: Item.fromMap,
-    toMap: (i) => i.toMap(),
-  ),
-);
-
-final itemsProvider = StreamProvider<List<Item>>(
-  (ref) => ref
-      .watch(itemStoreProvider)
-      .watchAll(finder: Finder(sortOrders: [SortOrder('createdAt', false)])),
-);
-
-class HomePage extends ConsumerWidget {
+/// This month: spent against the budget, what is left per day, today's
+/// spending and the month's transactions by day. The button adds an
+/// expense.
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final controller = TextEditingController();
-    final text = await showAppSheet<String>(
-      context,
-      builder: (c) => Padding(
-        padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: controller,
-              autofocus: true,
-              decoration: InputDecoration(hintText: l10n.itemHint),
-              onSubmitted: (v) => Navigator.of(c).pop(v),
-            ),
-            const Gap(Space.md),
-            GradientButton(
-              label: l10n.addItem,
-              icon: Icons.add_rounded,
-              onPressed: () => Navigator.of(c).pop(controller.text),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (text == null || text.trim().isEmpty) return;
-    final id = const Uuid().v4();
-    await ref
-        .read(itemStoreProvider)
-        .put(id, Item(id, text.trim(), DateTime.now()));
-    ref.track('item_added');
-    Haptics.success();
-    await ref.read(adsServiceProvider).onAction('item_added');
-  }
+  // Toasts from this page show in its own Scaffold, so they push the add
+  // button up instead of covering it (the shell's Scaffold would show
+  // them over it).
+  @override
+  Widget build(BuildContext context) =>
+      const ScaffoldMessenger(child: _HomeBody());
+}
+
+class _HomeBody extends ConsumerWidget {
+  const _HomeBody();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final items = ref.watch(itemsProvider).value ?? const <Item>[];
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final money = moneyOf(context, ref);
+    final today = ref.watch(todayProvider);
+    final period = ref.watch(currentPeriodProvider);
+    final hasEntries = ref.watch(allEntriesProvider).isNotEmpty;
+    final days = ref.watch(currentDaysProvider);
+    final byId = ref.watch(categoriesByIdProvider);
+
+    // Day headers and entries in one lazy list.
+    final items = <Object>[
+      for (final d in days) ...[d, ...d.entries],
+    ];
+
     return AppPage(
-      title: l10n.homeTitle,
-      overline: l10n.itemCount(items.length),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _add(context, ref),
-        tooltip: l10n.addItem,
-        child: const Icon(Icons.add_rounded),
-      ),
+      overline: l10n.homeOverline,
+      title: periodLabel(context, period),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'add',
+        onPressed: () => openEntry(context, ref),
+        icon: const Icon(Icons.add_rounded),
+        label: Text(l10n.addExpense),
+      ).animate().scale(delay: 200.ms, duration: Motion.normal),
       slivers: [
-        if (items.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
+          // One box, not a lazy list: lazily built cards of changing
+          // heights make the viewport's scroll corrections loop.
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Gap(Space.xs),
+                const _SummaryCard()
+                    .animate()
+                    .fadeIn(duration: Motion.slow)
+                    .slideY(begin: 0.06),
+                const Gap(Space.sm),
+                TileRows(
+                  tiles: [
+                    StatTile(
+                      emoji: '🗓️',
+                      value: money.format(ref.watch(spentTodayProvider)),
+                      label: l10n.spentToday,
+                    ),
+                    StatTile(
+                      emoji: '📆',
+                      value: money.format(ref.watch(spentThisWeekProvider)),
+                      label: l10n.spentThisWeek,
+                    ),
+                  ],
+                ),
+                if (hasEntries) SectionHeader(l10n.transactions),
+              ],
+            ),
+          ),
+        ),
+        if (!hasEntries)
+          SliverToBoxAdapter(
             child: EmptyState(
-              emoji: '✨',
+              emoji: '🐷',
               title: l10n.emptyTitle,
               message: l10n.emptyBody,
-              actionLabel: l10n.addItem,
-              onAction: () => _add(context, ref),
+            ),
+          )
+        else if (items.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.page,
+                vertical: Space.md,
+              ),
+              child: Text(
+                l10n.emptyPeriodBody,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.all(Space.page),
-            sliver: SliverList.separated(
+            padding: const EdgeInsets.symmetric(horizontal: Space.page),
+            sliver: SliverList.builder(
               itemCount: items.length,
-              separatorBuilder: (_, _) => const Gap(Space.sm),
-              itemBuilder: (context, i) => Dismissible(
-                key: ValueKey(items[i].id),
-                onDismissed: (_) =>
-                    ref.read(itemStoreProvider).delete(items[i].id),
-                child: AppCard(
-                  child: Row(
-                    children: [
-                      IconBubble(
-                        icon: Icons.bookmark_rounded,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 40,
-                      ),
-                      const Gap(Space.md),
-                      Expanded(child: Text(items[i].text)),
-                      Text(
-                        DateFormat.MMMd(locale).format(items[i].createdAt),
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+              itemBuilder: (context, i) {
+                final item = items[i];
+                if (item is EntryDay) {
+                  return DayHeader(
+                    key: ValueKey(item.key),
+                    day: item,
+                    today: today,
+                    money: money,
+                  );
+                }
+                final e = item as Entry;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: Space.xs),
+                  child: EntryTile(
+                    key: ValueKey(e.id),
+                    entry: e,
+                    category: displayCategory(e, byId),
+                    money: money,
+                    onTap: () => openEntry(context, ref, entry: e),
                   ),
-                ),
-              ).animate().fadeIn(delay: Motion.stagger * i).slideY(begin: 0.1),
+                ).animate().fadeIn(delay: Motion.stagger * i.clamp(0, 8));
+              },
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The ring of spent vs. budget, what is left and the daily allowance.
+class _SummaryCard extends ConsumerWidget {
+  const _SummaryCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final brand = BrandTheme.of(context);
+    final money = moneyOf(context, ref);
+    final status = ref.watch(budgetStatusProvider);
+    final period = ref.watch(currentPeriodProvider);
+    final today = ref.watch(todayProvider);
+    final profile = ref.watch(profileProvider);
+    final income = ref.watch(currentTotalsProvider).income;
+    final over = status.over;
+    final warn = [brand.warning, Color.lerp(brand.warning, Colors.red, 0.4)!];
+
+    final ring = ProgressRing(
+      progress: status.hasBudget
+          ? status.progress
+          : period.daysElapsed(today) / period.days,
+      size: 124,
+      stroke: 12,
+      colors: over ? warn : null,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: status.hasBudget
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedCount(
+                      value: (status.progress * 100).round(),
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                      format: (v) => formatPercent(context, v / 100),
+                    ),
+                    Text(l10n.spent, style: theme.textTheme.labelMedium),
+                  ],
+                )
+              : Text(
+                  l10n.dayOfPeriod(period.dayNumber(today), period.days),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleSmall,
+                ),
+        ),
+      ),
+    );
+
+    final label = theme.textTheme.labelLarge?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+
+    return AppCard(
+      padding: const EdgeInsets.all(Space.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              ring,
+              const Gap(Space.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.spent, style: label),
+                    MoneyCount(
+                      minor: status.spent,
+                      money: money,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    if (status.hasBudget) ...[
+                      Text(
+                        l10n.ofBudget(money.format(status.base)),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const Gap(Space.sm),
+                      Text(l10n.left, style: label),
+                      MoneyCount(
+                        minor: over ? 0 : status.remaining,
+                        money: money,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: over ? brand.warning : brand.success,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Gap(Space.md),
+          _Hint(
+            status: status,
+            money: money,
+            daysLeft: status.daysLeft,
+            fromIncome: profile.incomeBased && income > 0,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One line under the ring: the daily allowance, how far over budget,
+/// or a nudge to set a budget.
+class _Hint extends ConsumerWidget {
+  const _Hint({
+    required this.status,
+    required this.money,
+    required this.daysLeft,
+    required this.fromIncome,
+  });
+
+  final BudgetStatus status;
+  final Money money;
+  final int daysLeft;
+  final bool fromIncome;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final brand = BrandTheme.of(context);
+
+    if (!status.hasBudget) {
+      return Row(
+        children: [
+          const Text('🎯', style: TextStyle(fontSize: 22)),
+          const Gap(Space.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.noBudgetTitle, style: theme.textTheme.titleSmall),
+                Text(l10n.noBudgetBody, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          const Gap(Space.xs),
+          FilledButton.tonal(
+            // The theme's buttons are full width; this one sits in a row.
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 44),
+              padding: const EdgeInsets.symmetric(horizontal: Space.md),
+            ),
+            onPressed: () => editMonthlyBudget(context, ref),
+            child: Text(l10n.setBudget),
+          ),
+        ],
+      );
+    }
+
+    final (emoji, title, body, color) = status.over
+        ? (
+            '⚠️',
+            l10n.overBudget(money.format(-status.remaining)),
+            l10n.overBudgetHint,
+            brand.warning,
+          )
+        : (
+            '💡',
+            l10n.perDayHint(money.format(status.perDay), daysLeft),
+            fromIncome ? l10n.fromIncome : null,
+            brand.success,
+          );
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.md,
+        vertical: Space.sm,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: Radii.mdAll,
+      ),
+      child: Row(
+        children: [
+          Text(
+            emoji,
+            style: const TextStyle(fontSize: 18),
+            textScaler: TextScaler.noScaling,
+          ),
+          const Gap(Space.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (body != null) Text(body, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
