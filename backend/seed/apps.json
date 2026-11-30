@@ -212,5 +212,30 @@
         "tr": "Uygulama kişisel bir harcama defteridir, finansal tavsiye değildir. Tutarlar senin girdiklerindir; uygulama bankana bağlanmaz ve para hareketi yapamaz."
       }
     }
+  },
+  {
+    "id": "tesbih",
+    "name": { "en": "Tasbih", "tr": "Tesbih" },
+    "tagline": { "en": "A calm digital tasbih and dhikr counter", "tr": "Huzurlu bir dijital tesbih ve zikirmatik" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.tesbih",
+    "color": "#C2865E",
+    "order": 9,
+    "active": true,
+    "promote": false,
+    "config": {
+      "tesbih": { "freeCustomDhikr": 3, "freeHistoryDays": 7 },
+      "ads": { "interstitial": false, "appOpen": false },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "data": {
+        "en": "your dhikr counts, goals and custom dhikr",
+        "tr": "zikir sayıların, hedeflerin ve kendi zikirlerin"
+      }
+    }
   }
 ]
