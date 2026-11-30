@@ -2,7 +2,15 @@
   "appId": "focus",
   "bundleId": "com.appfactory.focus",
   "defaultLocale": "en",
-  "displayName": { "en": "Tempo", "tr": "Odak" },
+  "displayName": {
+    "en": "Tempo",
+    "tr": "Odak",
+    "es": "Tempo",
+    "pt": "Tempo",
+    "de": "Tempo",
+    "fr": "Tempo",
+    "id": "Tempo"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"
