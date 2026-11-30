@@ -12,6 +12,7 @@ app_factory/
 ├── apps/fasting/           Uygulama 4: Pencere — Aralıklı oruç zamanlayıcı
 ├── apps/mood/              Uygulama 5: Hal — Ruh hali günlüğü
 ├── apps/sleep/             Uygulama 6: Uyku — Manuel uyku takibi
+├── apps/focus/             Uygulama 7: Odak — Odak zamanlayıcı (Pomodoro)
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -33,8 +34,9 @@ app_factory/
 | **Pencere / Window** | Aralıklı oruç: canlı ilerleme halkası, 13:11–23:1 planları, oruç evreleri, seri ve istatistik, hedef bildirimi | Reklam + abonelik/ömür boyu (18:6, 20:4, OMAD, özel saat, 30/90 gün istatistik) |
 | **Hal / Hue** | Ruh hali günlüğü: animasyonlu yüzlerle tek dokunuşla kayıt, etkinlik + not, renkli takvim ve piksel piksel yıl, haftalık grafik, seri, günlük hatırlatıcı | Reklam + abonelik/ömür boyu (tüm geçmiş renkli, "seni ne iyi hissettiriyor", 90 gün/yıl eğilimi, sınırsız özel etkinlik) |
 | **Uyku / Drift** | Manuel uyku takibi: "Yatıyorum" / "Uyandım", saat çarklarıyla geçmiş gece, ay evresi kalite ölçeği + etiketler + not, hedef çizgili haftalık grafik, yatış düzeni, uyku borcu, seri, yatma hatırlatıcısı ve sabah hatırlatması | Reklam + abonelik/ömür boyu ("uykunu ne etkiliyor", 30/90 gün analiz) |
+| **Odak / Tempo** | Odak zamanlayıcı (Pomodoro): büyük animasyonlu kadran, başlat/duraklat/atla/bitir, 25/5 dk ve her 4 oturumda 15 dk uzun mola, otomatik mola, emojili etiketler, günlük hedef + seri, hedef çizgili günlük grafik, etikete göre odak, elle oturum ekleme/düzenleme, oturum ve mola bildirimleri (uygulama kapalıyken de doğru) | Reklam + abonelik/ömür boyu (özel süreler, sınırsız etiket, 30/90 gün istatistik, en verimli saatler) |
 
-Seri, Damla, Pencere, Hal ve Uyku 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+Seri, Damla, Pencere, Hal, Uyku ve Odak 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
 ![Pofuduk](docs/screenshots/kids_overview.png)
 
@@ -49,6 +51,10 @@ Seri, Damla, Pencere, Hal ve Uyku 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk 
 ![Uyku](docs/screenshots/sleep_overview.png)
 
 *Uyku: bu gece, geceyi düzenleme (saat çarkları, ay evresi kalite, etiketler), analiz (açık, EN) ve "uykunu ne etkiliyor" (koyu, TR). Gece yarısını geçen uyku uyandığın güne yazılır; süre gerçek geçen zamandır (yaz saati gecesi 7 / 9 saat). Ücretsiz analiz aralığı ve etki analizi uzaktan ayarlanır (`sleep.freeHistoryDays`, `sleep.freeImpacts`); geceler listede hiçbir zaman gizlenmez. Uyku günlüğü cihazda ve şifreli yedekte kalır, analitiğe gitmez. Uykuyu otomatik ölçmez, tıbbi bir cihaz değildir.*
+
+![Odak](docs/screenshots/focus_overview.png)
+
+*Odak: çalışan oturum, oturumu düzenleme, istatistik (açık, EN) ve en verimli saatler (koyu, TR). Sayaç yalnızca mutlak zamanları saklar (başlangıç, süre, duraklatmalar); uygulama kapalıyken biten oturum planlanan anda tamamlanır ve "Sen yokken" kartında gösterilir, mola kendiliğinden başlar, yeni odak oturumu ise yalnızca uygulama açıkken. Oturum başladığı güne yazılır; süreler gerçek geçen zamandır (yaz saati gecesi de 25 dk). Ücretsiz özel etiket sayısı, istatistik aralığı ve en verimli saatler uzaktan ayarlanır (`focus.freeCustomLabels`, `focus.freeHistoryDays`, `focus.freeBestHours`); oturumlar listede hiçbir zaman gizlenmez. Oturumlar ve etiketler cihazda ve şifreli yedekte kalır, etiket adları analitiğe gitmez.*
 
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
@@ -125,6 +131,8 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 (cd apps/mood && flutter test)              # ruh hali modeli (gece yarısı/DST serileri, etkinlik etkisi, ay ızgarası), hatırlatıcı planı + kayıt→takvim/analiz, düzenle/sil/geri al, kilitli ay → paywall
 (cd apps/sleep && flutter test)             # uyku modeli (gece yarısı, DST süreleri, düzen, borç, seri, etiket etkisi), hatırlatıcı planı + yatıyorum→uyandım→kalite/etiket→geçmiş, düzenle/sil/geri al, kilitli aralık → paywall
 (cd apps/sleep && TZ=Europe/Berlin flutter test test/models_test.dart)   # + TZ=America/New_York: DST gecesi 7 / 9 saat
+(cd apps/focus && flutter test)             # sayaç motoru (mutlak zamanlar: duraklat/devam, uygulama kapalıyken biten aşama, 4'te bir uzun mola, gece yarısı/DST), gün toplamları, seri, etiket toplamları, saat dağılımı, bildirim planı + başlat→duraklat→devam→bitir→mola→geçmiş, atla/bitir, hedef kutlaması, düzenle/sil/geri al/elle ekle, premium kapıları → paywall
+(cd apps/focus && TZ=Europe/Berlin flutter test test/timer_test.dart test/models_test.dart)   # + TZ=America/New_York: 01:50 + 25 dk = 03:15
 (cd backend && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
 # Uygulama istemcilerinin gerçek sunucuya karşı sözleşme testi:
@@ -136,10 +144,10 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 | Kontrol | Sonuç |
 |---|---|
 | `flutter analyze` (core + 2 uygulama + araçlar) | ✅ 0 sorun |
-| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39 |
+| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39, Odak 54 |
 | Arka uç entegrasyon testleri (gerçek MongoDB 8) | ✅ 12 |
 | İstemci ↔ sunucu sözleşme testi (yedek, analitik, uzak ayar) | ✅ 3 |
-| Android release APK (Seri + Damla + Pencere + Hal + Uyku) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
+| Android release APK (Seri + Damla + Pencere + Hal + Uyku + Odak) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
 | `tools/new_app.dart` ile sıfırdan uygulama üretme | ✅ üretilen uygulama analiz + test geçti |
 | iOS derlemesi | ⏳ Mac gerekir (CI'da `workflow_dispatch` ile `macos-latest` işi hazır) |
 | Gerçek reklam / satın alma | ⏳ AdMob + RevenueCat hesapları ve gerçek cihaz gerekir (debug'da test reklamları + mağaza simülatörü çalışır) |
