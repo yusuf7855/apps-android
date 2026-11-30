@@ -60,6 +60,17 @@
       {"route": "/history", "theme": "light", "caption": {"tr": "Her oturum kayıtlı, düzenlenebilir", "en": "Every session logged, all editable", "de": "Jede Sitzung erfasst und bearbeitbar", "es": "Cada sesión guardada y editable", "fr": "Chaque séance notée, modifiable", "pt": "Cada sessão salva e editável", "id": "Setiap sesi tercatat, bisa diubah"}}
     ]
   },
+  "budget": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Ayını tek bakışta gör 🐷", "en": "Your month at a glance 🐷", "de": "Dein Monat auf einen Blick 🐷", "es": "Tu mes de un vistazo 🐷", "fr": "Ton mois en un coup d'œil 🐷", "pt": "Seu mês num relance 🐷", "id": "Bulanmu dalam sekilas 🐷"}},
+      {"route": "/entry/new", "theme": "light", "caption": {"tr": "Harcamayı üç dokunuşta ekle", "en": "Log a spend in three taps", "de": "Ausgabe mit drei Tipps erfassen", "es": "Anota un gasto en tres toques", "fr": "Note une dépense en trois gestes", "pt": "Registre um gasto em três toques", "id": "Tiga ketukan untuk mencatat"}, "clicks": [[195, 527], [75, 594], [195, 594]], "wait": 2500},
+      {"route": "/stats", "theme": "dark", "caption": {"tr": "Paran nereye gidiyor, gör", "en": "See where your money goes", "de": "Sieh, wohin dein Geld geht", "es": "Mira a dónde va tu dinero", "fr": "Vois où part ton argent", "pt": "Veja para onde vai seu dinheiro", "id": "Lihat ke mana uangmu pergi"}},
+      {"route": "/stats", "theme": "light", "caption": {"tr": "Ayları karşılaştır 📊", "en": "Compare month by month 📊", "de": "Vergleiche Monat für Monat 📊", "es": "Compara mes a mes 📊", "fr": "Compare mois par mois 📊", "pt": "Compare mês a mês 📊", "id": "Bandingkan dari bulan ke bulan 📊"}, "scroll": 9000},
+      {"route": "/categories", "theme": "light", "caption": {"tr": "Kategoriler ve aylık limitler", "en": "Categories and monthly limits", "de": "Kategorien und Monatslimits", "es": "Categorías y límites mensuales", "fr": "Catégories et limites mensuelles", "pt": "Categorias e limites mensais", "id": "Kategori dan batas bulanan"}, "scroll": 5000},
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Maaş günün, para birimin", "en": "Your payday, your currency", "de": "Dein Zahltag, deine Währung", "es": "Tu día de cobro, tu moneda", "fr": "Ton jour de paie, ta devise", "pt": "Seu dia de salário, sua moeda", "id": "Tanggal gajian, mata uangmu"}, "scroll": 1300}
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
