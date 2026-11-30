@@ -6,6 +6,7 @@ COPY pubspec.yaml pubspec.lock ./
 RUN dart pub get
 COPY . .
 RUN dart pub get --offline \
+ && mkdir -p build \
  && dart compile exe bin/server.dart -o build/server \
  && dart compile exe bin/admin.dart -o build/admin
 
