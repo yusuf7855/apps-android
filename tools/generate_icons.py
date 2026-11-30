@@ -267,6 +267,56 @@ def draw_piggy(draw, size, color):
     draw.ellipse([cx - ri, cy - ri, cx + ri, cy + ri], outline=clear, width=int(s * 0.022))
 
 
+def draw_beads(draw, size, color):
+    """Prayer beads (tasbih / misbaha apps): a loop of round beads closed at
+    the bottom by the long imame bead, with a tassel hanging from it."""
+    s = size
+    clear = (0, 0, 0, 0)
+    cx, cy, ring = s * 0.5, s * 0.39, s * 0.255
+    bead = s * 0.062
+
+    def disc(x, y, r, fill=color):
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+    def brush_line(x0, y0, x1, y1, d):
+        for i in range(61):
+            t = i / 60
+            disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, d / 2)
+
+    # Eleven beads around the loop, leaving the bottom open for the imame
+    # (PIL angles run clockwise from 3 o'clock, so 90° is straight down).
+    gap = 52
+    count = 11
+    first = 90 + gap / 2
+    span = 360 - gap
+    ends = []
+    for i in range(count):
+        a = math.radians(first + span * i / (count - 1))
+        x, y = cx + ring * math.cos(a), cy + ring * math.sin(a)
+        disc(x, y, bead)
+        if i in (0, count - 1):
+            ends.append((x, y))
+    # The cord from the last beads down to the imame.
+    top = (cx, cy + ring + s * 0.035)
+    for x, y in ends:
+        brush_line(x, y, *top, s * 0.032)
+    # The imame: a small cap bead and a long rounded bead below it.
+    disc(cx, top[1] + s * 0.01, s * 0.04)
+    draw.rounded_rectangle(
+        [cx - s * 0.05, top[1] + s * 0.035, cx + s * 0.05, top[1] + s * 0.165],
+        radius=s * 0.05, fill=color)
+    # The tassel: a fan that widens downwards with a softly rounded hem,
+    # its strands parted by two hairline cuts.
+    t0 = top[1] + s * 0.16
+    t1 = t0 + s * 0.15
+    hem = [(cx + s * 0.085 * math.cos(math.radians(a)), t1 + s * 0.02 * math.sin(math.radians(a)))
+           for a in range(0, 181, 10)]
+    draw.polygon([(cx - s * 0.028, t0), (cx + s * 0.028, t0), *hem], fill=color)
+    for k in (-1, 1):
+        draw.line([(cx + k * s * 0.014, t0 + s * 0.055), (cx + k * s * 0.036, t1 + s * 0.03)],
+                  fill=clear, width=max(1, int(s * 0.009)))
+
+
 GLYPHS = {
     'check': draw_check,
     'drop': draw_drop,
@@ -276,6 +326,7 @@ GLYPHS = {
     'moon': draw_moon,
     'tempo': draw_tempo,
     'piggy': draw_piggy,
+    'beads': draw_beads,
 }
 
 
