@@ -1,0 +1,31 @@
+00:00 +0: models goal suggestion is ~33 ml/kg rounded to 50 ml
+00:00 +1: models goal streak counts back from today or yesterday
+00:00 +2: models volume formatting and hydration factors
+00:00 +3: models reminder times between start and end
+00:00 +4: models custom cup sizes serialize and stay backward compatible
+00:00 +5: models repository edits an entry in place
+00:00 +6: quick add fills the goal and celebrates
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] intake_added {ml: 500, type: water}
+[analytics] intake_added {ml: 500, type: water}
+[analytics] intake_added {ml: 500, type: water}
+[analytics] intake_added {ml: 500, type: water}
+[analytics] goal_reached {goal: 2000}
+00:04 +7: tap a log entry to edit it, swipe to delete it
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] intake_added {ml: 250, type: water}
+[analytics] intake_edited {ml: 800, time_changed: false}
+00:05 +8: long-press a quick-add size: paywall, then custom size
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] paywall_view {source: cup_sizes}
+[analytics] paywall_close {source: cup_sizes}
+[analytics] cup_size_changed {slot: 3, ml: 750}
+[analytics] intake_added {ml: 750, type: water}
+[analytics] cup_sizes_reset {}
+00:08 +9: All tests passed!

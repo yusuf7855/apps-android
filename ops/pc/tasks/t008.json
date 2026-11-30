@@ -4,9 +4,9 @@
   "type": "test",
   "app": "",
   "notes": "Kurulumlardan sonra.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T12:40:00Z",
   "started_at": "2026-11-30T12:32:05Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-11-30T12:50:16Z",
+  "summary": "main 1e86c6d, Flutter 3.50.1, macOS. pub get ✓. flutter analyze: 6 pakette de sorun yok. flutter test: app_core 16 geçti/3 atlandı (PORTFOLIO_API yok, beklenen), habit 9, water 9, fasting 21, kids 7 — hepsi geçti. app_ads'te test klasörü yok. Hata yok. Çıktılar: results/t008/"
 }

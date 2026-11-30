@@ -1,0 +1,25 @@
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] fast_start {plan: 16:8}
+[analytics] fast_edited {running: true, completed: false}
+[analytics] fast_goal_reached {plan: 16:8}
+[analytics] fast_end {completed: true, hours: 17.0}
+[analytics] screen_view {screen: /history}
+[analytics] fast_deleted {running: false}
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] fast_start {plan: 16:8}
+[analytics] fast_end {completed: false, hours: 0.0}
+[analytics] screen_view {screen: /history}
+[analytics] paywall_view {source: history_range}
+[analytics] app_open {session: 1, premium: false}
+[analytics] first_open {}
+[analytics] screen_view {screen: /}
+[analytics] paywall_view {source: plan}
+[analytics] paywall_close {source: plan}
+[analytics] plan_change {plan: 14:10}
+[analytics] fast_start {plan: 14:10}
+[analytics] plan_change {plan: 18:6}
+00:10 +21: All tests passed!

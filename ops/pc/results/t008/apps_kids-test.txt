@@ -1,0 +1,71 @@
+00:00 +0: catalog is consistent
+00:00 +1: kids mode opens straight on the hub, no ads, no analytics
+00:01 +2: memory: finding every pair finishes the level with stars
+
+Warning: A call to tap() with finder "Found 1 widget with widget matching predicate (ignoring all but index 2): [
+  _MemoryCard,
+]" derived an Offset (Offset(104.0, 542.4)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#7d045
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#9f8e6@Offset(72.7, 338.3), RenderPadding#134f2@Offset(100.7, 366.3), _RenderInkFeatures#88a16@Offset(100.7, 366.3), RenderCustomPaint#b5e2d@Offset(100.7, 366.3), RenderClipPath#0a394@Offset(100.7, 366.3), RenderPositionedBox#f88e9@Offset(100.7, 546.8), RenderStack#7f5dc@Offset(100.7, 546.8), _RenderLayoutBuilder#afe90@Offset(100.7, 546.8), RenderPadding#880de@Offset(100.7, 546.8), RenderSemanticsAnnotations#1e61e@Offset(100.7, 546.8), RenderRepaintBoundary#3ea4f@Offset(100.7, 546.8), RenderIgnorePointer#e18e7@Offset(100.7, 546.8), RenderAnimatedOpacity#dfa85@Offset(100.7, 546.8), RenderRepaintBoundary#1c1ac@Offset(104.0, 542.4), RenderSemanticsAnnotations#dbb93@Offset(104.0, 542.4), RenderOffstage#d29b0@Offset(104.0, 542.4), RenderSemanticsAnnotations#0f987@Offset(104.0, 542.4), _RenderTheater#b27d8@Offset(104.0, 542.4), RenderAbsorbPointer#f356e@Offset(104.0, 542.4), RenderPointerListener#81144@Offset(104.0, 542.4), RenderSemanticsAnnotations#840c8@Offset(104.0, 542.4), RenderAnnotatedRegion<SystemUiOverlayStyle>#13c4c@Offset(104.0, 542.4), RenderSemanticsAnnotations#09562@Offset(104.0, 542.4), RenderSemanticsAnnotations#e9ce3@Offset(104.0, 542.4), RenderSemanticsAnnotations#b0c7c@Offset(104.0, 542.4), RenderTapRegionSurface#366f5@Offset(104.0, 542.4), RenderSemanticsAnnotations#4d41e@Offset(104.0, 542.4), RenderSemanticsAnnotations#bd91e@Offset(104.0, 542.4), HitTestEntry<HitTestTarget>#76811(_ReusableRenderView#79dad), HitTestEntry<HitTestTarget>#32cfd(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///Users/yusufkerimsaritas/C:devapps-android/apps/kids/test/kids_test.dart:138:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with widget matching predicate (ignoring all but index 3): [
+  _MemoryCard,
+]" derived an Offset (Offset(286.0, 542.4)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#72a76
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#9f8e6@Offset(258.0, 333.9), RenderPadding#134f2@Offset(286.0, 361.9), _RenderInkFeatures#88a16@Offset(286.0, 361.9), RenderCustomPaint#b5e2d@Offset(286.0, 361.9), RenderClipPath#0a394@Offset(286.0, 361.9), RenderPositionedBox#f88e9@Offset(286.0, 542.4), RenderStack#7f5dc@Offset(286.0, 542.4), _RenderLayoutBuilder#afe90@Offset(286.0, 542.4), RenderPadding#880de@Offset(286.0, 542.4), RenderSemanticsAnnotations#1e61e@Offset(286.0, 542.4), RenderRepaintBoundary#3ea4f@Offset(286.0, 542.4), RenderIgnorePointer#e18e7@Offset(286.0, 542.4), RenderAnimatedOpacity#dfa85@Offset(286.0, 542.4), RenderRepaintBoundary#1c1ac@Offset(286.0, 542.4), RenderSemanticsAnnotations#dbb93@Offset(286.0, 542.4), RenderOffstage#d29b0@Offset(286.0, 542.4), RenderSemanticsAnnotations#0f987@Offset(286.0, 542.4), _RenderTheater#b27d8@Offset(286.0, 542.4), RenderAbsorbPointer#f356e@Offset(286.0, 542.4), RenderPointerListener#81144@Offset(286.0, 542.4), RenderSemanticsAnnotations#840c8@Offset(286.0, 542.4), RenderAnnotatedRegion<SystemUiOverlayStyle>#13c4c@Offset(286.0, 542.4), RenderSemanticsAnnotations#09562@Offset(286.0, 542.4), RenderSemanticsAnnotations#e9ce3@Offset(286.0, 542.4), RenderSemanticsAnnotations#b0c7c@Offset(286.0, 542.4), RenderTapRegionSurface#366f5@Offset(286.0, 542.4), RenderSemanticsAnnotations#4d41e@Offset(286.0, 542.4), RenderSemanticsAnnotations#bd91e@Offset(286.0, 542.4), HitTestEntry<HitTestTarget>#8a8ea(_ReusableRenderView#79dad), HitTestEntry<HitTestTarget>#4ed15(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///Users/yusufkerimsaritas/C:devapps-android/apps/kids/test/kids_test.dart:124:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with widget matching predicate (ignoring all but index 2): [
+  _MemoryCard,
+]" derived an Offset (Offset(104.0, 542.4)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#7d045
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#9f8e6@Offset(76.0, 333.9), RenderPadding#134f2@Offset(104.0, 361.9), _RenderInkFeatures#88a16@Offset(104.0, 361.9), RenderCustomPaint#b5e2d@Offset(104.0, 361.9), RenderClipPath#0a394@Offset(104.0, 361.9), RenderPositionedBox#f88e9@Offset(104.0, 542.4), RenderStack#7f5dc@Offset(104.0, 542.4), _RenderLayoutBuilder#afe90@Offset(104.0, 542.4), RenderPadding#880de@Offset(104.0, 542.4), RenderSemanticsAnnotations#1e61e@Offset(104.0, 542.4), RenderRepaintBoundary#3ea4f@Offset(104.0, 542.4), RenderIgnorePointer#e18e7@Offset(104.0, 542.4), RenderAnimatedOpacity#dfa85@Offset(104.0, 542.4), RenderRepaintBoundary#1c1ac@Offset(104.0, 542.4), RenderSemanticsAnnotations#dbb93@Offset(104.0, 542.4), RenderOffstage#d29b0@Offset(104.0, 542.4), RenderSemanticsAnnotations#0f987@Offset(104.0, 542.4), _RenderTheater#b27d8@Offset(104.0, 542.4), RenderAbsorbPointer#f356e@Offset(104.0, 542.4), RenderPointerListener#81144@Offset(104.0, 542.4), RenderSemanticsAnnotations#840c8@Offset(104.0, 542.4), RenderAnnotatedRegion<SystemUiOverlayStyle>#13c4c@Offset(104.0, 542.4), RenderSemanticsAnnotations#09562@Offset(104.0, 542.4), RenderSemanticsAnnotations#e9ce3@Offset(104.0, 542.4), RenderSemanticsAnnotations#b0c7c@Offset(104.0, 542.4), RenderTapRegionSurface#366f5@Offset(104.0, 542.4), RenderSemanticsAnnotations#4d41e@Offset(104.0, 542.4), RenderSemanticsAnnotations#bd91e@Offset(104.0, 542.4), HitTestEntry<HitTestTarget>#8e44a(_ReusableRenderView#79dad), HitTestEntry<HitTestTarget>#acad0(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///Users/yusufkerimsaritas/C:devapps-android/apps/kids/test/kids_test.dart:129:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:02 +3: feed: wrong food is rejected, right food is eaten
+00:02 +4: balloons: the voice announces a color to pop
+00:03 +5: count: counting along and picking the right number
+00:03 +6: parental gate: wrong code is refused, the right one passes
+00:04 +7: All tests passed!

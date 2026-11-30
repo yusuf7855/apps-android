@@ -1,0 +1,10 @@
+  Skip: PORTFOLIO_API not set
+  Skip: PORTFOLIO_API not set
+  Skip: PORTFOLIO_API not set
+[analytics] habit_created {emoji: 🔥, n: 1}
+[analytics] invalid event name "Invalid Name" dropped
+[analytics] checkin {}
+[analytics] checkin {}
+[analytics] checkin {}
+[analytics] flush failed: ApiException(0): Exception: offline
+00:00 +16 ~3: All tests passed!
