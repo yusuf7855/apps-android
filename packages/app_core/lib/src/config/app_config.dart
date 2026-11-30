@@ -216,19 +216,23 @@ abstract final class Env {
 
   static const _defined = String.fromEnvironment('API_BASE_URL');
 
+  /// `--dart-define=DEMO_DATA=true`: seeded demo/screenshot builds.
+  static const isDemo = bool.fromEnvironment('DEMO_DATA');
+
   /// Backend base URL. Empty disables all network features (the app keeps
   /// working fully offline).
   ///
   /// - `--dart-define=API_BASE_URL=https://…` always wins (e.g. a local
   ///   backend while developing);
   /// - `--dart-define=API_BASE_URL=none` forces offline;
-  /// - otherwise release builds use [productionApiBaseUrl] and debug builds
-  ///   and tests stay offline.
+  /// - otherwise release builds use [productionApiBaseUrl]; debug builds,
+  ///   tests and demo builds (fake data must never reach production
+  ///   analytics) stay offline.
   static const apiBaseUrl = _defined == 'none'
       ? ''
       : _defined != ''
       ? _defined
-      : kReleaseMode
+      : kReleaseMode && !isDemo
       ? productionApiBaseUrl
       : '';
 }
