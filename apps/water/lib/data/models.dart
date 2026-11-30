@@ -39,6 +39,13 @@ class Intake {
   /// Volume counted towards the goal.
   int get effectiveMl => (ml * type.hydration).round();
 
+  Intake copyWith({int? ml, DateTime? at, DrinkType? type}) => Intake(
+    id: id,
+    ml: ml ?? this.ml,
+    at: at ?? this.at,
+    type: type ?? this.type,
+  );
+
   Map<String, Object?> toMap() => {
     'ml': ml,
     'at': at.millisecondsSinceEpoch,

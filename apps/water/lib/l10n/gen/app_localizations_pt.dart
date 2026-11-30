@@ -105,6 +105,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cupSizesReset => 'Restaurar tamanhos padrão';
 
   @override
+  String get editEntry => 'Editar registro';
+
+  @override
+  String get entryTime => 'Horário';
+
+  @override
+  String get entryUpdated => 'Registro atualizado';
+
+  @override
   String get historyTitle => 'Histórico';
 
   @override

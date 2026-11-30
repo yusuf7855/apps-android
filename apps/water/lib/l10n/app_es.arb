@@ -33,6 +33,9 @@
   "cupSizeTitle": "Tamaño del vaso",
   "cupSizeHint": "Elige cuánto registra este botón de añadir rápido.",
   "cupSizesReset": "Restablecer tamaños predeterminados",
+  "editEntry": "Editar registro",
+  "entryTime": "Hora",
+  "entryUpdated": "Registro actualizado",
 
   "historyTitle": "Historial",
   "lastSevenDays": "Últimos 7 días",

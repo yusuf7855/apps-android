@@ -33,6 +33,9 @@
   "cupSizeTitle": "Ukuran gelas",
   "cupSizeHint": "Atur berapa banyak yang dicatat tombol tambah cepat ini.",
   "cupSizesReset": "Kembalikan ukuran bawaan",
+  "editEntry": "Ubah catatan",
+  "entryTime": "Waktu",
+  "entryUpdated": "Catatan diperbarui",
 
   "historyTitle": "Riwayat",
   "lastSevenDays": "7 hari terakhir",

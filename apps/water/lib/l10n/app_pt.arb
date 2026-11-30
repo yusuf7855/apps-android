@@ -33,6 +33,9 @@
   "cupSizeTitle": "Tamanho do copo",
   "cupSizeHint": "Escolha quanto este botão de adição rápida registra.",
   "cupSizesReset": "Restaurar tamanhos padrão",
+  "editEntry": "Editar registro",
+  "entryTime": "Horário",
+  "entryUpdated": "Registro atualizado",
 
   "historyTitle": "Histórico",
   "lastSevenDays": "Últimos 7 dias",

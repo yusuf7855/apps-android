@@ -106,6 +106,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cupSizesReset => 'Varsayılan boyutlara dön';
 
   @override
+  String get editEntry => 'Kaydı düzenle';
+
+  @override
+  String get entryTime => 'Saat';
+
+  @override
+  String get entryUpdated => 'Kayıt güncellendi';
+
+  @override
   String get historyTitle => 'Geçmiş';
 
   @override

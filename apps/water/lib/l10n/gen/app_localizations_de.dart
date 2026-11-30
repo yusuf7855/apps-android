@@ -105,6 +105,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cupSizesReset => 'Standardgrößen wiederherstellen';
 
   @override
+  String get editEntry => 'Eintrag bearbeiten';
+
+  @override
+  String get entryTime => 'Uhrzeit';
+
+  @override
+  String get entryUpdated => 'Eintrag aktualisiert';
+
+  @override
   String get historyTitle => 'Verlauf';
 
   @override

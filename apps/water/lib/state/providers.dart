@@ -48,6 +48,10 @@ class WaterRepository {
 
   Future<void> restore(Intake intake) => intakes.put(intake.id, intake);
 
+  /// Saves an edited entry (amount, time) in place; the day key follows
+  /// the new time.
+  Future<void> update(Intake intake) => intakes.put(intake.id, intake);
+
   Future<void> remove(String id) => intakes.delete(id);
 
   Future<void> saveProfile(WaterProfile p) => profile.put(_me, p);

@@ -33,6 +33,9 @@
   "cupSizeTitle": "Taille du verre",
   "cupSizeHint": "Choisis la quantité ajoutée par ce bouton d'ajout rapide.",
   "cupSizesReset": "Rétablir les tailles par défaut",
+  "editEntry": "Modifier l'entrée",
+  "entryTime": "Heure",
+  "entryUpdated": "Entrée modifiée",
 
   "historyTitle": "Historique",
   "lastSevenDays": "7 derniers jours",

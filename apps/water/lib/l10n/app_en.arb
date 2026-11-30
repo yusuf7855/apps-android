@@ -33,6 +33,9 @@
   "cupSizeTitle": "Cup size",
   "cupSizeHint": "Choose how much this quick-add button logs.",
   "cupSizesReset": "Reset to default sizes",
+  "editEntry": "Edit entry",
+  "entryTime": "Time",
+  "entryUpdated": "Entry updated",
 
   "historyTitle": "History",
   "lastSevenDays": "Last 7 days",

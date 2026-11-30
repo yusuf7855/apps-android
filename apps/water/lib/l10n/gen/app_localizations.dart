@@ -282,6 +282,24 @@ abstract class AppLocalizations {
   /// **'Reset to default sizes'**
   String get cupSizesReset;
 
+  /// No description provided for @editEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get editEntry;
+
+  /// No description provided for @entryTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get entryTime;
+
+  /// No description provided for @entryUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry updated'**
+  String get entryUpdated;
+
   /// No description provided for @historyTitle.
   ///
   /// In en, this message translates to:

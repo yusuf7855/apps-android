@@ -11,6 +11,7 @@ import 'package:water_app/l10n/gen/app_localizations.dart';
 import 'package:water_app/routes.dart';
 import 'package:water_app/state/providers.dart';
 import 'package:water_app/ui/edit_sheets.dart';
+import 'package:water_app/ui/widgets.dart';
 
 Future<CoreServices> _services(WidgetTester tester) async {
   late CoreServices services;
@@ -166,6 +167,33 @@ void main() {
         591,
       ]);
     });
+
+    test('repository edits an entry in place', () async {
+      final db = await sb.newDatabaseFactoryMemory().openDatabase('w.db');
+      final repo = WaterRepository(LocalDb(db));
+      final intake = await repo.add(250, DrinkType.tea);
+      final other = await repo.add(500, DrinkType.water);
+      final morning = DateTime(
+        intake.at.year,
+        intake.at.month,
+        intake.at.day,
+        8,
+        15,
+      );
+
+      await repo.update(intake.copyWith(ml: 400, at: morning));
+
+      final all = await repo.intakes.getAll();
+      expect(all, hasLength(2));
+      final edited = all.singleWhere((i) => i.id == intake.id);
+      expect(edited.ml, 400);
+      expect(edited.at, morning);
+      expect(edited.type, DrinkType.tea);
+      expect(all.singleWhere((i) => i.id == other.id).ml, 500);
+      final raw = await repo.intakes.store.record(intake.id).get(db);
+      expect(raw!['day'], Dates.dayKey(morning));
+      await db.close();
+    });
   });
 
   testWidgets('quick add fills the goal and celebrates', (tester) async {
@@ -183,6 +211,49 @@ void main() {
 
     expect(container.read(todayTotalProvider), 2000);
     expect(find.text('Goal reached! 🎉'), findsOneWidget);
+
+    await _unmount(tester);
+  });
+
+  testWidgets('tap a log entry to edit it, swipe to delete it', (tester) async {
+    final services = await _services(tester);
+    final container = await _launch(tester, services);
+
+    await tester.tap(find.text('250 ml').first);
+    await _pump(tester, 8);
+    expect(container.read(todayTotalProvider), 250);
+    // Today's log is below the fold.
+    await tester.ensureVisible(find.byType(IntakeTile, skipOffstage: false));
+    await _pump(tester, 4);
+    expect(find.byType(IntakeTile), findsOneWidget);
+
+    await tester.tap(find.byType(IntakeTile));
+    await _pump(tester, 8);
+    final sheet = find.byType(EditIntakeSheet);
+    expect(sheet, findsOneWidget);
+    expect(find.text('Edit entry'), findsOneWidget);
+
+    _slide(tester, sheet, 800);
+    await tester.pump();
+    expect(
+      find.descendant(of: sheet, matching: find.text('800 ml')),
+      findsOneWidget,
+    );
+    await tester.tap(find.descendant(of: sheet, matching: find.text('Save')));
+    await _pump(tester, 10);
+
+    expect(sheet, findsNothing);
+    expect(find.text('Entry updated'), findsOneWidget);
+    expect(container.read(todayTotalProvider), 800);
+    final entries = container.read(todayIntakesProvider);
+    expect(entries.single.ml, 800);
+
+    // Swipe-to-delete still works on the edited entry.
+    await tester.drag(find.byType(IntakeTile), const Offset(-800, 0));
+    await _pump(tester, 10);
+    expect(find.byType(IntakeTile), findsNothing);
+    expect(container.read(todayTotalProvider), 0);
+    expect(find.text('Entry deleted'), findsOneWidget);
 
     await _unmount(tester);
   });

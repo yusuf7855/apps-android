@@ -33,6 +33,9 @@
   "cupSizeTitle": "Glasgröße",
   "cupSizeHint": "Lege fest, wie viel diese Schnelltaste einträgt.",
   "cupSizesReset": "Standardgrößen wiederherstellen",
+  "editEntry": "Eintrag bearbeiten",
+  "entryTime": "Uhrzeit",
+  "entryUpdated": "Eintrag aktualisiert",
 
   "historyTitle": "Verlauf",
   "lastSevenDays": "Letzte 7 Tage",

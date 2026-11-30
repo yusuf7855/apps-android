@@ -76,6 +76,24 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     );
   }
 
+  Future<void> _editEntry(Intake intake) async {
+    final l10n = AppLocalizations.of(context);
+    final edited = await showAppSheet<Intake>(
+      context,
+      builder: (_) => EditIntakeSheet(
+        intake: intake,
+        unit: ref.read(currentProfileProvider).unit,
+      ),
+    );
+    if (edited == null || !mounted) return;
+    await ref.read(waterRepositoryProvider).update(edited);
+    ref.track('intake_edited', {
+      'ml': edited.ml,
+      'time_changed': edited.at != intake.at,
+    });
+    if (mounted) showToast(context, l10n.entryUpdated);
+  }
+
   Future<void> _pickDrink(DrinkType type) async {
     final unlocked = ref.read(drinksUnlockedProvider);
     if (type.free || unlocked) {
@@ -263,6 +281,7 @@ class _TodayPageState extends ConsumerState<TodayPage> {
                             intake: e,
                             label: vol(e.ml),
                             name: drinkName(l10n, e.type),
+                            onTap: () => _editEntry(e),
                             onDelete: () async {
                               await ref
                                   .read(waterRepositoryProvider)

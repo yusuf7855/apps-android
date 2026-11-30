@@ -106,6 +106,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get cupSizesReset => 'Kembalikan ukuran bawaan';
 
   @override
+  String get editEntry => 'Ubah catatan';
+
+  @override
+  String get entryTime => 'Waktu';
+
+  @override
+  String get entryUpdated => 'Catatan diperbarui';
+
+  @override
   String get historyTitle => 'Riwayat';
 
   @override

@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
@@ -117,6 +118,106 @@ class _CupSizeSheetState extends ConsumerState<CupSizeSheet> {
                 child: Text(l10n.cupSizesReset),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Edits the amount and time of a logged drink; pops the edited [Intake].
+class EditIntakeSheet extends StatefulWidget {
+  const EditIntakeSheet({super.key, required this.intake, required this.unit});
+
+  final Intake intake;
+  final VolumeUnit unit;
+
+  @override
+  State<EditIntakeSheet> createState() => _EditIntakeSheetState();
+}
+
+class _EditIntakeSheetState extends State<EditIntakeSheet> {
+  late int _ml = widget.intake.ml;
+  late DateTime _at = widget.intake.at;
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_at),
+    );
+    if (picked == null || !mounted) return;
+    // Same day, new clock time.
+    setState(
+      () => _at = DateTime(
+        _at.year,
+        _at.month,
+        _at.day,
+        picked.hour,
+        picked.minute,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final core = CoreLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.editEntry, style: theme.textTheme.titleLarge),
+            const Gap(Space.lg),
+            VolumeSlider(
+              ml: _ml,
+              unit: widget.unit,
+              onChanged: (v) => setState(() => _ml = v),
+            ),
+            const Gap(Space.sm),
+            AppCard(
+              onTap: _pickTime,
+              semanticLabel: l10n.entryTime,
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.md,
+                vertical: Space.sm,
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.schedule_rounded,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const Gap(Space.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.entryTime,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  Text(
+                    DateFormat.Hm(locale).format(_at),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const Gap(Space.xxs),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+            const Gap(Space.lg),
+            GradientButton(
+              label: core.commonSave,
+              icon: Icons.check_rounded,
+              onPressed: () =>
+                  Navigator.of(context)
+                      .pop(widget.intake.copyWith(ml: _ml, at: _at)),
+            ),
           ],
         ),
       ),

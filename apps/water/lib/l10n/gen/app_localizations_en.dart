@@ -104,6 +104,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cupSizesReset => 'Reset to default sizes';
 
   @override
+  String get editEntry => 'Edit entry';
+
+  @override
+  String get entryTime => 'Time';
+
+  @override
+  String get entryUpdated => 'Entry updated';
+
+  @override
   String get historyTitle => 'History';
 
   @override

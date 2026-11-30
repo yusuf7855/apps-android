@@ -33,6 +33,9 @@
   "cupSizeTitle": "Bardak boyutu",
   "cupSizeHint": "Bu hızlı ekleme düğmesinin ne kadar ekleyeceğini seç.",
   "cupSizesReset": "Varsayılan boyutlara dön",
+  "editEntry": "Kaydı düzenle",
+  "entryTime": "Saat",
+  "entryUpdated": "Kayıt güncellendi",
 
   "historyTitle": "Geçmiş",
   "lastSevenDays": "Son 7 gün",
