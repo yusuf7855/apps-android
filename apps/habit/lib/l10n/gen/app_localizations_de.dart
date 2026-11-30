@@ -170,6 +170,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get habitsSection => 'Gewohnheiten';
 
   @override
+  String get reorderHabits => 'Gewohnheiten sortieren';
+
+  @override
+  String get reorderHint =>
+      'Zieh am Griff, um die Reihenfolge auf dem Heute-Bildschirm zu ändern.';
+
+  @override
   String get limitTitle => 'Du hast das Gratis-Limit erreicht';
 
   @override

@@ -170,6 +170,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsSection => 'Habits';
 
   @override
+  String get reorderHabits => 'Reorder habits';
+
+  @override
+  String get reorderHint => 'Drag to change the order on your Today screen.';
+
+  @override
   String get limitTitle => 'You\'ve reached the free limit';
 
   @override

@@ -378,6 +378,18 @@ abstract class AppLocalizations {
   /// **'Habits'**
   String get habitsSection;
 
+  /// No description provided for @reorderHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder habits'**
+  String get reorderHabits;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to change the order on your Today screen.'**
+  String get reorderHint;
+
   /// No description provided for @limitTitle.
   ///
   /// In en, this message translates to:

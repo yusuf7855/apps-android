@@ -54,6 +54,8 @@
   "archivedEmpty": "Keine archivierten Gewohnheiten.",
   "details": "Details",
   "habitsSection": "Gewohnheiten",
+  "reorderHabits": "Gewohnheiten sortieren",
+  "reorderHint": "Zieh am Griff, um die Reihenfolge auf dem Heute-Bildschirm zu ändern.",
 
   "limitTitle": "Du hast das Gratis-Limit erreicht",
   "limitBody": "Die Gratis-Version umfasst {limit} aktive Gewohnheiten. Hol dir Premium für unbegrenzt viele oder sieh dir eine kurze Werbung an, um einen weiteren Platz freizuschalten.",

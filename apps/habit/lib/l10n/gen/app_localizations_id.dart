@@ -170,6 +170,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get habitsSection => 'Kebiasaan';
 
   @override
+  String get reorderHabits => 'Urutkan kebiasaan';
+
+  @override
+  String get reorderHint => 'Seret untuk mengubah urutan di layar Hari ini.';
+
+  @override
   String get limitTitle => 'Kamu sudah mencapai batas gratis';
 
   @override

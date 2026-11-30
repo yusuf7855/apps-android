@@ -54,6 +54,8 @@
   "archivedEmpty": "Arşivlenmiş alışkanlık yok.",
   "details": "Detaylar",
   "habitsSection": "Alışkanlıklar",
+  "reorderHabits": "Alışkanlıkları sırala",
+  "reorderHint": "Bugün ekranındaki sırayı değiştirmek için sürükle.",
 
   "limitTitle": "Ücretsiz sınıra ulaştın",
   "limitBody": "Ücretsiz planda {limit} aktif alışkanlık hakkın var. Sınırsız alışkanlık için Premium'a geç ya da kısa bir reklam izleyerek bir slot daha aç.",

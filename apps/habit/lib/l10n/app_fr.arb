@@ -54,6 +54,8 @@
   "archivedEmpty": "Aucune habitude archivée.",
   "details": "Détails",
   "habitsSection": "Habitudes",
+  "reorderHabits": "Réorganiser les habitudes",
+  "reorderHint": "Fais glisser pour changer l'ordre sur l'écran Aujourd'hui.",
 
   "limitTitle": "Tu as atteint la limite gratuite",
   "limitBody": "La version gratuite comprend {limit} habitudes actives. Passe à Premium pour des habitudes illimitées, ou regarde une courte pub pour débloquer une place de plus.",

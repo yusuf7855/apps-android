@@ -54,6 +54,8 @@
   "archivedEmpty": "Nenhum hábito arquivado.",
   "details": "Detalhes",
   "habitsSection": "Hábitos",
+  "reorderHabits": "Reordenar hábitos",
+  "reorderHint": "Arraste para mudar a ordem na tela Hoje.",
 
   "limitTitle": "Você atingiu o limite grátis",
   "limitBody": "O plano grátis inclui {limit} hábitos ativos. Seja Premium para ter hábitos ilimitados ou assista a um anúncio curto para liberar mais uma vaga.",

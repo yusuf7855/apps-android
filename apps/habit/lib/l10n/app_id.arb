@@ -54,6 +54,8 @@
   "archivedEmpty": "Belum ada kebiasaan yang diarsipkan.",
   "details": "Detail",
   "habitsSection": "Kebiasaan",
+  "reorderHabits": "Urutkan kebiasaan",
+  "reorderHint": "Seret untuk mengubah urutan di layar Hari ini.",
 
   "limitTitle": "Kamu sudah mencapai batas gratis",
   "limitBody": "Paket gratis mencakup {limit} kebiasaan aktif. Upgrade ke Premium untuk kebiasaan tanpa batas, atau tonton iklan singkat untuk membuka satu slot lagi.",
