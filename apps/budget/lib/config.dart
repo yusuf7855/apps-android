@@ -16,10 +16,9 @@ final budgetConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'budget',
     androidPackage: 'com.appfactory.budget',
-    privacyPolicyUrl: 'https://example.com/budget/privacy',
-    termsUrl: 'https://example.com/budget/terms',
     supportEmail: 'support@example.com',
   ),
   // Entries, own categories and settings (budget, currency, limits) are in

@@ -200,6 +200,17 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "data": {
+        "en": "your expenses, income, categories and budget",
+        "tr": "harcamaların, gelirlerin, kategorilerin ve bütçen"
+      },
+      "disclaimer": {
+        "en": "The app is a personal spending diary, not financial advice. Amounts are what you enter; the app does not connect to your bank and cannot move money.",
+        "tr": "Uygulama kişisel bir harcama defteridir, finansal tavsiye değildir. Tutarlar senin girdiklerindir; uygulama bankana bağlanmaz ve para hareketi yapamaz."
+      }
     }
   }
 ]
