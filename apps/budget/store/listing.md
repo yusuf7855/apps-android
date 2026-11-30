@@ -58,7 +58,7 @@ Paran nereye gidiyor? Kumbara ile her harcamayı saniyeler içinde kaydet, ayın
 
 PREMIUM: sınırsız özel kategori, kategori başına aylık limit, reklamsız kullanım.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/budget · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Ekran görüntüsü başlıkları:**
 1. Ayını tek bakışta gör 🐷
@@ -91,7 +91,7 @@ Where does your money go? Thrift lets you log every spend in seconds and see you
 
 PREMIUM: unlimited custom categories, monthly limits per category, no ads.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/budget · Privacy: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Your month at a glance 🐷

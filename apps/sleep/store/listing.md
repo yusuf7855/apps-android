@@ -49,7 +49,7 @@ PREMIUM: "uykunu ne etkiliyor" analizi, 30 ve 90 günlük analizler, aylar boyun
 
 Uyku bir uyku günlüğüdür; uykunu otomatik ölçmez, tıbbi bir cihaz değildir, teşhis veya tedavi sunmaz. Uykun seni endişelendiriyorsa lütfen bir doktora danış.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/sleep · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 **Ekran görüntüsü başlıkları:**
 1. Uykunu iki dokunuşla kaydet 🌙
@@ -81,7 +81,7 @@ PREMIUM: what affects your sleep, 30- and 90-day insights, bedtime trends over m
 
 Drift is a sleep diary: it doesn't measure your sleep automatically, it isn't a medical device and doesn't diagnose or treat anything. If you're worried about your sleep, please talk to a doctor.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/sleep · Privacy: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 **Screenshot captions:**
 1. Track your sleep in two taps 🌙

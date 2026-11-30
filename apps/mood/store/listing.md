@@ -50,7 +50,7 @@ PREMIUM: tüm geçmişin renkli takvimde ve piksel piksel yıl, "seni ne iyi his
 
 Hal kişisel bir günlüktür; tıbbi bir araç değildir, teşhis veya tedavi sunmaz. Zor zamanlar geçiriyorsan lütfen güvendiğin biriyle ya da bir sağlık uzmanıyla konuş.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/mood · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/mood
 
 **Ekran görüntüsü başlıkları:**
 1. Nasıl hissettiğini tek dokunuşla kaydet 🙂
@@ -82,7 +82,7 @@ PREMIUM: your full history in color and the year in pixels, "what lifts your moo
 
 Hue is a personal journal, not a medical or mental-health tool, and does not diagnose or treat anything. If you're struggling, please reach out to someone you trust or a health professional.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/mood · Privacy: https://api.187-77-66-202.sslip.io/privacy/mood
 
 **Screenshot captions:**
 1. Check in with one tap 🙂

@@ -51,7 +51,7 @@ Büyük işler küçük adımlarla biter. Odak ile 25 dakika tam odaklan, 5 daki
 
 PREMIUM: kendi odak ve mola sürelerin (odak 5–90 dk, mola 1–30 dk), sınırsız özel etiket, 30 ve 90 günlük istatistik, en verimli saatlerin, reklamsız kullanım.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/focus · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Ekran görüntüsü başlıkları:**
 1. Kısa sprintlerle derin odak ⏱️
@@ -81,7 +81,7 @@ Big things get done in small, focused steps. Tempo gives you 25 minutes of deep 
 
 PREMIUM: your own focus and break lengths (focus 5–90 min, breaks 1–30 min), unlimited custom labels, 30- and 90-day stats, your best hours, no ads.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/focus · Privacy: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Deep focus in short sprints ⏱️

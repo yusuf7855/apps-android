@@ -46,7 +46,7 @@ PREMIUM: Tüm planlar ve özel saatler, 30 gün / 90 gün / tüm zamanlar istati
 
 Pencere tıbbi bir cihaz değildir ve tıbbi tavsiye vermez. Hamileysen veya emziriyorsan, diyabet ya da başka bir sağlık sorunun varsa, ilaç kullanıyorsan veya yeme bozukluğu geçmişin varsa oruç tutmadan önce doktoruna danış.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/fasting · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/fasting
 
 **Ekran görüntüsü başlıkları:**
 1. Orucunu tek dokunuşla başlat ⏳
@@ -78,7 +78,7 @@ PREMIUM: All plans and custom hours, 30-day / 90-day / all-time stats, no ads.
 
 Window is not a medical device and does not give medical advice. Talk to a doctor before fasting if you are pregnant or breastfeeding, have diabetes or another medical condition, take medication, or have a history of eating disorders.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/fasting · Privacy: https://api.187-77-66-202.sslip.io/privacy/fasting
 
 **Screenshot captions:**
 1. Start your fast in one tap ⏳

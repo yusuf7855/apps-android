@@ -3,7 +3,7 @@
 ## Türkçe (tr-TR)
 
 **Uygulama adı (30):** Seri: Alışkanlık Takibi
-**Alt başlık – iOS (30):** Günlük rutin ve hedef planlayıcı
+**Alt başlık – iOS (30):** Günlük rutin ve hedef takibi
 **Kısa açıklama – Play (80):** Alışkanlıklarını tek dokunuşla işaretle, serini büyüt, hedeflerine ulaş. 🔥
 **Anahtar kelimeler – iOS (100):** rutin,hedef,günlük,planlayıcı,motivasyon,disiplin,hatırlatıcı,takvim,verimlilik,seri,öz bakım
 
@@ -33,7 +33,7 @@ Küçük adımlar, büyük değişimler. Seri ile her gün yapmak istediğin şe
 
 PREMIUM: Sınırsız alışkanlık, reklamsız kullanım, 30 günlük trendler ve tüm renkler.
 
-Abonelikler, dönem bitiminden 24 saat önce iptal edilmedikçe otomatik yenilenir. Kullanım koşulları: [URL] · Gizlilik: [URL]
+Abonelikler, dönem bitiminden 24 saat önce iptal edilmedikçe otomatik yenilenir. Kullanım koşulları: https://api.187-77-66-202.sslip.io/terms/habit · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/habit
 
 **Ekran görüntüsü başlıkları:**
 1. Serini her gün büyüt 🔥
@@ -73,7 +73,7 @@ Small steps, big changes. Streak makes it effortless to check off the things you
 
 PREMIUM: Unlimited habits, no ads, 30-day trends and all colors.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/habit · Privacy: https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 

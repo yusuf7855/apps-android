@@ -28,7 +28,7 @@ Yeterli su içmek enerjini, odağını ve cildini değiştirir. Damla bunu zahme
 
 PREMIUM: Çay, kahve, meyve suyu gibi tüm içecekler (hidrasyon oranlarıyla), reklamsız kullanım ve 30 günlük trend.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: [URL] · Gizlilik: [URL]
+Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/water · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/water
 
 **Ekran görüntüsü başlıkları:**
 1. Günde bir dokunuşla daha sağlıklı 💧
@@ -56,7 +56,7 @@ Drinking enough water changes your energy, focus and skin. Drop makes it effortl
 
 PREMIUM: All drink types (tea, coffee, juice… with hydration factors), no ads, 30-day trend.
 
-Subscriptions renew automatically unless cancelled 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+Subscriptions renew automatically unless cancelled 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/water · Privacy: https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
