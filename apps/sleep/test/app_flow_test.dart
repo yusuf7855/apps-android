@@ -314,10 +314,15 @@ void main() {
     await _tap(tester, _quality('Great', within: NightSheet));
     await _tap(tester, find.text('Save'), 12);
     final night = container.read(pastNightsProvider).single;
-    final yesterday = Dates.addDays(Dates.today(), -1);
-    expect(night.dayKey, Dates.dayKey(yesterday));
-    expect(night.wake, yesterday.copyWith(hour: 7));
-    expect(night.bedtime, Dates.addDays(yesterday, -1).copyWith(hour: 23));
+    // Offered: last night (or, before 05:00, the one before); then one
+    // day back.
+    final day = Dates.addDays(
+      missedNightDay(DateTime.now(), loggedToday: false),
+      -1,
+    );
+    expect(night.dayKey, Dates.dayKey(day));
+    expect(night.wake, day.copyWith(hour: 7));
+    expect(night.bedtime, Dates.addDays(day, -1).copyWith(hour: 23));
     expect(night.quality, 5);
     expect(find.byType(NightTile), findsOneWidget);
     final logged = (await _events(

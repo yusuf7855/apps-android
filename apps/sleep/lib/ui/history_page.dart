@@ -34,11 +34,13 @@ class HistoryPage extends ConsumerWidget {
     );
 
     Future<void> add() async {
-      final last = ref.read(lastNightProvider);
       await logNight(
         context,
         ref,
-        wakeDay: last == null ? today : Dates.addDays(today, -1),
+        wakeDay: missedNightDay(
+          DateTime.now(),
+          loggedToday: ref.read(lastNightProvider) != null,
+        ),
       );
     }
 

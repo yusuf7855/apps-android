@@ -335,14 +335,18 @@ class _TonightPageState extends ConsumerState<TonightPage> {
           onLogPast: () => logNight(
             context,
             ref,
-            wakeDay: last == null ? today : Dates.addDays(today, -1),
+            wakeDay: missedNightDay(now, loggedToday: last != null),
           ),
         ),
       );
     }
 
     final showCatchUp =
-        open == null && draft == null && last == null && now.hour < 18;
+        open == null &&
+        draft == null &&
+        last == null &&
+        now.hour >= 5 &&
+        now.hour < 18;
 
     return ConfettiOverlay(
       controller: _confetti,

@@ -263,6 +263,22 @@ void main() {
       );
     });
 
+    test('missed nights: last night, else the one before', () {
+      expect(
+        missedNightDay(DateTime(2026, 11, 30, 9), loggedToday: false),
+        DateTime(2026, 11, 30),
+      );
+      expect(
+        missedNightDay(DateTime(2026, 11, 30, 9), loggedToday: true),
+        DateTime(2026, 11, 29),
+      );
+      // At 02:00 last night isn't over yet.
+      expect(
+        missedNightDay(DateTime(2026, 11, 30, 2), loggedToday: false),
+        DateTime(2026, 11, 29),
+      );
+    });
+
     test('a forgotten night ends at the usual wake-up, if plausible', () {
       DateTime suggest(DateTime bed) =>
           suggestedWake(bed, usualWakeMinutes: 7 * 60, goalMinutes: 8 * 60);

@@ -260,6 +260,14 @@ DateTime upcomingBedtime(DateTime now, int bedMinutes) {
   );
 }
 
+/// The wake-up day offered when logging a missed night: last night (today)
+/// unless it is logged already or still going on (before 05:00), then the
+/// night before.
+DateTime missedNightDay(DateTime now, {required bool loggedToday}) {
+  final today = Dates.today(now);
+  return loggedToday || now.hour < 5 ? Dates.addDays(today, -1) : today;
+}
+
 /// When a forgotten night probably ended: the first usual wake-up after
 /// [bedtime] when that makes a plausible night (3–14 hours), else bedtime
 /// plus the goal (odd hours, e.g. after a night shift).
