@@ -4,7 +4,7 @@ import 'dart:ui' show Color;
 /// and brand gradient). Light and dark follow the phone in every one.
 enum TesbihPalette {
   /// Rose gold and plum, the brand (free).
-  classic(Color(0xFF7A3B69), [Color(0xFFC2865E), Color(0xFF4A1942)]),
+  classic(Color(0xFF8C5A4A), [Color(0xFFC2865E), Color(0xFF4A1942)]),
 
   /// Honey and walnut, like olive-wood beads.
   olive(Color(0xFF8A5A2B), [Color(0xFFCBA56A), Color(0xFF5B3A1E)]),
