@@ -411,7 +411,11 @@ fi
 
 if [ "$PROXY" = "nginx" ]; then
   conf=/etc/nginx/sites-available/portfolio-api.conf
-  cat >"$conf" <<EOF
+  # certbot adds its HTTPS block to this file, so keep it on re-runs unless
+  # the domain or the API port changed.
+  if [ ! -f "$conf" ] || ! grep -q "server_name $DOMAIN;" "$conf" ||
+    ! grep -q "proxy_pass http://127.0.0.1:$API_PORT;" "$conf"; then
+    cat >"$conf" <<EOF
 server {
     listen 80;
     server_name $DOMAIN;
@@ -424,6 +428,7 @@ server {
     }
 }
 EOF
+  fi
   if [ -d /etc/nginx/sites-enabled ]; then ln -sf "$conf" /etc/nginx/sites-enabled/portfolio-api.conf; fi
   if nginx -t >/dev/null 2>&1; then
     systemctl reload nginx && ok "nginx: $DOMAIN → API"
@@ -432,12 +437,19 @@ EOF
       apt_missing certbot python3-certbot-nginx 2>/dev/null
     fi
     if have certbot; then
-      certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos \
-        --register-unsafely-without-email --redirect >/dev/null 2>&1 &&
-        ok "HTTPS sertifikası alındı (certbot)" ||
+      # --reinstall: reuse a valid certificate and (re)write its HTTPS block.
+      certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos --reinstall \
+        --register-unsafely-without-email --redirect >/dev/null 2>&1 ||
         warn "certbot sertifika alamadı; alan adının bu sunucuyu gösterdiğini kontrol et"
     else
       warn "certbot yok: HTTPS için 'apt install certbot python3-certbot-nginx' sonra betiği tekrar çalıştır"
+    fi
+    # End-to-end check through nginx, exactly as the apps will call it.
+    sleep 1
+    if curl -fsS --max-time 10 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/health" >/dev/null 2>&1; then
+      ok "HTTPS çalışıyor: https://$DOMAIN/health"
+    else
+      warn "https://$DOMAIN/health yanıt vermedi (nginx/certbot ayarını kontrol et)"
     fi
   else
     rm -f /etc/nginx/sites-enabled/portfolio-api.conf
@@ -463,7 +475,7 @@ ok "Her gece yedek: /opt/backups (14 gün saklanır)"
 
 # -------------------------------------------------------------- summary
 say "Özet"
-docker compose -p apps-android ps --format 'table {{.Name}}\t{{.Status}}' 2>/dev/null
+docker ps -a --filter label=com.docker.compose.project=apps-android --format 'table {{.Names}}\t{{.Status}}' 2>/dev/null
 case "$PROXY" in
   caddy | nginx) echo "API adresi: https://$DOMAIN  (sertifika birkaç dakika sürebilir)" ;;
   *) echo "API (sadece sunucu içi): http://127.0.0.1:$API_PORT" ;;
