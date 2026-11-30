@@ -339,6 +339,9 @@ cd "$APP_DIR" || { warn "$APP_DIR yok (dosyalar yüklenmemiş)"; exit 1; }
 IP=$(curl -fsS --max-time 5 https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')
 DOMAIN=${API_DOMAIN:-}
 if [ -z "$DOMAIN" ]; then DOMAIN="$(echo "$IP" | tr . -).sslip.io"; fi
+# The workflow passes API_DOMAIN='' when no domain is given; an (empty)
+# environment variable would override .env during compose interpolation.
+export API_DOMAIN="$DOMAIN"
 if [ ! -f .env ]; then
   umask 077
   cat >.env <<EOF
