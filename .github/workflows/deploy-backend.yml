@@ -1,10 +1,16 @@
 name: Deploy backend to server
 
-# Runs deploy/server-setup.sh on your server over SSH. Needs two repository
-# secrets (Settings → Secrets and variables → Actions):
+# Runs deploy/server-setup.sh on your server over SSH. Repository secrets
+# (Settings → Secrets and variables → Actions):
 #   SERVER_HOST      e.g. 187.77.66.202
-#   SERVER_PASSWORD  root password (switch to an SSH key later)
+#   SERVER_SSH_KEY   private key for root (preferred), or
+#   SERVER_PASSWORD  root password
+#
+# Start it from the Actions tab, or push to the `server-deploy` branch with
+# [deploy:all] / [deploy:install] in the commit message (default: report).
 on:
+  push:
+    branches: [server-deploy]
   workflow_dispatch:
     inputs:
       mode:
@@ -27,30 +33,64 @@ jobs:
     timeout-minutes: 40
     env:
       HOST: ${{ secrets.SERVER_HOST }}
+      SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
       SSHPASS: ${{ secrets.SERVER_PASSWORD }}
-      MODE: ${{ inputs.mode }}
+      MODE: >-
+        ${{ inputs.mode
+        || (contains(github.event.head_commit.message, '[deploy:all]') && 'all')
+        || (contains(github.event.head_commit.message, '[deploy:install]') && 'install')
+        || 'report' }}
       API_DOMAIN: ${{ inputs.api_domain }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Check secrets
         run: |
-          if [ -z "$HOST" ] || [ -z "$SSHPASS" ]; then
-            echo "::error::SERVER_HOST ve SERVER_PASSWORD gizli ayarlarını ekle (Settings → Secrets and variables → Actions)."
+          echo "Mode: $MODE"
+          if [ -z "$HOST" ] || { [ -z "$SSH_KEY" ] && [ -z "$SSHPASS" ]; }; then
+            echo "::error::SERVER_HOST ve SERVER_SSH_KEY (veya SERVER_PASSWORD) gizli ayarlarını ekle (Settings → Secrets and variables → Actions)."
             exit 1
           fi
 
-      - name: Install SSH tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass rsync
+      - name: Prepare SSH
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass rsync
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          SSH="ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30"
+          if [ -n "$SSH_KEY" ]; then
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+            echo "RUN=$SSH -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" >> "$GITHUB_ENV"
+          else
+            echo "RUN=sshpass -e $SSH" >> "$GITHUB_ENV"
+          fi
 
       - name: Upload backend files
         run: |
-          SSH="ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
-          sshpass -e $SSH "root@$HOST" 'mkdir -p /opt/apps-android'
-          sshpass -e rsync -az --exclude .dart_tool --exclude build -e "$SSH" \
+          $RUN "root@$HOST" 'mkdir -p /opt/apps-android'
+          rsync -az --exclude .dart_tool --exclude build -e "$RUN" \
             backend deploy docker-compose.yml .env.example "root@$HOST:/opt/apps-android/"
 
+      # The repo is public, so are its Actions logs. Only the one-line status
+      # lines are printed in clear; the full report (ports, service logs) is
+      # encrypted to deploy/report.pub. Delete that file to print it in clear.
       - name: Run server setup
         run: |
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new "root@$HOST" \
-            "MODE='$MODE' API_DOMAIN='$API_DOMAIN' bash /opt/apps-android/deploy/server-setup.sh"
+          set +e
+          $RUN "root@$HOST" \
+            "MODE='$MODE' API_DOMAIN='$API_DOMAIN' bash /opt/apps-android/deploy/server-setup.sh" \
+            > report.txt 2>&1
+          status=$?
+          set -e
+          sed 's/\x1b\[[0-9;]*m//g' report.txt | grep -E '^(== |✓ |! )' || true
+          if [ -f deploy/report.pub ]; then
+            K=$(openssl rand -hex 32); export K
+            echo "----- BEGIN ENCRYPTED REPORT -----"
+            printf '%s' "$K" | openssl pkeyutl -encrypt -pubin -inkey deploy/report.pub \
+              -pkeyopt rsa_padding_mode:oaep | base64 -w0; echo
+            gzip -c report.txt | openssl enc -aes-256-cbc -pbkdf2 -pass env:K | base64 -w 0; echo
+            echo "----- END ENCRYPTED REPORT -----"
+          else
+            cat report.txt
+          fi
+          echo "Exit code: $status"
+          exit $status
