@@ -82,6 +82,16 @@
       {"route": "/settings", "theme": "dark", "caption": {"tr": "Maaş günün, para birimin", "en": "Your payday, your currency", "de": "Dein Zahltag, deine Währung", "es": "Tu día de cobro, tu moneda", "fr": "Ton jour de paie, ta devise", "pt": "Seu dia de salário, sua moeda", "id": "Tanggal gajian, mata uangmu"}, "scroll": 1300}
     ]
   },
+  "tesbih": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Zikrini huzurla say 📿", "en": "Count your dhikr in peace 📿", "de": "Zähle deinen Dhikr in Ruhe 📿", "es": "Cuenta tu dhikr con calma 📿", "fr": "Compte ton dhikr en paix 📿", "pt": "Conte seu dhikr com calma 📿", "id": "Berdzikir dengan tenang 📿"}},
+      {"route": "/tesbihat", "theme": "dark", "caption": {"tr": "Namaz tesbihatı kendiliğinden ilerler", "en": "After-prayer tasbihat, step by step", "de": "Tasbihat nach dem Gebet, Schritt für Schritt", "es": "Tasbihat tras la oración, paso a paso", "fr": "Tasbihat après la prière, pas à pas", "pt": "Tasbihat após a oração, passo a passo", "id": "Dzikir setelah salat, langkah demi langkah"}},
+      {"route": "/stats", "theme": "dark", "caption": {"tr": "Serini ve günlük hedefini gör", "en": "Your streak and daily goal", "de": "Deine Serie und dein Tagesziel", "es": "Tu racha y tu meta diaria", "fr": "Ta série et ton objectif du jour", "pt": "Sua sequência e sua meta diária", "id": "Hari beruntun dan target harianmu"}},
+      {"route": "/dhikr", "theme": "light", "caption": {"tr": "Arapçası, okunuşu ve anlamıyla", "en": "Arabic, transliteration and meaning", "de": "Arabisch, Umschrift und Bedeutung", "es": "Árabe, transliteración y significado", "fr": "Arabe, translittération et sens", "pt": "Árabe, transliteração e significado", "id": "Teks Arab, latin, dan artinya"}, "scroll": 560},
+      {"route": "/themes", "theme": "light", "caption": {"tr": "Zeytin ağacından geceye temalar", "en": "Bead themes from olive wood to night", "de": "Perlen-Designs von Olivenholz bis Nacht", "es": "Temas de madera de olivo a noche", "fr": "Des thèmes du bois d'olivier à la nuit", "pt": "Temas de madeira de oliveira a noite", "id": "Tema dari kayu zaitun hingga malam"}}
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
