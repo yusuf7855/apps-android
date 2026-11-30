@@ -66,6 +66,11 @@ class AppFactoryConfig {
   String get admobIos =>
       (json['admob'] as Map?)?['iosAppId'] as String? ??
       'ca-app-pub-3940256099942544~1458002511';
+
+  /// `"ads": false` in factory.json (apps for children): no AdMob app id,
+  /// no ATT prompt text, no SKAdNetwork ids.
+  bool get usesAds => json['ads'] != false;
+
   String get trackingDescription =>
       json['trackingDescription'] as String? ??
       'This identifier will be used to deliver more relevant ads to you.';
@@ -200,12 +205,25 @@ plugins {''');
         );
       }
     }
-    if (!s.contains('com.google.android.gms.ads.APPLICATION_ID')) {
-      s = s.replaceFirst('    </application>', '''
+    if (cfg.usesAds) {
+      if (!s.contains('com.google.android.gms.ads.APPLICATION_ID')) {
+        s = s.replaceFirst('    </application>', '''
         <!-- AdMob app id (from factory.json). The app crashes without it. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${cfg.admobAndroid}"/>
+    </application>''');
+      } else {
+        s = s.replaceFirstMapped(
+          RegExp(
+            r'(android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"\s*android:value=")[^"]*"',
+          ),
+          (m) => '${m[1]}${cfg.admobAndroid}"',
+        );
+      }
+    }
+    if (!s.contains('ScheduledNotificationReceiver')) {
+      s = s.replaceFirst('    </application>', '''
         <!-- Scheduled reminders (flutter_local_notifications). -->
         <receiver
             android:exported="false"
@@ -221,13 +239,6 @@ plugins {''');
             </intent-filter>
         </receiver>
     </application>''');
-    } else {
-      s = s.replaceFirstMapped(
-        RegExp(
-          r'(android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"\s*android:value=")[^"]*"',
-        ),
-        (m) => '${m[1]}${cfg.admobAndroid}"',
-      );
     }
     write(_manifest, s);
   }
@@ -336,12 +347,14 @@ class IosPatcher extends Patcher {
   void _infoPlist() {
     var s = read(_plist);
     s = _setString(s, 'CFBundleDisplayName', cfg.defaultName);
-    s = _setString(s, 'GADApplicationIdentifier', cfg.admobIos);
-    s = _setString(
-      s,
-      'NSUserTrackingUsageDescription',
-      cfg.trackingDescription,
-    );
+    if (cfg.usesAds) {
+      s = _setString(s, 'GADApplicationIdentifier', cfg.admobIos);
+      s = _setString(
+        s,
+        'NSUserTrackingUsageDescription',
+        cfg.trackingDescription,
+      );
+    }
     s = _setBlock(s, 'ITSAppUsesNonExemptEncryption', '<false/>');
     final locales = cfg.displayName.keys
         .map((l) => '\t\t<string>$l</string>')
@@ -352,14 +365,16 @@ class IosPatcher extends Patcher {
       'UISupportedInterfaceOrientations',
       '<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>',
     );
-    // Google's network id; add the rest of Google's published SKAdNetwork
-    // list (developers.google.com/admob/ios/ios14) before launch.
-    s = _setBlock(
-      s,
-      'SKAdNetworkItems',
-      '<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n'
-          '\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t</array>',
-    );
+    if (cfg.usesAds) {
+      // Google's network id; add the rest of Google's published SKAdNetwork
+      // list (developers.google.com/admob/ios/ios14) before launch.
+      s = _setBlock(
+        s,
+        'SKAdNetworkItems',
+        '<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n'
+            '\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t</array>',
+      );
+    }
     write(_plist, s);
   }
 

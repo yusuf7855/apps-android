@@ -77,7 +77,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         return loc == '/force-update' ? null : '/force-update';
       }
       if (loc == '/force-update') return '/';
-      if (!ref.read(settingsProvider).onboardingDone && loc != '/onboarding') {
+      final kids = ref.read(appConfigProvider).kidsMode;
+      if (!kids &&
+          !ref.read(settingsProvider).onboardingDone &&
+          loc != '/onboarding') {
         return '/onboarding';
       }
       return null;

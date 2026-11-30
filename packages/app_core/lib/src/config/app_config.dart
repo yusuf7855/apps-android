@@ -23,6 +23,7 @@ class AppConfig {
     this.remoteDefaults = const {},
     this.showPaywallAfterOnboarding = true,
     this.askNotificationsInOnboarding = true,
+    this.kidsMode = false,
   });
 
   /// Stable id used for the local database, backend and analytics,
@@ -54,6 +55,11 @@ class AppConfig {
 
   final bool showPaywallAfterOnboarding;
   final bool askNotificationsInOnboarding;
+
+  /// App for children: no ads, no analytics, no review prompts, no
+  /// onboarding/launch paywall. Purchases and settings must sit behind a
+  /// parental gate in the app's own UI.
+  final bool kidsMode;
 }
 
 @immutable

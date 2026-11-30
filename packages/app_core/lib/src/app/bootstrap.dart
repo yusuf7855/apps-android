@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../config/app_config.dart';
 import '../core_services.dart';
 import '../providers.dart';
+import '../services/ads/ads_service.dart';
 import 'factory_app.dart';
 
 /// Entry point for every portfolio app:
@@ -27,6 +28,7 @@ Future<void> runFactoryApp({
   List<LocalizationsDelegate<Object?>> localizationsDelegates = const [],
   List<Override> overrides = const [],
   Future<void> Function(CoreServices services)? onServicesReady,
+  AdsBuilder? adsBuilder,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   // Draw behind the system bars (required look on Android 15+); FactoryApp
@@ -40,7 +42,7 @@ Future<void> runFactoryApp({
       SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
     );
   }
-  final services = await CoreServices.create(config);
+  final services = await CoreServices.create(config, adsBuilder: adsBuilder);
   await onServicesReady?.call(services);
 
   void report(Object error, StackTrace? stack, {required bool fatal}) {

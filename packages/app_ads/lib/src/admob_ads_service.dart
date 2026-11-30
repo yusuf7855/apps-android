@@ -6,10 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../../config/app_config.dart';
-import '../../utils/log.dart';
-import '../remote_config.dart';
-import 'ads_service.dart';
+import 'package:app_core/app_core.dart';
 
 /// Google AdMob implementation with UMP consent (GDPR/KVKK) and iOS ATT.
 ///

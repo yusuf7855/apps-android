@@ -56,6 +56,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
   }
 
   void _maybeShowLaunchPaywall() {
+    if (ref.read(appConfigProvider).kidsMode) return;
     final every = ref.read(remoteConfigProvider).paywallLaunchEveryNSessions;
     final sessions = ref.read(sessionTrackerProvider).sessionCount;
     if (every <= 0 || sessions <= 1 || sessions % every != 0) return;

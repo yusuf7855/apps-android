@@ -17,6 +17,7 @@ class ReviewService {
     required StoreLinks links,
     required void Function(String name, Map<String, Object?> props) log,
     InAppReview? inAppReview,
+    this.enabled = true,
   }) : _kv = kv,
        _session = session,
        _remote = remote,
@@ -34,8 +35,12 @@ class ReviewService {
   final void Function(String, Map<String, Object?>) _log;
   final InAppReview _review;
 
+  /// False for apps for children (no prompts that lead out of the app).
+  final bool enabled;
+
   /// Pure eligibility check (unit tested).
   bool isEligible({DateTime? now}) {
+    if (!enabled) return false;
     final cfg = _remote().review;
     final current = now ?? DateTime.now();
     final count = _kv.getInt(_countKey) ?? 0;

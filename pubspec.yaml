@@ -7,6 +7,7 @@ environment:
 
 workspace:
   - packages/app_core
+  - packages/app_ads
   - apps/habit
   - apps/water
 

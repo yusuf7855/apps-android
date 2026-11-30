@@ -7,8 +7,6 @@ import 'package:uuid/uuid.dart';
 
 import 'config/app_config.dart';
 import 'providers.dart';
-import 'services/ads/ads_factory_noop.dart'
-    if (dart.library.io) 'services/ads/ads_factory_mobile.dart';
 import 'services/ads/ads_service.dart';
 import 'services/analytics_service.dart';
 import 'services/api_client.dart';
@@ -60,13 +58,16 @@ class CoreServices {
   final BackupService backup;
 
   /// Production wiring. [dbFactory], [platformInfo], [ads], [purchases] and
-  /// [notifications] can be replaced for tests and previews.
+  /// [notifications] can be replaced for tests and previews. [adsBuilder]
+  /// plugs in a real ads SDK (e.g. `admobAds` from package:app_ads); without
+  /// it — and always in [AppConfig.kidsMode] — the app shows no ads.
   static Future<CoreServices> create(
     AppConfig config, {
     DatabaseFactory? dbFactory,
     PlatformInfo? platformInfo,
     ApiClient? api,
     AdsService? ads,
+    AdsBuilder? adsBuilder,
     PurchaseService? purchases,
     NotificationService? notifications,
     bool startTimers = true,
@@ -93,7 +94,9 @@ class CoreServices {
       info: info,
       installId: installId,
       locale: () => PlatformDispatcher.instance.locale.toLanguageTag(),
-      enabled: () => analyticsEnabledIn(kv),
+      // Apps for children collect no analytics at all (COPPA, Apple Kids
+      // category, Google Play Families).
+      enabled: () => !config.kidsMode && analyticsEnabledIn(kv),
     );
     if (startTimers) analytics.start();
     void log(String name, Map<String, Object?> props) =>
@@ -112,13 +115,17 @@ class CoreServices {
 
     final adsService =
         ads ??
-        createPlatformAdsService(
-          config: config,
-          isPremium: () => purchaseService.isPremium,
-          remote: () => remote.current,
-          sessionCount: () => session.sessionCount,
-          log: log,
-        );
+        (adsBuilder == null || config.kidsMode
+            ? NoopAdsService()
+            : adsBuilder(
+                AdsContext(
+                  config: config,
+                  isPremium: () => purchaseService.isPremium,
+                  remote: () => remote.current,
+                  sessionCount: () => session.sessionCount,
+                  log: log,
+                ),
+              ));
 
     final notificationService =
         notifications ?? createPlatformNotificationService();
@@ -141,6 +148,7 @@ class CoreServices {
         remote: () => remote.current,
         links: config.links,
         log: log,
+        enabled: !config.kidsMode,
       ),
       backup: BackupService(
         db: db,

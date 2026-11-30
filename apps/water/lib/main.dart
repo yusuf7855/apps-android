@@ -1,3 +1,4 @@
+import 'package:app_ads/app_ads.dart';
 import 'package:app_core/app_core.dart';
 
 import 'config.dart';
@@ -9,6 +10,7 @@ Future<void> main() => runFactoryApp(
   config: waterConfig,
   routes: waterRoutes,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
+  adsBuilder: admobAds,
   onServicesReady: (services) async {
     if (const bool.fromEnvironment('DEMO_DATA')) await seedWaterDemo(services);
   },

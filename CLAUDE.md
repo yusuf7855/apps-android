@@ -16,6 +16,7 @@ and `docs/STRATEJI.md` for the business side.
 packages/app_core/   shared core: theme, widgets, storage, ads, purchases,
                      notifications, analytics, remote config, backup,
                      onboarding/paywall/settings/backup screens, bootstrap
+packages/app_ads/    AdMob + UMP + iOS ATT (only for apps that show ads; kids apps must NOT depend on it)
 apps/habit/          "Seri / Streak" habit tracker
 apps/water/          "Damla / Drop" water tracker
 backend/             Dart shelf server + MongoDB (separate package, NOT in the workspace)
@@ -81,6 +82,11 @@ run their tests too).
   (`if (dart.library.io)`): `AdsService`, `PurchaseService`, `NotificationService`.
   Web/tests use Noop/Fake implementations. Keep `google_mobile_ads`,
   `purchases_flutter`, `flutter_local_notifications` imports out of shared code.
+- **Ads are opt-in**: apps pass `adsBuilder: admobAds` (package:app_ads) to
+  `runFactoryApp`. `AppConfig.kidsMode: true` = no ads, no analytics, no review
+  prompts, no onboarding/launch paywall; purchases, settings and external links
+  must sit behind a parental gate. Kids apps set `"ads": false` in `factory.json`
+  so no AdMob id / ATT text / SKAdNetwork ids are written to the native projects.
 - **Dates**: always use `Dates` helpers (`addDays` rebuilds from components; never
   `Duration(days: n)` across days because of DST). Day keys are `yyyyMMdd`.
 - **Design system**: spacing/radii/motion tokens in `theme/tokens.dart`

@@ -30,7 +30,7 @@ jobs:
           for d in packages/app_core apps/*/; do (cd "$d" && flutter gen-l10n); done
       - name: Analyze
         run: |
-          for d in packages/app_core apps/*/; do (cd "$d" && flutter analyze --no-fatal-infos); done
+          for d in packages/app_core packages/app_ads apps/*/; do (cd "$d" && flutter analyze --no-fatal-infos); done
       - name: Test
         run: |
           for d in packages/app_core apps/*/; do (cd "$d" && flutter test); done

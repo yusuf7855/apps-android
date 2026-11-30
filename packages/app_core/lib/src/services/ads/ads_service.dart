@@ -1,5 +1,28 @@
 import 'package:flutter/widgets.dart';
 
+import '../../config/app_config.dart';
+import '../remote_config.dart';
+
+/// What an ads implementation gets from the core at startup.
+class AdsContext {
+  const AdsContext({
+    required this.config,
+    required this.isPremium,
+    required this.remote,
+    required this.sessionCount,
+    required this.log,
+  });
+
+  final AppConfig config;
+  final bool Function() isPremium;
+  final RemoteConfig Function() remote;
+  final int Function() sessionCount;
+  final void Function(String name, Map<String, Object?> props) log;
+}
+
+/// Creates the ads implementation; see `package:app_ads` (`admobAds`).
+typedef AdsBuilder = AdsService Function(AdsContext context);
+
 /// Ads abstraction. Feature code never talks to AdMob directly, so ads can
 /// be swapped (or mediated) without touching any app.
 abstract class AdsService {
