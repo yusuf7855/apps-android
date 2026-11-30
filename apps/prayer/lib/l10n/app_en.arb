@@ -94,6 +94,8 @@
   "imsakiyeFooter": "Stop eating at the time in the suhoor column; break your fast at iftar. Times follow your calculation method and adjustments.",
   "colDay": "Day",
   "colHijri": "Hijri",
+  "colSunrise": "Sunrise",
+  "@colSunrise": {"description": "Short column title for sunrise in the monthly timetable (about 6 letters)."},
 
   "setupTitle": "Where do you pray?",
   "setupBody": "Choose your city to see its prayer times. They are calculated on your phone — no account, no location tracking.",

@@ -278,6 +278,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colHijri => 'Hidschri';
 
   @override
+  String get colSunrise => 'Sonne';
+
+  @override
   String get setupTitle => 'Wo betest du?';
 
   @override

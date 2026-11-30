@@ -80,6 +80,7 @@
   "imsakiyeFooter": "İmsak sütunundaki vakitte yemeyi bırakın, iftar vaktinde orucunuzu açın. Vakitler seçtiğiniz hesaplama yöntemine ve ayarlarınıza göredir.",
   "colDay": "Gün",
   "colHijri": "Hicri",
+  "colSunrise": "Güneş",
 
   "setupTitle": "Nerede namaz kılıyorsunuz?",
   "setupBody": "Vakitleri görmek için şehrinizi seçin. Hesaplama telefonunuzda yapılır — hesap yok, konum takibi yok.",

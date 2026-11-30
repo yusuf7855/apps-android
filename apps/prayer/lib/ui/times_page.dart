@@ -229,9 +229,10 @@ class _Month extends ConsumerWidget {
                 header: true,
                 cells: [
                   l10n.colDay,
-                  for (final p in Prayer.values) prayerName(l10n, p),
+                  for (final p in Prayer.values)
+                    p == Prayer.sunrise ? l10n.colSunrise : prayerName(l10n, p),
                 ],
-                flex: const [3, 3, 3, 3, 3, 3, 3],
+                flex: const [4, 3, 3, 3, 3, 3, 3],
                 small: true,
               ),
               for (var d = 1; d <= days; d++)
@@ -246,7 +247,7 @@ class _Month extends ConsumerWidget {
                       for (final p in Prayer.values)
                         hm.format(calc.local(day[p])),
                     ],
-                    flex: const [3, 3, 3, 3, 3, 3, 3],
+                    flex: const [4, 3, 3, 3, 3, 3, 3],
                   );
                 }(),
             ],
@@ -303,17 +304,33 @@ class _Row extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: header
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.center,
             children: [
               for (var i = 0; i < cells.length; i++)
                 Expanded(
                   flex: flex[i],
-                  child: Text(
-                    cells[i],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: i == 0 ? TextAlign.start : TextAlign.center,
-                    style: style,
-                  ),
+                  // The seven narrow month columns shrink a long word
+                  // rather than cut it ("Maghrib", "10 mer."); the wider
+                  // imsakiye titles may wrap ("Suhoor ends"), cells never.
+                  child: small
+                      ? FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: i == 0
+                              ? AlignmentDirectional.centerStart
+                              : Alignment.center,
+                          child: Text(cells[i], maxLines: 1, style: style),
+                        )
+                      : Text(
+                          cells[i],
+                          maxLines: header ? 2 : 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: i == 0
+                              ? TextAlign.start
+                              : TextAlign.center,
+                          style: style,
+                        ),
                 ),
             ],
           ),

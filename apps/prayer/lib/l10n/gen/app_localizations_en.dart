@@ -274,6 +274,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colHijri => 'Hijri';
 
   @override
+  String get colSunrise => 'Sunrise';
+
+  @override
   String get setupTitle => 'Where do you pray?';
 
   @override

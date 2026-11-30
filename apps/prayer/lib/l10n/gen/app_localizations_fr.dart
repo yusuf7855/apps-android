@@ -275,6 +275,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colHijri => 'Hégire';
 
   @override
+  String get colSunrise => 'Lever';
+
+  @override
   String get setupTitle => 'Où pries-tu ?';
 
   @override

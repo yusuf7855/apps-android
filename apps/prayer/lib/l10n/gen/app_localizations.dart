@@ -540,6 +540,12 @@ abstract class AppLocalizations {
   /// **'Hijri'**
   String get colHijri;
 
+  /// Short column title for sunrise in the monthly timetable (about 6 letters).
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get colSunrise;
+
   /// No description provided for @setupTitle.
   ///
   /// In en, this message translates to:
