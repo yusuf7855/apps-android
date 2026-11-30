@@ -141,12 +141,47 @@ def draw_smile(draw, size, color, width_ratio=0.085):
         draw.ellipse([px - w / 2, py - w / 2, px + w / 2, py + w / 2], fill=color)
 
 
+def draw_moon(draw, size, color):
+    """Crescent moon with a sparkle and a tiny star (sleep / night apps)."""
+    s = size
+    clear = (0, 0, 0, 0)
+    # Crescent: a disk with an offset disk cut out (drawing with a clear
+    # fill replaces pixels, the image is RGBA).
+    cx, cy, r = s * 0.45, s * 0.53, s * 0.31
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
+    ox, oy, orad = s * 0.585, s * 0.415, s * 0.255
+    draw.ellipse([ox - orad, oy - orad, ox + orad, oy + orad], fill=clear)
+
+    # Four-point sparkle in the crescent's opening: concave sides, built
+    # from quadratic curves through the centre's pull.
+    def sparkle(x, y, R, pinch=0.22):
+        pts = []
+        for k in range(4):
+            a = math.radians(-90 + k * 90)
+            tip = (x + R * math.cos(a), y + R * math.sin(a))
+            b = math.radians(-90 + k * 90 + 90)
+            nxt = (x + R * math.cos(b), y + R * math.sin(b))
+            ctrl = (x + R * pinch * math.cos(a + math.pi / 4) * 1.4,
+                    y + R * pinch * math.sin(a + math.pi / 4) * 1.4)
+            for i in range(24):
+                t = i / 24
+                px = (1 - t) ** 2 * tip[0] + 2 * (1 - t) * t * ctrl[0] + t * t * nxt[0]
+                py = (1 - t) ** 2 * tip[1] + 2 * (1 - t) * t * ctrl[1] + t * t * nxt[1]
+                pts.append((px, py))
+        draw.polygon(pts, fill=color)
+
+    sparkle(s * 0.72, s * 0.3, s * 0.115)
+    d = s * 0.028
+    draw.ellipse([s * 0.79 - d, s * 0.52 - d, s * 0.79 + d, s * 0.52 + d], fill=color)
+
+
 GLYPHS = {
     'check': draw_check,
     'drop': draw_drop,
     'bear': draw_bear,
     'timer': draw_timer,
     'smile': draw_smile,
+    'moon': draw_moon,
 }
 
 
