@@ -1,0 +1,13 @@
+{
+  "appId": "prayer",
+  "bundleId": "com.appfactory.prayer",
+  "defaultLocale": "en",
+  "displayName": { "en": "Salah", "tr": "Vakit" },
+  "admob": {
+    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+    "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
+  "icon": { "glyph": "mosque", "colors": ["#0F766E", "#312E81"] },
+  "splash": { "light": "#F6F7FB", "dark": "#0E1015" }
+}
