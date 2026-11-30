@@ -15,10 +15,13 @@ final appConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
+  // The backend's legal pages (/privacy/prayer, /terms/prayer, written from
+  // the `legal` block in backend/seed/apps.json); same URLs as
+  // StoreLinks.portfolio(appId: 'prayer', …) on newer cores.
   links: const StoreLinks(
     androidPackage: 'com.appfactory.prayer',
-    privacyPolicyUrl: 'https://example.com/prayer/privacy',
-    termsUrl: 'https://example.com/prayer/terms',
+    privacyPolicyUrl: '${Env.productionApiBaseUrl}/privacy/prayer',
+    termsUrl: '${Env.productionApiBaseUrl}/terms/prayer',
     supportEmail: 'support@example.com',
   ),
   // The place, the calculation settings, notification preferences and

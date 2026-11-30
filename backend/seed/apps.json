@@ -144,6 +144,18 @@
       "ads": { "interstitial": false, "appOpen": false },
       "paywall": { "launchEveryNSessions": 0 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "location": true,
+      "data": {
+        "en": "your city, calculation settings, notification choices and saved verses",
+        "tr": "şehrin, hesaplama ayarların, bildirim tercihlerin ve kaydettiğin ayetler"
+      },
+      "disclaimer": {
+        "en": "Prayer times are calculated on your phone with the method you choose. They can differ by a few minutes from your local mosque or an official timetable, and at high latitudes in summer some times are estimates; when in doubt, follow your mosque. Ramadan and Eid dates follow the announced calendar and may differ in your community.",
+        "tr": "Vakitler seçtiğin yönteme göre telefonunda hesaplanır. Mahallendeki caminin ya da resmî takvimin vakitlerinden birkaç dakika farklı olabilir; yüksek enlemlerde yaz aylarında bazı vakitler tahminidir. Şüphede kalırsan camine uy. Ramazan ve bayram tarihleri ilan edilen takvime göredir, bulunduğun toplulukta farklı olabilir."
+      }
     }
   }
 ]
