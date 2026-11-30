@@ -30,6 +30,8 @@ app_factory/
 
 Seri ve Damla 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
+![Pofuduk](docs/screenshots/kids_overview.png)
+
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
 
