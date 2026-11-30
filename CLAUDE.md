@@ -4,6 +4,10 @@ Guidance for Claude Code working in this repository. **Talk to the user in Turki
 
 ## What this is
 
+This single repo (`yusuf7855/apps-android`) builds **both** the Android and the
+iOS apps — Flutter produces both from the same code. There is no separate iOS repo.
+
+
 A Flutter monorepo for shipping many small iOS/Android apps on one shared core
 ("portfolio" strategy: many apps × small revenue each). See `README.md` (Turkish)
 and `docs/STRATEJI.md` for the business side.
@@ -33,6 +37,8 @@ flutter pub get                                   # root (core + apps)
 (cd packages/app_core && flutter analyze && flutter test)
 (cd apps/habit && flutter analyze && flutter test)
 (cd apps/water && flutter analyze && flutter test)
+# Backend tests need a local MongoDB (the cloud environment's setup script installs `mongod`):
+mkdir -p /tmp/mongo && mongod --dbpath /tmp/mongo --bind_ip 127.0.0.1 --fork --logpath /tmp/mongod.log
 (cd backend && dart analyze && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
 # Localizations (generated files are committed; regenerate after editing .arb)
