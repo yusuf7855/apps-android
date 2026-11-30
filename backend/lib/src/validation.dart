@@ -81,6 +81,8 @@ Map<String, dynamic> validateAppDoc(Map<String, dynamic> body) {
 
   final config = body['config'] ?? <String, dynamic>{};
   if (config is! Map) throw ApiError(400, 'invalid "config"');
+  final legal = body['legal'] ?? <String, dynamic>{};
+  if (legal is! Map) throw ApiError(400, 'invalid "legal"');
   return {
     'name': strings(body['name'], 'name'),
     'tagline': strings(body['tagline'], 'tagline'),
@@ -94,5 +96,24 @@ Map<String, dynamic> validateAppDoc(Map<String, dynamic> body) {
     'promote': body['promote'] != false,
     'order': body['order'] is int ? body['order'] : 100,
     'config': config,
+    // What the privacy/terms/support pages say about this app (legal.dart).
+    'legal': {
+      for (final flag in legalFlags)
+        if (legal[flag] is bool) flag: legal[flag],
+      for (final text in ['data', 'disclaimer'])
+        if (legal[text] != null) text: strings(legal[text], 'legal.$text'),
+    },
   };
 }
+
+/// On/off facts an app's legal pages depend on (see `AppPrivacy`).
+const legalFlags = [
+  'kids',
+  'ads',
+  'analytics',
+  'purchases',
+  'backup',
+  'notifications',
+  'location',
+  'sensitive',
+];
