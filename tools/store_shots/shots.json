@@ -50,6 +50,16 @@
       {"route": "/settings", "theme": "dark", "caption": {"tr": "Nazik bir yatma hatırlatıcısı", "en": "A gentle bedtime reminder", "de": "Eine sanfte Schlafenszeit-Erinnerung", "es": "Un suave recordatorio para dormir", "fr": "Un doux rappel pour aller dormir", "pt": "Um lembrete gentil para dormir", "id": "Pengingat tidur yang lembut"}, "scroll": 3200}
     ]
   },
+  "focus": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Kısa sprintlerle derin odak ⏱️", "en": "Deep focus in short sprints ⏱️", "de": "Tiefer Fokus in kurzen Sprints ⏱️", "es": "Concentración total en tramos cortos ⏱️", "fr": "Concentration intense, par sprints ⏱️", "pt": "Foco total em blocos curtos ⏱️", "id": "Fokus penuh dalam sprint singkat ⏱️"}},
+      {"route": "/", "theme": "dark", "caption": {"tr": "Ne üzerinde çalıştığını etiketle", "en": "Tag what you're working on", "de": "Markiere, woran du arbeitest", "es": "Etiqueta en qué trabajas", "fr": "Étiquette ce sur quoi tu travailles", "pt": "Etiquete no que você trabalha", "id": "Beri label pada pekerjaanmu"}, "clicks": [[195, 481]], "wait": 2500},
+      {"route": "/stats", "theme": "light", "caption": {"tr": "Günlük hedefini tuttur 🎯", "en": "Hit your daily goal 🎯", "de": "Erreiche dein Tagesziel 🎯", "es": "Cumple tu meta diaria 🎯", "fr": "Atteins ton objectif du jour 🎯", "pt": "Bata sua meta diária 🎯", "id": "Capai target harianmu 🎯"}},
+      {"route": "/stats", "theme": "dark", "caption": {"tr": "En verimli saatlerini keşfet", "en": "See when you focus best", "de": "Sieh, wann du am besten fokussierst", "es": "Descubre tus mejores horas", "fr": "Découvre tes meilleures heures", "pt": "Descubra seus melhores horários", "id": "Temukan jam terbaikmu"}, "scroll": 8400},
+      {"route": "/history", "theme": "light", "caption": {"tr": "Her oturum kayıtlı, düzenlenebilir", "en": "Every session logged, all editable", "de": "Jede Sitzung erfasst und bearbeitbar", "es": "Cada sesión guardada y editable", "fr": "Chaque séance notée, modifiable", "pt": "Cada sessão salva e editável", "id": "Setiap sesi tercatat, bisa diubah"}}
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
