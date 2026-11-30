@@ -14,6 +14,7 @@ app_factory/
 ├── apps/sleep/             Uygulama 6: Uyku — Manuel uyku takibi
 ├── apps/focus/             Uygulama 7: Odak — Odak zamanlayıcı (Pomodoro)
 ├── apps/budget/            Uygulama 8: Kumbara — Bütçe ve harcama takibi
+├── apps/tesbih/            Uygulama 9: Tesbih — Dijital tesbih ve zikirmatik
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -37,8 +38,9 @@ app_factory/
 | **Uyku / Drift** | Manuel uyku takibi: "Yatıyorum" / "Uyandım", saat çarklarıyla geçmiş gece, ay evresi kalite ölçeği + etiketler + not, hedef çizgili haftalık grafik, yatış düzeni, uyku borcu, seri, yatma hatırlatıcısı ve sabah hatırlatması | Reklam + abonelik/ömür boyu ("uykunu ne etkiliyor", 30/90 gün analiz) |
 | **Odak / Tempo** | Odak zamanlayıcı (Pomodoro): büyük animasyonlu kadran, başlat/duraklat/atla/bitir, 25/5 dk ve her 4 oturumda 15 dk uzun mola, otomatik mola, emojili etiketler, günlük hedef + seri, hedef çizgili günlük grafik, etikete göre odak, elle oturum ekleme/düzenleme, oturum ve mola bildirimleri (uygulama kapalıyken de doğru) | Reklam + abonelik/ömür boyu (özel süreler, sınırsız etiket, 30/90 gün istatistik, en verimli saatler) |
 | **Kumbara / Thrift** | Bütçe ve harcama: üç dokunuşla harcama (büyük tuş takımı, son kategori seçili), gelir, geçmiş güne kayıt, bütçeye karşı halka + "günde X harcayabilirsin", maaş gününe göre ay (1–28), kategoriye göre dağılım, son 6 ay grafiği, geçen ayın aynı günleriyle karşılaştırma, 10 hazır + özel kategori, akşam hatırlatıcısı, her para birimi (kesirsiz IDR/JPY dahil) | Reklam + abonelik/ömür boyu (sınırsız özel kategori, kategori başına aylık limit) |
+| **Tesbih / Tasbih** | Dijital tesbih: alt yarının tamamı tek dokunma alanı (dokunma anında sayar, hızlı dokunuşta sayım kaçmaz), her sayımda hafif, her turda güçlü, hedefte çift titreşim, isteğe bağlı tık sesi, geri al / onaylı sıfırla, hedef 33/99/100/özel/∞, namaz sonrası tesbihat (33·33·33 kendiliğinden ilerler, yüze tamamlayan tehlil), 12 hazır zikir (harekeli Arapça + her dilde okunuş ve anlam), kendi zikrin, günlük hedef + seri, 7/30 gün grafiği, Ramazan günü ve Kadir Gecesi duası, günlük hatırlatıcı | Banner yalnızca liste ve istatistikte (sayaçta asla, geçiş reklamı hiç yok) + abonelik/ömür boyu (tesbih temaları, sınırsız kendi zikrin, tüm geçmiş ve 30 gün istatistik) |
 
-Seri, Damla, Pencere, Hal, Uyku, Odak ve Kumbara 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara ve Tesbih 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
 ![Pofuduk](docs/screenshots/kids_overview.png)
 
@@ -61,6 +63,10 @@ Seri, Damla, Pencere, Hal, Uyku, Odak ve Kumbara 7 dilde (TR, EN, ES, PT, DE, FR
 ![Kumbara](docs/screenshots/budget_overview.png)
 
 *Kumbara: bu ay, harcama ekleme, istatistik (açık, EN) ve kategoriye göre dağılım (koyu, TR). Tutarlar para biriminin en küçük biriminde tam sayı olarak saklanır (asla double değil); ondalık sayısı ISO tablosundan gelir, rupi gibi kesirsiz birimlerde tuş takımında ondalık yerine `000` tuşu çıkar. Para birimi değişince tutarlar çevrilmez, aynı rakamla yeniden etiketlenir. Dönem "ay başlangıcı" gününden (1–28, maaş günü) bir sonrakine kadar sürer ve yalnızca tarih bileşenleriyle hesaplanır. Ücretsiz özel kategori sayısı uzaktan ayarlanır (`budget.freeCustomCategories`); geçiş reklamı yalnızca istatistikten çıkarken, harcama kaydederken asla. Kayıtlar, notlar ve kategoriler cihazda ve şifreli yedekte kalır; analitiğe tutar, not ya da kategori adı gitmez.*
+
+![Tesbih](docs/screenshots/tesbih_overview.png)
+
+*Tesbih: sayaç, namaz sonrası tesbihat, istatistik (açık, EN) ve zikirler (koyu, TR). Sayım parmağın kalkmasını beklemeden dokunma anında olur (her parmak ayrı); durum anında değişir, yazma en geç 250 ms sonra tek seferde ve uygulama arka plana geçerken hemen yapılır (önce sayaç), böylece uygulama öldürülse de ekrandaki sayı kaybolmaz. Her zikir kendi sayısını korur; gün toplamları dokunuşun gününe yazılır (gece yarısını geçen tur ikiye bölünür). Arapça metinler Tanzil "simple" yazımıyla harekeli; testler harf iskeletini ikinci bir kopyayla ve hareke kurallarını denetler. Ramazan 1448 tarihleri tek, testli bir tabloda. Banner yalnızca zikir listesi ve istatistikte; `ads.onAction` hiç çağrılmaz, uzak ayar varsayılanı `ads.interstitial: false`, `ads.appOpen: false`. Ücretsiz kendi zikir sayısı ve geçmiş günleri uzaktan ayarlanır (`tesbih.freeCustomDhikr`, `tesbih.freeHistoryDays`). Gün toplamları, kendi zikirler ve ayarlar cihazda ve şifreli yedekte; analitiğe zikrin adı, metni ya da dokunuş başına sayım gitmez.*
 
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
@@ -140,6 +146,7 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 (cd apps/focus && flutter test)             # sayaç motoru (mutlak zamanlar: duraklat/devam, uygulama kapalıyken biten aşama, 4'te bir uzun mola, gece yarısı/DST), gün toplamları, seri, etiket toplamları, saat dağılımı, bildirim planı + başlat→duraklat→devam→bitir→mola→geçmiş, atla/bitir, hedef kutlaması, düzenle/sil/geri al/elle ekle, premium kapıları → paywall
 (cd apps/focus && TZ=Europe/Berlin flutter test test/timer_test.dart test/models_test.dart)   # + TZ=America/New_York: 01:50 + 25 dk = 03:15
 (cd apps/budget && flutter test)            # para (kuruş/IDR tam sayı, tuş takımı, biçim, para birimi değişimi), maaş günü dönemleri (ay uzunlukları, artık yıl, DST), toplamlar, günlük harcanabilir, aynı günlerle karşılaştırma, demo hikâyesi (7 dil × 7 gün), 7 dilde tüm anahtarlar + onboarding→paywall→hatırlatıcı, üç dokunuşla ekle→toplamlar, düzenle/sil/geri al, gelir + aşım, 3 ücretsiz özel kategori → paywall, limitler, istatistik + geçiş reklamı yeri, para birimi/maaş günü/hatırlatıcı, küçük ekran + büyük yazı + Almanca taşma yok
+(cd apps/tesbih && flutter test)            # sayaç motoru (tur/hedef/∞, geri al, 10.000 hızlı dokunuş), tesbihat 33·33·33, gün toplamları + seri (gece yarısı, DST), yazma sırası + yeniden başlatma, Arapça harf/hareke denetimi, 7 dilde okunuş + anlam, Ramazan tablosu, demo hikâyesi (7 dil × 7 gün), onboarding→paywall→hatırlatıcı, 33 dokunuş→tur + titreşimler, hedef/∞/özel, tesbihat akışı, istatistik + premium kilitleri, 3 ücretsiz zikir → paywall, Ramazan, temalar, arka plana geçince kayıt, klavye, animasyonu azalt, tablet, küçük ekran + büyük yazı (de/fr/tr/id)
 (cd backend && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
 # Uygulama istemcilerinin gerçek sunucuya karşı sözleşme testi:
@@ -151,7 +158,7 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 | Kontrol | Sonuç |
 |---|---|
 | `flutter analyze` (core + 2 uygulama + araçlar) | ✅ 0 sorun |
-| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39, Odak 54, Kumbara 84 |
+| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32, Uyku 39, Odak 54, Kumbara 84, Tesbih 90 |
 | Arka uç entegrasyon testleri (gerçek MongoDB 8) | ✅ 12 |
 | İstemci ↔ sunucu sözleşme testi (yedek, analitik, uzak ayar) | ✅ 3 |
 | Android release APK (Seri + Damla + Pencere + Hal + Uyku + Odak) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
