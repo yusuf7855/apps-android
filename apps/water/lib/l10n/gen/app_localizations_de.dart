@@ -96,6 +96,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get drinksUnlocked => 'Alle Getränke für 24 Stunden freigeschaltet!';
 
   @override
+  String get cupSizeTitle => 'Glasgröße';
+
+  @override
+  String get cupSizeHint => 'Lege fest, wie viel diese Schnelltaste einträgt.';
+
+  @override
+  String get cupSizesReset => 'Standardgrößen wiederherstellen';
+
+  @override
   String get historyTitle => 'Verlauf';
 
   @override

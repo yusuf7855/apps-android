@@ -30,6 +30,9 @@
   "lockedDrink": "Boisson Premium",
   "unlockDrinks": "Regarde une pub : toutes les boissons pendant 24 h",
   "drinksUnlocked": "Toutes les boissons sont débloquées pour 24 heures !",
+  "cupSizeTitle": "Taille du verre",
+  "cupSizeHint": "Choisis la quantité ajoutée par ce bouton d'ajout rapide.",
+  "cupSizesReset": "Rétablir les tailles par défaut",
 
   "historyTitle": "Historique",
   "lastSevenDays": "7 derniers jours",

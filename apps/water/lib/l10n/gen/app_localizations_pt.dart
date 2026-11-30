@@ -95,6 +95,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get drinksUnlocked => 'Todas as bebidas liberadas por 24 horas!';
 
   @override
+  String get cupSizeTitle => 'Tamanho do copo';
+
+  @override
+  String get cupSizeHint =>
+      'Escolha quanto este botão de adição rápida registra.';
+
+  @override
+  String get cupSizesReset => 'Restaurar tamanhos padrão';
+
+  @override
   String get historyTitle => 'Histórico';
 
   @override

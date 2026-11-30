@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
+import 'edit_sheets.dart';
 import 'water_wave.dart';
 import 'widgets.dart';
 
@@ -60,6 +62,18 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     );
     if (ml != null && ml > 0) await _add(ml);
     await ref.read(adsServiceProvider).onAction('custom_add');
+  }
+
+  /// Long-press on a quick-add button: premium users pick their own size.
+  Future<void> _customizeSize(int index) async {
+    if (!ref.read(premiumProvider)) {
+      await context.push('/paywall?source=cup_sizes');
+      return;
+    }
+    await showAppSheet<void>(
+      context,
+      builder: (_) => CupSizeSheet(index: index),
+    );
   }
 
   Future<void> _pickDrink(DrinkType type) async {
@@ -176,6 +190,7 @@ class _TodayPageState extends ConsumerState<TodayPage> {
                                   label: vol(ml),
                                   emoji: _drink.emoji,
                                   onTap: () => _add(ml),
+                                  onLongPress: () => _customizeSize(i),
                                 )
                                 .animate()
                                 .fadeIn(delay: (60 * i).ms)

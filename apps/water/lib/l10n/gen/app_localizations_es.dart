@@ -97,6 +97,16 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Todas las bebidas desbloqueadas durante 24 horas!';
 
   @override
+  String get cupSizeTitle => 'Tamaño del vaso';
+
+  @override
+  String get cupSizeHint =>
+      'Elige cuánto registra este botón de añadir rápido.';
+
+  @override
+  String get cupSizesReset => 'Restablecer tamaños predeterminados';
+
+  @override
   String get historyTitle => 'Historial';
 
   @override

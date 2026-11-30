@@ -96,6 +96,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get drinksUnlocked => 'Semua minuman terbuka selama 24 jam!';
 
   @override
+  String get cupSizeTitle => 'Ukuran gelas';
+
+  @override
+  String get cupSizeHint =>
+      'Atur berapa banyak yang dicatat tombol tambah cepat ini.';
+
+  @override
+  String get cupSizesReset => 'Kembalikan ukuran bawaan';
+
+  @override
   String get historyTitle => 'Riwayat';
 
   @override

@@ -30,6 +30,9 @@
   "lockedDrink": "Premium içecek",
   "unlockDrinks": "Reklam izle: 24 saat tüm içecekler",
   "drinksUnlocked": "Tüm içecekler 24 saatliğine açıldı!",
+  "cupSizeTitle": "Bardak boyutu",
+  "cupSizeHint": "Bu hızlı ekleme düğmesinin ne kadar ekleyeceğini seç.",
+  "cupSizesReset": "Varsayılan boyutlara dön",
 
   "historyTitle": "Geçmiş",
   "lastSevenDays": "Son 7 gün",

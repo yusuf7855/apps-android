@@ -30,6 +30,9 @@
   "lockedDrink": "Premium-Getränk",
   "unlockDrinks": "Werbung ansehen: alle Getränke für 24 Std.",
   "drinksUnlocked": "Alle Getränke für 24 Stunden freigeschaltet!",
+  "cupSizeTitle": "Glasgröße",
+  "cupSizeHint": "Lege fest, wie viel diese Schnelltaste einträgt.",
+  "cupSizesReset": "Standardgrößen wiederherstellen",
 
   "historyTitle": "Verlauf",
   "lastSevenDays": "Letzte 7 Tage",

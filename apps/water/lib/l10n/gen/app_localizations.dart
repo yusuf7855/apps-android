@@ -264,6 +264,24 @@ abstract class AppLocalizations {
   /// **'All drinks unlocked for 24 hours!'**
   String get drinksUnlocked;
 
+  /// No description provided for @cupSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup size'**
+  String get cupSizeTitle;
+
+  /// No description provided for @cupSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how much this quick-add button logs.'**
+  String get cupSizeHint;
+
+  /// No description provided for @cupSizesReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default sizes'**
+  String get cupSizesReset;
+
   /// No description provided for @historyTitle.
   ///
   /// In en, this message translates to:

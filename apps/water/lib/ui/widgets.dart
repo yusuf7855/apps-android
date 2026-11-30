@@ -21,6 +21,7 @@ class QuickAddButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onTap,
+    this.onLongPress,
     this.emoji,
     this.icon,
   });
@@ -29,12 +30,14 @@ class QuickAddButton extends StatelessWidget {
   final String? emoji;
   final IconData? icon;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AppCard(
       onTap: onTap,
+      onLongPress: onLongPress,
       semanticLabel: label,
       padding: const EdgeInsets.symmetric(vertical: Space.md, horizontal: 4),
       child: Column(

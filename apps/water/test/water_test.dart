@@ -1,13 +1,87 @@
+import 'dart:convert';
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sembast/sembast_memory.dart';
+import 'package:sembast/sembast_memory.dart' as sb;
 import 'package:water_app/config.dart';
 import 'package:water_app/data/models.dart';
 import 'package:water_app/l10n/gen/app_localizations.dart';
 import 'package:water_app/routes.dart';
 import 'package:water_app/state/providers.dart';
+import 'package:water_app/ui/edit_sheets.dart';
+
+Future<CoreServices> _services(WidgetTester tester) async {
+  late CoreServices services;
+  await tester.runAsync(() async {
+    services = await CoreServices.create(
+      waterConfig,
+      dbFactory: sb.newDatabaseFactoryMemory(),
+      platformInfo: const PlatformInfo(
+        platform: 'ios',
+        version: '1.0.0',
+        buildNumber: 1,
+        osVersion: 'test',
+        deviceModel: 'test',
+      ),
+      ads: NoopAdsService(),
+      notifications: NoopNotificationService(),
+      startTimers: false,
+    );
+    // Returning user: onboarding already done.
+    await services.kv.set('settings_onboarding_done', true);
+  });
+  return services;
+}
+
+/// Lets real async work (database I/O) finish, then advances frames.
+/// The UI has endless ambient animations, so never pumpAndSettle.
+Future<void> _pump(WidgetTester tester, [int frames = 12]) async {
+  for (var i = 0; i < frames; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Launches the app on the Today screen and returns its provider container.
+Future<ProviderContainer> _launch(
+  WidgetTester tester,
+  CoreServices services,
+) async {
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...services.overrides,
+        appRoutesProvider.overrideWithValue(waterRoutes),
+      ],
+      child: const FactoryApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+      ),
+    ),
+  );
+  await _pump(tester, 20);
+  return ProviderScope.containerOf(tester.element(find.byType(FactoryApp)));
+}
+
+/// Unmounts the app so timers/streams are disposed before the test ends.
+Future<void> _unmount(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump(const Duration(seconds: 1));
+}
+
+/// Moves the slider inside [sheet] to [ml] (through its own onChanged).
+void _slide(WidgetTester tester, Finder sheet, int ml) {
+  final slider = tester.widget<Slider>(
+    find.descendant(of: sheet, matching: find.byType(Slider)),
+  );
+  slider.onChanged!(ml.toDouble());
+}
 
 void main() {
   group('models', () {
@@ -52,71 +126,122 @@ void main() {
       );
       expect(p.reminderTimes(), [540, 720, 900, 1080, 1260]);
     });
+
+    test('custom cup sizes serialize and stay backward compatible', () {
+      const profile = WaterProfile(goalMl: 2500, unit: VolumeUnit.oz);
+      expect(profile.customSizes, isEmpty);
+      expect(profile.quickSizes, [237, 355, 473, 591]);
+
+      final custom = profile.withQuickSize(1, 400);
+      expect(custom.customSizes, [237, 400, 473, 591]);
+      expect(custom.quickSizes, custom.customSizes);
+      expect(profile.withQuickSize(0, 9000).quickSizes.first, kMaxCupMl);
+
+      // Round trip through JSON, as in encrypted backups.
+      final json =
+          jsonDecode(jsonEncode(custom.toMap())) as Map<String, Object?>;
+      final restored = WaterProfile.fromMap('me', json);
+      expect(restored.customSizes, [237, 400, 473, 591]);
+      expect(restored.goalMl, 2500);
+      expect(restored.unit, VolumeUnit.oz);
+
+      // Profiles and backups written before the field existed.
+      final legacy = WaterProfile.fromMap('me', {'goalMl': 1800, 'unit': 'ml'});
+      expect(legacy.customSizes, isEmpty);
+      expect(legacy.quickSizes, [150, 250, 330, 500]);
+
+      // Malformed lists fall back to the defaults; values are clamped.
+      List<int> parse(Object? sizes) =>
+          WaterProfile.fromMap('me', {'customSizes': sizes}).customSizes;
+      expect(parse([100, 200]), isEmpty);
+      expect(parse([100, 'x', 300, 400]), isEmpty);
+      expect(parse('500'), isEmpty);
+      expect(parse([10, 200.4, 300, 9000]), [50, 200, 300, 1500]);
+
+      // Resetting goes back to the unit's defaults.
+      expect(custom.copyWith(customSizes: const []).quickSizes, [
+        237,
+        355,
+        473,
+        591,
+      ]);
+    });
   });
 
   testWidgets('quick add fills the goal and celebrates', (tester) async {
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-
-    late CoreServices services;
-    await tester.runAsync(() async {
-      services = await CoreServices.create(
-        waterConfig,
-        dbFactory: newDatabaseFactoryMemory(),
-        platformInfo: const PlatformInfo(
-          platform: 'ios',
-          version: '1.0.0',
-          buildNumber: 1,
-          osVersion: 'test',
-          deviceModel: 'test',
-        ),
-        ads: NoopAdsService(),
-        notifications: NoopNotificationService(),
-        startTimers: false,
-      );
-      // Returning user: onboarding already done.
-      await services.kv.set('settings_onboarding_done', true);
-    });
-
-    Future<void> pump([int frames = 12]) async {
-      for (var i = 0; i < frames; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 5)),
-        );
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          ...services.overrides,
-          appRoutesProvider.overrideWithValue(waterRoutes),
-        ],
-        child: const FactoryApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-        ),
-      ),
-    );
-    await pump(20);
+    final services = await _services(tester);
+    final container = await _launch(tester, services);
 
     expect(find.text('Stay hydrated'), findsOneWidget);
     expect(find.text('2 L to go'), findsOneWidget);
 
     for (var i = 0; i < 4; i++) {
       await tester.tap(find.text('500 ml').first);
-      await pump(4);
+      await _pump(tester, 4);
     }
-    await pump(20);
+    await _pump(tester, 20);
 
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(FactoryApp)),
-    );
     expect(container.read(todayTotalProvider), 2000);
     expect(find.text('Goal reached! 🎉'), findsOneWidget);
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 1));
+    await _unmount(tester);
+  });
+
+  testWidgets('long-press a quick-add size: paywall, then custom size', (
+    tester,
+  ) async {
+    final services = await _services(tester);
+    final container = await _launch(tester, services);
+
+    // Free users are sent to the paywall.
+    await tester.longPress(find.text('500 ml'));
+    await _pump(tester, 20);
+    expect(find.text('Unlock Premium'), findsOneWidget);
+    expect(find.byType(CupSizeSheet), findsNothing);
+    await tester.tap(find.byTooltip('Close'));
+    await _pump(tester, 20);
+
+    await tester.runAsync(() => services.purchases.debugSetPremium(true));
+    await _pump(tester, 4);
+    expect(container.read(premiumProvider), isTrue);
+
+    await tester.longPress(find.text('500 ml'));
+    await _pump(tester, 8);
+    final sheet = find.byType(CupSizeSheet);
+    expect(sheet, findsOneWidget);
+    expect(find.text('Cup size'), findsOneWidget);
+
+    _slide(tester, sheet, 750);
+    await tester.pump();
+    await tester.tap(find.descendant(of: sheet, matching: find.text('Save')));
+    await _pump(tester, 10);
+
+    expect(sheet, findsNothing);
+    expect(container.read(currentProfileProvider).customSizes, [
+      150,
+      250,
+      330,
+      750,
+    ]);
+    expect(find.text('500 ml'), findsNothing);
+    await tester.tap(find.text('750 ml'));
+    await _pump(tester, 8);
+    expect(container.read(todayTotalProvider), 750);
+
+    // Persisted in the profile document (part of backups).
+    final stored = await tester.runAsync(
+      () => container.read(waterRepositoryProvider).profile.get('me'),
+    );
+    expect(stored!.customSizes, [150, 250, 330, 750]);
+
+    // Reset brings the defaults back.
+    await tester.longPress(find.text('750 ml').first);
+    await _pump(tester, 8);
+    await tester.tap(find.text('Reset to default sizes'));
+    await _pump(tester, 10);
+    expect(container.read(currentProfileProvider).customSizes, isEmpty);
+    expect(find.text('500 ml'), findsOneWidget);
+
+    await _unmount(tester);
   });
 }

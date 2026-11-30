@@ -95,6 +95,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drinksUnlocked => 'All drinks unlocked for 24 hours!';
 
   @override
+  String get cupSizeTitle => 'Cup size';
+
+  @override
+  String get cupSizeHint => 'Choose how much this quick-add button logs.';
+
+  @override
+  String get cupSizesReset => 'Reset to default sizes';
+
+  @override
   String get historyTitle => 'History';
 
   @override

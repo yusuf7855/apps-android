@@ -30,6 +30,9 @@
   "lockedDrink": "Minuman Premium",
   "unlockDrinks": "Tonton iklan: semua minuman selama 24 jam",
   "drinksUnlocked": "Semua minuman terbuka selama 24 jam!",
+  "cupSizeTitle": "Ukuran gelas",
+  "cupSizeHint": "Atur berapa banyak yang dicatat tombol tambah cepat ini.",
+  "cupSizesReset": "Kembalikan ukuran bawaan",
 
   "historyTitle": "Riwayat",
   "lastSevenDays": "7 hari terakhir",
