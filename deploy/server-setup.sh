@@ -76,9 +76,10 @@ fi
 
 # ---------------------------------------------------------------- cleanup
 # MODE=cleanup-report lists what could go; MODE=cleanup deletes only part A
-# (things that are regenerated automatically). Part B can hold data and is
-# never deleted by this script.
-if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
+# (things that are regenerated automatically). Part B can hold data: it is
+# only moved, item by item (TRASH_IDS from the report), with MODE=trash into
+# /root/.cop-kutusu, which empties itself after 7 days.
+if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ] || [ "$MODE" = trash ]; then
   DO=0
   [ "$MODE" = cleanup ] && DO=1
   disk() { df -h / | awk 'NR==2{print "Disk /: "$2" (dolu "$5", boş "$4")"}'; }
@@ -86,7 +87,36 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
   disk
   DOCKER=0
   if have docker && docker info >/dev/null 2>&1; then DOCKER=1; fi
+  item_id() { printf '%s' "$1" | sha256sum | cut -c1-10; }
+  expired_certs() { certbot certificates 2>/dev/null | awk '/Certificate Name:/{n=$3} /INVALID: EXPIRED/{print n}'; }
+  cert_refs() { grep -RIl "/etc/letsencrypt/live/$1/" /etc 2>/dev/null | grep -v '^/etc/letsencrypt/'; }
+  MY_IPS=" $(hostname -I 2>/dev/null) $(curl -fsS --max-time 5 https://api.ipify.org 2>/dev/null) "
+  # Without working DNS every name would look "not pointing here": then no
+  # site is ever treated as dead.
+  DNS_OK=0
+  getent ahostsv4 one.one.one.one >/dev/null 2>&1 && DNS_OK=1
+  points_here() {
+    local ip
+    for ip in $(getent ahostsv4 "$1" 2>/dev/null | awk '{print $1}' | sort -u); do
+      case "$MY_IPS" in *" $ip "*) return 0 ;; esac
+    done
+    return 1
+  }
+  # Cert only nginx uses, and none of the served names point here → prints names.
+  dead_site_names() {
+    local refs names n
+    [ "$DNS_OK" = 1 ] || return 1
+    refs=$(cert_refs "$1")
+    [ -n "$refs" ] || return 1
+    grep -qv '^/etc/nginx/' <<<"$refs" && return 1
+    names=$(xargs -r sed -nE 's/^[[:space:]]*server_name[[:space:]]+([^;]+);.*/\1/p' <<<"$refs" |
+      tr -s ' \t' '\n' | grep -vxE '_|' | sort -u)
+    [ -n "$names" ] || return 1
+    for n in $names; do points_here "$n" && return 1; done
+    tr '\n' ' ' <<<"$names"
+  }
 
+  if [ "$MODE" != trash ]; then
   say "A. Güvenle silinebilenler (gerektiğinde kendiliğinden yeniden oluşur)"
   if [ "$DOCKER" = 1 ]; then
     echo "Docker kullanımı:"
@@ -165,18 +195,19 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
     done
   fi
 
-  # Expired certificates that no config file refers to (certbot keeps
-  # failing to renew them). Referenced ones mean a broken HTTPS/mail setup.
+  # Expired certificates nothing refers to: certbot keeps failing to renew
+  # them. Ones only a dead nginx site uses are listed in part B.
   if have certbot; then
-    certbot certificates 2>/dev/null | awk '/Certificate Name:/{n=$3} /INVALID: EXPIRED/{print n}' | while read -r cn; do
-      refs=$(grep -RIl "/etc/letsencrypt/live/$cn/" /etc 2>/dev/null | grep -v '^/etc/letsencrypt/')
+    while read -r cn; do
+      [ -n "$cn" ] || continue
+      refs=$(cert_refs "$cn")
       if [ -z "$refs" ]; then
         echo "  süresi dolmuş, hiçbir yerde kullanılmayan sertifika: $cn"
         [ "$DO" = 1 ] && certbot delete --cert-name "$cn" --non-interactive >/dev/null 2>&1 && ok "silindi: sertifika $cn"
-      else
-        warn "süresi dolmuş ama KULLANILAN sertifika (silinmedi): $cn → $(echo "$refs" | tr '\n' ' ')"
+      elif ! dead_site_names "$cn" >/dev/null; then
+        warn "süresi dolmuş ama KULLANILAN sertifika (silinmedi): $cn → $(tr '\n' ' ' <<<"$refs")"
       fi
-    done
+    done <<<"$(expired_certs)"
   fi
 
   for f in "$APP_DIR/api-image.tar.gz" /tmp/apps-android-certbot.log; do
@@ -186,7 +217,10 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
     fi
   done
 
-  say "B. Karar gerektirenler (veri içerebilir, SİLİNMEDİ)"
+  fi
+
+  # ---- part B: things that may hold data. Listed with a short id; only
+  # MODE=trash with TRASH_IDS moves them, into a 7-day trash (see below).
   # Everything that points at a directory: running processes, nginx,
   # systemd units, docker mounts / compose folders, cron, pm2 dump files.
   REFS=$(
@@ -204,39 +238,167 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
         '{{range .Mounts}}{{.Source}} {{end}}{{index .Config.Labels "com.docker.compose.project.working_dir"}}'
     fi
   )
-  echo "Hiçbir yerde kullanılmayan klasörler (site, proje):"
-  found=0
-  for d in /var/www/*/ /root/*/ /home/*/*/ /opt/*/; do
-    [ -d "$d" ] || continue
-    d=${d%/}
-    case "$d" in /opt/containerd | /opt/apps-android | /opt/backups | /var/www/html) continue ;; esac
-    # here-string, not a pipe: with pipefail, grep -q exiting early would
-    # SIGPIPE the writer and make the test fail on large input.
-    grep -qF "$d" <<<"$REFS" && continue
-    found=1
-    echo "  $d  ($(du -sh "$d" 2>/dev/null | cut -f1), son değişiklik $(date -r "$d" +%F))"
-  done
-  [ "$found" = 1 ] || echo "  yok"
-
-  if [ "$DOCKER" = 1 ]; then
-    echo "Hiçbir konteynere bağlı olmayan Docker volume'ları (veritabanı verisi olabilir):"
-    vols=$(docker volume ls -qf dangling=true)
-    [ -n "$vols" ] || echo "  yok"
-    for v in $vols; do
-      mp=$(docker volume inspect -f '{{.Mountpoint}}' "$v")
-      echo "  $v  ($(du -sh "$mp" 2>/dev/null | cut -f1), oluşturma $(docker volume inspect -f '{{.CreatedAt}}' "$v" | cut -c1-10))"
+  # Prints: type <TAB> key <TAB> description
+  b_candidates() {
+    local d v mp f cn names
+    for d in /var/www/*/ /root/*/ /home/*/*/ /opt/*/; do
+      [ -d "$d" ] || continue
+      d=${d%/}
+      case "$d" in /opt/containerd | /opt/apps-android | /opt/backups | /var/www/html) continue ;; esac
+      # here-string, not a pipe: with pipefail, grep -q exiting early would
+      # SIGPIPE the writer and make the test fail on large input.
+      grep -qF "$d" <<<"$REFS" && continue
+      printf 'dir\t%s\t%s, son değişiklik %s\n' "$d" "$(du -sh "$d" 2>/dev/null | cut -f1)" "$(date -r "$d" +%F)"
     done
+    if [ "$DOCKER" = 1 ]; then
+      for v in $(docker volume ls -qf dangling=true); do
+        mp=$(docker volume inspect -f '{{.Mountpoint}}' "$v")
+        printf 'vol\t%s\t%s, oluşturma %s\n' "$v" "$(du -sh "$mp" 2>/dev/null | cut -f1)" \
+          "$(docker volume inspect -f '{{.CreatedAt}}' "$v" | cut -c1-10)"
+      done
+    fi
+    find /root /home /var/www /opt /var/backups -xdev -type f -size +50M -mtime +14 \
+      \( -name '*.sql*' -o -name '*.dump' -o -name '*.tar*' -o -name '*.zip' -o -name '*.gz' \
+      -o -name '*.bak' -o -name '*.rar' -o -name '*.7z' \) 2>/dev/null | grep -v '^/opt/backups/mongo-' |
+      while read -r f; do
+        printf 'file\t%s\t%s, %s\n' "$f" "$(du -h "$f" | cut -f1)" "$(date -r "$f" +%F)"
+      done
+    if have certbot; then
+      while read -r cn; do
+        [ -n "$cn" ] || continue
+        names=$(dead_site_names "$cn") || continue
+        printf 'site\t%s\tsertifika süresi dolmuş; alan adları bu sunucuyu göstermiyor: %s\n' "$cn" "$names"
+      done <<<"$(expired_certs)"
+    fi
+  }
+  b_label() { case $1 in dir) echo "Hiçbir yerde kullanılmayan klasör" ;; vol) echo "Hiçbir konteynere bağlı olmayan volume" ;;
+    file) echo "14 günden eski büyük arşiv" ;; site) echo "Ölü site (nginx + sertifika)" ;; esac; }
+
+  if [ "$MODE" = trash ]; then
+    say "Çöp kutusuna taşıma (7 gün geri alınabilir)"
+    disk
+    if ! grep -qE '^[0-9a-f+,]+$' <<<"${TRASH_IDS:-}"; then
+      warn "TRASH_IDS boş ya da geçersiz; hiçbir şey taşınmadı"
+      exit 1
+    fi
+    TRASH_ROOT=/root/.cop-kutusu
+    T="$TRASH_ROOT/$(date +%F_%H%M%S)"
+    mkdir -p "$T" && chmod 700 "$TRASH_ROOT"
+    M="$T/GERI-AL.sh"
+    printf '#!/bin/sh\n# Bu klasördekileri eski yerine koyar: sh %s\nset -x\n' "$M" >"$M"
+    # Move a file/dir/symlink into the trash, keeping its full path.
+    trash_path() {
+      local src=$1 dst="$T/files$1"
+      mkdir -p "$(dirname "$dst")" && mv "$src" "$dst" &&
+        printf "mkdir -p '%s' && mv '%s' '%s'\n" "$(dirname "$src")" "$dst" "$src" >>"$M"
+    }
+    # Other files that mention a folder by name (relative paths, scripts).
+    name_refs() {
+      local base
+      base=$(basename "$1")
+      {
+        grep -rIl -m1 -F "$base" \
+          --include='*.js' --include='*.mjs' --include='*.cjs' --include='*.ts' --include='*.json' \
+          --include='*.env' --include='.env*' --include='*.conf' --include='*.config' --include='*.yml' \
+          --include='*.yaml' --include='*.sh' --include='*.py' --include='*.php' --include='*.toml' \
+          --include='*.ini' --include='*.service' --include='Dockerfile*' --include='ecosystem*' \
+          --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next --exclude-dir=dist \
+          --exclude-dir=build --exclude-dir=.cache --exclude-dir=logs --exclude-dir=.npm \
+          --exclude-dir=.nvm --exclude-dir=.cop-kutusu --exclude-dir=.claude --exclude-dir=.vscode-server \
+          --exclude-dir=.cursor-server --exclude-dir=.bun --exclude=package-lock.json \
+          /var/www /root /opt 2>/dev/null
+        grep -rIl -m1 -F "$base" /etc/nginx /etc/systemd/system 2>/dev/null
+      } | grep -v "^$1/" | head -n 3
+    }
+    CANDS=$(b_candidates)
+    matched=" "
+    sites=0
+    while IFS=$'\t' read -r type key info; do
+      [ -n "$type" ] || continue
+      id=$(item_id "$type:$key")
+      case ",$TRASH_IDS," in
+        *",$id,"*) force=0 ;;
+        *",$id+,"*) force=1 ;;
+        *) continue ;;
+      esac
+      matched="$matched$id "
+      case $type in
+        dir)
+          if [ "$force" = 0 ]; then
+            hits=$(name_refs "$key")
+            if [ -n "$hits" ]; then
+              warn "atlandı [$id]: $key — adı şurada geçiyor: $(tr '\n' ' ' <<<"$hits")"
+              continue
+            fi
+          fi
+          trash_path "$key" && ok "çöp kutusuna taşındı [$id]: $key ($info)"
+          ;;
+        file)
+          trash_path "$key" && ok "çöp kutusuna taşındı [$id]: $key ($info)"
+          ;;
+        vol)
+          mp=$(docker volume inspect -f '{{.Mountpoint}}' "$key" 2>/dev/null) || continue
+          mkdir -p "$T/volumes"
+          tar -C "$mp" -czf "$T/volumes/$key.tgz" . 2>/dev/null </dev/null
+          if [ $? -le 1 ] && docker volume rm "$key" >/dev/null 2>&1 </dev/null; then
+            printf "docker volume create '%s' >/dev/null && tar -C \"\$(docker volume inspect -f '{{.Mountpoint}}' '%s')\" -xzf '%s'\n" \
+              "$key" "$key" "$T/volumes/$key.tgz" >>"$M"
+            ok "volume arşivlenip kaldırıldı [$id]: $key ($info)"
+          else
+            rm -f "$T/volumes/$key.tgz"
+            warn "volume kaldırılamadı [$id]: $key"
+          fi
+          ;;
+        site)
+          refs=$(cert_refs "$key" | sort -r) # sites-enabled (links) first
+          moved=""
+          for f in $refs; do trash_path "$f" && moved="$moved $f"; done
+          if nginx -t >/dev/null 2>&1; then
+            mkdir -p "$T/letsencrypt/live" "$T/letsencrypt/archive" "$T/letsencrypt/renewal"
+            cp -a "/etc/letsencrypt/live/$key" "$T/letsencrypt/live/" 2>/dev/null
+            cp -a "/etc/letsencrypt/archive/$key" "$T/letsencrypt/archive/" 2>/dev/null
+            cp -a "/etc/letsencrypt/renewal/$key.conf" "$T/letsencrypt/renewal/" 2>/dev/null
+            printf "cp -a '%s/letsencrypt/.' /etc/letsencrypt/\n" "$T" >>"$M"
+            certbot delete --cert-name "$key" --non-interactive >/dev/null 2>&1 </dev/null
+            sites=1
+            ok "ölü site kaldırıldı [$id]: $key (nginx:$moved)"
+          else
+            for f in $moved; do mv "$T/files$f" "$f"; done
+            warn "atlandı [$id]: $key — kaldırınca nginx ayarı bozuluyordu, geri konuldu"
+          fi
+          ;;
+      esac
+    done <<<"$CANDS"
+    if [ "$sites" = 1 ]; then
+      systemctl reload nginx && ok "nginx yeniden yüklendi (kesintisiz)"
+      echo 'nginx -t && systemctl reload nginx' >>"$M"
+    fi
+    for id in $(tr ',' ' ' <<<"$TRASH_IDS"); do
+      case "$matched" in *" ${id%+} "*) ;; *) warn "kimlik ${id%+} artık aday değil (kullanılıyor ya da yok); dokunulmadı" ;; esac
+    done
+    cat >/etc/cron.daily/apps-android-trash-purge <<'EOF'
+#!/bin/sh
+# Empties trash folders older than 7 days (created by deploy/server-setup.sh).
+find /root/.cop-kutusu -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} + 2>/dev/null
+EOF
+    chmod 755 /etc/cron.daily/apps-android-trash-purge
+    ok "Çöp kutusu: $T ($(du -sh "$T" | cut -f1)); 7 gün sonra kendiliğinden boşalır"
+    echo "Geri almak için: sh $M"
+    say "Sonuç"
+    disk
+    exit 0
   fi
 
-  echo "14 günden eski büyük yedek/arşiv dosyaları (>50 MB):"
-  big=$(find /root /home /var/www /opt /var/backups -xdev -type f -size +50M -mtime +14 \
-    \( -name '*.sql*' -o -name '*.dump' -o -name '*.tar*' -o -name '*.zip' -o -name '*.gz' \
-    -o -name '*.bak' -o -name '*.rar' -o -name '*.7z' \) 2>/dev/null | grep -v '^/opt/backups/mongo-')
-  if [ -n "$big" ]; then
-    echo "$big" | while read -r f; do echo "  $f  ($(du -h "$f" | cut -f1), $(date -r "$f" +%F))"; done
-  else
-    echo "  yok"
-  fi
+  say "B. Karar gerektirenler (veri içerebilir, SİLİNMEDİ)"
+  CANDS=$(b_candidates)
+  for type in dir vol file site; do
+    echo "$(b_label "$type"):"
+    lines=$(awk -F'\t' -v t="$type" '$1 == t' <<<"$CANDS")
+    if [ -z "$lines" ]; then echo "  yok"; continue; fi
+    while IFS=$'\t' read -r _ key info; do
+      echo "  [$(item_id "$type:$key")] $key  ($info)"
+    done <<<"$lines"
+  done
 
   echo "Etkin olmayan nginx site dosyaları:"
   for f in /etc/nginx/sites-available/*; do

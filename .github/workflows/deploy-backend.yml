@@ -16,7 +16,7 @@ on:
       mode:
         description: "all = kur + hata veren servisleri durdur · install = sadece kur · report = sadece raporla · cleanup-report = silinebilecekleri listele · cleanup = önbellek/eski imaj/günlük temizle"
         type: choice
-        options: [all, install, report, cleanup-report, cleanup]
+        options: [all, install, report, cleanup-report, cleanup, trash]
         default: all
       api_domain:
         description: "API alan adı (boş bırakırsan <ip>.sslip.io kullanılır)"
@@ -41,8 +41,11 @@ jobs:
         || (contains(github.event.head_commit.message, '[deploy:install]') && 'install')
         || (contains(github.event.head_commit.message, '[deploy:cleanup-report]') && 'cleanup-report')
         || (contains(github.event.head_commit.message, '[deploy:cleanup]') && 'cleanup')
+        || (contains(github.event.head_commit.message, '[deploy:trash]') && 'trash')
         || 'report' }}
       API_DOMAIN: ${{ inputs.api_domain }}
+      # Item ids from a cleanup-report, e.g. "trash-ids: 1a2b3c4d5e,6f7a8b9c0d"
+      COMMIT_MSG: ${{ github.event.head_commit.message }}
     steps:
       - uses: actions/checkout@v4
 
@@ -97,8 +100,9 @@ jobs:
       - name: Run server setup
         run: |
           set +e
+          TRASH_IDS=$(printf '%s' "${COMMIT_MSG:-}" | grep -oE 'trash-ids: *[0-9a-f+,]+' | head -n 1 | sed 's/.*: *//' || true)
           $RUN "root@$HOST" \
-            "MODE='$MODE' API_DOMAIN='$API_DOMAIN' bash /opt/apps-android/deploy/server-setup.sh" \
+            "MODE='$MODE' API_DOMAIN='$API_DOMAIN' TRASH_IDS='$TRASH_IDS' bash /opt/apps-android/deploy/server-setup.sh" \
             > report.txt 2>&1
           status=$?
           set -e
