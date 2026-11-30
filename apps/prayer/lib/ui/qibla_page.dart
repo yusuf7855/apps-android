@@ -164,6 +164,13 @@ class _CompassPainter extends CustomPainter {
       RRect.fromRectAndRadius(cube, const Radius.circular(3)),
       Paint()..color = const Color(0xFF1F2937),
     );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(cube, const Radius.circular(3)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = kGold,
+    );
     canvas.drawRect(
       Rect.fromLTWH(cube.left, cube.top + 6, cube.width, 3),
       Paint()..color = kGold,

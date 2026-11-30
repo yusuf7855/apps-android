@@ -317,7 +317,7 @@ class _TimesCard extends ConsumerWidget {
               next:
                   next.prayer == p && Dates.isSameDay(next.day.date, day.date),
               notify: prefs.isOn(p),
-              color: brand.gradient.first,
+              color: theme.colorScheme.primary,
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(

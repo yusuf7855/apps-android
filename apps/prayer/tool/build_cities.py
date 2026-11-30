@@ -24,6 +24,7 @@ Format (UTF-8, tab separated):
 names = "tr=İstanbul|de=…" (only the ones that differ from name).
 """
 import collections
+import re
 import io
 import math
 import pathlib
@@ -157,6 +158,9 @@ def main():
     a1_cells = []
     for code in a1_codes:
         names = localized(code_to_gid.get(code, ''), admin1[code])
+        # "Bursa İli" (Bursa province) reads as just "Bursa" next to a city.
+        if 'tr' in names:
+            names['tr'] = re.sub(r'\s+(İli|ili)$', '', names['tr'])
         cell = f'{code}={admin1[code]}' + ''.join(f'|{k}={v}' for k, v in names.items())
         a1_cells.append(cell.replace('\t', ' '))
     lines.append('@a1\t' + '\t'.join(a1_cells))

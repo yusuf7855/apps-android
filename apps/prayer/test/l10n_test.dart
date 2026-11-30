@@ -79,8 +79,8 @@ void main() {
     );
     expect(tr.preAlertTitle(Prayer.maghrib, 15), 'Akşam vaktine 15 dakika');
     final en = L10nNotificationTexts(l10nFor('en'), 'en');
-    // CLDR puts a narrow no-break space before AM/PM.
-    expect(en.time(t), '12:58\u202fPM');
+    // A no-break space before AM/PM (CLDR's narrow one isn't in the font).
+    expect(en.time(t), '12:58\u00a0PM');
     expect(en.iftarTitle('6:05 PM', 'London'), 'Iftar — London 6:05 PM');
     // Unknown languages fall back to English.
     expect(l10nFor('ja').localeName, 'en');

@@ -132,8 +132,8 @@ class _SkyPainter extends CustomPainter {
         ? (phase - 0.2) / 0.6
         : ((phase > 0.8 ? phase - 0.8 : phase + 0.2) / 0.4).clamp(0.0, 1.0);
     // Along a small arc in the top-right corner, clear of the text.
-    final x = size.width * (0.6 + 0.3 * t);
-    final y = size.height * (0.42 - 0.26 * math.sin(math.pi * t));
+    final x = size.width * (0.56 + 0.32 * t);
+    final y = size.height * (0.5 - 0.2 * math.sin(math.pi * t));
     final center = Offset(x, y);
     if (isDay) {
       canvas.drawCircle(

@@ -21,7 +21,8 @@ String formatClock(BuildContext context, DateTime local) {
 String clockFor(String locale, DateTime local, {bool force24 = false}) =>
     force24
     ? DateFormat.Hm(locale).format(local)
-    : DateFormat.jm(locale).format(local);
+    // CLDR's narrow no-break space before AM/PM is missing from the font.
+    : DateFormat.jm(locale).format(local).replaceAll('\u202f', '\u00a0');
 
 /// "1:12:30" (or "12:30" under an hour) for a countdown.
 String formatCountdown(Duration d) {
