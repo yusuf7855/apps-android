@@ -2,7 +2,15 @@
   "appId": "sleep",
   "bundleId": "com.appfactory.sleep",
   "defaultLocale": "en",
-  "displayName": { "en": "Drift", "tr": "Uyku" },
+  "displayName": {
+    "en": "Drift",
+    "tr": "Uyku",
+    "es": "Drift",
+    "pt": "Drift",
+    "de": "Drift",
+    "fr": "Drift",
+    "id": "Drift"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"
