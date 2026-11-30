@@ -98,7 +98,28 @@ def draw_bear(draw, size, color):
     circle(0.27, 0.62, 0.05, (255, 138, 128, 150)); circle(0.73, 0.62, 0.05, (255, 138, 128, 150))  # blush
 
 
-GLYPHS = {'check': draw_check, 'drop': draw_drop, 'bear': draw_bear}
+def draw_timer(draw, size, color, width_ratio=0.085):
+    """Stopwatch whose dial shows a filled time window (fasting apps)."""
+    s = size
+    w = int(s * width_ratio)
+    cx, cy = s / 2, s * 0.54
+    r = s * 0.33
+    # Dial ring, same stroke as the check glyph.
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=w)
+    # Crown + stem on top.
+    stem_w, crown_w, crown_h = s * 0.07, s * 0.2, s * 0.075
+    top = cy - r - w * 0.4
+    draw.rectangle([cx - stem_w / 2, top - s * 0.06, cx + stem_w / 2, top], fill=color)
+    crown_top = top - s * 0.06 - crown_h
+    draw.rounded_rectangle(
+        [cx - crown_w / 2, crown_top, cx + crown_w / 2, crown_top + crown_h],
+        radius=crown_h / 2, fill=color)
+    # The "window": a 120° wedge from 12 o'clock, inset from the ring.
+    inner = r - w / 2 - s * 0.07
+    draw.pieslice([cx - inner, cy - inner, cx + inner, cy + inner], -90, 30, fill=color)
+
+
+GLYPHS = {'check': draw_check, 'drop': draw_drop, 'bear': draw_bear, 'timer': draw_timer}
 
 
 def glyph_layer(size, glyph, color=(255, 255, 255, 255), scale=1.0):
