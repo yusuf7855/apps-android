@@ -10,6 +10,7 @@ app_factory/
 ├── apps/water/             Uygulama 2: Damla — Su Takibi
 ├── apps/kids/              Uygulama 3: Pofuduk — 2-6 yaş çocuk oyunları (reklamsız)
 ├── apps/fasting/           Uygulama 4: Pencere — Aralıklı oruç zamanlayıcı
+├── apps/mood/              Uygulama 5: Hal — Ruh hali günlüğü
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -29,14 +30,19 @@ app_factory/
 | **Damla / Drop** | Su takibi: dalga göstergesi, kişisel hedef, özel bardak boyutları | Reklam + abonelik/ömür boyu |
 | **Pofuduk / Poffy** | 4 mini oyun: Hafıza, Balon Patlat (renkler), Sayalım (sayılar), Hayvanları Besle | Reklamsız; ebeveyn kapısı arkasında tek seferlik "Tümünü Aç" |
 | **Pencere / Window** | Aralıklı oruç: canlı ilerleme halkası, 13:11–23:1 planları, oruç evreleri, seri ve istatistik, hedef bildirimi | Reklam + abonelik/ömür boyu (18:6, 20:4, OMAD, özel saat, 30/90 gün istatistik) |
+| **Hal / Hue** | Ruh hali günlüğü: animasyonlu yüzlerle tek dokunuşla kayıt, etkinlik + not, renkli takvim ve piksel piksel yıl, haftalık grafik, seri, günlük hatırlatıcı | Reklam + abonelik/ömür boyu (tüm geçmiş renkli, "seni ne iyi hissettiriyor", 90 gün/yıl eğilimi, sınırsız özel etkinlik) |
 
-Seri, Damla ve Pencere 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+Seri, Damla, Pencere ve Hal 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
 ![Pofuduk](docs/screenshots/kids_overview.png)
 
 ![Pencere](docs/screenshots/fasting_overview.png)
 
 *Pencere: sayaç, geçmiş, plan seçimi (açık, EN) ve sayaç (koyu, TR). Ücretsiz planlar uzaktan ayarla (`fasting.freePlans`) değiştirilebilir. Evre açıklamaları bilgilendirme amaçlıdır, tıbbi iddia içermez.*
+
+![Hal](docs/screenshots/mood_overview.png)
+
+*Hal: kayıt + etkinlikler, renkli takvim, "seni ne iyi hissettiriyor" (açık, EN) ve piksel piksel yıl (koyu, TR). Ücretsiz özel etkinlik sayısı ve renkli görünen ay sayısı uzaktan ayarlanır (`mood.freeTags`, `mood.freeHistoryMonths`); eski kayıtlar listede hiçbir zaman gizlenmez. Günlük içeriği cihazda ve şifreli yedekte kalır, analitiğe gitmez. Tıbbi bir araç değildir.*
 
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
@@ -110,6 +116,7 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 (cd apps/habit && flutter test)             # seri hesaplama + uçtan uca akış testi
 (cd apps/water && flutter test)             # modeller + "hedefe ulaştı" akış testi
 (cd apps/fasting && flutter test)           # oruç modeli (gece yarısı/DST), bildirim planı + başlat→düzenle→bitir→geçmiş akışı
+(cd apps/mood && flutter test)              # ruh hali modeli (gece yarısı/DST serileri, etkinlik etkisi, ay ızgarası), hatırlatıcı planı + kayıt→takvim/analiz, düzenle/sil/geri al, kilitli ay → paywall
 (cd backend && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
 # Uygulama istemcilerinin gerçek sunucuya karşı sözleşme testi:
@@ -121,10 +128,10 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 | Kontrol | Sonuç |
 |---|---|
 | `flutter analyze` (core + 2 uygulama + araçlar) | ✅ 0 sorun |
-| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21 |
+| Birim + widget testleri | ✅ core 14, Seri 8, Damla 5, Pencere 21, Hal 32 |
 | Arka uç entegrasyon testleri (gerçek MongoDB 8) | ✅ 12 |
 | İstemci ↔ sunucu sözleşme testi (yedek, analitik, uzak ayar) | ✅ 3 |
-| Android release APK (Seri + Damla + Pencere) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
+| Android release APK (Seri + Damla + Pencere + Hal) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |
 | `tools/new_app.dart` ile sıfırdan uygulama üretme | ✅ üretilen uygulama analiz + test geçti |
 | iOS derlemesi | ⏳ Mac gerekir (CI'da `workflow_dispatch` ile `macos-latest` işi hazır) |
 | Gerçek reklam / satın alma | ⏳ AdMob + RevenueCat hesapları ve gerçek cihaz gerekir (debug'da test reklamları + mağaza simülatörü çalışır) |
