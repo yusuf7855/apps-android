@@ -266,4 +266,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get num9 => 'nine';
+
+  @override
+  String get gameCount => 'Let\'s Count';
+
+  @override
+  String get gameCountSub => 'Learn the numbers';
+
+  @override
+  String countPrompt(String item) {
+    return 'How many $item are there?';
+  }
+
+  @override
+  String get countAgain => 'Let\'s count again!';
+
+  @override
+  String get countHint => 'Tap them to count';
+
+  @override
+  String get num10 => 'ten';
+
+  @override
+  String get item_apple => 'apples';
+
+  @override
+  String get item_strawberry => 'strawberries';
+
+  @override
+  String get item_cookie => 'cookies';
+
+  @override
+  String get item_fish => 'fish';
+
+  @override
+  String get item_chick => 'chicks';
+
+  @override
+  String get item_ladybug => 'ladybugs';
+
+  @override
+  String get item_blossom => 'flowers';
+
+  @override
+  String get item_star => 'stars';
+
+  @override
+  String get item_balloon => 'balloons';
 }

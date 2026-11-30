@@ -119,6 +119,29 @@ String colorName(AppLocalizations l10n, String id) => switch (id) {
   _ => id,
 };
 
+/// Things to count (art name → localized plural noun via [countItemName]).
+const kCountItems = [
+  'apple', 'strawberry', 'cookie', 'fish', 'chick', 'ladybug', 'blossom', //
+  'star', 'balloon',
+];
+
+/// Highest number without the one-time unlock / with it.
+const kFreeCountMax = 5;
+const kFullCountMax = 10;
+
+String countItemName(AppLocalizations l10n, String id) => switch (id) {
+  'apple' => l10n.item_apple,
+  'strawberry' => l10n.item_strawberry,
+  'cookie' => l10n.item_cookie,
+  'fish' => l10n.item_fish,
+  'chick' => l10n.item_chick,
+  'ladybug' => l10n.item_ladybug,
+  'blossom' => l10n.item_blossom,
+  'star' => l10n.item_star,
+  'balloon' => l10n.item_balloon,
+  _ => id,
+};
+
 String numberWord(AppLocalizations l10n, int n) => switch (n) {
   0 => l10n.num0,
   1 => l10n.num1,
@@ -129,5 +152,6 @@ String numberWord(AppLocalizations l10n, int n) => switch (n) {
   6 => l10n.num6,
   7 => l10n.num7,
   8 => l10n.num8,
-  _ => l10n.num9,
+  9 => l10n.num9,
+  _ => l10n.num10,
 };

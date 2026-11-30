@@ -122,5 +122,27 @@
   "num6": "six",
   "num7": "seven",
   "num8": "eight",
-  "num9": "nine"
+  "num9": "nine",
+  "gameCount": "Let's Count",
+  "gameCountSub": "Learn the numbers",
+  "countPrompt": "How many {item} are there?",
+  "@countPrompt": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "countAgain": "Let's count again!",
+  "countHint": "Tap them to count",
+  "num10": "ten",
+  "item_apple": "apples",
+  "item_strawberry": "strawberries",
+  "item_cookie": "cookies",
+  "item_fish": "fish",
+  "item_chick": "chicks",
+  "item_ladybug": "ladybugs",
+  "item_blossom": "flowers",
+  "item_star": "stars",
+  "item_balloon": "balloons"
 }

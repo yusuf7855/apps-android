@@ -122,5 +122,27 @@
   "num6": "altı",
   "num7": "yedi",
   "num8": "sekiz",
-  "num9": "dokuz"
+  "num9": "dokuz",
+  "gameCount": "Sayalım",
+  "gameCountSub": "Sayıları öğren",
+  "countPrompt": "Kaç tane {item} var?",
+  "@countPrompt": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "countAgain": "Hadi tekrar sayalım!",
+  "countHint": "Saymak için dokun",
+  "num10": "on",
+  "item_apple": "elma",
+  "item_strawberry": "çilek",
+  "item_cookie": "kurabiye",
+  "item_fish": "balık",
+  "item_chick": "civciv",
+  "item_ladybug": "uğur böceği",
+  "item_blossom": "çiçek",
+  "item_star": "yıldız",
+  "item_balloon": "balon"
 }

@@ -265,4 +265,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get num9 => 'dokuz';
+
+  @override
+  String get gameCount => 'Sayalım';
+
+  @override
+  String get gameCountSub => 'Sayıları öğren';
+
+  @override
+  String countPrompt(String item) {
+    return 'Kaç tane $item var?';
+  }
+
+  @override
+  String get countAgain => 'Hadi tekrar sayalım!';
+
+  @override
+  String get countHint => 'Saymak için dokun';
+
+  @override
+  String get num10 => 'on';
+
+  @override
+  String get item_apple => 'elma';
+
+  @override
+  String get item_strawberry => 'çilek';
+
+  @override
+  String get item_cookie => 'kurabiye';
+
+  @override
+  String get item_fish => 'balık';
+
+  @override
+  String get item_chick => 'civciv';
+
+  @override
+  String get item_ladybug => 'uğur böceği';
+
+  @override
+  String get item_blossom => 'çiçek';
+
+  @override
+  String get item_star => 'yıldız';
+
+  @override
+  String get item_balloon => 'balon';
 }

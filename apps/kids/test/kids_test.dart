@@ -10,6 +10,7 @@ import 'package:kids_app/game/catalog.dart';
 import 'package:kids_app/game/progress.dart';
 import 'package:kids_app/l10n/gen/app_localizations.dart';
 import 'package:kids_app/routes.dart';
+import 'package:kids_app/ui/kit.dart';
 import 'package:kids_app/ui/parents.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sembast/sembast_memory.dart';
@@ -191,6 +192,40 @@ void main() {
     await _go(tester, '/balloons');
     await _pump(tester, 20);
     expect(h.audio.spoken.any((s) => s.startsWith('Pop the ')), isTrue);
+    await _unmount(tester);
+  });
+
+  testWidgets('count: counting along and picking the right number', (
+    tester,
+  ) async {
+    final h = await _boot(tester);
+    await _go(tester, '/count');
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    expect(h.audio.spoken.any((s) => s.startsWith('How many ')), isTrue);
+    final mat = find.byWidgetPredicate(
+      (w) => w.runtimeType.toString() == '_Mat',
+    );
+    final count = (tester.widget(mat) as dynamic).count as int;
+    // Count along by tapping the first item.
+    final items = find.descendant(
+      of: mat,
+      matching: find.byType(GestureDetector),
+    );
+    await tester.tap(items.first);
+    await _pump(tester, 3);
+    expect(h.audio.spoken.last, l10n.num1);
+    // Pick the right answer.
+    await tester.tap(
+      find
+          .ancestor(
+            of: find.text('$count'),
+            matching: find.byType(BubblyButton),
+          )
+          .first,
+    );
+    await _pump(tester, 4);
+    expect(h.audio.played, contains(Sfx.ding));
+    await _pump(tester, 20);
     await _unmount(tester);
   });
 

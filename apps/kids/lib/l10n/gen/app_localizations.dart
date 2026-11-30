@@ -583,6 +583,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'nine'**
   String get num9;
+
+  /// No description provided for @gameCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Count'**
+  String get gameCount;
+
+  /// No description provided for @gameCountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the numbers'**
+  String get gameCountSub;
+
+  /// No description provided for @countPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How many {item} are there?'**
+  String countPrompt(String item);
+
+  /// No description provided for @countAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s count again!'**
+  String get countAgain;
+
+  /// No description provided for @countHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap them to count'**
+  String get countHint;
+
+  /// No description provided for @num10.
+  ///
+  /// In en, this message translates to:
+  /// **'ten'**
+  String get num10;
+
+  /// No description provided for @item_apple.
+  ///
+  /// In en, this message translates to:
+  /// **'apples'**
+  String get item_apple;
+
+  /// No description provided for @item_strawberry.
+  ///
+  /// In en, this message translates to:
+  /// **'strawberries'**
+  String get item_strawberry;
+
+  /// No description provided for @item_cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'cookies'**
+  String get item_cookie;
+
+  /// No description provided for @item_fish.
+  ///
+  /// In en, this message translates to:
+  /// **'fish'**
+  String get item_fish;
+
+  /// No description provided for @item_chick.
+  ///
+  /// In en, this message translates to:
+  /// **'chicks'**
+  String get item_chick;
+
+  /// No description provided for @item_ladybug.
+  ///
+  /// In en, this message translates to:
+  /// **'ladybugs'**
+  String get item_ladybug;
+
+  /// No description provided for @item_blossom.
+  ///
+  /// In en, this message translates to:
+  /// **'flowers'**
+  String get item_blossom;
+
+  /// No description provided for @item_star.
+  ///
+  /// In en, this message translates to:
+  /// **'stars'**
+  String get item_star;
+
+  /// No description provided for @item_balloon.
+  ///
+  /// In en, this message translates to:
+  /// **'balloons'**
+  String get item_balloon;
 }
 
 class _AppLocalizationsDelegate

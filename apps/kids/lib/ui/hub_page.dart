@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../game/audio.dart';
+import '../game/catalog.dart';
 import '../game/progress.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'fx.dart';
@@ -25,6 +26,16 @@ class _HubPageState extends ConsumerState<HubPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_greeted) {
+      // Decode reward art up front so celebrations appear instantly.
+      for (final name in const [
+        'trophy',
+        'star',
+        'sparkles',
+        'heart',
+        'lock',
+      ]) {
+        precacheImage(AssetImage(art(name)), context);
+      }
       _greeted = true;
       final text = AppLocalizations.of(context).hubGreeting;
       final lang = ttsLanguageOf(context);
@@ -54,6 +65,14 @@ class _HubPageState extends ConsumerState<HubPage> {
         friend: 'bear',
         colors: const [Color(0xFFFF9F43), Color(0xFFFFCB3D)],
         route: '/balloons',
+      ),
+      _GameInfo(
+        title: l10n.gameCount,
+        subtitle: l10n.gameCountSub,
+        art: 'numbers',
+        friend: 'chick',
+        colors: const [Color(0xFF4F8DFF), Color(0xFF7C5CFF)],
+        route: '/count',
       ),
       _GameInfo(
         title: l10n.gameFeed,
