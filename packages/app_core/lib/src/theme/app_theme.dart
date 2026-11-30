@@ -85,6 +85,7 @@ ThemeData buildAppTheme({
   required Color seed,
   required List<Color> gradient,
   required Brightness brightness,
+  String fontFamily = kFontFamily,
 }) {
   final isDark = brightness == Brightness.dark;
   final base = ColorScheme.fromSeed(
@@ -134,13 +135,14 @@ ThemeData buildAppTheme({
   final textTheme = _textTheme(
     ThemeData(brightness: brightness).textTheme,
     scheme,
+    fontFamily,
   );
 
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
-    fontFamily: kFontFamily,
+    fontFamily: fontFamily,
     textTheme: textTheme,
     scaffoldBackgroundColor: scheme.surface,
     splashFactory: InkSparkle.splashFactory,
@@ -314,10 +316,10 @@ ThemeData buildAppTheme({
   );
 }
 
-TextTheme _textTheme(TextTheme base, ColorScheme scheme) {
+TextTheme _textTheme(TextTheme base, ColorScheme scheme, String fontFamily) {
   TextStyle? s(TextStyle? t, FontWeight w, {double? ls, double? h}) =>
       t?.copyWith(
-        fontFamily: kFontFamily,
+        fontFamily: fontFamily,
         fontWeight: w,
         letterSpacing: ls,
         height: h,

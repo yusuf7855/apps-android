@@ -1,0 +1,21 @@
+{
+  "appId": "kids",
+  "bundleId": "com.appfactory.kids",
+  "defaultLocale": "en",
+  "displayName": {
+    "en": "Poffy",
+    "tr": "Pofuduk"
+  },
+  "ads": false,
+  "icon": {
+    "glyph": "bear",
+    "colors": [
+      "#FFD54F",
+      "#FF8A3D"
+    ]
+  },
+  "splash": {
+    "light": "#BDEBFF",
+    "dark": "#BDEBFF"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Pofuduk",
+  "hubGreeting": "Hadi oynayalım!",
+  "gameMemory": "Hafıza",
+  "gameMemorySub": "Eşlerini bul",
+  "gameBalloons": "Balon Patlat",
+  "gameBalloonsSub": "Renkleri öğren",
+  "gameFeed": "Hayvanları Besle",
+  "gameFeedSub": "Kim ne yer?",
+  "level": "Seviye {n}",
+  "@level": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "great": "Harika!",
+  "amazing": "Muhteşem!",
+  "wellDone": "Aferin!",
+  "playAgain": "Tekrar",
+  "next": "Sonraki",
+  "home": "Ana sayfa",
+  "popColor": "{color} balonları patlat!",
+  "@popColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "thisIsColor": "Bu {color}!",
+  "@thisIsColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPrompt": "{animal} ne yer?",
+  "@feedPrompt": {
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      }
+    }
+  },
+  "yum": "Afiyet olsun!",
+  "notThat": "Hımm, bu değil!",
+  "parentsTitle": "Ebeveynler için",
+  "gateTitle": "Bir büyüğüne sor",
+  "gateBody": "Şu sayıları gir: {numbers}",
+  "@gateBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockTitle": "Tüm oyunları aç",
+  "unlockBody": "Tüm seviyeler, tüm hayvanlar ve tüm renkler. Tek seferlik ödeme: abonelik yok, reklam yok.",
+  "unlockCta": "{price} ile aç",
+  "@unlockCta": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unlocked": "Her şey açık. Teşekkürler!",
+  "restore": "Satın alımı geri yükle",
+  "sound": "Ses efektleri",
+  "voice": "Sesli anlatım",
+  "language": "Dil",
+  "privacy": "Gizlilik politikası",
+  "noAdsNote": "Reklam yok. Veri toplanmaz. Minikler için sevgiyle yapıldı.",
+  "locked": "Daha fazlası için bir büyüğüne sor",
+  "moreSoon": "Yeni seviyeler ebeveyn bölümünden açılır.",
+  "animal_lion": "Aslan",
+  "animal_cat": "Kedi",
+  "animal_dog": "Köpek",
+  "animal_rabbit": "Tavşan",
+  "animal_bear": "Ayı",
+  "animal_panda": "Panda",
+  "animal_monkey": "Maymun",
+  "animal_frog": "Kurbağa",
+  "animal_cow": "İnek",
+  "animal_fox": "Tilki",
+  "animal_tiger": "Kaplan",
+  "animal_koala": "Koala",
+  "animal_chick": "Civciv",
+  "animal_penguin": "Penguen",
+  "animal_elephant": "Fil",
+  "animal_unicorn": "Tek boynuzlu at",
+  "animal_owl": "Baykuş",
+  "animal_hamster": "Hamster",
+  "animal_mouse": "Fare",
+  "animal_horse": "At",
+  "animal_giraffe": "Zürafa",
+  "animal_zebra": "Zebra",
+  "animal_turtle": "Kaplumbağa",
+  "animal_octopus": "Ahtapot",
+  "animal_whale": "Balina",
+  "animal_bee": "Arı",
+  "animal_butterfly": "Kelebek",
+  "animal_ladybug": "Uğur böceği",
+  "animal_squirrel": "Sincap",
+  "color_red": "Kırmızı",
+  "color_blue": "Mavi",
+  "color_yellow": "Sarı",
+  "color_green": "Yeşil",
+  "color_purple": "Mor",
+  "color_orange": "Turuncu",
+  "color_pink": "Pembe",
+  "num0": "sıfır",
+  "num1": "bir",
+  "num2": "iki",
+  "num3": "üç",
+  "num4": "dört",
+  "num5": "beş",
+  "num6": "altı",
+  "num7": "yedi",
+  "num8": "sekiz",
+  "num9": "dokuz"
+}

@@ -80,7 +80,25 @@ def draw_drop(draw, size, color):
     draw.polygon(drop_path(size), fill=color)
 
 
-GLYPHS = {'check': draw_check, 'drop': draw_drop}
+def draw_bear(draw, size, color):
+    """Cute bear face (for kids apps). Ignores [color]; uses its own palette."""
+    s = size
+    def circle(cx, cy, r, fill):
+        draw.ellipse([s * (cx - r), s * (cy - r), s * (cx + r), s * (cy + r)], fill=fill)
+    fur, inner, muzzle, ink = (168, 107, 60, 255), (242, 196, 155, 255), (246, 215, 178, 255), (59, 36, 22, 255)
+    circle(0.25, 0.26, 0.14, fur); circle(0.75, 0.26, 0.14, fur)        # ears
+    circle(0.25, 0.26, 0.08, inner); circle(0.75, 0.26, 0.08, inner)
+    circle(0.5, 0.54, 0.36, fur)                                         # head
+    draw.ellipse([s * 0.31, s * 0.55, s * 0.69, s * 0.85], fill=muzzle)  # muzzle
+    circle(0.37, 0.47, 0.045, ink); circle(0.63, 0.47, 0.045, ink)       # eyes
+    circle(0.385, 0.455, 0.015, (255, 255, 255, 255)); circle(0.645, 0.455, 0.015, (255, 255, 255, 255))
+    draw.ellipse([s * 0.445, s * 0.6, s * 0.555, s * 0.675], fill=ink)  # nose
+    draw.arc([s * 0.42, s * 0.62, s * 0.5, s * 0.74], 20, 160, fill=ink, width=int(s * 0.018))
+    draw.arc([s * 0.5, s * 0.62, s * 0.58, s * 0.74], 20, 160, fill=ink, width=int(s * 0.018))
+    circle(0.27, 0.62, 0.05, (255, 138, 128, 150)); circle(0.73, 0.62, 0.05, (255, 138, 128, 150))  # blush
+
+
+GLYPHS = {'check': draw_check, 'drop': draw_drop, 'bear': draw_bear}
 
 
 def glyph_layer(size, glyph, color=(255, 255, 255, 255), scale=1.0):

@@ -1,0 +1,126 @@
+{
+  "@@locale": "en",
+  "appTitle": "Poffy",
+  "hubGreeting": "Let's play!",
+  "gameMemory": "Memory",
+  "gameMemorySub": "Find the pairs",
+  "gameBalloons": "Balloon Pop",
+  "gameBalloonsSub": "Learn the colors",
+  "gameFeed": "Feed the Animals",
+  "gameFeedSub": "Who eats what?",
+  "level": "Level {n}",
+  "@level": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "great": "Great job!",
+  "amazing": "Amazing!",
+  "wellDone": "Well done!",
+  "playAgain": "Again",
+  "next": "Next",
+  "home": "Home",
+  "popColor": "Pop the {color} balloons!",
+  "@popColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "thisIsColor": "This one is {color}!",
+  "@thisIsColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPrompt": "What does the {animal} eat?",
+  "@feedPrompt": {
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      }
+    }
+  },
+  "yum": "Yummy!",
+  "notThat": "Hmm, not that one!",
+  "parentsTitle": "For parents",
+  "gateTitle": "Ask a grown-up",
+  "gateBody": "Enter these numbers: {numbers}",
+  "@gateBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockTitle": "Unlock all games",
+  "unlockBody": "Every level, every animal and every color. One-time purchase: no subscription, no ads.",
+  "unlockCta": "Unlock for {price}",
+  "@unlockCta": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unlocked": "Everything is unlocked. Thank you!",
+  "restore": "Restore purchase",
+  "sound": "Sound effects",
+  "voice": "Spoken words",
+  "language": "Language",
+  "privacy": "Privacy policy",
+  "noAdsNote": "No ads. No data collection. Made with love for little ones.",
+  "locked": "Ask a grown-up to unlock more",
+  "moreSoon": "New levels are unlocked for grown-ups in the parents area.",
+  "animal_lion": "Lion",
+  "animal_cat": "Cat",
+  "animal_dog": "Dog",
+  "animal_rabbit": "Rabbit",
+  "animal_bear": "Bear",
+  "animal_panda": "Panda",
+  "animal_monkey": "Monkey",
+  "animal_frog": "Frog",
+  "animal_cow": "Cow",
+  "animal_fox": "Fox",
+  "animal_tiger": "Tiger",
+  "animal_koala": "Koala",
+  "animal_chick": "Chick",
+  "animal_penguin": "Penguin",
+  "animal_elephant": "Elephant",
+  "animal_unicorn": "Unicorn",
+  "animal_owl": "Owl",
+  "animal_hamster": "Hamster",
+  "animal_mouse": "Mouse",
+  "animal_horse": "Horse",
+  "animal_giraffe": "Giraffe",
+  "animal_zebra": "Zebra",
+  "animal_turtle": "Turtle",
+  "animal_octopus": "Octopus",
+  "animal_whale": "Whale",
+  "animal_bee": "Bee",
+  "animal_butterfly": "Butterfly",
+  "animal_ladybug": "Ladybug",
+  "animal_squirrel": "Squirrel",
+  "color_red": "red",
+  "color_blue": "blue",
+  "color_yellow": "yellow",
+  "color_green": "green",
+  "color_purple": "purple",
+  "color_orange": "orange",
+  "color_pink": "pink",
+  "num0": "zero",
+  "num1": "one",
+  "num2": "two",
+  "num3": "three",
+  "num4": "four",
+  "num5": "five",
+  "num6": "six",
+  "num7": "seven",
+  "num8": "eight",
+  "num9": "nine"
+}

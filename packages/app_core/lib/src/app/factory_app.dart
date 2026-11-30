@@ -106,11 +106,13 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
         seed: config.seedColor,
         gradient: config.gradient,
         brightness: Brightness.light,
+        fontFamily: config.fontFamily ?? kFontFamily,
       ),
       darkTheme: buildAppTheme(
         seed: config.seedColor,
         gradient: config.gradient,
         brightness: Brightness.dark,
+        fontFamily: config.fontFamily ?? kFontFamily,
       ),
       themeMode: settings.themeMode,
       themeAnimationDuration: const Duration(milliseconds: 350),

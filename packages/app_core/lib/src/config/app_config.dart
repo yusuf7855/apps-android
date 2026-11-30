@@ -24,6 +24,7 @@ class AppConfig {
     this.showPaywallAfterOnboarding = true,
     this.askNotificationsInOnboarding = true,
     this.kidsMode = false,
+    this.fontFamily,
   });
 
   /// Stable id used for the local database, backend and analytics,
@@ -60,6 +61,10 @@ class AppConfig {
   /// onboarding/launch paywall. Purchases and settings must sit behind a
   /// parental gate in the app's own UI.
   final bool kidsMode;
+
+  /// Font family declared in the app's own pubspec (default: the core's
+  /// Plus Jakarta Sans).
+  final String? fontFamily;
 }
 
 @immutable
