@@ -13,18 +13,30 @@ docker compose --profile prod up -d   # + Caddy ile otomatik HTTPS (API_DOMAIN g
 ### Sunucuya tek tıkla kurulum (bilgisayar gerekmez)
 
 1. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**:
-   `SERVER_HOST` (sunucu IP'si) ve `SERVER_PASSWORD` (root şifresi).
-2. **Actions → "Deploy backend to server" → Run workflow**.
+   `SERVER_HOST` (sunucu IP'si) ve `SERVER_SSH_KEY` (root için özel anahtar; tercih edilen)
+   ya da `SERVER_PASSWORD` (root şifresi).
+2. **Actions → "Deploy backend to server" → Run workflow**, ya da `server-deploy` dalına
+   commit mesajında `[deploy:all]` / `[deploy:install]` olan bir commit gönder (etiket yoksa `report`).
    - `report`: sadece durumu ve hata veren servisleri raporlar, hiçbir şeyi değiştirmez.
    - `install`: kurar, hata veren servislere dokunmaz.
-   - `all` (varsayılan): kurar ve **zaten hata veren** systemd servislerini / sürekli
-     yeniden başlayan Docker konteynerlerini / pm2 süreçlerini durdurur. Hiçbir şeyi silmez.
-3. Çalışma günlüğünün sonunda API adresi yazar (alan adı vermezsen `<ip-tireli>.sslip.io`).
+   - `all`: kurar ve **zaten hata veren** systemd servislerini (çökmüş ya da sürekli yeniden
+     başlayan), sürekli yeniden başlayan Docker konteynerlerini ve hatalı pm2 süreçlerini
+     durdurur. Hiçbir şeyi silmez; geri açma komutunu yazar.
+3. Depo herkese açık olduğu için Actions günlüğünde yalnızca durum satırları açık yazılır;
+   tam rapor `deploy/report.pub` anahtarıyla şifrelenir (dosyayı silersen açık basılır).
 
-`deploy/server-setup.sh` tekrar çalıştırılabilir: `.env` (rastgele şifreler) bir kez
-oluşur ve korunur; dolu portları atlayıp boş port seçer; 80/443 nginx'teyse ona
-site ekler, boşsa Caddy ile otomatik HTTPS açar; MongoDB'yi her gün `/opt/backups`'a
-yedekler (14 gün saklanır). Kurulumdan sonra root şifresini değiştirip SSH anahtarına geçin.
+`deploy/server-setup.sh` tekrar çalıştırılabilir ve paylaşılan bir üretim sunucusunu bozmamak
+için tasarlandı:
+- `.env` (rastgele şifreler) bir kez oluşur ve korunur; dolu portları atlar (ör. MongoDB 27018).
+- Sadece eksik paketleri kurar ve hiçbir servisi yeniden başlatmaz (needrestart kapalı).
+- API imajı GitHub'da derlenir, sunucuda derleme yapılmaz. MongoDB önbelleği 0.25 GB
+  (`MONGO_CACHE_GB`).
+- 80/443 nginx'teyse ona ayrı bir site ekler ve certbot ile HTTPS alır. Alan adı başka bir sitede
+  kullanılıyorsa ona dokunmaz, `api.<ip>.sslip.io` kullanır. 80/443 boşsa Caddy kullanır.
+- MongoDB'yi her gece `/opt/backups`'a yedekler (14 gün saklanır).
+
+Şu anki adres: `https://api.187-77-66-202.sslip.io` →
+`--dart-define=API_BASE_URL=https://api.187-77-66-202.sslip.io`
 
 Docker olmadan (yerel MongoDB ile):
 

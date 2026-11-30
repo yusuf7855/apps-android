@@ -32,5 +32,20 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 6 }
     }
+  },
+  {
+    "id": "kids",
+    "name": { "en": "Poffy", "tr": "Pofuduk" },
+    "tagline": { "en": "Playful learning games for little ones", "tr": "Minikler için eğlenceli oyunlar" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.kids",
+    "color": "#FF8A3D",
+    "order": 3,
+    "active": true,
+    "promote": false,
+    "config": {
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]

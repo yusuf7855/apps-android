@@ -133,6 +133,18 @@ instead of throwing: always pass write results through `Store.check(...)`.
 Run locally with `docker compose up -d` (see `docs/BACKEND.md`). Never expose
 MongoDB publicly; admin endpoints use `ADMIN_TOKEN`.
 
+## Server deploy
+
+The production server is set up by `deploy/server-setup.sh`, run by
+`.github/workflows/deploy-backend.yml`. A cloud session cannot SSH out, so it starts
+a run by pushing a commit to the `server-deploy` branch (message tag `[deploy:report]`,
+`[deploy:install]` or `[deploy:all]`; default report) and reads the job log via
+`gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`. The full report in the log is
+encrypted to `deploy/report.pub`; a new session generates its own key pair
+(`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096`), keeps the private
+key in its scratchpad and commits the new public key. The server is shared with other
+sites (nginx, pm2, docker): never restart or reconfigure what isn't ours.
+
 ## Git
 
 Commit messages in English, imperative. Don't commit `.env`, `key.properties`,
