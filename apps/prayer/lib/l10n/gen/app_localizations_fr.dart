@@ -1,0 +1,832 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get navToday => 'Aujourd\'hui';
+
+  @override
+  String get navTimes => 'Horaires';
+
+  @override
+  String get navVerses => 'Versets';
+
+  @override
+  String get navSettings => 'Réglages';
+
+  @override
+  String get onboarding1Title => 'Des horaires de prière fiables';
+
+  @override
+  String get onboarding1Body =>
+      'Calculés sur ton téléphone selon la méthode de ta communauté — UOIF, Ligue islamique mondiale, Diyanet et d\'autres. Hors ligne, partout.';
+
+  @override
+  String get onboarding2Title => 'Ne manque plus aucune prière';
+
+  @override
+  String get onboarding2Body =>
+      'Une notification douce à l\'heure, un rappel avant si tu veux, et chaque jour un verset du Coran.';
+
+  @override
+  String get onboarding3Title => 'Ton compagnon du Ramadan';
+
+  @override
+  String get onboarding3Body =>
+      'Compte à rebours de l\'iftar et du suhour, l\'imsakiye complète et un verset pour chaque jour du mois.';
+
+  @override
+  String get paywallF1 => 'Versets favoris illimités';
+
+  @override
+  String get paywallF2 => 'Jusqu\'à trois versets par jour';
+
+  @override
+  String get paywallF3 => 'Sans publicité';
+
+  @override
+  String get paywallF4 =>
+      'Soutiens une appli indépendante — les horaires de prière restent toujours gratuits';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Lever du soleil';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get imsakLabel => 'Imsak';
+
+  @override
+  String get iftarLabel => 'Iftar';
+
+  @override
+  String get hijriMonths =>
+      'Mouharram|Safar|Rabia al-awwal|Rabia ath-thani|Joumada al-oula|Joumada ath-thania|Rajab|Chaabane|Ramadan|Chawwal|Dhou al-qi\'da|Dhou al-hijja';
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String get compassPoints => 'N|NE|E|SE|S|SO|O|NO';
+
+  @override
+  String nextPrayerIn(String prayer) {
+    return '$prayer dans';
+  }
+
+  @override
+  String get iftarIn => 'Iftar dans';
+
+  @override
+  String get imsakIn => 'Imsak dans';
+
+  @override
+  String atTime(String time) {
+    return 'à $time';
+  }
+
+  @override
+  String get changeCity => 'Changer de ville';
+
+  @override
+  String get nowBadge => 'maintenant';
+
+  @override
+  String get notifyOn => 'Notification activée';
+
+  @override
+  String get notifyOff => 'Notification désactivée';
+
+  @override
+  String notifyOnToast(String prayer) {
+    return '$prayer : tu seras prévenu';
+  }
+
+  @override
+  String notifyOffToast(String prayer) {
+    return '$prayer : pas de notification';
+  }
+
+  @override
+  String get monthlyTimes => 'Horaires du mois';
+
+  @override
+  String get highLatitudeNote => 'Fajr et Isha sont estimés en cette saison';
+
+  @override
+  String get highLatitudeTitle => 'Horaires aux hautes latitudes';
+
+  @override
+  String get highLatitudeBody =>
+      'Ici, autour du solstice d\'été, le ciel ne devient jamais complètement noir : Fajr et Isha ne peuvent pas être déterminés par le crépuscule. Ils sont estimés avec une règle pour les hautes latitudes (Réglages). Si ta mosquée publie son propre calendrier, suis-le — tu peux décaler chaque horaire de quelques minutes dans les Réglages.';
+
+  @override
+  String get verseOfTheDay => 'Verset du jour';
+
+  @override
+  String ramadanVerseTitle(int day) {
+    return 'Verset du $dayᵉ jour du Ramadan';
+  }
+
+  @override
+  String get qiblaTitle => 'Qibla';
+
+  @override
+  String qiblaSummary(int degrees, String direction, String km) {
+    return '$degrees° $direction · $km km jusqu\'à la Kaaba';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return '$km km jusqu\'à la Kaaba';
+  }
+
+  @override
+  String get qiblaHowTo =>
+      'L\'angle est mesuré dans le sens des aiguilles d\'une montre depuis le nord géographique. Trouve le nord avec la boussole de ton téléphone (ou le soleil), puis oriente-toi selon cet angle. Une boussole en direct dans l\'appli arrive bientôt.';
+
+  @override
+  String get notifPromptTitle => 'On te prévient à l\'heure de la prière ?';
+
+  @override
+  String notifPromptBody(String city) {
+    return 'Une notification au début de chaque prière à $city, et un verset le matin. Tout se règle un par un dans les Réglages.';
+  }
+
+  @override
+  String get notifPromptAction => 'Activer les notifications';
+
+  @override
+  String get notifDeniedToast =>
+      'Les notifications sont désactivées. Tu peux les activer dans les réglages du téléphone.';
+
+  @override
+  String get notNow => 'Plus tard';
+
+  @override
+  String get exactTitle => 'À la minute près, à chaque fois';
+
+  @override
+  String get exactBody =>
+      'Android peut retarder les notifications de quelques minutes pour économiser la batterie. Autorise « Alarmes et rappels » pour que les horaires arrivent pile à l\'heure.';
+
+  @override
+  String get exactAction => 'Autoriser';
+
+  @override
+  String ramadanDay(int day) {
+    return '$dayᵉ jour du Ramadan';
+  }
+
+  @override
+  String get ramadanEve =>
+      'Le Ramadan commence demain — premier suhour cette nuit';
+
+  @override
+  String ramadanInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ramadan dans $days jours',
+      one: 'Le Ramadan, c\'est demain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanStarts(String date) {
+    return 'Premier jour de jeûne : $date. Suhour la nuit d\'avant.';
+  }
+
+  @override
+  String get ramadanApproximate =>
+      'Date prévue — peut bouger d\'un jour à l\'annonce';
+
+  @override
+  String get qadrTonight => 'Cette nuit est Laylat al-Qadr';
+
+  @override
+  String get qadrNight => 'Cette nuit : Laylat al-Qadr';
+
+  @override
+  String get iftarDuaTitle => 'Invocation de la rupture du jeûne';
+
+  @override
+  String get iftarDuaTransliteration =>
+      'Allāhumma laka ṣumtu wa bika āmantu wa ʿalayka tawakkaltu wa ʿalā rizqika afṭartu.';
+
+  @override
+  String get iftarDuaMeaning =>
+      'Ô Allah, c\'est pour Toi que j\'ai jeûné, en Toi que je crois, en Toi que je place ma confiance, et c\'est avec Ta subsistance que je romps mon jeûne.';
+
+  @override
+  String get eidTitle => 'Aïd Moubarak';
+
+  @override
+  String get eidBody =>
+      'Qu\'Allah accepte ton jeûne et tes prières. Bonne fête à toi et à tes proches.';
+
+  @override
+  String get imsakiyeTitle => 'Imsakiye';
+
+  @override
+  String imsakiyeYear(int year) {
+    return 'Ramadan $year';
+  }
+
+  @override
+  String get thisMonth => 'Mois';
+
+  @override
+  String imsakiyeSummary(String start, String eid) {
+    return 'Premier jeûne $start · Aïd $eid';
+  }
+
+  @override
+  String get imsakiyeFooter =>
+      'Arrête de manger à l\'heure de l\'imsak et romps le jeûne à l\'iftar. Les horaires suivent ta méthode de calcul et tes ajustements.';
+
+  @override
+  String get colDay => 'Jour';
+
+  @override
+  String get colHijri => 'Hégire';
+
+  @override
+  String get setupTitle => 'Où pries-tu ?';
+
+  @override
+  String get setupBody =>
+      'Choisis ta ville pour voir ses horaires de prière. Ils sont calculés sur ton téléphone — sans compte, sans suivi de position.';
+
+  @override
+  String get cityPickerTitle => 'Choisis ta ville';
+
+  @override
+  String get citySearchHint => 'Chercher une ville ou un quartier';
+
+  @override
+  String get useMyLocation => 'Utiliser ma position';
+
+  @override
+  String get useMyLocationHint =>
+      'Une fois, approximativement — juste pour trouver ta ville';
+
+  @override
+  String get recentCities => 'Récentes';
+
+  @override
+  String get popularCities => 'Populaires';
+
+  @override
+  String get searchResults => 'Résultats';
+
+  @override
+  String noCityFound(String query) {
+    return 'Aucun lieu nommé « $query ». Essaie une grande ville proche.';
+  }
+
+  @override
+  String get locationDenied =>
+      'Position non autorisée. Choisis plutôt ta ville dans la liste.';
+
+  @override
+  String get locationOffTitle => 'La localisation est désactivée';
+
+  @override
+  String get locationDisabledBody =>
+      'Les services de localisation sont désactivés sur ce téléphone. Active-les dans les réglages ou choisis ta ville dans la liste.';
+
+  @override
+  String get locationDeniedForeverBody =>
+      'L\'accès à la position a été refusé pour cette appli. Tu peux l\'autoriser dans les réglages ou simplement choisir ta ville dans la liste.';
+
+  @override
+  String get locationFailed =>
+      'Impossible d\'obtenir ta position. Choisis ta ville dans la liste.';
+
+  @override
+  String get openSettings => 'Ouvrir les réglages';
+
+  @override
+  String get versesTitle => 'Versets';
+
+  @override
+  String get favoritesTab => 'Enregistrés';
+
+  @override
+  String get allVersesTab => 'Tous';
+
+  @override
+  String favoritesCount(int count, int max) {
+    return '$count sur $max enregistrés';
+  }
+
+  @override
+  String get favoritesUnlimited => 'Illimité';
+
+  @override
+  String get favoritesEmptyTitle => 'Aucun verset enregistré';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Touche le cœur d\'un verset pour le garder ici.';
+
+  @override
+  String favoritesLimit(int max) {
+    return 'Tu peux enregistrer $max versets gratuitement.';
+  }
+
+  @override
+  String get themeAll => 'Tous';
+
+  @override
+  String get themeMercy => 'Miséricorde';
+
+  @override
+  String get themeHope => 'Espoir';
+
+  @override
+  String get themePatience => 'Patience';
+
+  @override
+  String get themeGratitude => 'Gratitude';
+
+  @override
+  String get themeDua => 'Invocation';
+
+  @override
+  String get themeRemembrance => 'Rappel d\'Allah';
+
+  @override
+  String get themePrayer => 'Prière';
+
+  @override
+  String get themeTrust => 'Confiance';
+
+  @override
+  String get themeForgiveness => 'Pardon';
+
+  @override
+  String get themeCharacter => 'Bon caractère';
+
+  @override
+  String get themeFamily => 'Famille';
+
+  @override
+  String get themeQuran => 'Le Coran';
+
+  @override
+  String get verseTitle => 'Verset';
+
+  @override
+  String get verseFavorite => 'Enregistrer';
+
+  @override
+  String get verseUnfavorite => 'Retirer des enregistrés';
+
+  @override
+  String get verseSaved => 'Enregistré';
+
+  @override
+  String get verseCopy => 'Copier';
+
+  @override
+  String get verseCopied => 'Copié';
+
+  @override
+  String get verseShare => 'Partager';
+
+  @override
+  String get verseSourceNote =>
+      'Arabe : texte coranique Tanzil (uthmani, tanzil.net, CC BY 3.0). Traductions : Elmalılı Hamdi Yazır (turc), M. M. Pickthall (anglais), Kemenag RI (indonésien).';
+
+  @override
+  String shareSources(String translator) {
+    return 'Arabe : Tanzil.net · Traduction : $translator';
+  }
+
+  @override
+  String get translatorYazir => 'Elmalılı Hamdi Yazır';
+
+  @override
+  String get translatorPickthall => 'M. M. Pickthall';
+
+  @override
+  String get translatorKemenag => 'Kemenag RI';
+
+  @override
+  String get settingsTimes => 'Horaires de prière';
+
+  @override
+  String get settingsCity => 'Ville';
+
+  @override
+  String get settingsCityNone => 'Non choisie';
+
+  @override
+  String get settingsMethod => 'Méthode de calcul';
+
+  @override
+  String get methodHint =>
+      'Angles du Fajr / de l\'Isha. Choisis celle que suit ta mosquée ou ta communauté.';
+
+  @override
+  String get settingsAsr => 'Asr';
+
+  @override
+  String get madhabStandard => 'Standard (chaféite, malékite, hanbalite)';
+
+  @override
+  String get madhabHanafi => 'Hanafite (Asr plus tardif)';
+
+  @override
+  String get settingsHighLatitude => 'Règle des hautes latitudes';
+
+  @override
+  String get highLatAuto => 'Automatique';
+
+  @override
+  String get highLatMiddle => 'Milieu de la nuit';
+
+  @override
+  String get highLatSeventh => 'Un septième de la nuit';
+
+  @override
+  String get highLatAngle => 'Angle du crépuscule';
+
+  @override
+  String get settingsAdjustments => 'Ajustements en minutes';
+
+  @override
+  String get settingsAdjustmentsNone => 'Aucun';
+
+  @override
+  String get adjustmentsHint =>
+      'Décale un horaire de 10 minutes au plus, par exemple pour suivre ta mosquée. Les notifications suivent.';
+
+  @override
+  String get adjustLess => 'Une minute plus tôt';
+
+  @override
+  String get adjustMore => 'Une minute plus tard';
+
+  @override
+  String get adjustReset => 'Tout réinitialiser';
+
+  @override
+  String get settingsHijri => 'Date hégirienne';
+
+  @override
+  String get hijriHint =>
+      'La date hégirienne suit le calendrier Umm al-Qura. Si ton pays observe la lune un jour plus tôt ou plus tard, ajuste-la ici.';
+
+  @override
+  String get hijriNoAdjustment => 'Umm al-Qura';
+
+  @override
+  String hijriDays(String days) {
+    return '$days jours';
+  }
+
+  @override
+  String get settingsMeal => 'Langue de la traduction';
+
+  @override
+  String get mealHint =>
+      'L\'arabe est toujours affiché ; choisis la traduction en dessous.';
+
+  @override
+  String get mealTr => 'Türkçe';
+
+  @override
+  String get mealEn => 'English';
+
+  @override
+  String get mealId => 'Bahasa Indonesia';
+
+  @override
+  String get settingsMore => 'Plus';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Horaires, rappels, verset du jour, Ramadan';
+
+  @override
+  String get sourcesTitle => 'Sources et licences';
+
+  @override
+  String get sourcesSubtitle => 'Texte du Coran, traductions, villes, calcul';
+
+  @override
+  String get methodDiyanet => 'Diyanet (Turquie)';
+
+  @override
+  String get methodMwl => 'Ligue islamique mondiale';
+
+  @override
+  String get methodIsna => 'ISNA (Amérique du Nord)';
+
+  @override
+  String get methodEgypt => 'Autorité égyptienne de géodésie';
+
+  @override
+  String get methodKarachi => 'Karachi (sciences islamiques)';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura (La Mecque)';
+
+  @override
+  String get methodKemenag => 'Kemenag (Indonésie)';
+
+  @override
+  String get methodSingapore => 'MUIS / JAKIM (Singapour, Malaisie)';
+
+  @override
+  String get methodUoif => 'UOIF (France, 12°)';
+
+  @override
+  String get methodMoonsighting => 'Moonsighting Committee';
+
+  @override
+  String get methodDubai => 'Dubaï (EAU)';
+
+  @override
+  String get methodQatar => 'Qatar';
+
+  @override
+  String get methodKuwait => 'Koweït';
+
+  @override
+  String get methodGulf => 'Région du Golfe';
+
+  @override
+  String get methodJordan => 'Jordanie';
+
+  @override
+  String get methodMorocco => 'Maroc';
+
+  @override
+  String get methodTunisia => 'Tunisie';
+
+  @override
+  String get methodAlgeria => 'Algérie';
+
+  @override
+  String get methodRussia => 'Russie (DUM)';
+
+  @override
+  String get methodPortugal => 'Portugal (CIL)';
+
+  @override
+  String get methodTehran => 'Téhéran (géophysique)';
+
+  @override
+  String get notifPrayerTimes => 'Horaires de prière';
+
+  @override
+  String get notifBefore => 'Avant';
+
+  @override
+  String get notifBeforeNone => 'Pas de rappel';
+
+  @override
+  String minutesBefore(int minutes) {
+    return '$minutes min avant';
+  }
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get notifSound => 'Son';
+
+  @override
+  String get notifSoundHint => 'À l\'heure de la prière';
+
+  @override
+  String get soundSystem => 'Son du téléphone';
+
+  @override
+  String get soundChime => 'Carillon doux';
+
+  @override
+  String get soundSilent => 'Silencieux';
+
+  @override
+  String get notifVerse => 'Verset quotidien';
+
+  @override
+  String get notifVerseDaily => 'Verset du jour';
+
+  @override
+  String get notifVerseHint => 'Arabe et traduction, touche pour lire';
+
+  @override
+  String notifVerseSlot(int number) {
+    return 'Verset $number';
+  }
+
+  @override
+  String get notifVerseExtra => 'Un verset de plus';
+
+  @override
+  String get notifRamadan => 'Ramadan';
+
+  @override
+  String get notifSahur => 'Réveil du suhour';
+
+  @override
+  String notifSahurHint(int minutes) {
+    return '$minutes minutes avant l\'imsak';
+  }
+
+  @override
+  String get notifSahurBefore => 'Combien de temps avant';
+
+  @override
+  String get notifIftar => 'Iftar';
+
+  @override
+  String get notifIftarHint => 'À l\'heure de rompre le jeûne';
+
+  @override
+  String get notifEid => 'Vœux de l\'Aïd';
+
+  @override
+  String get notifOffBanner =>
+      'Les notifications sont désactivées pour cette appli : rien n\'arrivera.';
+
+  @override
+  String notifUntil(String date) {
+    return 'Notifications programmées jusqu\'au $date.';
+  }
+
+  @override
+  String get notifIosHint =>
+      'L\'iPhone n\'en garde qu\'un nombre limité à l\'avance ; ouvre l\'appli de temps en temps pour qu\'elles continuent.';
+
+  @override
+  String notifPrayerTitle(String prayer, String city, String time) {
+    return '$prayer — $city $time';
+  }
+
+  @override
+  String get notifBodyFajr => 'C\'est l\'heure de la prière de l\'aube.';
+
+  @override
+  String get notifBodySunrise =>
+      'Le soleil est levé ; le temps du Fajr est passé.';
+
+  @override
+  String get notifBodyPrayer => 'C\'est l\'heure de la prière.';
+
+  @override
+  String notifPreAlertTitle(String prayer, int minutes) {
+    return '$prayer dans $minutes min';
+  }
+
+  @override
+  String notifPreAlertBody(String city, String time) {
+    return '$city · $time';
+  }
+
+  @override
+  String get notifSahurTitle => 'C\'est l\'heure du suhour';
+
+  @override
+  String notifSahurBody(int minutes, String time, String city) {
+    return 'Encore $minutes minutes avant le début du jeûne à $time ($city).';
+  }
+
+  @override
+  String notifIftarTitle(String city, String time) {
+    return 'Iftar — $city $time';
+  }
+
+  @override
+  String get notifIftarBody => 'Qu\'Allah accepte ton jeûne.';
+
+  @override
+  String notifVerseTitle(String reference) {
+    return 'Verset du jour · $reference';
+  }
+
+  @override
+  String get notifRenewTitle => 'Garde tes notifications de prière';
+
+  @override
+  String notifRenewBody(String until) {
+    return 'Elles sont programmées jusqu\'au $until. Ouvre l\'appli pour planifier les jours suivants.';
+  }
+
+  @override
+  String get channelPrayer => 'Horaires de prière';
+
+  @override
+  String get channelPrayerDescription => 'Au début de chaque prière';
+
+  @override
+  String get channelReminder => 'Rappels avant la prière';
+
+  @override
+  String get channelReminderDescription => 'Quelques minutes avant une prière';
+
+  @override
+  String get channelRamadan => 'Ramadan';
+
+  @override
+  String get channelRamadanDescription => 'Suhour, iftar et Aïd';
+
+  @override
+  String get channelVerse => 'Verset quotidien';
+
+  @override
+  String get channelVerseDescription => 'Un verset du Coran chaque jour';
+
+  @override
+  String get srcTanzil => 'Texte du Coran — projet Tanzil';
+
+  @override
+  String get srcTanzilBody =>
+      'Texte coranique Tanzil (uthmani), © 2007–2026 projet Tanzil, CC BY 3.0. Reproduit tel quel, jamais modifié.';
+
+  @override
+  String get srcMeals => 'Traductions';
+
+  @override
+  String get srcMealsBody =>
+      'Turc : Elmalılı Hamdi Yazır (domaine public). Anglais : Mohammed Marmaduke Pickthall, 1930 (domaine public). Indonésien : Kementerian Agama Republik Indonesia. Via api.alquran.cloud.';
+
+  @override
+  String get srcTimes => 'Astronomie des horaires';
+
+  @override
+  String get srcTimesBody =>
+      'Adhan (adhan-js de Batoul Apps, MIT ; adhan_dart, MIT), vérifié avec ses horaires de référence. La méthode Diyanet est calculée par l\'appli elle-même.';
+
+  @override
+  String get srcDiyanet => 'Calendriers de la Diyanet';
+
+  @override
+  String get srcDiyanetBody =>
+      'La méthode Diyanet est testée avec les tableaux officiels 2026 de la Présidence des affaires religieuses de Turquie pour 25 villes (±1 minute).';
+
+  @override
+  String get srcHijri => 'Calendrier hégirien';
+
+  @override
+  String get srcHijriBody =>
+      'Calendrier Umm al-Qura (paquet hijri, BSD-2). Dates du Ramadan 1448 selon l\'annonce de la Diyanet.';
+
+  @override
+  String get srcGeonames => 'Villes — GeoNames';
+
+  @override
+  String get srcGeonamesBody =>
+      'Noms de villes, coordonnées et fuseaux horaires de GeoNames (geonames.org), sous licence CC BY 4.0.';
+
+  @override
+  String get srcFont => 'Police arabe — Amiri Quran';
+
+  @override
+  String get srcFontBody =>
+      '© The Amiri Project Authors, SIL Open Font License 1.1.';
+
+  @override
+  String get srcSound => 'Son de notification';
+
+  @override
+  String get srcSoundBody =>
+      'Le carillon doux est synthétisé pour cette appli ; aucun enregistrement de tiers.';
+
+  @override
+  String get srcAllLicenses => 'Toutes les licences open source';
+}

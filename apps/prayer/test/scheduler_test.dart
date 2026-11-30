@@ -111,11 +111,10 @@ void main() {
     final today = prayers.where(
       (i) => calc.dateAt(i.at) == DateTime(2026, 11, 30),
     );
-    expect([for (final i in today) i.prayer], [
-      Prayer.asr,
-      Prayer.maghrib,
-      Prayer.isha,
-    ]);
+    expect(
+      [for (final i in today) i.prayer],
+      [Prayer.asr, Prayer.maghrib, Prayer.isha],
+    );
     final asr = today.first.notification;
     expect(asr.title, 'asr — İstanbul 15:22');
     expect(asr.exact, isTrue);
@@ -157,10 +156,10 @@ void main() {
     );
     expect(plan.items.length, greaterThanOrEqualTo(55));
     // Reminders and verses only for the first days…
-    DateTime lastOf(PlanKind k) =>
-        plan.items.where((i) => i.kind == k).map((i) => i.at).reduce(
-          (a, b) => a.isAfter(b) ? a : b,
-        );
+    DateTime lastOf(PlanKind k) => plan.items
+        .where((i) => i.kind == k)
+        .map((i) => i.at)
+        .reduce((a, b) => a.isAfter(b) ? a : b);
     final lastVerse = lastOf(PlanKind.verse);
     final lastPrayer = lastOf(PlanKind.prayer);
     expect(
@@ -170,7 +169,10 @@ void main() {
     // …prayer times beyond them, the plan's horizon is the last of them.
     expect(lastPrayer.isAfter(lastVerse), isTrue);
     expect(plan.until, lastPrayer);
-    expect(Dates.daysBetween(calc.dateAt(now), calc.dateAt(lastPrayer)), greaterThanOrEqualTo(6));
+    expect(
+      Dates.daysBetween(calc.dateAt(now), calc.dateAt(lastPrayer)),
+      greaterThanOrEqualTo(6),
+    );
     // The last word asks to open the app, about a day before the end.
     final renew = plan.items.singleWhere((i) => i.kind == PlanKind.renew);
     expect(renew.at.isBefore(plan.until!), isTrue);
@@ -219,9 +221,12 @@ void main() {
     final channel = plan.items.first.notification.channel!;
     expect(channel.id, 'prayer_time_chime');
     expect(channel.sound, 'chime');
-    final silent = planner(
-      prefs: prefs.copyWith(sound: PrayerSound.silent),
-    ).plan(now).items.first.notification.channel!;
+    final silent = planner(prefs: prefs.copyWith(sound: PrayerSound.silent))
+        .plan(now)
+        .items
+        .first
+        .notification
+        .channel!;
     expect((silent.id, silent.silent), ('prayer_time_silent', true));
   });
 
@@ -251,7 +256,10 @@ void main() {
       final plan = planner(verses: false).plan(eve);
       final sahur = plan.items.firstWhere((i) => i.kind == PlanKind.sahur);
       final first = calc.day(DateTime(2027, 2, 8));
-      expect(sahur.at, first[Prayer.fajr].subtract(const Duration(minutes: 45)));
+      expect(
+        sahur.at,
+        first[Prayer.fajr].subtract(const Duration(minutes: 45)),
+      );
       expect(sahur.notification.channel!.id, 'ramadan');
       expect(sahur.notification.exact, isTrue);
       final iftar = plan.items.firstWhere((i) => i.kind == PlanKind.iftar);

@@ -49,3 +49,9 @@ flutter:
   assets:
     - assets/data/
     - assets/sounds/
+    - assets/fonts/OFL.txt
+  fonts:
+    # Quran text (Uthmani marks); SIL OFL 1.1, see assets/fonts/OFL.txt.
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf

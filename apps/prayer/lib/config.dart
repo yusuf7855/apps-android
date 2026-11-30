@@ -2,8 +2,9 @@ import 'package:app_core/app_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/gen/app_localizations.dart';
+import 'state/providers.dart';
 
-/// Fill in AdMob unit ids, RevenueCat keys and store links before release.
+/// See apps/habit/lib/config.dart for what to fill in before release.
 final appConfig = AppConfig(
   appId: 'prayer',
   appName: 'Salah',
@@ -20,22 +21,37 @@ final appConfig = AppConfig(
     termsUrl: 'https://example.com/prayer/terms',
     supportEmail: 'support@example.com',
   ),
-  backupStores: const ['items'],
+  // The place, the calculation settings, notification preferences and
+  // favourites survive a phone change; recent places too.
+  backupStores: const [
+    PrayerRepository.storeProfile,
+    PrayerRepository.storeFavorites,
+    PrayerRepository.storeRecents,
+  ],
+  remoteDefaults: const {
+    'prayer': {'freeFavorites': kDefaultFreeFavorites},
+    // No full-screen ads in a worship app, ever.
+    'ads': {'interstitial': false, 'appOpen': false},
+  },
+  // Worship first: no paywall right after the welcome, and the city is
+  // the first question (notifications are asked once it's chosen).
+  showPaywallAfterOnboarding: false,
+  askNotificationsInOnboarding: false,
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [
       OnboardingPageData(
-        emoji: '✨',
+        emoji: '🕌',
         title: l10n.onboarding1Title,
         body: l10n.onboarding1Body,
       ),
       OnboardingPageData(
-        emoji: '⚡',
+        emoji: '🔔',
         title: l10n.onboarding2Title,
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🔒',
+        emoji: '🌙',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),
@@ -44,9 +60,10 @@ final appConfig = AppConfig(
   paywallFeatures: (context) {
     final l10n = AppLocalizations.of(context);
     return [
-      PaywallFeature(Icons.all_inclusive_rounded, l10n.paywallF1),
-      PaywallFeature(Icons.block_rounded, l10n.paywallF2),
-      PaywallFeature(Icons.workspace_premium_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.favorite_rounded, l10n.paywallF1),
+      PaywallFeature(Icons.auto_stories_rounded, l10n.paywallF2),
+      PaywallFeature(Icons.block_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.volunteer_activism_rounded, l10n.paywallF4),
     ];
   },
 );
