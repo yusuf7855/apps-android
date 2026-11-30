@@ -19,6 +19,21 @@ set -uo pipefail
 APP_DIR=/opt/apps-android
 MODE=${MODE:-all}
 export DEBIAN_FRONTEND=noninteractive
+# Ubuntu's needrestart would restart services (docker, nginx, …) after apt
+# runs; on a shared production server that means downtime. Never do that.
+export NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l
+
+# Install only what is missing: `apt-get install` on an installed package
+# would upgrade it (and its libraries) as a side effect.
+apt_missing() {
+  local want=() p
+  for p in "$@"; do
+    dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || want+=("$p")
+  done
+  [ "${#want[@]}" -eq 0 ] && return 0
+  [ -n "${APT_UPDATED:-}" ] || { apt-get update -qq; APT_UPDATED=1; }
+  apt-get install -y -qq --no-install-recommends "${want[@]}" >/dev/null
+}
 
 say() { printf '\n\033[1;34m== %s\033[0m\n' "$*"; }
 ok() { printf '\033[1;32m✓\033[0m %s\n' "$*"; }
@@ -50,7 +65,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 if ! have ss; then
   if [ "$MODE" != "report" ] && have apt-get; then
-    apt-get install -y -qq iproute2 >/dev/null 2>&1
+    apt_missing iproute2 2>/dev/null
   else
     warn "'ss' yok (iproute2): port bilgisi eksik olacak"
   fi
@@ -82,6 +97,9 @@ elif iptables -S INPUT 2>/dev/null | head -n 1 | grep -qE -- '-P INPUT (DROP|REJ
   FW="iptables (varsayılan: engelle)"
 fi
 echo "Güvenlik duvarı: $FW"
+if [ "$FW" = "ufw açık" ]; then
+  echo "ufw izinleri: $(ufw status 2>/dev/null | awk '/ALLOW/ && $1 !~ /\(v6\)/ {print $1}' | sort -u | tr '\n' ' ')"
+fi
 echo "$LISTEN" | awk -F'\t' '
   $3 ~ /^(mongod|redis-server|mysqld|mariadbd|postgres|memcached|elasticsearch|clickhouse)/ &&
   $2 !~ /^(127\.|\[::1\]|localhost)/ {print $3 "\t" $2 ":" $1}' | while IFS=$'\t' read -r name where; do
@@ -213,14 +231,18 @@ if have nginx; then
     nginx -t 2>&1 | tail -n 4 | sed 's/^/      /'
   fi
   today=$(date +%Y/%m/%d)
+  # count, last time seen, upstream, error — boot-time noise is easy to spot.
   UP=$(for f in /var/log/nginx/*error*.log; do [ -f "$f" ] && tail -n 20000 "$f"; done 2>/dev/null |
     grep "^$today" |
-    sed -nE 's/.*\[(error|crit|alert|emerg)\] [0-9]+#[0-9]+: (\*[0-9]+ )?([^,]*).*upstream: "([^"]+)".*/\4  \3/p' |
-    sed -E 's#(https?://[^/ ]+)/[^ ]*#\1#; s/ while [a-z].*$//' | sort | uniq -c | sort -rn | head -n 10)
+    sed -nE 's/^[0-9/]+ ([0-9:]+) \[(error|crit|alert|emerg)\] [0-9]+#[0-9]+: (\*[0-9]+ )?([^,]*).*upstream: "([^"]+)".*/\1\t\5  \4/p' |
+    sed -E 's#(https?://[^/ ]+)/[^ ]*#\1#; s/ while [a-z].*$//' |
+    awk -F'\t' '{c[$2]++; if (!($2 in first)) first[$2] = $1; last[$2] = $1}
+      END {for (k in c) printf "%5d  %s–%s  %s\n", c[k], first[k], last[k], k}' |
+    sort -rn | head -n 10)
   if [ -n "$UP" ]; then
-    warn "nginx bugün arka uca ulaşamadı (site çalışmıyor olabilir):"
+    warn "nginx bugün arka uca ulaşamadı (sayı, ilk–son saat; sunucu açılışı $(uptime -s | cut -c12-16)):"
     echo "$UP" | sed 's/^/      /'
-    for port in $(echo "$UP" | grep -oE ':[0-9]+  ' | tr -d ': ' | sort -u); do
+    for port in $(echo "$UP" | grep -oE 'https?://[^ ]+' | sed -nE 's/.*:([0-9]+)$/\1/p' | sort -u); do
       echo "$LISTEN" | awk -F'\t' -v p="$port" '$1 == p {f = 1} END {exit !f}' ||
         warn "port $port'ta çalışan program yok: nginx'in yönlendirdiği uygulama kapalı"
     done
@@ -278,9 +300,17 @@ if ! have apt-get; then
   warn "apt-get yok: bu betik Debian/Ubuntu içindir."
   exit 1
 fi
-apt-get update -qq
-apt-get install -y -qq ca-certificates curl git openssl fail2ban cron >/dev/null
-systemctl enable --now fail2ban >/dev/null 2>&1 && ok "fail2ban: SSH kaba kuvvet saldırılarına karşı açık"
+# python3-systemd: Ubuntu's sshd jail reads the journal.
+apt_missing ca-certificates curl openssl fail2ban python3-systemd cron
+systemctl enable --now fail2ban >/dev/null 2>&1
+sleep 2
+if systemctl is-active --quiet fail2ban; then
+  ok "fail2ban: SSH kaba kuvvet saldırılarına karşı açık"
+else
+  warn "fail2ban başlamadı; kapatıldı (diğer servisleri etkilemez)"
+  systemctl disable --now fail2ban >/dev/null 2>&1
+  systemctl reset-failed fail2ban >/dev/null 2>&1
+fi
 if have ufw && ufw status 2>/dev/null | grep -q "Status: active"; then
   ssh_port=$(ss -H -ltnp 2>/dev/null | awk '/sshd/{split($4,a,":"); print a[length(a)]; exit}')
   ufw allow "${ssh_port:-22}/tcp" >/dev/null
@@ -300,7 +330,7 @@ systemctl enable --now docker >/dev/null 2>&1
 if docker compose version >/dev/null 2>&1; then
   ok "$(docker --version), compose $(docker compose version --short)"
 else
-  apt-get install -y -qq docker-compose-plugin >/dev/null
+  apt_missing docker-compose-plugin
 fi
 
 # ------------------------------------------------------- 5. configuration
@@ -396,7 +426,7 @@ EOF
     systemctl reload nginx && ok "nginx: $DOMAIN → API"
     if ! have certbot && [ -x /snap/bin/certbot ]; then PATH="$PATH:/snap/bin"; fi
     if ! have certbot; then
-      apt-get install -y -qq certbot python3-certbot-nginx >/dev/null 2>&1
+      apt_missing certbot python3-certbot-nginx 2>/dev/null
     fi
     if have certbot; then
       certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos \
