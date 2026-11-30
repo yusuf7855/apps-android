@@ -101,5 +101,23 @@
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
     }
+    },
+  {
+    "id": "focus",
+    "name": { "en": "Tempo", "tr": "Odak" },
+    "tagline": { "en": "Focus timer for deep work", "tr": "Derin çalışma için odak sayacı" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.focus",
+    "color": "#65A30D",
+    "order": 7,
+    "active": true,
+    "promote": false,
+    "config": {
+      "focus": { "freeCustomLabels": 2, "freeHistoryDays": 7, "freeBestHours": false },
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
