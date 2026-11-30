@@ -12,11 +12,12 @@ Pofuduk, 2-6 yaş arası çocuklar için sevimli, renkli ve tamamen reklamsız b
 
 🧩 HAFIZA — Sevimli hayvan kartlarını çevir, eşlerini bul. Her eşleşmede hayvanın adını duy, kelime dağarcığı gelişsin.
 🎈 BALON PATLAT — "Kırmızı balonları patlat!" Sesli yönergelerle renkleri eğlenerek öğren.
+🔢 SAYALIM — Elmalara, yıldızlara, civcivlere dokun; birlikte say ve doğru sayıyı bul.
 🥕 HAYVANLARI BESLE — Tavşana havuç, maymuna muz! Doğru yiyeceği sürükle, kimin ne yediğini keşfet.
 
 👶 MİNİKLER İÇİN TASARLANDI
 • Büyük düğmeler, basit dokunuşlar, cezasız oyun: yanlış yoktur, sadece öğrenme vardır
-• Sesli anlatım (Türkçe ve İngilizce), yumuşak ses efektleri
+• Sesli anlatım (7 dilde: Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, Portekizce, Endonezce), yumuşak ses efektleri
 • Yıldız toplama ile motivasyon
 
 🔒 EBEVEYNLER İÇİN GÜVENLİ
@@ -39,8 +40,94 @@ Pofuduk, 2-6 yaş arası çocuklar için sevimli, renkli ve tamamen reklamsız b
 Poffy is a cute, colorful and completely ad-free playground for kids aged 2-6! 🐻
 🧩 MEMORY — flip adorable animal cards and find the pairs; hear each animal's name.
 🎈 BALLOON POP — "Pop the red balloons!" Learn colors with spoken prompts.
+🔢 LET'S COUNT — tap the apples, stars and chicks to count along, then pick the right number.
 🥕 FEED THE ANIMALS — carrots for the bunny, a banana for the monkey: drag the right food.
-Big buttons, no penalties, voice in English and Turkish. No ads, no data collection, works offline. Purchases and settings are behind a parental gate. One-time unlock, no subscription.
+Big buttons, no penalties, spoken words in 7 languages. No ads, no data collection, works offline. Purchases and settings are behind a parental gate. One-time unlock, no subscription.
+
+---
+
+## Deutsch (de-DE)
+
+**App name (30):** Poffy: Lernspiele ab 2 Jahren
+**Subtitle – iOS (30):** Werbefreie Lernspiele
+**Short description – Play (80):** Memory, Farben, Zahlen und Tiere! Sichere Spiele ohne Werbung 🐻
+**Keywords – iOS (100):** kinder,kleinkind,baby,vorschule,lernen,memory,farben,tiere,zählen,lernspiele,ohne werbung
+
+**Description:**
+Poffy ist ein süßer, bunter und komplett werbefreier Spielplatz für Kinder von 2 bis 6 Jahren! 🐻
+🧩 MEMORY – niedliche Tierkarten umdrehen und Paare finden; jedes Tier wird beim Namen genannt.
+🎈 BALLONPLATZEN – „Lass die roten Ballons platzen!“ Farben lernen mit gesprochenen Aufgaben.
+🔢 ZÄHLEN – Äpfel, Sterne und Küken antippen, mitzählen und die richtige Zahl finden.
+🥕 TIERE FÜTTERN – die Karotte für den Hasen, die Banane für den Affen.
+Große Knöpfe, keine Strafen, Sprachausgabe in 7 Sprachen. Keine Werbung, keine Datenerfassung, funktioniert offline. Käufe und Einstellungen sind durch eine Elternsperre geschützt. Einmal freischalten, kein Abo.
+
+---
+
+## Español (es-ES, es-MX)
+
+**App name (30):** Poffy: Juegos para niños 2-6
+**Subtitle – iOS (30):** Juegos educativos sin anuncios
+**Short description – Play (80):** ¡Memoria, colores, números y animales! Juegos seguros sin anuncios 🐻
+**Keywords – iOS (100):** niños,infantil,bebé,preescolar,aprender,memoria,colores,animales,contar,educativo,sin anuncios
+
+**Description:**
+¡Poffy es un patio de juegos tierno, colorido y totalmente sin anuncios para niños de 2 a 6 años! 🐻
+🧩 MEMORIA: da la vuelta a tarjetas de animales y encuentra las parejas; escucha el nombre de cada animal.
+🎈 EXPLOTA GLOBOS: «¡Revienta los globos rojos!» Aprende los colores con instrucciones habladas.
+🔢 A CONTAR: toca las manzanas, estrellas y pollitos, cuenta en voz alta y elige el número correcto.
+🥕 ALIMENTA A LOS ANIMALES: zanahoria para el conejo, plátano para el mono.
+Botones grandes, sin castigos, voz en 7 idiomas. Sin anuncios, sin recopilación de datos, funciona sin conexión. Las compras y los ajustes están protegidos por un control parental. Pago único, sin suscripción.
+
+---
+
+## Français (fr-FR)
+
+**App name (30):** Poffy : jeux enfants 2-6 ans
+**Subtitle – iOS (30):** Jeux éducatifs sans pub
+**Short description – Play (80):** Mémoire, couleurs, nombres et animaux ! Jeux sûrs et sans pub dès 2 ans 🐻
+**Keywords – iOS (100):** enfant,bébé,maternelle,apprendre,mémoire,couleurs,animaux,compter,éducatif,jeux enfants,sans pub
+
+**Description:**
+Poffy est un terrain de jeu mignon, coloré et totalement sans pub pour les enfants de 2 à 6 ans ! 🐻
+🧩 MÉMOIRE – retourne les cartes d'animaux et trouve les paires ; chaque animal dit son nom.
+🎈 ÉCLATE-BALLONS – « Éclate les ballons rouges ! » Apprends les couleurs avec des consignes parlées.
+🔢 ON COMPTE – touche les pommes, les étoiles et les poussins, compte à voix haute et trouve le bon nombre.
+🥕 NOURRIS LES ANIMAUX – la carotte pour le lapin, la banane pour le singe.
+Gros boutons, aucune punition, voix en 7 langues. Pas de pub, aucune collecte de données, fonctionne hors ligne. Les achats et réglages sont protégés par un contrôle parental. Achat unique, sans abonnement.
+
+---
+
+## Português (pt-BR)
+
+**App name (30):** Poffy: Jogos infantis 2-6
+**Subtitle – iOS (30):** Jogos educativos sem anúncios
+**Short description – Play (80):** Memória, cores, números e animais! Jogos seguros e sem anúncios 🐻
+**Keywords – iOS (100):** crianças,infantil,bebê,pré-escola,aprender,memória,cores,animais,contar,educativo,sem anúncios
+
+**Description:**
+Poffy é um parquinho fofo, colorido e totalmente sem anúncios para crianças de 2 a 6 anos! 🐻
+🧩 MEMÓRIA – vire as cartas de bichinhos e encontre os pares; ouça o nome de cada animal.
+🎈 ESTOURA BALÕES – "Estoure os balões vermelhos!" Aprenda as cores com comandos falados.
+🔢 VAMOS CONTAR – toque nas maçãs, estrelas e pintinhos, conte junto e escolha o número certo.
+🥕 ALIMENTE OS ANIMAIS – cenoura para o coelho, banana para o macaco.
+Botões grandes, sem punições, narração em 7 idiomas. Sem anúncios, sem coleta de dados, funciona offline. Compras e configurações ficam atrás de um controle parental. Compra única, sem assinatura.
+
+---
+
+## Bahasa Indonesia (id)
+
+**App name (30):** Poffy: Game Anak 2-6 Tahun
+**Subtitle – iOS (30):** Game edukasi tanpa iklan
+**Short description – Play (80):** Memori, warna, angka & hewan! Game aman tanpa iklan untuk anak 2–6 tahun 🐻
+**Keywords – iOS (100):** anak,balita,bayi,paud,belajar,memori,warna,hewan,berhitung,edukasi,tanpa iklan
+
+**Description:**
+Poffy adalah taman bermain yang lucu, penuh warna, dan sepenuhnya tanpa iklan untuk anak usia 2–6 tahun! 🐻
+🧩 MEMORI – balik kartu hewan yang menggemaskan dan temukan pasangannya; dengarkan nama setiap hewan.
+🎈 PECAHKAN BALON – "Pecahkan balon merah!" Belajar warna dengan petunjuk suara.
+🔢 AYO BERHITUNG – ketuk apel, bintang, dan anak ayam, hitung bersama, lalu pilih angka yang benar.
+🥕 BERI MAKAN HEWAN – wortel untuk kelinci, pisang untuk monyet.
+Tombol besar, tanpa hukuman, suara dalam 7 bahasa. Tanpa iklan, tanpa pengumpulan data, bisa offline. Pembelian dan pengaturan dilindungi gerbang orang tua. Sekali bayar, tanpa langganan.
 
 ---
 

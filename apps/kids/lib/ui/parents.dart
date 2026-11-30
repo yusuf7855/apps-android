@@ -377,20 +377,21 @@ class _ParentsPageState extends ConsumerState<ParentsPage> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.translate_rounded, size: 30),
                   title: Text(l10n.language),
-                  trailing: SegmentedButton<String>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
+                  trailing: DropdownButton<String>(
+                    value: settings.localeCode ?? '',
+                    underline: const SizedBox.shrink(),
+                    borderRadius: BorderRadius.circular(16),
+                    items: [
+                      DropdownMenuItem(
                         value: '',
-                        label: Text(core.settingsThemeSystem),
+                        child: Text(core.settingsThemeSystem),
                       ),
-                      const ButtonSegment(value: 'tr', label: Text('TR')),
-                      const ButtonSegment(value: 'en', label: Text('EN')),
+                      for (final (code, name) in _languages)
+                        DropdownMenuItem(value: code, child: Text(name)),
                     ],
-                    selected: {settings.localeCode ?? ''},
-                    onSelectionChanged: (v) => ref
+                    onChanged: (v) => ref
                         .read(settingsProvider.notifier)
-                        .setLocale(v.first.isEmpty ? null : v.first),
+                        .setLocale(v == null || v.isEmpty ? null : v),
                   ),
                 ),
               ],
@@ -416,3 +417,14 @@ class _ParentsPageState extends ConsumerState<ParentsPage> {
     );
   }
 }
+
+/// Languages the game is available in, by their own names.
+const _languages = [
+  ('tr', 'Türkçe'),
+  ('en', 'English'),
+  ('de', 'Deutsch'),
+  ('es', 'Español'),
+  ('fr', 'Français'),
+  ('pt', 'Português'),
+  ('id', 'Bahasa Indonesia'),
+];

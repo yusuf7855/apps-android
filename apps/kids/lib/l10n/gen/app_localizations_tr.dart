@@ -58,17 +58,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String popColor(String color) {
-    return '$color balonları patlat!';
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'Kırmızı balonları patlat!',
+      'blue': 'Mavi balonları patlat!',
+      'yellow': 'Sarı balonları patlat!',
+      'green': 'Yeşil balonları patlat!',
+      'purple': 'Mor balonları patlat!',
+      'orange': 'Turuncu balonları patlat!',
+      'pink': 'Pembe balonları patlat!',
+      'other': 'Balonları patlat!',
+    });
+    return '$_temp0';
   }
 
   @override
   String thisIsColor(String color) {
-    return 'Bu $color!';
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'Bu kırmızı!',
+      'blue': 'Bu mavi!',
+      'yellow': 'Bu sarı!',
+      'green': 'Bu yeşil!',
+      'purple': 'Bu mor!',
+      'orange': 'Bu turuncu!',
+      'pink': 'Bu pembe!',
+      'other': 'Bu rengi gör!',
+    });
+    return '$_temp0';
   }
 
   @override
   String feedPrompt(String animal) {
-    return '$animal ne yer?';
+    String _temp0 = intl.Intl.selectLogic(animal, {
+      'rabbit': 'Tavşan ne yer?',
+      'dog': 'Köpek ne yer?',
+      'monkey': 'Maymun ne yer?',
+      'cat': 'Kedi ne yer?',
+      'bear': 'Ayı ne yer?',
+      'panda': 'Panda ne yer?',
+      'mouse': 'Fare ne yer?',
+      'chick': 'Civciv ne yer?',
+      'horse': 'At ne yer?',
+      'elephant': 'Fil ne yer?',
+      'squirrel': 'Sincap ne yer?',
+      'cow': 'İnek ne yer?',
+      'other': 'Ne yer?',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -274,7 +309,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String countPrompt(String item) {
-    return 'Kaç tane $item var?';
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'apple': 'Kaç tane elma var?',
+      'strawberry': 'Kaç tane çilek var?',
+      'cookie': 'Kaç tane kurabiye var?',
+      'fish': 'Kaç tane balık var?',
+      'chick': 'Kaç tane civciv var?',
+      'ladybug': 'Kaç tane uğur böceği var?',
+      'blossom': 'Kaç tane çiçek var?',
+      'star': 'Kaç tane yıldız var?',
+      'balloon': 'Kaç tane balon var?',
+      'other': 'Kaç tane var?',
+    });
+    return '$_temp0';
   }
 
   @override

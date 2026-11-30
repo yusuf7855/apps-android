@@ -6,12 +6,15 @@ environment:
   sdk: ^3.14.0
 
 workspace:
+  - apps/focus
   - packages/app_core
   - packages/app_ads
   - apps/habit
   - apps/water
   - apps/kids
   - apps/fasting
+  - apps/mood
+  - apps/sleep
 
 dev_dependencies:
   flutter_lints: ^6.0.0

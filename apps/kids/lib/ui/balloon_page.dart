@@ -106,10 +106,7 @@ class _BalloonPageState extends ConsumerState<BalloonPage>
     final l10n = AppLocalizations.of(context);
     ref
         .read(gameAudioProvider)
-        .say(
-          l10n.popColor(colorName(l10n, _target.id)),
-          ttsLanguageOf(context),
-        );
+        .say(l10n.popColor(_target.id), ttsLanguageOf(context));
   }
 
   void _tick(Duration elapsed) {
@@ -175,10 +172,7 @@ class _BalloonPageState extends ConsumerState<BalloonPage>
       } else {
         b.wobble = 0.5;
         audio.play(Sfx.wrong);
-        audio.say(
-          l10n.thisIsColor(colorName(l10n, b.color.id).toLowerCase()),
-          ttsLanguageOf(context),
-        );
+        audio.say(l10n.thisIsColor(b.color.id), ttsLanguageOf(context));
       }
       return;
     }
@@ -226,7 +220,7 @@ class _BalloonPageState extends ConsumerState<BalloonPage>
                   onTap: _announce,
                   child: _PromptBanner(
                     color: _target,
-                    text: l10n.popColor(colorName(l10n, _target.id)),
+                    text: l10n.popColor(_target.id),
                     done: _popped,
                     total: perRound,
                   ),
