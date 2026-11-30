@@ -119,5 +119,31 @@
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
     }
+  },
+  {
+    "id": "prayer",
+    "name": { "en": "Salah", "tr": "Vakit", "de": "Gebetszeit", "fr": "Prière", "es": "Oración", "pt": "Oração", "id": "Sholat" },
+    "tagline": {
+      "en": "Prayer times, adhan alerts & a daily verse",
+      "tr": "Ezan vakti, imsakiye ve günün ayeti",
+      "de": "Gebetszeiten, Erinnerungen und ein Vers am Tag",
+      "fr": "Horaires de prière, rappels et un verset par jour",
+      "es": "Horarios de oración, avisos y una aleya diaria",
+      "pt": "Horários de oração, avisos e um versículo por dia",
+      "id": "Jadwal sholat, pengingat, dan ayat harian"
+    },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.prayer",
+    "color": "#0F766E",
+    "order": 8,
+    "active": true,
+    "promote": false,
+    "config": {
+      "prayer": { "freeFavorites": 10 },
+      "ads": { "interstitial": false, "appOpen": false },
+      "paywall": { "launchEveryNSessions": 0 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
