@@ -13,7 +13,6 @@ import 'state/providers.dart';
 Future<void> seedMoodDemo(CoreServices services) async {
   if (services.kv.getBool('demo_seeded')) return;
   final repo = MoodRepository(services.db);
-  final random = Random(42);
   final now = DateTime.now();
   final today = Dates.today(now);
   final tr = PlatformDispatcher.instance.locale.languageCode == 'tr';
@@ -27,6 +26,28 @@ Future<void> seedMoodDemo(CoreServices services) async {
   );
   await repo.saveTag(yoga);
   await repo.saveProfile(const MoodProfile());
+
+  final entries = buildDemoEntries(now: now, tr: tr, yogaId: yoga.id);
+  await repo.entries.putAll({for (final e in entries) e.id: e});
+  await services.kv.set('settings_onboarding_done', true);
+  await services.kv.set('demo_seeded', true);
+}
+
+/// Random seed for [buildDemoEntries], picked so that over the insights'
+/// 30-day window every activity that lifts the mood also shows as lifting
+/// it, on any weekday the screenshots are taken (test/demo_test.dart).
+const kDemoSeed = 214;
+
+/// The demo check-ins for the 70 days before [now] plus one today.
+List<MoodEntry> buildDemoEntries({
+  required DateTime now,
+  required bool tr,
+  required String yogaId,
+  int seed = kDemoSeed,
+}) {
+  final random = Random(seed);
+  final today = Dates.today(now);
+  String t(String en, String trText) => tr ? trText : en;
 
   // How much each activity tends to move the mood (the demo's "truth").
   final effects = <String, double>{
@@ -44,7 +65,7 @@ Future<void> seedMoodDemo(CoreServices services) async {
     'creative': 0.4,
     'selfcare': 0.3,
     'unwell': -1.4,
-    yoga.id: 0.5,
+    yogaId: 0.5,
   };
   final notes = tr
       ? const [
@@ -98,7 +119,7 @@ Future<void> seedMoodDemo(CoreServices services) async {
       maybe('rest', weekend ? 0.4 : 0.15);
       maybe('love', 0.15);
       maybe('creative', 0.12);
-      maybe(yoga.id, 0.18);
+      maybe(yogaId, 0.18);
       maybe('selfcare', 0.1);
       maybe('unwell', 0.07);
       final wave = 0.35 * sin(back / 9);
@@ -146,8 +167,5 @@ Future<void> seedMoodDemo(CoreServices services) async {
       ),
     ),
   );
-
-  await repo.entries.putAll({for (final e in entries) e.id: e});
-  await services.kv.set('settings_onboarding_done', true);
-  await services.kv.set('demo_seeded', true);
+  return entries;
 }
