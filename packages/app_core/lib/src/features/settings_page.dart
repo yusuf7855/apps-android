@@ -116,7 +116,14 @@ class SettingsTile extends StatelessWidget {
               ),
             ),
             if (trailing != null)
-              trailing!
+              // A long value ("Bahasa Indonesia" at large text sizes) must
+              // not push the row past the screen edge.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.42,
+                ),
+                child: trailing!,
+              )
             else if (onTap != null)
               Icon(
                 Icons.chevron_right_rounded,
@@ -435,10 +442,14 @@ class _Value extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
         Icon(
