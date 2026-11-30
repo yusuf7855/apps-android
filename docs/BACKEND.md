@@ -22,7 +22,14 @@ docker compose --profile prod up -d   # + Caddy ile otomatik HTTPS (API_DOMAIN g
    - `all`: kurar ve **zaten hata veren** systemd servislerini (çökmüş ya da sürekli yeniden
      başlayan), sürekli yeniden başlayan Docker konteynerlerini ve hatalı pm2 süreçlerini
      durdurur. Hiçbir şeyi silmez; geri açma komutunu yazar.
-3. Depo herkese açık olduğu için Actions günlüğünde yalnızca durum satırları açık yazılır;
+   - `cleanup-report`: silinebilecekleri listeler, hiçbir şeyi silmez. Veri içerebilenlere
+     (kullanılmayan klasörler, volume'lar, eski arşivler, ölü siteler) kısa bir kimlik verir.
+   - `cleanup`: sadece kendiliğinden yeniden oluşanları siler (önbellekler, eski günlükler,
+     kullanılmayan çekilmiş imajlar, hiçbir yerde kullanılmayan süresi dolmuş sertifikalar).
+   - `trash`: commit mesajındaki `trash-ids: id1,id2` öğelerini `/root/.cop-kutusu/<tarih>`
+     klasörüne taşır (7 gün sonra kendiliğinden silinir; geri almak için oradaki `GERI-AL.sh`).
+     Başka bir projenin kodunda adı geçen klasör atlanır (zorlamak için kimliğe `+` ekle).
+3. Depo herkese açık olduğu için Actions günlüğünde yalnızca bölüm başlıkları açık yazılır;
    tam rapor `deploy/report.pub` anahtarıyla şifrelenir (dosyayı silersen açık basılır).
 
 `deploy/server-setup.sh` tekrar çalıştırılabilir ve paylaşılan bir üretim sunucusunu bozmamak
