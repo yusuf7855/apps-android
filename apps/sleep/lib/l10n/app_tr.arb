@@ -1,0 +1,22 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Uyku",
+  "navHome": "Ana sayfa",
+  "navSettings": "Ayarlar",
+  "homeTitle": "Uyku",
+  "emptyTitle": "Henüz bir şey yok",
+  "emptyBody": "Başlamak için ilk öğeni ekle.",
+  "addItem": "Öğe ekle",
+  "itemHint": "Neyi hatırlamak istiyorsun?",
+  "itemCount": "{count} öğe",
+  "@itemCount": { "placeholders": { "count": { "type": "int" } } },
+  "onboarding1Title": "Uyku'ya hoş geldin",
+  "onboarding1Body": "Uygulamanın ana faydasını tek cümleyle anlat.",
+  "onboarding2Title": "Basit ve hızlı",
+  "onboarding2Body": "İhtiyacın olan her şey, fazlası değil.",
+  "onboarding3Title": "Gizlilik öncelikli",
+  "onboarding3Body": "Verilerin cihazında kalır. Bir kodla yedekleyebilirsin.",
+  "paywallF1": "Sınırsız öğe",
+  "paywallF2": "Reklamsız",
+  "paywallF3": "Tüm premium özellikler"
+}
