@@ -83,5 +83,23 @@
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
     }
+  },
+  {
+    "id": "sleep",
+    "name": { "en": "Drift", "tr": "Uyku" },
+    "tagline": { "en": "Sleep diary in two taps", "tr": "İki dokunuşla uyku günlüğü" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.sleep",
+    "color": "#4F46E5",
+    "order": 6,
+    "active": true,
+    "promote": false,
+    "config": {
+      "sleep": { "freeHistoryDays": 7, "freeImpacts": false },
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
