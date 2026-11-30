@@ -78,8 +78,13 @@ abstract class BasePurchaseService implements PurchaseService {
 
   bool get _debugPremium => kDebugMode && kv.getBool(_debugKey);
 
+  /// Store screenshots show the full app: `DEMO_DATA=true` plus
+  /// `DEMO_PREMIUM=true` (both are needed, so a store build never has it).
+  static const _demoPremium =
+      bool.fromEnvironment('DEMO_DATA') && bool.fromEnvironment('DEMO_PREMIUM');
+
   @override
-  bool get isPremium => _premium || _debugPremium;
+  bool get isPremium => _premium || _debugPremium || _demoPremium;
 
   @override
   Stream<bool> get premiumChanges => _changes.stream;

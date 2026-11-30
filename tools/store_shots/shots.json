@@ -1,0 +1,75 @@
+{
+  "_doc": "Store screenshots: route (go_router path), theme (light|dark), caption per locale. Rendered by tools/store_shots/shoot.cjs.",
+  "habit": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Serini her gün büyüt 🔥", "en": "Grow your streak every day 🔥", "de": "Bau jeden Tag deine Serie aus 🔥", "es": "Haz crecer tu racha cada día 🔥", "fr": "Fais grandir ta série chaque jour 🔥", "pt": "Aumente sua sequência todo dia 🔥", "id": "Perpanjang streak-mu setiap hari 🔥"}},
+      {"route": "/", "theme": "dark", "caption": {"tr": "Tek dokunuşla işaretle", "en": "Check off with one tap", "de": "Mit einem Tipp abhaken", "es": "Márcalo con un toque", "fr": "Coche en un seul geste", "pt": "Marque com um toque", "id": "Centang dengan sekali ketuk"}},
+      {"route": "/habit/demo-read", "theme": "light", "caption": {"tr": "İlerlemeni ısı haritasında gör", "en": "See your progress on a heatmap", "de": "Dein Fortschritt als Heatmap", "es": "Tu progreso en un mapa de calor", "fr": "Ta progression en carte de chaleur", "pt": "Seu progresso em um mapa de calor", "id": "Lihat kemajuanmu di peta panas"}},
+      {"route": "/stats", "theme": "dark", "caption": {"tr": "Haftalık ve aylık istatistikler", "en": "Weekly and monthly insights", "de": "Wochen- und Monatsstatistiken", "es": "Estadísticas semanales y mensuales", "fr": "Statistiques de la semaine et du mois", "pt": "Estatísticas semanais e mensais", "id": "Statistik mingguan dan bulanan"}},
+      {"route": "/habit/demo-read/edit", "theme": "light", "caption": {"tr": "Simge, renk ve sıklık senin elinde", "en": "Pick icons, colors and schedule", "de": "Symbole, Farben und Rhythmus wählen", "es": "Elige iconos, colores y frecuencia", "fr": "Choisis icônes, couleurs et rythme", "pt": "Escolha ícones, cores e frequência", "id": "Pilih ikon, warna, dan jadwal"}, "scroll": 1400},
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Karanlık tema, yedekleme ve fazlası", "en": "Dark mode, backup and more", "de": "Dunkelmodus, Backup und mehr", "es": "Modo oscuro, copia de seguridad y más", "fr": "Mode sombre, sauvegarde et plus", "pt": "Modo escuro, backup e mais", "id": "Mode gelap, cadangan, dan lainnya"}}
+    ]
+  },
+  "water": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Günde bir dokunuşla daha sağlıklı 💧", "en": "Healthier, one tap at a time 💧", "de": "Gesünder, Schluck für Schluck 💧", "es": "Más sano, un toque a la vez 💧", "fr": "Plus en forme, gorgée après gorgée 💧", "pt": "Mais saúde, um toque de cada vez 💧", "id": "Lebih sehat dengan sekali ketuk 💧"}},
+      {"route": "/", "theme": "dark", "caption": {"tr": "Hedefine yaklaşmanı izle", "en": "Watch yourself reach your goal", "de": "Sieh zu, wie du dein Ziel erreichst", "es": "Mira cómo llegas a tu meta", "fr": "Regarde-toi atteindre ton objectif", "pt": "Veja você chegar à sua meta", "id": "Lihat dirimu mencapai target"}},
+      {"route": "/history", "theme": "light", "caption": {"tr": "Gelişimini gör", "en": "See how you're doing", "de": "Behalte deinen Verlauf im Blick", "es": "Mira cómo vas", "fr": "Suis tes progrès", "pt": "Acompanhe seu progresso", "id": "Pantau perkembanganmu"}},
+      {"route": "/settings", "theme": "light", "caption": {"tr": "Sana özel hedef ve hatırlatıcılar", "en": "Your own goal and reminders", "de": "Dein eigenes Ziel und Erinnerungen", "es": "Tu propia meta y recordatorios", "fr": "Ton objectif et tes rappels", "pt": "Sua meta e seus lembretes", "id": "Target dan pengingatmu sendiri"}}
+    ]
+  },
+  "fasting": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Orucunu tek dokunuşla başlat ⏳", "en": "Start your fast in one tap ⏳", "de": "Fasten mit einem Tipp starten ⏳", "es": "Empieza tu ayuno con un toque ⏳", "fr": "Lance ton jeûne d'un seul geste ⏳", "pt": "Comece seu jejum com um toque ⏳", "id": "Mulai puasamu dengan sekali ketuk ⏳"}},
+      {"route": "/", "theme": "dark", "caption": {"tr": "Hedefine ne kadar kaldığını gör", "en": "See how close you are", "de": "Sieh, wie nah du dran bist", "es": "Mira cuánto te falta", "fr": "Vois combien il te reste", "pt": "Veja quanto falta", "id": "Lihat seberapa dekat targetmu"}},
+      {"route": "/", "theme": "light", "caption": {"tr": "16:8, 18:6 ya da günde tek öğün", "en": "16:8, 18:6 or one meal a day", "de": "16:8, 18:6 oder eine Mahlzeit am Tag", "es": "16:8, 18:6 o una comida al día", "fr": "16:8, 18:6 ou un repas par jour", "pt": "16:8, 18:6 ou uma refeição por dia", "id": "16:8, 18:6 atau sekali makan sehari"}, "clicks": [[333, 60]], "wait": 2500},
+      {"route": "/history", "theme": "light", "caption": {"tr": "Serini ve gelişimini izle", "en": "Grow your streak", "de": "Bau deine Serie aus", "es": "Haz crecer tu racha", "fr": "Fais grandir ta série", "pt": "Aumente sua sequência", "id": "Perpanjang streak-mu"}},
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Hedefe ulaşınca haber verir", "en": "Know when your goal is reached", "de": "Erfahre, wann dein Ziel erreicht ist", "es": "Te avisa al llegar a tu meta", "fr": "Sois prévenu quand l'objectif est atteint", "pt": "Saiba quando bater a meta", "id": "Diberi tahu saat target tercapai"}}
+    ]
+  },
+  "mood": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Nasıl hissettiğini tek dokunuşla kaydet 🙂", "en": "Check in with one tap 🙂", "de": "Stimmung mit einem Tipp festhalten 🙂", "es": "Registra tu ánimo con un toque 🙂", "fr": "Note ton humeur d'un seul geste 🙂", "pt": "Registre seu humor com um toque 🙂", "id": "Catat suasana hatimu sekali ketuk 🙂"}},
+      {"route": "/", "theme": "light", "caption": {"tr": "Ne yaptığını ve bir not ekle", "en": "Add what you did and a note", "de": "Aktivitäten und Notiz hinzufügen", "es": "Añade lo que hiciste y una nota", "fr": "Ajoute tes activités et une note", "pt": "Adicione o que fez e uma nota", "id": "Tambahkan kegiatan dan catatan"}, "clicks": [[325, 355], [97, 538], [85, 585], [198, 585]], "clickGap": 1000, "wait": 2500},
+      {"route": "/calendar", "theme": "light", "caption": {"tr": "Günlerin renkli bir takvimde", "en": "Your days in color", "de": "Deine Tage in Farbe", "es": "Tus días en color", "fr": "Tes journées en couleur", "pt": "Seus dias em cores", "id": "Hari-harimu penuh warna"}},
+      {"route": "/insights", "theme": "dark", "caption": {"tr": "Seni ne iyi hissettiriyor?", "en": "See what lifts your mood", "de": "Sieh, was dir guttut", "es": "Descubre qué te sienta bien", "fr": "Découvre ce qui te fait du bien", "pt": "Descubra o que te faz bem", "id": "Temukan yang membuatmu senang"}, "scroll": 5200},
+      {"route": "/calendar", "theme": "dark", "caption": {"tr": "Piksel piksel bir yıl", "en": "Your year in pixels", "de": "Dein Jahr in Pixeln", "es": "Tu año en píxeles", "fr": "Ton année en pixels", "pt": "Seu ano em pixels", "id": "Setahunmu dalam piksel"}, "clicks": [[330, 32]]}
+    ]
+  },
+  "sleep": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Uykunu iki dokunuşla kaydet 🌙", "en": "Track your sleep in two taps 🌙", "de": "Schlaf mit zwei Tipps erfassen 🌙", "es": "Registra tu sueño con dos toques 🌙", "fr": "Note ton sommeil en deux gestes 🌙", "pt": "Registre seu sono com dois toques 🌙", "id": "Catat tidurmu dengan dua ketuk 🌙"}},
+      {"route": "/", "theme": "light", "caption": {"tr": "Geceni puanla, etkileyenleri ekle", "en": "Rate each night, tag what played a part", "de": "Nächte bewerten, Einflüsse markieren", "es": "Puntúa la noche y marca qué influyó", "fr": "Note ta nuit et ce qui a joué", "pt": "Avalie a noite e marque o que influiu", "id": "Nilai malammu, tandai pengaruhnya"}, "clicks": [[195, 505]], "wait": 2500},
+      {"route": "/insights", "theme": "light", "caption": {"tr": "Haftan ve hedefin bir bakışta", "en": "Your week against your goal", "de": "Deine Woche im Vergleich zum Ziel", "es": "Tu semana frente a tu meta", "fr": "Ta semaine face à ton objectif", "pt": "Sua semana comparada à meta", "id": "Minggumu dibanding target"}},
+      {"route": "/insights", "theme": "dark", "caption": {"tr": "Uykunu ne etkiliyor?", "en": "See what affects your sleep", "de": "Sieh, was deinen Schlaf beeinflusst", "es": "Descubre qué afecta a tu sueño", "fr": "Découvre ce qui influence ton sommeil", "pt": "Descubra o que afeta seu sono", "id": "Temukan yang memengaruhi tidurmu"}, "scroll": 9200},
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Nazik bir yatma hatırlatıcısı", "en": "A gentle bedtime reminder", "de": "Eine sanfte Schlafenszeit-Erinnerung", "es": "Un suave recordatorio para dormir", "fr": "Un doux rappel pour aller dormir", "pt": "Um lembrete gentil para dormir", "id": "Pengingat tidur yang lembut"}, "scroll": 3200}
+    ]
+  },
+  "focus": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Kısa sprintlerle derin odak ⏱️", "en": "Deep focus in short sprints ⏱️", "de": "Tiefer Fokus in kurzen Sprints ⏱️", "es": "Concentración total en tramos cortos ⏱️", "fr": "Concentration intense, par sprints ⏱️", "pt": "Foco total em blocos curtos ⏱️", "id": "Fokus penuh dalam sprint singkat ⏱️"}},
+      {"route": "/", "theme": "dark", "caption": {"tr": "Ne üzerinde çalıştığını etiketle", "en": "Tag what you're working on", "de": "Markiere, woran du arbeitest", "es": "Etiqueta en qué trabajas", "fr": "Étiquette ce sur quoi tu travailles", "pt": "Etiquete no que você trabalha", "id": "Beri label pada pekerjaanmu"}, "clicks": [[195, 481]], "wait": 2500},
+      {"route": "/stats", "theme": "light", "caption": {"tr": "Günlük hedefini tuttur 🎯", "en": "Hit your daily goal 🎯", "de": "Erreiche dein Tagesziel 🎯", "es": "Cumple tu meta diaria 🎯", "fr": "Atteins ton objectif du jour 🎯", "pt": "Bata sua meta diária 🎯", "id": "Capai target harianmu 🎯"}},
+      {"route": "/stats", "theme": "dark", "caption": {"tr": "En verimli saatlerini keşfet", "en": "See when you focus best", "de": "Sieh, wann du am besten fokussierst", "es": "Descubre tus mejores horas", "fr": "Découvre tes meilleures heures", "pt": "Descubra seus melhores horários", "id": "Temukan jam terbaikmu"}, "scroll": 8400},
+      {"route": "/history", "theme": "light", "caption": {"tr": "Her oturum kayıtlı, düzenlenebilir", "en": "Every session logged, all editable", "de": "Jede Sitzung erfasst und bearbeitbar", "es": "Cada sesión guardada y editable", "fr": "Chaque séance notée, modifiable", "pt": "Cada sessão salva e editável", "id": "Setiap sesi tercatat, bisa diubah"}}
+    ]
+  },
+  "kids": {
+    "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
+    "captionColor": "#5A2A00",
+    "captionScale": 1.18,
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Reklamsız, güvenli oyun bahçesi", "en": "An ad-free, safe playground", "de": "Ein sicherer Spielplatz ohne Werbung", "es": "Un patio de juegos seguro y sin anuncios", "fr": "Un terrain de jeu sûr et sans pub", "pt": "Um parquinho seguro e sem anúncios", "id": "Taman bermain aman tanpa iklan"}},
+      {"route": "/memory", "theme": "light", "caption": {"tr": "Hafıza: eşleri bul", "en": "Memory: find the pairs", "de": "Memory: finde die Paare", "es": "Memoria: encuentra las parejas", "fr": "Mémoire : trouve les paires", "pt": "Memória: encontre os pares", "id": "Memori: temukan pasangannya"}, "clicks": [[104, 312], [286, 542]], "clickGap": 600, "wait": 9000, "fresh": true, "verify": [70, 270]},
+      {"route": "/balloons", "theme": "light", "caption": {"tr": "Balonları patlat, renkleri öğren", "en": "Pop balloons, learn colors", "de": "Ballons platzen lassen, Farben lernen", "es": "Revienta globos, aprende colores", "fr": "Éclate des ballons, apprends les couleurs", "pt": "Estoure balões, aprenda as cores", "id": "Pecahkan balon, belajar warna"}, "wait": 9000},
+      {"route": "/count", "theme": "light", "caption": {"tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully", "de": "Spielerisch zählen lernen", "es": "Aprende a contar jugando", "fr": "Apprends à compter en jouant", "pt": "Aprenda a contar brincando", "id": "Belajar berhitung sambil bermain"}},
+      {"route": "/feed", "theme": "light", "caption": {"tr": "Hayvanları besle", "en": "Feed the animals", "de": "Füttere die Tiere", "es": "Alimenta a los animales", "fr": "Nourris les animaux", "pt": "Alimente os animais", "id": "Beri makan hewan"}}
+    ]
+  }
+}

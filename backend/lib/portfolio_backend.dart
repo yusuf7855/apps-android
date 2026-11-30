@@ -5,5 +5,6 @@ library;
 export 'src/api.dart';
 export 'src/config.dart';
 export 'src/http_utils.dart';
+export 'src/legal.dart';
 export 'src/store.dart';
 export 'src/validation.dart';

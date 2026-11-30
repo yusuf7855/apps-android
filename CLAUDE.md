@@ -138,7 +138,8 @@ MongoDB publicly; admin endpoints use `ADMIN_TOKEN`.
 The production server is set up by `deploy/server-setup.sh`, run by
 `.github/workflows/deploy-backend.yml`. A cloud session cannot SSH out, so it starts
 a run by pushing a commit to the `server-deploy` branch (message tag `[deploy:report]`,
-`[deploy:install]` or `[deploy:all]`; default report) and reads the job log via
+`[deploy:install]`, `[deploy:all]`, `[deploy:cleanup-report]`, `[deploy:cleanup]` or
+`[deploy:trash]` with a `trash-ids: …` line; default report) and reads the job log via
 `gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`. The full report in the log is
 encrypted to `deploy/report.pub`; a new session generates its own key pair
 (`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096`), keeps the private

@@ -5,7 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -94,7 +99,12 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('pt'),
     Locale('tr'),
   ];
 
@@ -188,22 +198,22 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
-  /// No description provided for @popColor.
+  /// ICU select on the color id (see lib/game/catalog.dart).
   ///
   /// In en, this message translates to:
-  /// **'Pop the {color} balloons!'**
+  /// **'{color, select, red{Pop the red balloons!} blue{Pop the blue balloons!} yellow{Pop the yellow balloons!} green{Pop the green balloons!} purple{Pop the purple balloons!} orange{Pop the orange balloons!} pink{Pop the pink balloons!} other{Pop the balloons!}}'**
   String popColor(String color);
 
-  /// No description provided for @thisIsColor.
+  /// ICU select on the color id (see lib/game/catalog.dart).
   ///
   /// In en, this message translates to:
-  /// **'This one is {color}!'**
+  /// **'{color, select, red{This one is red!} blue{This one is blue!} yellow{This one is yellow!} green{This one is green!} purple{This one is purple!} orange{This one is orange!} pink{This one is pink!} other{Look at this color!}}'**
   String thisIsColor(String color);
 
-  /// No description provided for @feedPrompt.
+  /// ICU select on the animal id (see lib/game/catalog.dart).
   ///
   /// In en, this message translates to:
-  /// **'What does the {animal} eat?'**
+  /// **'{animal, select, rabbit{What does the rabbit eat?} dog{What does the dog eat?} monkey{What does the monkey eat?} cat{What does the cat eat?} bear{What does the bear eat?} panda{What does the panda eat?} mouse{What does the mouse eat?} chick{What does the chick eat?} horse{What does the horse eat?} elephant{What does the elephant eat?} squirrel{What does the squirrel eat?} cow{What does the cow eat?} other{What does it eat?}}'**
   String feedPrompt(String animal);
 
   /// No description provided for @yum.
@@ -596,10 +606,10 @@ abstract class AppLocalizations {
   /// **'Learn the numbers'**
   String get gameCountSub;
 
-  /// No description provided for @countPrompt.
+  /// ICU select on the item id (see lib/game/catalog.dart).
   ///
   /// In en, this message translates to:
-  /// **'How many {item} are there?'**
+  /// **'{item, select, apple{How many apples are there?} strawberry{How many strawberries are there?} cookie{How many cookies are there?} fish{How many fish are there?} chick{How many chicks are there?} ladybug{How many ladybugs are there?} blossom{How many flowers are there?} star{How many stars are there?} balloon{How many balloons are there?} other{How many are there?}}'**
   String countPrompt(String item);
 
   /// No description provided for @countAgain.
@@ -685,8 +695,15 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'id',
+    'pt',
+    'tr',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -695,8 +712,18 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'tr':
       return AppLocalizationsTr();
   }

@@ -236,23 +236,25 @@ class AnimatedBarChart extends StatelessWidget {
                               Container(
                                 height: math.max(4, barArea * f),
                                 decoration: BoxDecoration(
-                                  gradient: bars[i].highlight
-                                      ? LinearGradient(
-                                          colors: brand.gradient.reversed
-                                              .toList(),
-                                          begin: Alignment.bottomCenter,
-                                          end: Alignment.topCenter,
-                                        )
-                                      : null,
-                                  color: bars[i].highlight
-                                      ? null
-                                      : theme.colorScheme.primary.withValues(
-                                          alpha:
-                                              theme.brightness ==
-                                                  Brightness.dark
-                                              ? 0.38
-                                              : 0.22,
-                                        ),
+                                  // Brand gradient for every bar; the
+                                  // highlighted one (usually today) at full
+                                  // strength, the rest translucent.
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      for (final c in brand.gradient.reversed)
+                                        bars[i].highlight
+                                            ? c
+                                            : c.withValues(
+                                                alpha:
+                                                    theme.brightness ==
+                                                        Brightness.dark
+                                                    ? 0.5
+                                                    : 0.34,
+                                              ),
+                                    ],
+                                    begin: Alignment.bottomCenter,
+                                    end: Alignment.topCenter,
+                                  ),
                                   borderRadius: BorderRadius.circular(
                                     n > 10 ? 4 : 8,
                                   ),

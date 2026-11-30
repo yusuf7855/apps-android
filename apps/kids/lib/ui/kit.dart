@@ -40,38 +40,47 @@ class KidText extends StatelessWidget {
       letterSpacing: 0.2,
     );
     final width = strokeWidth ?? (size / 6).clamp(2.5, 8.0);
+    final layers = Stack(
+      children: [
+        Text(
+          text,
+          textAlign: align,
+          maxLines: maxLines,
+          style: base.copyWith(
+            foreground: Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = width
+              ..strokeJoin = StrokeJoin.round
+              ..color = stroke,
+            shadows: [
+              Shadow(
+                color: stroke.withValues(alpha: 0.35),
+                offset: Offset(0, size / 10),
+                blurRadius: 2,
+              ),
+            ],
+          ),
+        ),
+        Text(
+          text,
+          textAlign: align,
+          maxLines: maxLines,
+          style: base.copyWith(color: fill),
+        ),
+      ],
+    );
     return Semantics(
       label: text,
       excludeSemantics: true,
-      child: Stack(
-        children: [
-          Text(
-            text,
-            textAlign: align,
-            maxLines: maxLines,
-            style: base.copyWith(
-              foreground: Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = width
-                ..strokeJoin = StrokeJoin.round
-                ..color = stroke,
-              shadows: [
-                Shadow(
-                  color: stroke.withValues(alpha: 0.35),
-                  offset: Offset(0, size / 10),
-                  blurRadius: 2,
-                ),
-              ],
-            ),
-          ),
-          Text(
-            text,
-            textAlign: align,
-            maxLines: maxLines,
-            style: base.copyWith(color: fill),
-          ),
-        ],
-      ),
+      // A one-line label (a game title, say) shrinks to fit rather than
+      // being cut off; long words in some languages need it.
+      child: maxLines == 1
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: layers,
+            )
+          : layers,
     );
   }
 }

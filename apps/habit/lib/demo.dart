@@ -13,13 +13,22 @@ Future<void> seedHabitDemo(CoreServices services) async {
   final repo = HabitRepository(services.db);
   final today = Dates.today();
   final random = Random(7);
-  final tr = PlatformDispatcher.instance.locale.languageCode == 'tr';
-  String t(String en, String trText) => tr ? trText : en;
+  final lang = PlatformDispatcher.instance.locale.languageCode;
+  // Demo names in the screenshot language (English for any other).
+  String t(Map<String, String> byLang) => byLang[lang] ?? byLang['en']!;
   final created = Dates.addDays(today, -62);
   final habits = [
     Habit(
       id: 'demo-read',
-      name: t('Read 10 pages', '10 sayfa kitap oku'),
+      name: t({
+        'en': 'Read 10 pages',
+        'tr': '10 sayfa kitap oku',
+        'de': '10 Seiten lesen',
+        'es': 'Leer 10 páginas',
+        'fr': 'Lire 10 pages',
+        'pt': 'Ler 10 páginas',
+        'id': 'Baca 10 halaman',
+      }),
       emoji: '📚',
       color: 0xFF7C5CFF,
       createdAt: created,
@@ -28,7 +37,15 @@ Future<void> seedHabitDemo(CoreServices services) async {
     ),
     Habit(
       id: 'demo-water',
-      name: t('Drink water', 'Su iç'),
+      name: t({
+        'en': 'Drink water',
+        'tr': 'Su iç',
+        'de': 'Wasser trinken',
+        'es': 'Beber agua',
+        'fr': "Boire de l'eau",
+        'pt': 'Beber água',
+        'id': 'Minum air',
+      }),
       emoji: '💧',
       color: 0xFF0EA5E9,
       goal: 8,
@@ -37,7 +54,15 @@ Future<void> seedHabitDemo(CoreServices services) async {
     ),
     Habit(
       id: 'demo-walk',
-      name: t('Walk 30 minutes', '30 dakika yürü'),
+      name: t({
+        'en': 'Walk 30 minutes',
+        'tr': '30 dakika yürü',
+        'de': '30 Minuten gehen',
+        'es': 'Caminar 30 minutos',
+        'fr': 'Marcher 30 minutes',
+        'pt': 'Caminhar 30 minutos',
+        'id': 'Jalan kaki 30 menit',
+      }),
       emoji: '🚶',
       color: 0xFF22C55E,
       createdAt: created,
@@ -45,7 +70,15 @@ Future<void> seedHabitDemo(CoreServices services) async {
     ),
     Habit(
       id: 'demo-meditate',
-      name: t('Meditate', 'Meditasyon yap'),
+      name: t({
+        'en': 'Meditate',
+        'tr': 'Meditasyon yap',
+        'de': 'Meditieren',
+        'es': 'Meditar',
+        'fr': 'Méditer',
+        'pt': 'Meditar',
+        'id': 'Meditasi',
+      }),
       emoji: '🧘',
       color: 0xFF14B8A6,
       createdAt: created,
@@ -54,7 +87,15 @@ Future<void> seedHabitDemo(CoreServices services) async {
     ),
     Habit(
       id: 'demo-gym',
-      name: t('Gym', 'Spor salonu'),
+      name: t({
+        'en': 'Gym',
+        'tr': 'Spor salonu',
+        'de': 'Fitnessstudio',
+        'es': 'Gimnasio',
+        'fr': 'Salle de sport',
+        'pt': 'Academia',
+        'id': 'Gym',
+      }),
       emoji: '🏋️',
       color: 0xFFF97316,
       weekdays: const [1, 3, 5],

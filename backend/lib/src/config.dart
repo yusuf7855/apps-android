@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'legal.dart';
+
 /// Runtime configuration from environment variables.
 class ServerConfig {
   ServerConfig({
@@ -10,6 +12,7 @@ class ServerConfig {
     this.corsOrigin,
     this.eventRetentionDays = 180,
     this.backupRetentionDays = 365,
+    this.legal = const LegalInfo(),
   });
 
   factory ServerConfig.fromEnv([Map<String, String>? env]) {
@@ -30,6 +33,11 @@ class ServerConfig {
       eventRetentionDays: int.tryParse(e['EVENT_RETENTION_DAYS'] ?? '') ?? 180,
       backupRetentionDays:
           int.tryParse(e['BACKUP_RETENTION_DAYS'] ?? '') ?? 365,
+      legal: LegalInfo(
+        name: _nonEmpty(e['LEGAL_NAME']),
+        email: _nonEmpty(e['LEGAL_EMAIL']),
+        serverCountry: _nonEmpty(e['SERVER_COUNTRY']),
+      ),
     );
   }
 
@@ -44,4 +52,10 @@ class ServerConfig {
   final String? corsOrigin;
   final int eventRetentionDays;
   final int backupRetentionDays;
+
+  /// Publisher details for the privacy, terms and support pages.
+  final LegalInfo legal;
 }
+
+String? _nonEmpty(String? s) =>
+    (s == null || s.trim().isEmpty) ? null : s.trim();

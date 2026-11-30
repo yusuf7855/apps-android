@@ -81,10 +81,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     final l10n = AppLocalizations.of(context);
     ref
         .read(gameAudioProvider)
-        .say(
-          l10n.feedPrompt(animalName(l10n, _current.animal)),
-          ttsLanguageOf(context),
-        );
+        .say(l10n.feedPrompt(_current.animal), ttsLanguageOf(context));
   }
 
   void _feed(String food) {
@@ -159,7 +156,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: KidText(
-                      l10n.feedPrompt(animalName(l10n, animal)),
+                      l10n.feedPrompt(animal),
                       size: 32,
                       stroke: const Color(0xFF1E7D4F),
                     ),

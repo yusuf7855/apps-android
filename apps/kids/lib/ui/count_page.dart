@@ -81,10 +81,7 @@ class _CountPageState extends ConsumerState<CountPage> {
     final l10n = AppLocalizations.of(context);
     ref
         .read(gameAudioProvider)
-        .say(
-          l10n.countPrompt(countItemName(l10n, _item)),
-          ttsLanguageOf(context),
-        );
+        .say(l10n.countPrompt(_item), ttsLanguageOf(context));
   }
 
   /// Counting along: each tapped item gets the next number.
@@ -171,7 +168,7 @@ class _CountPageState extends ConsumerState<CountPage> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: KidText(
-                      l10n.countPrompt(countItemName(l10n, _item)),
+                      l10n.countPrompt(_item),
                       size: 30,
                       stroke: const Color(0xFF1565C0),
                     ),

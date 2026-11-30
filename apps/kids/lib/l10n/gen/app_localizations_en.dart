@@ -58,17 +58,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String popColor(String color) {
-    return 'Pop the $color balloons!';
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'Pop the red balloons!',
+      'blue': 'Pop the blue balloons!',
+      'yellow': 'Pop the yellow balloons!',
+      'green': 'Pop the green balloons!',
+      'purple': 'Pop the purple balloons!',
+      'orange': 'Pop the orange balloons!',
+      'pink': 'Pop the pink balloons!',
+      'other': 'Pop the balloons!',
+    });
+    return '$_temp0';
   }
 
   @override
   String thisIsColor(String color) {
-    return 'This one is $color!';
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'This one is red!',
+      'blue': 'This one is blue!',
+      'yellow': 'This one is yellow!',
+      'green': 'This one is green!',
+      'purple': 'This one is purple!',
+      'orange': 'This one is orange!',
+      'pink': 'This one is pink!',
+      'other': 'Look at this color!',
+    });
+    return '$_temp0';
   }
 
   @override
   String feedPrompt(String animal) {
-    return 'What does the $animal eat?';
+    String _temp0 = intl.Intl.selectLogic(animal, {
+      'rabbit': 'What does the rabbit eat?',
+      'dog': 'What does the dog eat?',
+      'monkey': 'What does the monkey eat?',
+      'cat': 'What does the cat eat?',
+      'bear': 'What does the bear eat?',
+      'panda': 'What does the panda eat?',
+      'mouse': 'What does the mouse eat?',
+      'chick': 'What does the chick eat?',
+      'horse': 'What does the horse eat?',
+      'elephant': 'What does the elephant eat?',
+      'squirrel': 'What does the squirrel eat?',
+      'cow': 'What does the cow eat?',
+      'other': 'What does it eat?',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -275,7 +310,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String countPrompt(String item) {
-    return 'How many $item are there?';
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'apple': 'How many apples are there?',
+      'strawberry': 'How many strawberries are there?',
+      'cookie': 'How many cookies are there?',
+      'fish': 'How many fish are there?',
+      'chick': 'How many chicks are there?',
+      'ladybug': 'How many ladybugs are there?',
+      'blossom': 'How many flowers are there?',
+      'star': 'How many stars are there?',
+      'balloon': 'How many balloons are there?',
+      'other': 'How many are there?',
+    });
+    return '$_temp0';
   }
 
   @override

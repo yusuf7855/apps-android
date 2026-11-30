@@ -106,6 +106,23 @@ void main() {
       expect(ios['portfolio'], isEmpty);
     });
 
+    test('privacy, terms and support pages', () async {
+      final res = await get('/privacy/habit');
+      expect(res.statusCode, 200);
+      expect(res.headers['content-type'], startsWith('text/html'));
+      expect(res.body, contains('Streak — Privacy Policy'));
+      final tr = await get(
+        '/privacy/habit',
+        headers: {'accept-language': 'tr-TR,tr;q=0.9'},
+      );
+      expect(tr.body, contains('Seri — Gizlilik Politikası'));
+      expect((await get('/privacy/habit/tr')).body, contains('Gizlilik'));
+      expect((await get('/terms/kids/en')).statusCode, 200);
+      expect((await get('/support/water/tr')).body, contains('Destek'));
+      expect((await get('/privacy/habit/de')).statusCode, 404);
+      expect((await get('/privacy/nope')).statusCode, 404);
+    });
+
     test('events are validated, stored, and counted as DAU', () async {
       final installId = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
       final now = DateTime.now().millisecondsSinceEpoch;

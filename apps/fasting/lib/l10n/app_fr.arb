@@ -1,0 +1,286 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Window",
+  "navTimer": "Minuteur",
+  "navHistory": "Historique",
+  "navSettings": "Réglages",
+  "titleFasting": "Tu jeûnes",
+  "titleEating": "Fenêtre repas",
+  "titleReady": "On commence le jeûne ?",
+  "changePlan": "Changer de plan",
+  "elapsed": "Écoulé",
+  "eatingWindow": "Fenêtre repas",
+  "yourPlan": "Ton plan",
+  "timeToFast": "L'heure de jeûner",
+  "readyWhenYouAre": "Commence quand tu veux",
+  "nextFastAt": "Prochain jeûne à {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} de l'objectif",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Objectif atteint ! 🎉",
+  "started": "Début",
+  "goal": "Objectif",
+  "left": "Restant",
+  "extra": "En plus",
+  "plan": "Plan",
+  "eating": "Repas",
+  "streak": "Série",
+  "startFast": "Commencer le jeûne",
+  "endFast": "Terminer le jeûne",
+  "editStart": "Modifier l'heure de début",
+  "fastStartedToast": "Jeûne commencé. Objectif à {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Jeûne réussi : {duration}. Bravo ! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Jeûne terminé après {duration}",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "Tu as atteint ton objectif de {goal} ! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "Terminer le jeûne plus tôt ?",
+  "endEarlyBody": "Tu as jeûné {elapsed} sur ton objectif de {goal}. Il sera enregistré comme non réussi.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Étapes du jeûne",
+  "stageRange": "{from}–{to} h",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "{from} h et +",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Maintenant",
+  "stageDigestingTitle": "Digestion",
+  "stageDigestingBody": "Ton corps s'occupe encore de ton dernier repas.",
+  "stageSettlingTitle": "Mise en route",
+  "stageSettlingBody": "La digestion ralentit. La faim peut venir par vagues ; eau, thé ou café noir peuvent aider.",
+  "stageFastingTitle": "Jeûne",
+  "stageFastingBody": "Beaucoup de gens sentent la faim s'apaiser vers ce moment. Continue de boire de l'eau.",
+  "stageDeepTitle": "Jeûne profond",
+  "stageDeepBody": "Tu as dépassé le cap classique des 16 heures. Écoute ton corps.",
+  "stageExtendedTitle": "Jeûne prolongé",
+  "stageExtendedBody": "Les longs jeûnes ne conviennent pas à tout le monde. Arrête si tu te sens mal.",
+  "disclaimer": "À titre informatif uniquement, ce n'est pas un avis médical. Parle à un médecin avant de jeûner si tu es enceinte ou allaites, si tu as du diabète ou un autre problème de santé, si tu prends des médicaments ou si tu as eu des troubles alimentaires.",
+  "choosePlan": "Choisis ton plan",
+  "planGentle": "Début en douceur",
+  "planEasy": "Facile",
+  "planPopular": "Le plus populaire",
+  "planIntermediate": "Intermédiaire",
+  "planAdvanced": "Avancé",
+  "planOmad": "Un repas par jour",
+  "planCustom": "Personnalisé",
+  "planCustomDesc": "Tes propres horaires",
+  "customPlanTitle": "Plan personnalisé",
+  "usePlan": "Utiliser ce plan",
+  "planChangedToast": "Plan changé : {plan}",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} h de jeûne",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} h de repas",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Modifier l'heure de début",
+  "editFastTitle": "Modifier le jeûne",
+  "start": "Début",
+  "end": "Fin",
+  "durationOfGoal": "{duration} sur {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Réussi",
+  "notCompleted": "Non réussi",
+  "errorEndBeforeStart": "La fin doit être après le début.",
+  "errorFuture": "Les heures ne peuvent pas être dans le futur.",
+  "errorOverlap": "Chevauche un autre jeûne.",
+  "deleteFast": "Supprimer le jeûne",
+  "discardFast": "Abandonner ce jeûne",
+  "deleteFastTitle": "Supprimer ce jeûne ?",
+  "deleteFastBody": "Il sera retiré de ton historique.",
+  "discardFastBody": "Le minuteur s'arrête et ce jeûne n'est pas enregistré.",
+  "fastDeleted": "Jeûne supprimé",
+  "fastUpdated": "Jeûne mis à jour",
+  "undo": "Annuler",
+  "historyTitle": "Historique",
+  "rangeWeek": "7 jours",
+  "rangeMonth": "30 jours",
+  "rangeQuarter": "90 jours",
+  "rangeAll": "Tout",
+  "statStreak": "Série actuelle",
+  "statLongest": "Jeûne le plus long",
+  "statAverage": "Jeûne moyen",
+  "statSuccess": "Objectifs atteints",
+  "lastSevenDays": "7 derniers jours",
+  "lastThirtyDays": "30 derniers jours",
+  "fastsTitle": "Tes jeûnes",
+  "emptyHistoryTitle": "Pas encore de jeûne",
+  "emptyHistoryBody": "Termine ton premier jeûne et il apparaîtra ici.",
+  "days": "{count, plural, =1{1 jour} other{{count} jours}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} h {minutes} min",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} h",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Jeûne",
+  "notifyComplete": "Alerte de jeûne réussi",
+  "notifyCompleteSub": "Quand tu atteins ton objectif",
+  "notifyHalfway": "Coup de pouce à mi-parcours",
+  "notifyHalfwaySub": "Un petit encouragement au milieu du jeûne",
+  "notifyStart": "Rappel de début de jeûne",
+  "notifyStartSub": "Quand ta fenêtre repas se termine",
+  "notifCompleteTitle": "Jeûne réussi 🎉",
+  "notifCompleteBody": "Tu as atteint ton objectif de {goal}. Termine ton jeûne quand tu veux.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "À mi-chemin 💪",
+  "notifHalfwayBody": "Déjà {done}, encore {left}. Tu peux le faire.",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "C'est l'heure de commencer ton jeûne",
+  "notifStartBody": "Ta fenêtre repas {plan} est terminée. Touche pour lancer le minuteur.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Le jeûne, tout simplement",
+  "onboarding1Body": "Lance un jeûne d'un seul geste et regarde ton anneau de progression se remplir.",
+  "onboarding2Title": "Trouve ta fenêtre",
+  "onboarding2Body": "13:11, 16:8, 18:6 ou un repas par jour. Change de plan quand tu veux.",
+  "onboarding3Title": "Des rappels en douceur",
+  "onboarding3Body": "On te prévient quand ton jeûne est réussi. Tes données restent sur ton appareil.",
+  "paywallF1": "Tous les plans : 18:6, 20:4 et OMAD",
+  "paywallF2": "Durées de jeûne personnalisées",
+  "paywallF3": "Historique et statistiques complets",
+  "paywallF4": "Sans publicité"
+}

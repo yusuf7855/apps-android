@@ -115,6 +115,7 @@ class AndroidPatcher extends Patcher {
     _debug();
     _strings();
     _notificationIcon();
+    _proguardRules();
   }
 
   void _gradleFile() {
@@ -279,6 +280,21 @@ plugins {''');
         );
       }
     }
+  }
+
+  void _proguardRules() {
+    // Picked up by the Flutter Gradle plugin for release builds. Without the
+    // Room rule R8 strips the generated constructor of WorkManager's
+    // database (WorkManager comes in through Google Play services), and the
+    // release app crashes at launch: "Failed to create an instance of
+    // androidx.work.impl.WorkDatabase".
+    write('android/app/proguard-rules.pro', '''
+# Managed by tools/configure_app.dart — edit there, not here.
+
+# Room creates databases by reflection (WorkManager uses Room).
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
+''');
   }
 
   void _notificationIcon() {

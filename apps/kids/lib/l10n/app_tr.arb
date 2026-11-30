@@ -9,65 +9,23 @@
   "gameFeed": "Hayvanları Besle",
   "gameFeedSub": "Kim ne yer?",
   "level": "Seviye {n}",
-  "@level": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "great": "Harika!",
   "amazing": "Muhteşem!",
   "wellDone": "Aferin!",
   "playAgain": "Tekrar",
   "next": "Sonraki",
   "home": "Ana sayfa",
-  "popColor": "{color} balonları patlat!",
-  "@popColor": {
-    "placeholders": {
-      "color": {
-        "type": "String"
-      }
-    }
-  },
-  "thisIsColor": "Bu {color}!",
-  "@thisIsColor": {
-    "placeholders": {
-      "color": {
-        "type": "String"
-      }
-    }
-  },
-  "feedPrompt": "{animal} ne yer?",
-  "@feedPrompt": {
-    "placeholders": {
-      "animal": {
-        "type": "String"
-      }
-    }
-  },
+  "popColor": "{color, select, red{Kırmızı balonları patlat!} blue{Mavi balonları patlat!} yellow{Sarı balonları patlat!} green{Yeşil balonları patlat!} purple{Mor balonları patlat!} orange{Turuncu balonları patlat!} pink{Pembe balonları patlat!} other{Balonları patlat!}}",
+  "thisIsColor": "{color, select, red{Bu kırmızı!} blue{Bu mavi!} yellow{Bu sarı!} green{Bu yeşil!} purple{Bu mor!} orange{Bu turuncu!} pink{Bu pembe!} other{Bu rengi gör!}}",
+  "feedPrompt": "{animal, select, rabbit{Tavşan ne yer?} dog{Köpek ne yer?} monkey{Maymun ne yer?} cat{Kedi ne yer?} bear{Ayı ne yer?} panda{Panda ne yer?} mouse{Fare ne yer?} chick{Civciv ne yer?} horse{At ne yer?} elephant{Fil ne yer?} squirrel{Sincap ne yer?} cow{İnek ne yer?} other{Ne yer?}}",
   "yum": "Afiyet olsun!",
   "notThat": "Hımm, bu değil!",
   "parentsTitle": "Ebeveynler için",
   "gateTitle": "Bir büyüğüne sor",
   "gateBody": "Şu sayıları gir: {numbers}",
-  "@gateBody": {
-    "placeholders": {
-      "numbers": {
-        "type": "String"
-      }
-    }
-  },
   "unlockTitle": "Tüm oyunları aç",
   "unlockBody": "Tüm seviyeler, tüm hayvanlar ve tüm renkler. Tek seferlik ödeme: abonelik yok, reklam yok.",
   "unlockCta": "{price} ile aç",
-  "@unlockCta": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "unlocked": "Her şey açık. Teşekkürler!",
   "restore": "Satın alımı geri yükle",
   "sound": "Ses efektleri",
@@ -125,14 +83,7 @@
   "num9": "dokuz",
   "gameCount": "Sayalım",
   "gameCountSub": "Sayıları öğren",
-  "countPrompt": "Kaç tane {item} var?",
-  "@countPrompt": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
+  "countPrompt": "{item, select, apple{Kaç tane elma var?} strawberry{Kaç tane çilek var?} cookie{Kaç tane kurabiye var?} fish{Kaç tane balık var?} chick{Kaç tane civciv var?} ladybug{Kaç tane uğur böceği var?} blossom{Kaç tane çiçek var?} star{Kaç tane yıldız var?} balloon{Kaç tane balon var?} other{Kaç tane var?}}",
   "countAgain": "Hadi tekrar sayalım!",
   "countHint": "Saymak için dokun",
   "num10": "on",

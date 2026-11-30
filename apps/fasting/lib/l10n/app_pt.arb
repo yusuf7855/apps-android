@@ -1,0 +1,286 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Window",
+  "navTimer": "Timer",
+  "navHistory": "Histórico",
+  "navSettings": "Ajustes",
+  "titleFasting": "Você está em jejum",
+  "titleEating": "Janela de alimentação",
+  "titleReady": "Vamos jejuar?",
+  "changePlan": "Mudar plano",
+  "elapsed": "Decorrido",
+  "eatingWindow": "Janela de alimentação",
+  "yourPlan": "Seu plano",
+  "timeToFast": "Hora do jejum",
+  "readyWhenYouAre": "Comece quando quiser",
+  "nextFastAt": "Próximo jejum às {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} da meta",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Meta alcançada! 🎉",
+  "started": "Início",
+  "goal": "Meta",
+  "left": "Faltam",
+  "extra": "Extra",
+  "plan": "Plano",
+  "eating": "Comer",
+  "streak": "Sequência",
+  "startFast": "Começar jejum",
+  "endFast": "Encerrar jejum",
+  "editStart": "Editar horário de início",
+  "fastStartedToast": "Jejum iniciado. Meta às {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Jejum concluído: {duration}. Mandou bem! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Jejum encerrado após {duration}",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "Você alcançou sua meta de {goal}! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "Encerrar o jejum antes?",
+  "endEarlyBody": "Você jejuou {elapsed} da sua meta de {goal}. Ele será salvo como não concluído.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Etapas do jejum",
+  "stageRange": "{from}–{to} h",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "{from} h+",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Agora",
+  "stageDigestingTitle": "Digestão",
+  "stageDigestingBody": "Seu corpo ainda está cuidando da última refeição.",
+  "stageSettlingTitle": "Adaptação",
+  "stageSettlingBody": "A digestão desacelera. A fome pode vir em ondas; água, chá ou café puro podem ajudar.",
+  "stageFastingTitle": "Jejum",
+  "stageFastingBody": "Muitas pessoas sentem a fome diminuir por volta deste momento. Continue bebendo água.",
+  "stageDeepTitle": "Jejum profundo",
+  "stageDeepBody": "Você passou da marca clássica de 16 horas. Ouça seu corpo.",
+  "stageExtendedTitle": "Jejum prolongado",
+  "stageExtendedBody": "Jejuns longos não são para todos. Pare se não se sentir bem.",
+  "disclaimer": "Apenas informativo, não é aconselhamento médico. Fale com um médico antes de jejuar se você estiver grávida ou amamentando, tiver diabetes ou outra condição de saúde, tomar medicamentos ou tiver histórico de transtornos alimentares.",
+  "choosePlan": "Escolha seu plano",
+  "planGentle": "Começo leve",
+  "planEasy": "Fácil",
+  "planPopular": "Mais popular",
+  "planIntermediate": "Intermediário",
+  "planAdvanced": "Avançado",
+  "planOmad": "Uma refeição por dia",
+  "planCustom": "Personalizado",
+  "planCustomDesc": "Seus próprios horários",
+  "customPlanTitle": "Plano personalizado",
+  "usePlan": "Usar este plano",
+  "planChangedToast": "Plano alterado para {plan}",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} h de jejum",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} h para comer",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Editar horário de início",
+  "editFastTitle": "Editar jejum",
+  "start": "Início",
+  "end": "Fim",
+  "durationOfGoal": "{duration} de {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Concluído",
+  "notCompleted": "Não concluído",
+  "errorEndBeforeStart": "O fim precisa ser depois do início.",
+  "errorFuture": "Os horários não podem estar no futuro.",
+  "errorOverlap": "Isso se sobrepõe a outro jejum.",
+  "deleteFast": "Excluir jejum",
+  "discardFast": "Descartar este jejum",
+  "deleteFastTitle": "Excluir este jejum?",
+  "deleteFastBody": "Ele será removido do seu histórico.",
+  "discardFastBody": "O timer para e este jejum não é salvo.",
+  "fastDeleted": "Jejum excluído",
+  "fastUpdated": "Jejum atualizado",
+  "undo": "Desfazer",
+  "historyTitle": "Histórico",
+  "rangeWeek": "7 dias",
+  "rangeMonth": "30 dias",
+  "rangeQuarter": "90 dias",
+  "rangeAll": "Tudo",
+  "statStreak": "Sequência atual",
+  "statLongest": "Jejum mais longo",
+  "statAverage": "Jejum médio",
+  "statSuccess": "Metas alcançadas",
+  "lastSevenDays": "Últimos 7 dias",
+  "lastThirtyDays": "Últimos 30 dias",
+  "fastsTitle": "Seus jejuns",
+  "emptyHistoryTitle": "Nenhum jejum ainda",
+  "emptyHistoryBody": "Conclua seu primeiro jejum e ele aparecerá aqui.",
+  "days": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} h {minutes} min",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} h",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Jejum",
+  "notifyComplete": "Aviso de jejum concluído",
+  "notifyCompleteSub": "Quando você alcançar sua meta",
+  "notifyHalfway": "Incentivo no meio do caminho",
+  "notifyHalfwaySub": "Um empurrãozinho no meio do jejum",
+  "notifyStart": "Lembrete para jejuar",
+  "notifyStartSub": "Quando sua janela de alimentação terminar",
+  "notifCompleteTitle": "Jejum concluído 🎉",
+  "notifCompleteBody": "Você alcançou sua meta de {goal}. Encerre o jejum quando quiser.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "Metade do caminho 💪",
+  "notifHalfwayBody": "Já foram {done}, faltam {left}. Você consegue.",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "Hora de começar seu jejum",
+  "notifStartBody": "Sua janela de alimentação {plan} terminou. Toque para iniciar o timer.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Jejum descomplicado",
+  "onboarding1Body": "Comece um jejum com um toque e veja seu anel de progresso se encher.",
+  "onboarding2Title": "Encontre sua janela",
+  "onboarding2Body": "13:11, 16:8, 18:6 ou uma refeição por dia. Troque de plano quando quiser.",
+  "onboarding3Title": "Lembretes gentis",
+  "onboarding3Body": "Avisamos quando seu jejum for concluído. Seus dados ficam no seu aparelho.",
+  "paywallF1": "Todos os planos: 18:6, 20:4 e OMAD",
+  "paywallF2": "Horários de jejum personalizados",
+  "paywallF3": "Histórico e estatísticas completos",
+  "paywallF4": "Sem anúncios"
+}

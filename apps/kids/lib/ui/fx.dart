@@ -431,5 +431,14 @@ class _CelebrationState extends ConsumerState<_Celebration> {
 }
 
 /// Picks the TTS language from the widget tree.
+/// Text-to-speech voice for the app's language.
 String ttsLanguageOf(BuildContext context) =>
-    Localizations.localeOf(context).languageCode == 'tr' ? 'tr-TR' : 'en-US';
+    switch (Localizations.localeOf(context).languageCode) {
+      'tr' => 'tr-TR',
+      'de' => 'de-DE',
+      'es' => 'es-ES',
+      'fr' => 'fr-FR',
+      'pt' => 'pt-BR',
+      'id' => 'id-ID',
+      _ => 'en-US',
+    };

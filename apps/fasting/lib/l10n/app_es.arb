@@ -1,0 +1,286 @@
+{
+  "@@locale": "es",
+  "appTitle": "Window",
+  "navTimer": "Temporizador",
+  "navHistory": "Historial",
+  "navSettings": "Ajustes",
+  "titleFasting": "Estás en ayuno",
+  "titleEating": "Ventana de comida",
+  "titleReady": "¿Todo listo para ayunar?",
+  "changePlan": "Cambiar plan",
+  "elapsed": "Transcurrido",
+  "eatingWindow": "Ventana de comida",
+  "yourPlan": "Tu plan",
+  "timeToFast": "Hora de ayunar",
+  "readyWhenYouAre": "Empieza cuando quieras",
+  "nextFastAt": "Próximo ayuno a las {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} de la meta",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "¡Meta alcanzada! 🎉",
+  "started": "Inicio",
+  "goal": "Meta",
+  "left": "Faltan",
+  "extra": "Extra",
+  "plan": "Plan",
+  "eating": "Comida",
+  "streak": "Racha",
+  "startFast": "Empezar ayuno",
+  "endFast": "Terminar ayuno",
+  "editStart": "Editar hora de inicio",
+  "fastStartedToast": "Ayuno iniciado. Meta a las {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Ayuno completado: {duration}. ¡Bien hecho! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Ayuno terminado tras {duration}",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "¡Alcanzaste tu meta de {goal}! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "¿Terminar el ayuno antes?",
+  "endEarlyBody": "Llevas {elapsed} de tu meta de {goal}. Se guardará como no completado.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Etapas del ayuno",
+  "stageRange": "{from}–{to} h",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "{from} h+",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Ahora",
+  "stageDigestingTitle": "Digestión",
+  "stageDigestingBody": "Tu cuerpo aún está ocupado con tu última comida.",
+  "stageSettlingTitle": "Adaptación",
+  "stageSettlingBody": "La digestión se calma. El hambre puede llegar en oleadas; agua, té o café solo pueden ayudar.",
+  "stageFastingTitle": "Ayuno",
+  "stageFastingBody": "Muchas personas notan que el hambre baja por aquí. Sigue bebiendo agua.",
+  "stageDeepTitle": "Ayuno profundo",
+  "stageDeepBody": "Superaste la clásica marca de 16 horas. Escucha a tu cuerpo.",
+  "stageExtendedTitle": "Ayuno prolongado",
+  "stageExtendedBody": "Los ayunos largos no son para todos. Detente si no te sientes bien.",
+  "disclaimer": "Solo informativo, no es consejo médico. Consulta a un médico antes de ayunar si estás embarazada o en lactancia, tienes diabetes u otra condición médica, tomas medicamentos o has tenido un trastorno alimentario.",
+  "choosePlan": "Elige tu plan",
+  "planGentle": "Inicio suave",
+  "planEasy": "Fácil",
+  "planPopular": "El más popular",
+  "planIntermediate": "Intermedio",
+  "planAdvanced": "Avanzado",
+  "planOmad": "Una comida al día",
+  "planCustom": "Personalizado",
+  "planCustomDesc": "Tus propias horas",
+  "customPlanTitle": "Plan personalizado",
+  "usePlan": "Usar este plan",
+  "planChangedToast": "Plan cambiado a {plan}",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} h de ayuno",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} h de comida",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Editar hora de inicio",
+  "editFastTitle": "Editar ayuno",
+  "start": "Inicio",
+  "end": "Fin",
+  "durationOfGoal": "{duration} de {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Completado",
+  "notCompleted": "No completado",
+  "errorEndBeforeStart": "El fin debe ser posterior al inicio.",
+  "errorFuture": "Las horas no pueden estar en el futuro.",
+  "errorOverlap": "Se solapa con otro ayuno.",
+  "deleteFast": "Eliminar ayuno",
+  "discardFast": "Descartar este ayuno",
+  "deleteFastTitle": "¿Eliminar este ayuno?",
+  "deleteFastBody": "Se quitará de tu historial.",
+  "discardFastBody": "El temporizador se detiene y este ayuno no se guarda.",
+  "fastDeleted": "Ayuno eliminado",
+  "fastUpdated": "Ayuno actualizado",
+  "undo": "Deshacer",
+  "historyTitle": "Historial",
+  "rangeWeek": "7 días",
+  "rangeMonth": "30 días",
+  "rangeQuarter": "90 días",
+  "rangeAll": "Todo",
+  "statStreak": "Racha actual",
+  "statLongest": "Ayuno más largo",
+  "statAverage": "Ayuno promedio",
+  "statSuccess": "Metas logradas",
+  "lastSevenDays": "Últimos 7 días",
+  "lastThirtyDays": "Últimos 30 días",
+  "fastsTitle": "Tus ayunos",
+  "emptyHistoryTitle": "Aún no hay ayunos",
+  "emptyHistoryBody": "Termina tu primer ayuno y aparecerá aquí.",
+  "days": "{count, plural, =1{1 día} other{{count} días}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} h {minutes} min",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} h",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Ayuno",
+  "notifyComplete": "Aviso de ayuno completado",
+  "notifyCompleteSub": "Cuando alcances tu meta",
+  "notifyHalfway": "Ánimo a mitad de camino",
+  "notifyHalfwaySub": "Un pequeño impulso a mitad del ayuno",
+  "notifyStart": "Recordatorio para ayunar",
+  "notifyStartSub": "Cuando termine tu ventana de comida",
+  "notifCompleteTitle": "Ayuno completado 🎉",
+  "notifCompleteBody": "Alcanzaste tu meta de {goal}. Termina el ayuno cuando quieras.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "Ya vas por la mitad 💪",
+  "notifHalfwayBody": "Llevas {done}, faltan {left}. ¡Tú puedes!",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "Hora de empezar tu ayuno",
+  "notifStartBody": "Tu ventana de comida {plan} se cerró. Toca para iniciar el temporizador.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Ayunar, así de fácil",
+  "onboarding1Body": "Empieza un ayuno con un toque y mira cómo se llena tu anillo de progreso.",
+  "onboarding2Title": "Encuentra tu ventana",
+  "onboarding2Body": "13:11, 16:8, 18:6 o una comida al día. Cambia de plan cuando quieras.",
+  "onboarding3Title": "Recordatorios amables",
+  "onboarding3Body": "Te avisamos cuando completes tu ayuno. Tus datos se quedan en tu dispositivo.",
+  "paywallF1": "Todos los planes: 18:6, 20:4 y OMAD",
+  "paywallF2": "Horas de ayuno personalizadas",
+  "paywallF3": "Historial y estadísticas completos",
+  "paywallF4": "Sin anuncios"
+}

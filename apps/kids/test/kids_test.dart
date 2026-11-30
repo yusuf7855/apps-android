@@ -161,10 +161,7 @@ void main() {
     await _go(tester, '/feed');
     final l10n = lookupAppLocalizations(const Locale('en'));
     final pair = kFeedPairs.firstWhere(
-      (p) => find
-          .text(l10n.feedPrompt(animalName(l10n, p.animal)))
-          .evaluate()
-          .isNotEmpty,
+      (p) => find.text(l10n.feedPrompt(p.animal)).evaluate().isNotEmpty,
     );
     final tiles = find.byWidgetPredicate(
       (w) => w.runtimeType.toString() == '_FoodTile',

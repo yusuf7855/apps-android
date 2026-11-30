@@ -1,0 +1,286 @@
+{
+  "@@locale": "id",
+  "appTitle": "Window",
+  "navTimer": "Timer",
+  "navHistory": "Riwayat",
+  "navSettings": "Pengaturan",
+  "titleFasting": "Kamu sedang puasa",
+  "titleEating": "Jendela makan",
+  "titleReady": "Siap berpuasa?",
+  "changePlan": "Ganti rencana",
+  "elapsed": "Berlalu",
+  "eatingWindow": "Jendela makan",
+  "yourPlan": "Rencanamu",
+  "timeToFast": "Waktunya puasa",
+  "readyWhenYouAre": "Mulai kapan pun kamu siap",
+  "nextFastAt": "Puasa berikutnya pukul {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} dari target",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Target tercapai! 🎉",
+  "started": "Mulai",
+  "goal": "Target",
+  "left": "Sisa",
+  "extra": "Tambahan",
+  "plan": "Rencana",
+  "eating": "Makan",
+  "streak": "Runtunan",
+  "startFast": "Mulai puasa",
+  "endFast": "Akhiri puasa",
+  "editStart": "Ubah waktu mulai",
+  "fastStartedToast": "Puasa dimulai. Target pukul {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Puasa selesai: {duration}. Kerja bagus! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Puasa berakhir setelah {duration}",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "Kamu mencapai target {goal}! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "Akhiri puasa lebih awal?",
+  "endEarlyBody": "Kamu sudah berpuasa {elapsed} dari target {goal}. Puasa ini akan disimpan sebagai belum tercapai.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Tahapan puasa",
+  "stageRange": "{from}–{to} jam",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "{from}+ jam",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Sekarang",
+  "stageDigestingTitle": "Mencerna",
+  "stageDigestingBody": "Tubuhmu masih sibuk dengan makanan terakhirmu.",
+  "stageSettlingTitle": "Penyesuaian",
+  "stageSettlingBody": "Pencernaan mulai tenang. Rasa lapar bisa datang bergelombang; air, teh, atau kopi hitam bisa membantu.",
+  "stageFastingTitle": "Puasa",
+  "stageFastingBody": "Banyak orang merasa lapar mereda di sekitar waktu ini. Terus minum air.",
+  "stageDeepTitle": "Puasa dalam",
+  "stageDeepBody": "Kamu sudah melewati batas klasik 16 jam. Dengarkan tubuhmu.",
+  "stageExtendedTitle": "Puasa panjang",
+  "stageExtendedBody": "Puasa panjang tidak cocok untuk semua orang. Berhentilah jika kamu merasa tidak enak badan.",
+  "disclaimer": "Hanya untuk informasi, bukan nasihat medis. Konsultasikan dengan dokter sebelum berpuasa jika kamu hamil atau menyusui, menderita diabetes atau kondisi medis lain, sedang minum obat, atau pernah mengalami gangguan makan.",
+  "choosePlan": "Pilih rencanamu",
+  "planGentle": "Awal yang ringan",
+  "planEasy": "Mudah",
+  "planPopular": "Paling populer",
+  "planIntermediate": "Menengah",
+  "planAdvanced": "Lanjutan",
+  "planOmad": "Sekali makan sehari",
+  "planCustom": "Kustom",
+  "planCustomDesc": "Jam pilihanmu sendiri",
+  "customPlanTitle": "Rencana kustom",
+  "usePlan": "Gunakan rencana ini",
+  "planChangedToast": "Rencana diganti ke {plan}",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} jam puasa",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} jam makan",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Ubah waktu mulai",
+  "editFastTitle": "Ubah puasa",
+  "start": "Mulai",
+  "end": "Selesai",
+  "durationOfGoal": "{duration} dari {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Tercapai",
+  "notCompleted": "Belum tercapai",
+  "errorEndBeforeStart": "Waktu selesai harus setelah waktu mulai.",
+  "errorFuture": "Waktu tidak boleh di masa depan.",
+  "errorOverlap": "Bertabrakan dengan puasa lain.",
+  "deleteFast": "Hapus puasa",
+  "discardFast": "Batalkan puasa ini",
+  "deleteFastTitle": "Hapus puasa ini?",
+  "deleteFastBody": "Puasa ini akan dihapus dari riwayatmu.",
+  "discardFastBody": "Timer berhenti dan puasa ini tidak disimpan.",
+  "fastDeleted": "Puasa dihapus",
+  "fastUpdated": "Puasa diperbarui",
+  "undo": "Urungkan",
+  "historyTitle": "Riwayat",
+  "rangeWeek": "7 hari",
+  "rangeMonth": "30 hari",
+  "rangeQuarter": "90 hari",
+  "rangeAll": "Semua",
+  "statStreak": "Runtunan saat ini",
+  "statLongest": "Puasa terlama",
+  "statAverage": "Rata-rata puasa",
+  "statSuccess": "Target tercapai",
+  "lastSevenDays": "7 hari terakhir",
+  "lastThirtyDays": "30 hari terakhir",
+  "fastsTitle": "Puasamu",
+  "emptyHistoryTitle": "Belum ada puasa",
+  "emptyHistoryBody": "Selesaikan puasa pertamamu dan puasa itu akan muncul di sini.",
+  "days": "{count, plural, other{{count} hari}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} jam",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} mnt",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} jam {minutes} mnt",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} jam",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Puasa",
+  "notifyComplete": "Notifikasi puasa selesai",
+  "notifyCompleteSub": "Saat kamu mencapai target",
+  "notifyHalfway": "Semangat di tengah jalan",
+  "notifyHalfwaySub": "Dorongan kecil di tengah puasa",
+  "notifyStart": "Pengingat waktu puasa",
+  "notifyStartSub": "Saat jendela makanmu berakhir",
+  "notifCompleteTitle": "Puasa selesai 🎉",
+  "notifCompleteBody": "Kamu mencapai target {goal}. Akhiri puasamu kapan pun kamu siap.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "Sudah setengah jalan 💪",
+  "notifHalfwayBody": "{done} terlewati, tinggal {left}. Kamu pasti bisa.",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "Waktunya mulai puasa",
+  "notifStartBody": "Jendela makan {plan} kamu sudah berakhir. Ketuk untuk memulai timer.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Puasa jadi mudah",
+  "onboarding1Body": "Mulai puasa dengan sekali ketuk dan lihat cincin progresmu terisi.",
+  "onboarding2Title": "Temukan jendelamu",
+  "onboarding2Body": "13:11, 16:8, 18:6, atau sekali makan sehari. Ganti rencana kapan saja.",
+  "onboarding3Title": "Pengingat yang lembut",
+  "onboarding3Body": "Kami akan memberi tahu saat puasamu selesai. Datamu tetap di perangkatmu.",
+  "paywallF1": "Semua rencana: 18:6, 20:4, dan OMAD",
+  "paywallF2": "Jam puasa kustom",
+  "paywallF3": "Riwayat dan statistik lengkap",
+  "paywallF4": "Tanpa iklan"
+}

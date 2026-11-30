@@ -1,0 +1,21 @@
+{
+  "appId": "sleep",
+  "bundleId": "com.appfactory.sleep",
+  "defaultLocale": "en",
+  "displayName": {
+    "en": "Drift",
+    "tr": "Uyku",
+    "es": "Drift",
+    "pt": "Drift",
+    "de": "Drift",
+    "fr": "Drift",
+    "id": "Drift"
+  },
+  "admob": {
+    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+    "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
+  "icon": { "glyph": "moon", "colors": ["#6366F1", "#1E3A8A"] },
+  "splash": { "light": "#F6F7FB", "dark": "#0E1015" }
+}

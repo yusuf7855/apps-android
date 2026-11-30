@@ -27,11 +27,10 @@ final habitConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'habit',
     appStoreId: null,
     androidPackage: 'com.appfactory.habit',
-    privacyPolicyUrl: 'https://example.com/habit/privacy',
-    termsUrl: 'https://example.com/habit/terms',
     supportEmail: 'support@example.com',
   ),
   backupStores: const [HabitRepository.storeHabits, HabitRepository.storeLogs],
