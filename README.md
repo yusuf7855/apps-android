@@ -70,7 +70,11 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080   # Android emülat�
 flutter run --dart-define=API_BASE_URL=http://localhost:8080  # iOS simülatör
 ```
 
-`API_BASE_URL` verilmezse uygulamalar **tamamen internetsiz** çalışır (uzak ayar varsayılanları, analitik kapalı, yedekleme menüsü gizli).
+Sunucu adresi: **yayın (release) derlemeleri** varsayılan olarak canlı sunucuya bağlanır
+(`Env.productionApiBaseUrl`, şu an `https://api.187-77-66-202.sslip.io`). Geliştirme derlemeleri ve
+testler `API_BASE_URL` verilmedikçe **tamamen internetsiz** çalışır (uzak ayar varsayılanları, analitik
+kapalı, yedekleme menüsü gizli). `--dart-define=API_BASE_URL=...` her zaman önceliklidir;
+`API_BASE_URL=none` yayın derlemesini de internetsiz yapar.
 
 ## Yeni uygulama eklemek (fabrika)
 

@@ -207,7 +207,28 @@ class StoreLinks {
 
 /// Compile-time environment (`--dart-define=KEY=value`).
 abstract final class Env {
-  /// Backend base URL, e.g. `https://api.example.com`. Empty disables all
-  /// network features (the app keeps working fully offline).
-  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
+  /// The shared production backend every portfolio app talks to.
+  ///
+  /// Store builds keep calling this address for years, so it must stay
+  /// reachable: point a domain you own at the server before release and
+  /// change it here (see docs/BACKEND.md).
+  static const productionApiBaseUrl = 'https://api.187-77-66-202.sslip.io';
+
+  static const _defined = String.fromEnvironment('API_BASE_URL');
+
+  /// Backend base URL. Empty disables all network features (the app keeps
+  /// working fully offline).
+  ///
+  /// - `--dart-define=API_BASE_URL=https://…` always wins (e.g. a local
+  ///   backend while developing);
+  /// - `--dart-define=API_BASE_URL=none` forces offline;
+  /// - otherwise release builds use [productionApiBaseUrl] and debug builds
+  ///   and tests stay offline.
+  static const apiBaseUrl = _defined == 'none'
+      ? ''
+      : _defined != ''
+      ? _defined
+      : kReleaseMode
+      ? productionApiBaseUrl
+      : '';
 }

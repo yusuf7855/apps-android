@@ -39,14 +39,16 @@ cd apps/<app>
 flutter test
 # Android (Play'e .aab yüklenir)
 flutter build appbundle --release \
-  --dart-define=API_BASE_URL=https://api.alanadin.com \
   --dart-define=RC_GOOGLE_KEY=goog_xxx
 # iOS (Mac gerekir)
 flutter build ipa --release \
-  --dart-define=API_BASE_URL=https://api.alanadin.com \
   --dart-define=RC_APPLE_KEY=appl_xxx
 ```
 
+- [ ] Sunucu adresi: yayın derlemeleri `Env.productionApiBaseUrl` adresine bağlanır
+  (`packages/app_core/lib/src/config/app_config.dart`). Mağazaya çıkmadan önce kendi alan adını
+  (ör. `api.alanadin.com`) sunucuya yönlendirip bu adresi değiştir: mağazadaki sürümler bu adresi
+  yıllarca kullanır, kullanıcı yedekleri de oradadır.
 - [ ] Android imza anahtarı (bir kez, **kaybetme**, yedekle):
   `keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
   → `android/key.properties` (repoya **ekleme**). Play App Signing'i aç.
