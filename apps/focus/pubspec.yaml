@@ -1,5 +1,5 @@
 name: focus_app
-description: "Tempo built on app_core."
+description: "Tempo - focus timer (Pomodoro) built on app_core."
 publish_to: none
 version: 1.0.0+1
 resolution: workspace
@@ -13,8 +13,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
   app_core:
     path: ../../packages/app_core
+  app_ads:
+    path: ../../packages/app_ads
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
   flutter_animate: ^4.5.2

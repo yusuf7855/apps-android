@@ -1,13 +1,15 @@
 import 'package:app_core/app_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/models.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'state/providers.dart';
 
-/// Fill in AdMob unit ids, RevenueCat keys and store links before release.
-final appConfig = AppConfig(
+/// See apps/habit/lib/config.dart for what to fill in before release.
+final focusConfig = AppConfig(
   appId: 'focus',
   appName: 'Tempo',
-  seedColor: const Color(0xFFA3E635),
+  seedColor: const Color(0xFF65A30D),
   gradient: const [Color(0xFFA3E635), Color(0xFF1E293B)],
   ads: const AdConfig(),
   purchases: const PurchaseConfig(
@@ -20,22 +22,35 @@ final appConfig = AppConfig(
     termsUrl: 'https://example.com/focus/terms',
     supportEmail: 'support@example.com',
   ),
-  backupStores: const ['items'],
+  // Sessions, labels and settings are in the encrypted backup; the running
+  // timer is device state, and nothing else leaves the device.
+  backupStores: const [
+    FocusRepository.storeSessions,
+    FocusRepository.storeLabels,
+    FocusRepository.storeProfile,
+  ],
+  remoteDefaults: const {
+    'focus': {
+      'freeCustomLabels': kDefaultFreeCustomLabels,
+      'freeHistoryDays': kDefaultFreeHistoryDays,
+      'freeBestHours': kDefaultFreeBestHours,
+    },
+  },
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [
       OnboardingPageData(
-        emoji: '✨',
+        emoji: '⏱️',
         title: l10n.onboarding1Title,
         body: l10n.onboarding1Body,
       ),
       OnboardingPageData(
-        emoji: '⚡',
+        emoji: '🏷️',
         title: l10n.onboarding2Title,
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🔒',
+        emoji: '🔔',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),
@@ -44,9 +59,10 @@ final appConfig = AppConfig(
   paywallFeatures: (context) {
     final l10n = AppLocalizations.of(context);
     return [
-      PaywallFeature(Icons.all_inclusive_rounded, l10n.paywallF1),
-      PaywallFeature(Icons.block_rounded, l10n.paywallF2),
-      PaywallFeature(Icons.workspace_premium_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.tune_rounded, l10n.paywallF1),
+      PaywallFeature(Icons.sell_rounded, l10n.paywallF2),
+      PaywallFeature(Icons.insights_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.block_rounded, l10n.paywallF4),
     ];
   },
 );
