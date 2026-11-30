@@ -49,7 +49,7 @@ port_taken() {
   owners=$(ss -H -ltnp "( sport = :$1 )" 2>/dev/null)
   [ -z "$owners" ] && return 1
   # docker-proxy of our own project is fine (re-runs).
-  if echo "$owners" | grep -q docker-proxy &&
+  if grep -q docker-proxy <<<"$owners" &&
     docker ps --filter "publish=$1" --format '{{.Names}}' 2>/dev/null | grep -q '^apps-android-'; then
     return 1
   fi
@@ -109,18 +109,19 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
     used=$(docker ps -aq | xargs -r docker inspect -f '{{.Image}}' | sort -u)
     # Images a compose project built here are kept (rebuilding them on this
     # small server is slow); pulled images can always be pulled again.
-    echo "Hiçbir konteynerin kullanmadığı, 7 günden eski imajlar:"
+    echo "Hiçbir konteynerin kullanmadığı imajlar:"
     docker images --no-trunc --format '{{.ID}}\t{{.Repository}}:{{.Tag}}\t{{.Size}}' |
       while IFS=$'\t' read -r iid ref size; do
-        echo "$used" | grep -qx "$iid" && continue
+        grep -qx "$iid" <<<"$used" && continue
         created=$(date -d "$(docker image inspect -f '{{.Created}}' "$iid")" +%s 2>/dev/null || echo "$now")
         days=$(((now - created) / 86400))
-        [ "$days" -ge 7 ] || continue
         proj=$(docker image inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$iid" 2>/dev/null)
         if [ -n "$proj" ] && [ "$proj" != "<no value>" ]; then
           echo "  $ref  ($days gün, $size) — $proj projesinin kendi imajı, korunacak"
+        elif [ "$days" -lt 7 ]; then
+          echo "  $ref  ($days gün, $size) — 7 günden yeni, korunacak"
         else
-          echo "  $ref  ($days gün, $size)"
+          echo "  $ref  ($days gün, $size) — silinecek"
         fi
       done
     if [ "$DO" = 1 ]; then
@@ -209,7 +210,9 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
     [ -d "$d" ] || continue
     d=${d%/}
     case "$d" in /opt/containerd | /opt/apps-android | /opt/backups | /var/www/html) continue ;; esac
-    echo "$REFS" | grep -qF "$d" && continue
+    # here-string, not a pipe: with pipefail, grep -q exiting early would
+    # SIGPIPE the writer and make the test fail on large input.
+    grep -qF "$d" <<<"$REFS" && continue
     found=1
     echo "  $d  ($(du -sh "$d" 2>/dev/null | cut -f1), son değişiklik $(date -r "$d" +%F))"
   done
@@ -251,7 +254,7 @@ if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
   done
 
   echo "Büyük klasörler:"
-  du -xsh /var/www /root /home /opt /var/lib/docker /var/lib/mongodb /var/log /var/mail /var/vmail /var/lib/redis 2>/dev/null |
+  du -xsh /var/www /root /home /opt /var/lib/docker /var/lib/containerd /var/lib/mongodb /var/log /var/mail /var/vmail /var/lib/redis 2>/dev/null |
     sort -rh | sed 's/^/  /'
 
   say "Sonuç"
@@ -580,7 +583,7 @@ if [ -z "$WEB" ] || [ -n "$OUR_CADDY" ]; then
   PROFILE="--profile prod"
   PROXY="caddy"
   ok "80/443 boş: Caddy otomatik HTTPS ile kurulacak ($DOMAIN)"
-elif echo "$WEB" | grep -q nginx; then
+elif grep -q nginx <<<"$WEB"; then
   PROXY="nginx"
   ok "Mevcut nginx bulundu: API onun arkasına eklenecek"
 else
