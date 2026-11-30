@@ -246,15 +246,27 @@ plugins {''');
     write(_debugManifest, s);
   }
 
+  /// Android resolves some languages by their legacy ISO 639 codes (AOSP's
+  /// own resources use `values-in` for Indonesian), so both are written.
+  static const _legacyLanguageCodes = {'id': 'in', 'he': 'iw', 'yi': 'ji'};
+
   void _strings() {
     for (final e in cfg.displayName.entries) {
-      final dir = e.key == cfg.defaultLocale ? 'values' : 'values-${e.key}';
-      write(
-        'android/app/src/main/res/$dir/strings.xml',
-        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-            '    <string name="app_name">${xmlEscape(e.value)}</string>\n'
-            '</resources>\n',
-      );
+      final dirs = e.key == cfg.defaultLocale
+          ? ['values']
+          : [
+              'values-${e.key}',
+              if (_legacyLanguageCodes[e.key] case final legacy?)
+                'values-$legacy',
+            ];
+      for (final dir in dirs) {
+        write(
+          'android/app/src/main/res/$dir/strings.xml',
+          '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+              '    <string name="app_name">${xmlEscape(e.value)}</string>\n'
+              '</resources>\n',
+        );
+      }
     }
   }
 
