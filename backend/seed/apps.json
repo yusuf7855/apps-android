@@ -65,5 +65,23 @@
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
     }
+  },
+  {
+    "id": "mood",
+    "name": { "en": "Hue", "tr": "Hal" },
+    "tagline": { "en": "Mood journal in one tap", "tr": "Tek dokunuşla ruh hali günlüğü" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.mood",
+    "color": "#0D9488",
+    "order": 5,
+    "active": true,
+    "promote": false,
+    "config": {
+      "mood": { "freeTags": 3, "freeHistoryMonths": 2 },
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
