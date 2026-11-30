@@ -58,15 +58,23 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           SSH="ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30"
           if [ -n "$SSH_KEY" ]; then
-            printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
             echo "RUN=$SSH -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" >> "$GITHUB_ENV"
           else
-            echo "RUN=sshpass -e $SSH" >> "$GITHUB_ENV"
+            # Pasted secrets often carry stray spaces or a newline: trim them.
+            printf '%s' "$SSHPASS" | tr -d '\r\n' |
+              sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' > ~/.ssh/pass
+            chmod 600 ~/.ssh/pass
+            echo "RUN=sshpass -f $HOME/.ssh/pass $SSH" >> "$GITHUB_ENV"
           fi
 
       - name: Upload backend files
         run: |
-          $RUN "root@$HOST" 'mkdir -p /opt/apps-android'
+          code=0; $RUN "root@$HOST" 'mkdir -p /opt/apps-android' || code=$?
+          if [ "$code" = 5 ] || [ "$code" = 255 ]; then
+            echo "::error::Sunucu girişi reddetti (kod $code). SERVER_PASSWORD'u kontrol et ya da SERVER_SSH_KEY ekle."
+          fi
+          [ "$code" = 0 ] || exit "$code"
           rsync -az --exclude .dart_tool --exclude build -e "$RUN" \
             backend deploy docker-compose.yml .env.example "root@$HOST:/opt/apps-android/"
 
