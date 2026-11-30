@@ -40,6 +40,16 @@
       {"route": "/calendar", "theme": "dark", "caption": {"tr": "Piksel piksel bir yıl", "en": "Your year in pixels", "de": "Dein Jahr in Pixeln", "es": "Tu año en píxeles", "fr": "Ton année en pixels", "pt": "Seu ano em pixels", "id": "Setahunmu dalam piksel"}, "clicks": [[330, 32]]}
     ]
   },
+  "sleep": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Uykunu iki dokunuşla kaydet 🌙", "en": "Track your sleep in two taps 🌙" } },
+      { "route": "/", "theme": "light", "caption": { "tr": "Geceni puanla, etkileyenleri ekle", "en": "Rate each night, tag what played a part" }, "clicks": [[195, 505]], "wait": 2500 },
+      { "route": "/insights", "theme": "light", "caption": { "tr": "Haftan ve hedefin bir bakışta", "en": "Your week against your goal" } },
+      { "route": "/insights", "theme": "dark", "caption": { "tr": "Uykunu ne etkiliyor?", "en": "See what affects your sleep" }, "scroll": 9200 },
+      { "route": "/settings", "theme": "dark", "caption": { "tr": "Nazik bir yatma hatırlatıcısı", "en": "A gentle bedtime reminder" }, "scroll": 3200 }
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
