@@ -762,6 +762,12 @@ abstract class AppLocalizations {
   /// **'The Quran'**
   String get themeQuran;
 
+  /// No description provided for @relatedVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'More verses: {theme}'**
+  String relatedVerses(String theme);
+
   /// No description provided for @verseTitle.
   ///
   /// In en, this message translates to:

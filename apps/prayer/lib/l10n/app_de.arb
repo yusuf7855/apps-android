@@ -119,6 +119,7 @@
   "themeCharacter": "Charakter",
   "themeFamily": "Familie",
   "themeQuran": "Der Koran",
+  "relatedVerses": "Weitere Verse: {theme}",
   "verseTitle": "Vers",
   "verseFavorite": "Speichern",
   "verseUnfavorite": "Aus Gespeicherten entfernen",

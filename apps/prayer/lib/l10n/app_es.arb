@@ -119,6 +119,7 @@
   "themeCharacter": "Buen carácter",
   "themeFamily": "Familia",
   "themeQuran": "El Corán",
+  "relatedVerses": "Más aleyas: {theme}",
   "verseTitle": "Aleya",
   "verseFavorite": "Guardar",
   "verseUnfavorite": "Quitar de guardadas",

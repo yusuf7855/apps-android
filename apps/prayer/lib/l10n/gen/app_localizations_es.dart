@@ -398,6 +398,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themeQuran => 'El Corán';
 
   @override
+  String relatedVerses(String theme) {
+    return 'Más aleyas: $theme';
+  }
+
+  @override
   String get verseTitle => 'Aleya';
 
   @override

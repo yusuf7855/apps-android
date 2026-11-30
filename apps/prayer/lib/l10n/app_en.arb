@@ -136,6 +136,8 @@
   "themeCharacter": "Character",
   "themeFamily": "Family",
   "themeQuran": "The Quran",
+  "relatedVerses": "More verses: {theme}",
+  "@relatedVerses": {"placeholders": {"theme": {"type": "String"}}},
   "verseTitle": "Verse",
   "verseFavorite": "Save",
   "verseUnfavorite": "Remove from saved",

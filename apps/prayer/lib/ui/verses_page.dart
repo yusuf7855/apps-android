@@ -272,6 +272,18 @@ class VersePage extends ConsumerWidget {
                 ),
                 const Gap(Space.sm),
                 VerseCard(verse: verse, title: l10n.verseTitle, arabicSize: 30),
+                if (verse.themes.isNotEmpty) ...[
+                  SectionHeader(
+                    l10n.relatedVerses(
+                      themeName(l10n, verse.themes.first),
+                    ),
+                  ),
+                  for (final other in _related(book, verse))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Space.sm),
+                      child: _VerseTile(verse: other, book: book),
+                    ),
+                ],
                 const Gap(Space.md),
                 Text(l10n.verseSourceNote, style: theme.textTheme.bodySmall),
               ],
@@ -279,5 +291,20 @@ class VersePage extends ConsumerWidget {
           ),
       ],
     );
+  }
+
+  /// A few other verses on the same theme, the same ones every time.
+  static List<Verse> _related(VerseBook book, Verse verse) {
+    final theme = verse.themes.first;
+    final same = [
+      for (final v in book.daily)
+        if (v.ref != verse.ref && v.themes.contains(theme)) v,
+    ];
+    if (same.isEmpty) return const [];
+    final start = verse.surah % same.length;
+    return [
+      for (var i = 0; i < 3 && i < same.length; i++)
+        same[(start + i) % same.length],
+    ];
   }
 }

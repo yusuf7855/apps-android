@@ -119,6 +119,7 @@
   "themeCharacter": "Güzel ahlak",
   "themeFamily": "Aile",
   "themeQuran": "Kur'an",
+  "relatedVerses": "Diğer ayetler: {theme}",
   "verseTitle": "Ayet",
   "verseFavorite": "Kaydet",
   "verseUnfavorite": "Kaydedilenlerden çıkar",

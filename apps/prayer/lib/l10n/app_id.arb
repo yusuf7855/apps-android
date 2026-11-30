@@ -119,6 +119,7 @@
   "themeCharacter": "Akhlak mulia",
   "themeFamily": "Keluarga",
   "themeQuran": "Al-Qur'an",
+  "relatedVerses": "Ayat lainnya: {theme}",
   "verseTitle": "Ayat",
   "verseFavorite": "Simpan",
   "verseUnfavorite": "Hapus dari tersimpan",

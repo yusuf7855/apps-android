@@ -119,6 +119,7 @@
   "themeCharacter": "Bom caráter",
   "themeFamily": "Família",
   "themeQuran": "O Alcorão",
+  "relatedVerses": "Mais versículos: {theme}",
   "verseTitle": "Versículo",
   "verseFavorite": "Salvar",
   "verseUnfavorite": "Remover dos salvos",

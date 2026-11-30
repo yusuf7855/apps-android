@@ -119,6 +119,7 @@
   "themeCharacter": "Bon caractère",
   "themeFamily": "Famille",
   "themeQuran": "Le Coran",
+  "relatedVerses": "Autres versets : {theme}",
   "verseTitle": "Verset",
   "verseFavorite": "Enregistrer",
   "verseUnfavorite": "Retirer des enregistrés",
