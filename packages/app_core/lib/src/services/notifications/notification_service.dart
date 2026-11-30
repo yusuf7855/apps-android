@@ -269,10 +269,21 @@ class NoopNotificationService implements NotificationService {
 /// time), lets a test set the exact-alarm state and simulate taps.
 class FakeNotificationService extends NoopNotificationService {
   FakeNotificationService({
+    this.enabled = true,
+    this.grantOnRequest = true,
     this.exact = ExactAlarms.allowed,
     this.grantExactOnRequest = true,
     this.launchPayload,
   });
+
+  /// What [areEnabled] reports.
+  bool enabled;
+
+  /// Whether [requestPermission] turns [enabled] on.
+  bool grantOnRequest;
+
+  /// How many times [requestPermission] was called.
+  int permissionRequests = 0;
 
   /// What [exactAlarms] reports.
   ExactAlarms exact;
@@ -309,6 +320,16 @@ class FakeNotificationService extends NoopNotificationService {
   Future<void> schedule(AppNotification notification) async {
     pending[notification.id] = notification;
     await super.schedule(notification);
+  }
+
+  @override
+  Future<bool> areEnabled() async => enabled;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    if (grantOnRequest) enabled = true;
+    return enabled;
   }
 
   @override

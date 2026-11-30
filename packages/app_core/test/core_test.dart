@@ -426,6 +426,15 @@ void main() {
       expect(await fake.exactAlarms(), ExactAlarms.denied);
       expect(await fake.requestExactAlarms(), ExactAlarms.allowed);
       expect(fake.exactRequests, 1);
+      final off = FakeNotificationService(
+        enabled: false,
+        grantOnRequest: false,
+      );
+      expect(await off.areEnabled(), isFalse);
+      expect(await off.requestPermission(), isFalse);
+      off.grantOnRequest = true;
+      expect(await off.requestPermission(), isTrue);
+      expect((off.permissionRequests, await off.areEnabled()), (2, true));
       expect(await fake.takeLaunchPayload(), 'verse:2:186');
       expect(await fake.takeLaunchPayload(), isNull);
       final taps = <String>[];
