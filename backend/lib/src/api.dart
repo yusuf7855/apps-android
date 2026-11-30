@@ -3,6 +3,7 @@ import 'package:shelf_router/shelf_router.dart';
 
 import 'config.dart';
 import 'http_utils.dart';
+import 'legal.dart';
 import 'store.dart';
 import 'validation.dart';
 
@@ -43,11 +44,68 @@ Handler buildHandler(Store store, ServerConfig config, {RateLimiter? limiter}) {
     }
   }
 
+  // Privacy policy, terms and support pages for the store listings.
+  Future<Response> legalPage(
+    Request req,
+    String appId,
+    String? lang,
+    String Function(Map<String, dynamic>, String, LegalInfo) render,
+  ) async {
+    limit(req, 'legal', 120);
+    if (lang != null && !legalLanguages.contains(lang)) {
+      throw ApiError(404, 'unknown language');
+    }
+    final app = await activeApp(appIdOf(appId));
+    final html = render(
+      app,
+      legalLanguage(lang, req.headers['accept-language']),
+      config.legal,
+    );
+    return Response.ok(
+      html,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'public, max-age=3600',
+        'x-content-type-options': 'nosniff',
+        'content-security-policy':
+            "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'",
+        if (lang == null) 'vary': 'accept-language',
+      },
+    );
+  }
+
   final router = Router()
     ..get('/health', (Request req) async {
       final ok = await store.ping();
       return jsonResponse({'ok': ok}, status: ok ? 200 : 503);
     })
+    ..get(
+      '/privacy/<appId>',
+      (Request req, String appId) => legalPage(req, appId, null, renderPrivacy),
+    )
+    ..get(
+      '/privacy/<appId>/<lang>',
+      (Request req, String appId, String lang) =>
+          legalPage(req, appId, lang, renderPrivacy),
+    )
+    ..get(
+      '/terms/<appId>',
+      (Request req, String appId) => legalPage(req, appId, null, renderTerms),
+    )
+    ..get(
+      '/terms/<appId>/<lang>',
+      (Request req, String appId, String lang) =>
+          legalPage(req, appId, lang, renderTerms),
+    )
+    ..get(
+      '/support/<appId>',
+      (Request req, String appId) => legalPage(req, appId, null, renderSupport),
+    )
+    ..get(
+      '/support/<appId>/<lang>',
+      (Request req, String appId, String lang) =>
+          legalPage(req, appId, lang, renderSupport),
+    )
     // Remote config + cross-promo list for one app.
     ..get('/v1/apps/<appId>/config', (Request req, String appId) async {
       limit(req, 'config', 120);

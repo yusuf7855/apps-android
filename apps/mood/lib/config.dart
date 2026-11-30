@@ -16,10 +16,9 @@ final moodConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'mood',
     androidPackage: 'com.appfactory.mood',
-    privacyPolicyUrl: 'https://example.com/mood/privacy',
-    termsUrl: 'https://example.com/mood/terms',
     supportEmail: 'support@example.com',
   ),
   // The whole journal (entries, own tags, reminder) is in the encrypted

@@ -8,7 +8,7 @@ Her yeni uygulama için baştan sona. Bir kez hesapları kurduktan sonra uygulam
 - [ ] **Google Play Console** ($25 tek sefer). ⚠️ 2023 sonrası açılan **kişisel** hesaplarda yayından önce *en az 12 test kullanıcısıyla 14 gün kesintisiz kapalı test* zorunlu (Google bu sayıyı Aralık 2024'te 20'den 12'ye indirdi; güncel kuralı Play Console'da kontrol et). Şirket hesabında bu yok → mümkünse kuruluş hesabı aç.
 - [ ] **AdMob** hesabı → ödeme bilgileri, vergi formu (W-8BEN), `app-ads.txt` için bir web sitesi.
 - [ ] **RevenueCat** hesabı (ücretsiz başlar) → App Store Connect API anahtarı + Google Play servis hesabı bağla.
-- [ ] Bir alan adı + basit site (GitHub Pages yeter): gizlilik politikası, kullanım şartları, `app-ads.txt`, destek sayfası.
+- [ ] Gizlilik politikası, kullanım koşulları ve destek sayfaları **hazır**: arka uç her uygulama için TR/EN sunuyor (`/privacy/<app>`, `/terms/<app>`, `/support/<app>`; dil tarayıcıya göre, `/tr` ya da `/en` ekiyle sabitlenir). Sunucudaki `.env`'e `LEGAL_NAME`, `LEGAL_EMAIL`, `SERVER_COUNTRY` yaz. Alan adı alınca `Env.productionApiBaseUrl`'i değiştir; `app-ads.txt` için alan adının kökünde bir dosya gerekir.
 - [ ] Arka uç: bir VPS (2 GB RAM yeter) → `docker compose --profile prod up -d`, DNS'te `api.alanadin.com`.
 
 ## 1. Kimlik ve yapılandırma
@@ -18,7 +18,7 @@ Her yeni uygulama için baştan sona. Bir kez hesapları kurduktan sonra uygulam
 - [ ] AdMob'da reklam birimleri oluştur: banner, geçiş, ödüllü (+ açılış) → kimlikleri `lib/config.dart`'a yaz.
 - [ ] AdMob → Gizlilik ve mesajlar: **GDPR mesajı** ve **IDFA açıklama** mesajı oluştur (UMP formu bunları gösterir).
 - [ ] `dart run tools/configure_app.dart apps/<app>`
-- [ ] `lib/config.dart` → `appStoreId` (App Store Connect'te uygulamayı oluşturunca görünür), gizlilik/şartlar URL'leri, destek e-postası.
+- [ ] `lib/config.dart` → `appStoreId` (App Store Connect'te uygulamayı oluşturunca görünür) ve destek e-postası. Gizlilik/koşullar bağlantıları `StoreLinks.portfolio` ile arka uçtan gelir.
 - [ ] iOS: Xcode → Runner → *Signing & Capabilities* → Team seç. *Push Notifications* gerekmez (yerel bildirim).
 - [ ] iOS SKAdNetwork listesinin tamamını Google'ın güncel listesinden `Info.plist`'e ekle (araç sadece Google'ınkini ekliyor).
 - [ ] (İsteğe bağlı) iOS'ta uygulama adı ve takip izni metnini dil başına göstermek için Xcode'da `InfoPlist.strings` ekle (File → New → Strings File → Localize → en, tr): `"CFBundleDisplayName" = "Seri";`
@@ -66,7 +66,7 @@ flutter build ipa --release \
 - [ ] Ekran görüntüleri: iPhone 6.9" (1320×2868) + 6.5" ve Android telefon (1080×1920+). İlk 2 görsel en önemlisi.
 - [ ] Uygulama ikonu: `assets/branding/icon.png` (1024, saydamlık yok).
 - [ ] Kategori: Sağlık ve Fitness / Verimlilik. Yaş: 4+ / Herkes.
-- [ ] Destek URL'si, gizlilik politikası URL'si.
+- [ ] Destek URL'si: `https://<api>/support/<app>`, gizlilik politikası URL'si: `https://<api>/privacy/<app>`. Uygulamaya özel veri/uyarı metinleri `backend/seed/apps.json` → `legal` (`data`, `disclaimer`, `sensitive`, `kids`, `location`, `ads`, …).
 
 ## 5. Gizlilik formları (en sık ret sebebi)
 

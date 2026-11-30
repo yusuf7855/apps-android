@@ -296,10 +296,9 @@ final appConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: '__APP_ID__',
     androidPackage: '__BUNDLE_ID__',
-    privacyPolicyUrl: 'https://example.com/__APP_ID__/privacy',
-    termsUrl: 'https://example.com/__APP_ID__/terms',
     supportEmail: 'support@example.com',
   ),
   backupStores: const ['items'],

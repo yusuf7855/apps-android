@@ -16,10 +16,9 @@ final sleepConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'sleep',
     androidPackage: 'com.appfactory.sleep',
-    privacyPolicyUrl: 'https://example.com/sleep/privacy',
-    termsUrl: 'https://example.com/sleep/terms',
     supportEmail: 'support@example.com',
   ),
   // The whole diary (nights, goal, schedule) is in the encrypted backup;

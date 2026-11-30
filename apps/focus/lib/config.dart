@@ -16,10 +16,9 @@ final focusConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'focus',
     androidPackage: 'com.appfactory.focus',
-    privacyPolicyUrl: 'https://example.com/focus/privacy',
-    termsUrl: 'https://example.com/focus/terms',
     supportEmail: 'support@example.com',
   ),
   // Sessions, labels and settings are in the encrypted backup; the running

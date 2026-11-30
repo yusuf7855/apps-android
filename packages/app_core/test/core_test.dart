@@ -362,6 +362,16 @@ void main() {
     });
   });
 
+  test('portfolio links point at the backend legal pages', () {
+    const links = StoreLinks.portfolio(
+      appId: 'habit',
+      supportEmail: 'help@example.org',
+    );
+    expect(links.privacyPolicyUrl, '${Env.productionApiBaseUrl}/privacy/habit');
+    expect(links.termsUrl, '${Env.productionApiBaseUrl}/terms/habit');
+    expect(Uri.parse(links.privacyPolicyUrl).isScheme('https'), isTrue);
+  });
+
   test('DocStore streams react to changes', () async {
     final db = await _memoryDb();
     final docs = DocStore<String>(

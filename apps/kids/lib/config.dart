@@ -18,10 +18,9 @@ final kidsConfig = AppConfig(
     // One-time "unlock everything" product, mapped in RevenueCat.
     entitlementId: 'premium',
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'kids',
     androidPackage: 'com.appfactory.kids',
-    privacyPolicyUrl: 'https://example.com/kids/privacy',
-    termsUrl: 'https://example.com/kids/terms',
     supportEmail: 'support@example.com',
   ),
   showPaywallAfterOnboarding: false,

@@ -15,6 +15,12 @@
       "ads": { "interstitialEveryN": 4, "interstitialMinSeconds": 120, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "data": {
+        "en": "your habits and check-ins",
+        "tr": "alışkanlıkların ve işaretlemelerin"
+      }
     }
   },
   {
@@ -31,6 +37,16 @@
     "config": {
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 6 }
+    },
+    "legal": {
+      "data": {
+        "en": "your drinks and daily goal",
+        "tr": "içtiklerin ve günlük hedefin"
+      },
+      "disclaimer": {
+        "en": "Daily goals are general guidance, not medical advice. If you have a heart or kidney condition or your doctor has limited how much you should drink, follow your doctor’s advice.",
+        "tr": "Günlük hedefler genel bir yol göstericidir, tıbbi tavsiye değildir. Kalp ya da böbrek rahatsızlığın varsa veya doktorun sıvı alımını sınırladıysa doktorunun önerisine uy."
+      }
     }
   },
   {
@@ -46,6 +62,15 @@
     "promote": false,
     "config": {
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "kids": true,
+      "backup": false,
+      "notifications": false,
+      "data": {
+        "en": "game progress and settings",
+        "tr": "oyun ilerlemesi ve ayarlar"
+      }
     }
   },
   {
@@ -64,6 +89,17 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "data": {
+        "en": "your fasts and fasting plan",
+        "tr": "oruç kayıtların ve planın"
+      },
+      "disclaimer": {
+        "en": "The app is a tracking tool, not medical advice. Talk to a doctor before fasting if you are pregnant or breastfeeding, have diabetes, an eating disorder or another medical condition, or take regular medication.",
+        "tr": "Uygulama bir takip aracıdır, tıbbi tavsiye değildir. Hamileysen ya da emziriyorsan, diyabet, yeme bozukluğu veya başka bir sağlık sorunun varsa ya da düzenli ilaç kullanıyorsan oruca başlamadan önce doktoruna danış."
+      }
     }
   },
   {
@@ -82,6 +118,17 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "data": {
+        "en": "your mood check-ins, activities and notes",
+        "tr": "ruh hali kayıtların, aktivitelerin ve notların"
+      },
+      "disclaimer": {
+        "en": "The app is a personal journal, not a medical or psychological service, and it does not replace professional help. If you are in crisis or thinking about harming yourself, contact your local emergency number right away.",
+        "tr": "Uygulama kişisel bir günlüktür; tıbbi ya da psikolojik bir hizmet değildir ve profesyonel desteğin yerini tutmaz. Kriz içindeysen ya da kendine zarar vermeyi düşünüyorsan hemen 112'yi ara."
+      }
     }
   },
   {
@@ -100,8 +147,19 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
-    }
     },
+    "legal": {
+      "sensitive": true,
+      "data": {
+        "en": "your nights, sleep quality, tags and notes",
+        "tr": "gecelerin, uyku kaliten, etiketlerin ve notların"
+      },
+      "disclaimer": {
+        "en": "The app is a sleep diary, not a medical device, and it does not diagnose sleep disorders. If you have ongoing sleep problems, talk to a doctor.",
+        "tr": "Uygulama bir uyku günlüğüdür; tıbbi bir cihaz değildir ve uyku bozukluklarını teşhis etmez. Uyku sorunların sürüyorsa doktoruna danış."
+      }
+    }
+  },
   {
     "id": "focus",
     "name": { "en": "Tempo", "tr": "Odak" },
@@ -118,6 +176,12 @@
       "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
       "paywall": { "launchEveryNSessions": 5 },
       "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "data": {
+        "en": "your focus sessions and labels",
+        "tr": "odak seansların ve etiketlerin"
+      }
     }
   }
 ]

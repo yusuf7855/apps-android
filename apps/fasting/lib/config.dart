@@ -16,10 +16,9 @@ final fastingConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'fasting',
     androidPackage: 'com.appfactory.fasting',
-    privacyPolicyUrl: 'https://example.com/fasting/privacy',
-    termsUrl: 'https://example.com/fasting/terms',
     supportEmail: 'support@example.com',
   ),
   backupStores: const [

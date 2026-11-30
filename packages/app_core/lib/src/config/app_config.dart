@@ -186,6 +186,18 @@ class StoreLinks {
     this.androidPackage,
   });
 
+  /// Links served by the portfolio backend for [appId]: the privacy policy,
+  /// terms of use and support pages (`/privacy/<appId>`, …) that store
+  /// listings and the paywall/settings links point to. The page language
+  /// follows the browser.
+  const StoreLinks.portfolio({
+    required String appId,
+    required this.supportEmail,
+    this.appStoreId,
+    this.androidPackage,
+  }) : privacyPolicyUrl = '${Env.productionApiBaseUrl}/privacy/$appId',
+       termsUrl = '${Env.productionApiBaseUrl}/terms/$appId';
+
   /// Numeric App Store id (from App Store Connect), e.g. `6740000000`.
   final String? appStoreId;
   final String? androidPackage;

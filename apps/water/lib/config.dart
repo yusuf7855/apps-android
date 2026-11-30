@@ -15,10 +15,9 @@ final waterConfig = AppConfig(
     revenueCatAppleKey: String.fromEnvironment('RC_APPLE_KEY'),
     revenueCatGoogleKey: String.fromEnvironment('RC_GOOGLE_KEY'),
   ),
-  links: const StoreLinks(
+  links: const StoreLinks.portfolio(
+    appId: 'water',
     androidPackage: 'com.appfactory.water',
-    privacyPolicyUrl: 'https://example.com/water/privacy',
-    termsUrl: 'https://example.com/water/terms',
     supportEmail: 'support@example.com',
   ),
   backupStores: const [
