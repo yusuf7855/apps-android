@@ -105,7 +105,7 @@ Map<String, String> _parse(List<String> args) {
   if (args.isEmpty || args.first.startsWith('-')) {
     _fail(
       'usage: dart run tools/new_app.dart <id> [--name N] [--name-tr N] '
-      '[--org com.x] [--colors "#hex,#hex"] [--glyph check|drop|bear|timer|smile|moon|tempo]',
+      '[--org com.x] [--colors "#hex,#hex"] [--glyph check|drop|bear|timer|smile|moon|tempo|mosque]',
     );
   }
   final out = <String, String>{'id': args.first};
