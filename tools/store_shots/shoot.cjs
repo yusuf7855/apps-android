@@ -17,6 +17,7 @@ const { execFileSync } = require('child_process');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const zlib = require('zlib');
 
 const ROOT = path.resolve(__dirname, '../..');
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'shots.json'), 'utf8'));
@@ -89,10 +90,11 @@ async function rawShots(browser, base, app, locale) {
     await page.goto(`${base}/#/`);
     await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
     await sleep(7000); // demo seeding + fonts + first frames
-    // Shots that click (open sheets, flip cards…) go last in their session.
+    // Shots that click (open sheets, flip cards…) go last in their session;
+    // `fresh` ones get a session of their own (opened straight at the route).
     const order = shots
       .map((_, i) => i)
-      .filter((i) => shots[i].theme === theme)
+      .filter((i) => shots[i].theme === theme && !shots[i].fresh)
       .sort((a, b) => Number(!!shots[a].clicks) - Number(!!shots[b].clicks));
     for (const i of order) {
       const s = shots[i];
@@ -102,7 +104,7 @@ async function rawShots(browser, base, app, locale) {
       await sleep(s.wait || 3500);
       for (const [x, y] of s.clicks || []) {
         // Mouse clicks (Flutter web ignores synthetic touch taps here).
-        await page.mouse.click(x, y);
+        await page.mouse.click(x, y, { delay: 90 });
         await sleep(s.clickGap || 450);
       }
       if (s.scroll) {
@@ -123,8 +125,57 @@ async function rawShots(browser, base, app, locale) {
     }
     await ctx.close();
   }
+  for (let i = 0; i < shots.length; i++) {
+    const s = shots[i];
+    if (!s.fresh) continue;
+    const ctx = await browser.newContext({
+      viewport: PHONE,
+      deviceScaleFactor: 3,
+      locale: BROWSER_LOCALE[locale] || locale,
+      colorScheme: s.theme,
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await ctx.newPage();
+    // `verify: [x, y]` names a point that must turn light once the clicks
+    // worked (e.g. a card face); otherwise reload and try again.
+    for (let attempt = 1; attempt <= 10; attempt++) {
+      await page.goto(`${base}/#${s.route}`);
+      if (attempt > 1) await page.reload();
+      await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
+      await sleep(s.wait || 8000);
+      for (const [x, y] of s.clicks || []) {
+        await page.mouse.click(x, y, { delay: 90 });
+        await sleep(s.clickGap || 450);
+      }
+      if (!s.verify || lightness(await pixelAt(page, ...s.verify)) > 0.75) break;
+      console.warn(`[${app}/${locale}] shot ${i + 1}: clicks did not take, retrying (${attempt})`);
+    }
+    out[i] = await page.screenshot();
+    await ctx.close();
+  }
   return out;
 }
+
+
+// Colour of one CSS pixel of the page: a 1×1 PNG clip, decoded by hand
+// (for a single pixel every PNG row filter leaves the bytes unchanged).
+async function pixelAt(page, x, y) {
+  const png = await page.screenshot({ clip: { x, y, width: 1, height: 1 }, scale: 'css' });
+  const chunks = [];
+  let colorType = 6;
+  for (let o = 8; o < png.length; ) {
+    const len = png.readUInt32BE(o);
+    const type = png.toString('ascii', o + 4, o + 8);
+    const data = png.subarray(o + 8, o + 8 + len);
+    if (type === 'IHDR') colorType = data[9];
+    if (type === 'IDAT') chunks.push(data);
+    o += 12 + len;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(chunks));
+  return [raw[1], raw[2], raw[3], colorType === 6 ? raw[4] : 255];
+}
+const lightness = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
 // The captured page has no status bar or home indicator, so content runs
 // into the frame's rounded corners. Add both (iPhone-style, 9:41) in colours

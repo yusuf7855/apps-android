@@ -55,11 +55,11 @@
     "captionColor": "#5A2A00",
     "captionScale": 1.18,
     "shots": [
-      {"route": "/", "theme": "light", "caption": {"tr": "Reklamsız, güvenli oyun bahçesi", "en": "An ad-free, safe playground"}},
-      {"route": "/memory", "theme": "light", "caption": {"tr": "Hafıza: eşleri bul", "en": "Memory: find the pairs"}, "clicks": [[104, 312], [286, 542]], "clickGap": 350},
-      {"route": "/balloons", "theme": "light", "caption": {"tr": "Balonları patlat, renkleri öğren", "en": "Pop balloons, learn colors"}, "wait": 9000},
-      {"route": "/count", "theme": "light", "caption": {"tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully"}},
-      {"route": "/feed", "theme": "light", "caption": {"tr": "Hayvanları besle", "en": "Feed the animals"}}
+      {"route": "/", "theme": "light", "caption": {"tr": "Reklamsız, güvenli oyun bahçesi", "en": "An ad-free, safe playground", "de": "Ein sicherer Spielplatz ohne Werbung", "es": "Un patio de juegos seguro y sin anuncios", "fr": "Un terrain de jeu sûr et sans pub", "pt": "Um parquinho seguro e sem anúncios", "id": "Taman bermain aman tanpa iklan"}},
+      {"route": "/memory", "theme": "light", "caption": {"tr": "Hafıza: eşleri bul", "en": "Memory: find the pairs", "de": "Memory: finde die Paare", "es": "Memoria: encuentra las parejas", "fr": "Mémoire : trouve les paires", "pt": "Memória: encontre os pares", "id": "Memori: temukan pasangannya"}, "clicks": [[104, 312], [286, 542]], "clickGap": 600, "wait": 9000, "fresh": true, "verify": [70, 270]},
+      {"route": "/balloons", "theme": "light", "caption": {"tr": "Balonları patlat, renkleri öğren", "en": "Pop balloons, learn colors", "de": "Ballons platzen lassen, Farben lernen", "es": "Revienta globos, aprende colores", "fr": "Éclate des ballons, apprends les couleurs", "pt": "Estoure balões, aprenda as cores", "id": "Pecahkan balon, belajar warna"}, "wait": 9000},
+      {"route": "/count", "theme": "light", "caption": {"tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully", "de": "Spielerisch zählen lernen", "es": "Aprende a contar jugando", "fr": "Apprends à compter en jouant", "pt": "Aprenda a contar brincando", "id": "Belajar berhitung sambil bermain"}},
+      {"route": "/feed", "theme": "light", "caption": {"tr": "Hayvanları besle", "en": "Feed the animals", "de": "Füttere die Tiere", "es": "Alimenta a los animales", "fr": "Nourris les animaux", "pt": "Alimente os animais", "id": "Beri makan hewan"}}
     ]
   }
 }

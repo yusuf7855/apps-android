@@ -70,6 +70,11 @@
 	<array>
 		<string>en</string>
 		<string>tr</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>id</string>
 	</array>
 		<key>UIStatusBarHidden</key>
 		<false/>

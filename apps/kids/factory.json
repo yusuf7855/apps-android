@@ -4,7 +4,12 @@
   "defaultLocale": "en",
   "displayName": {
     "en": "Poffy",
-    "tr": "Pofuduk"
+    "tr": "Pofuduk",
+    "es": "Poffy",
+    "pt": "Poffy",
+    "de": "Poffy",
+    "fr": "Poffy",
+    "id": "Poffy"
   },
   "ads": false,
   "icon": {

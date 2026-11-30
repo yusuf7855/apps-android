@@ -22,30 +22,9 @@
   "playAgain": "Again",
   "next": "Next",
   "home": "Home",
-  "popColor": "Pop the {color} balloons!",
-  "@popColor": {
-    "placeholders": {
-      "color": {
-        "type": "String"
-      }
-    }
-  },
-  "thisIsColor": "This one is {color}!",
-  "@thisIsColor": {
-    "placeholders": {
-      "color": {
-        "type": "String"
-      }
-    }
-  },
-  "feedPrompt": "What does the {animal} eat?",
-  "@feedPrompt": {
-    "placeholders": {
-      "animal": {
-        "type": "String"
-      }
-    }
-  },
+  "popColor": "{color, select, red{Pop the red balloons!} blue{Pop the blue balloons!} yellow{Pop the yellow balloons!} green{Pop the green balloons!} purple{Pop the purple balloons!} orange{Pop the orange balloons!} pink{Pop the pink balloons!} other{Pop the balloons!}}",
+  "thisIsColor": "{color, select, red{This one is red!} blue{This one is blue!} yellow{This one is yellow!} green{This one is green!} purple{This one is purple!} orange{This one is orange!} pink{This one is pink!} other{Look at this color!}}",
+  "feedPrompt": "{animal, select, rabbit{What does the rabbit eat?} dog{What does the dog eat?} monkey{What does the monkey eat?} cat{What does the cat eat?} bear{What does the bear eat?} panda{What does the panda eat?} mouse{What does the mouse eat?} chick{What does the chick eat?} horse{What does the horse eat?} elephant{What does the elephant eat?} squirrel{What does the squirrel eat?} cow{What does the cow eat?} other{What does it eat?}}",
   "yum": "Yummy!",
   "notThat": "Hmm, not that one!",
   "parentsTitle": "For parents",
@@ -125,14 +104,7 @@
   "num9": "nine",
   "gameCount": "Let's Count",
   "gameCountSub": "Learn the numbers",
-  "countPrompt": "How many {item} are there?",
-  "@countPrompt": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
+  "countPrompt": "{item, select, apple{How many apples are there?} strawberry{How many strawberries are there?} cookie{How many cookies are there?} fish{How many fish are there?} chick{How many chicks are there?} ladybug{How many ladybugs are there?} blossom{How many flowers are there?} star{How many stars are there?} balloon{How many balloons are there?} other{How many are there?}}",
   "countAgain": "Let's count again!",
   "countHint": "Tap them to count",
   "num10": "ten",
@@ -144,5 +116,37 @@
   "item_ladybug": "ladybugs",
   "item_blossom": "flowers",
   "item_star": "stars",
-  "item_balloon": "balloons"
+  "item_balloon": "balloons",
+  "@popColor": {
+    "description": "ICU select on the color id (see lib/game/catalog.dart).",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "@thisIsColor": {
+    "description": "ICU select on the color id (see lib/game/catalog.dart).",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "@feedPrompt": {
+    "description": "ICU select on the animal id (see lib/game/catalog.dart).",
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      }
+    }
+  },
+  "@countPrompt": {
+    "description": "ICU select on the item id (see lib/game/catalog.dart).",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  }
 }
