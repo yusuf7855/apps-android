@@ -5,7 +5,7 @@ Her yeni uygulama için baştan sona. Bir kez hesapları kurduktan sonra uygulam
 ## 0. Bir kerelik hesaplar
 
 - [ ] **Apple Developer Program** ($99/yıl) — şirket olarak açarsan D-U-N-S numarası gerekir (birkaç gün sürer).
-- [ ] **Google Play Console** ($25 tek sefer). ⚠️ 2023 sonrası açılan **kişisel** hesaplarda yayından önce *20 test kullanıcısıyla 14 gün kapalı test* zorunlu. Şirket hesabında bu yok → mümkünse kuruluş hesabı aç.
+- [ ] **Google Play Console** ($25 tek sefer). ⚠️ 2023 sonrası açılan **kişisel** hesaplarda yayından önce *en az 12 test kullanıcısıyla 14 gün kesintisiz kapalı test* zorunlu (Google bu sayıyı Aralık 2024'te 20'den 12'ye indirdi; güncel kuralı Play Console'da kontrol et). Şirket hesabında bu yok → mümkünse kuruluş hesabı aç.
 - [ ] **AdMob** hesabı → ödeme bilgileri, vergi formu (W-8BEN), `app-ads.txt` için bir web sitesi.
 - [ ] **RevenueCat** hesabı (ücretsiz başlar) → App Store Connect API anahtarı + Google Play servis hesabı bağla.
 - [ ] Bir alan adı + basit site (GitHub Pages yeter): gizlilik politikası, kullanım şartları, `app-ads.txt`, destek sayfası.
