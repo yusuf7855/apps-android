@@ -5,7 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'core_localizations_de.dart';
 import 'core_localizations_en.dart';
+import 'core_localizations_es.dart';
+import 'core_localizations_fr.dart';
+import 'core_localizations_id.dart';
+import 'core_localizations_pt.dart';
 import 'core_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -94,7 +99,12 @@ abstract class CoreLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('pt'),
     Locale('tr'),
   ];
 
@@ -693,8 +703,15 @@ class _CoreLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'id',
+    'pt',
+    'tr',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CoreLocalizationsDelegate old) => false;
@@ -703,8 +720,18 @@ class _CoreLocalizationsDelegate
 CoreLocalizations lookupCoreLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return CoreLocalizationsDe();
     case 'en':
       return CoreLocalizationsEn();
+    case 'es':
+      return CoreLocalizationsEs();
+    case 'fr':
+      return CoreLocalizationsFr();
+    case 'id':
+      return CoreLocalizationsId();
+    case 'pt':
+      return CoreLocalizationsPt();
     case 'tr':
       return CoreLocalizationsTr();
   }

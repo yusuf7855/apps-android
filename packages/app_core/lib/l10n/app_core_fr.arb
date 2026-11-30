@@ -1,0 +1,131 @@
+{
+  "@@locale": "fr",
+  "commonContinue": "Continuer",
+  "commonGetStarted": "C'est parti",
+  "commonSkip": "Passer",
+  "commonClose": "Fermer",
+  "commonCancel": "Annuler",
+  "commonSave": "Enregistrer",
+  "commonDelete": "Supprimer",
+  "commonEdit": "Modifier",
+  "commonDone": "Terminé",
+  "commonOk": "OK",
+  "commonRetry": "Réessayer",
+  "commonCopy": "Copier",
+  "commonShare": "Partager",
+  "commonToday": "Aujourd'hui",
+  "commonYesterday": "Hier",
+  "commonSomethingWentWrong": "Un problème est survenu. Réessaie.",
+  "commonNoConnection": "Pas de connexion. Vérifie ta connexion internet et réessaie.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Passe à Premium",
+  "paywallSubtitle": "Tout en illimité, sans pub, avec toutes les fonctionnalités.",
+  "paywallMostPopular": "Le plus populaire",
+  "paywallBestValue": "Meilleure offre",
+  "paywallSavePercent": "Économise {percent} %",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Hebdomadaire",
+  "paywallMonthly": "Mensuel",
+  "paywallAnnual": "Annuel",
+  "paywallLifetime": "À vie",
+  "paywallPerWeek": "{price} / semaine",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "Paiement unique",
+  "paywallCta": "Continuer",
+  "paywallCtaLifetime": "Débloquer à vie",
+  "paywallRestore": "Restaurer les achats",
+  "paywallRestored": "Achats restaurés. Ravi de te revoir !",
+  "paywallNothingToRestore": "Aucun achat précédent trouvé pour ce compte.",
+  "paywallFailed": "L'achat n'a pas pu aboutir.",
+  "paywallPending": "Ton achat est en attente de validation.",
+  "paywallUnavailable": "Les achats ne sont pas disponibles pour le moment.",
+  "paywallDisclaimer": "Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Gère ou résilie ton abonnement à tout moment dans les réglages de ton compte App Store ou Google Play.",
+  "paywallTerms": "Conditions d'utilisation",
+  "paywallPrivacy": "Politique de confidentialité",
+  "paywallPremiumActive": "Premium est actif",
+  "paywallThanks": "Merci ! Premium est maintenant débloqué.",
+  "paywallLoading": "Chargement des offres…",
+  "paywallDebugNote": "Mode test : aucun paiement réel ne sera effectué.",
+  "settingsTitle": "Réglages",
+  "settingsPremiumTitle": "Passer à Premium",
+  "settingsPremiumSubtitle": "Supprime les pubs et débloque tout",
+  "settingsPremiumActiveSubtitle": "Merci pour ton soutien !",
+  "settingsAppearance": "Apparence",
+  "settingsTheme": "Thème",
+  "settingsThemeSystem": "Système",
+  "settingsThemeLight": "Clair",
+  "settingsThemeDark": "Sombre",
+  "settingsLanguage": "Langue",
+  "settingsLanguageSystem": "Langue du système",
+  "settingsHaptics": "Retour haptique",
+  "settingsData": "Données",
+  "settingsBackup": "Sauvegarde et restauration",
+  "settingsBackupSubtitle": "Transfère tes données sur un nouveau téléphone avec un code",
+  "settingsSupport": "Assistance",
+  "settingsRate": "Noter l'app",
+  "settingsShare": "Recommander à un ami",
+  "settingsShareText": "J'utilise {appName} et je l'adore. Essaie : {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Envoyer un avis",
+  "settingsMoreApps": "Nos autres apps",
+  "settingsPrivacy": "Confidentialité",
+  "settingsAnalytics": "Partager des données d'utilisation anonymes",
+  "settingsAnalyticsSubtitle": "Nous aide à nous améliorer. Aucune donnée personnelle.",
+  "settingsPrivacyOptions": "Confidentialité des pubs",
+  "settingsRestore": "Restaurer les achats",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Développeur",
+  "settingsDebugPremium": "Simuler Premium",
+  "backupTitle": "Sauvegarde et restauration",
+  "backupIntro": "Crée une sauvegarde chiffrée et reçois un code personnel. Saisis ce code sur n'importe quel téléphone pour restaurer tes données.",
+  "backupCreate": "Créer une sauvegarde",
+  "backupCreated": "Sauvegarde créée",
+  "backupCodeHint": "Garde ce code en lieu sûr. Toute personne qui le possède peut restaurer cette sauvegarde, et nous ne pouvons pas récupérer un code perdu.",
+  "backupCopied": "Code copié",
+  "backupRestoreTitle": "Restaurer avec un code",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Restaurer",
+  "backupRestoreConfirmTitle": "Remplacer les données actuelles ?",
+  "backupRestoreConfirmBody": "La restauration remplace les données de cet appareil par celles de la sauvegarde.",
+  "backupRestoreSuccess": "Tes données ont été restaurées.",
+  "backupInvalidCode": "Ce code n'est pas valide. Vérifie-le et réessaie.",
+  "backupNotFound": "Aucune sauvegarde trouvée pour ce code.",
+  "backupUnavailable": "La sauvegarde n'est pas disponible dans cette version.",
+  "updateTitle": "Mise à jour requise",
+  "updateBody": "Une nouvelle version avec des améliorations importantes est disponible. Mets l'app à jour pour continuer.",
+  "updateAction": "Mettre à jour",
+  "adsWatchToUnlock": "Regarde une courte pub pour débloquer",
+  "adsNotReady": "Aucune pub disponible pour le moment. Réessaie dans un instant.",
+  "adsRewardGranted": "Débloqué ! Profites-en.",
+  "notificationsPermissionDenied": "Les notifications sont désactivées. Tu peux les activer dans les réglages du système.",
+  "notificationsChannelName": "Rappels",
+  "notificationsChannelDescription": "Des rappels quotidiens pour garder ta série."
+}

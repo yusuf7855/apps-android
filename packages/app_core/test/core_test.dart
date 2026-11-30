@@ -4,6 +4,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sembast/sembast.dart' as sb;
 import 'package:sembast/sembast_memory.dart';
 
@@ -313,6 +314,54 @@ void main() {
     });
   });
 
+  group('Locales', () {
+    final config = AppConfig(
+      appId: 'test',
+      appName: 'Test',
+      seedColor: const Color(0xFF7C5CFF),
+      gradient: const [Color(0xFF7C5CFF), Color(0xFFE85DFF)],
+      ads: const AdConfig(),
+      purchases: const PurchaseConfig(),
+      links: const StoreLinks(
+        privacyPolicyUrl: 'https://example.com/privacy',
+        termsUrl: 'https://example.com/terms',
+        supportEmail: 'support@example.com',
+      ),
+      onboarding: (_) => const [],
+      paywallFeatures: (_) => const [],
+    );
+
+    test('core is translated into every default locale', () async {
+      expect(config.supportedLocales.map((l) => l.languageCode), [
+        'en',
+        'tr',
+        'es',
+        'pt',
+        'de',
+        'fr',
+        'id',
+      ]);
+      for (final locale in config.supportedLocales) {
+        expect(CoreLocalizations.delegate.isSupported(locale), isTrue);
+        final l10n = await CoreLocalizations.delegate.load(locale);
+        expect(l10n.commonSave, isNotEmpty);
+      }
+      expect(
+        config.supportedLocales.map((l) => kLanguageNames[l.languageCode]),
+        everyElement(isNotNull),
+      );
+    });
+
+    test('apps only offer locales their own delegates support', () {
+      const app = FactoryApp(localizationsDelegates: [_EnTrOnlyDelegate()]);
+      expect(app.effectiveLocales(config), const [Locale('en'), Locale('tr')]);
+      expect(
+        const FactoryApp().effectiveLocales(config),
+        config.supportedLocales,
+      );
+    });
+  });
+
   test('DocStore streams react to changes', () async {
     final db = await _memoryDb();
     final docs = DocStore<String>(
@@ -331,4 +380,19 @@ void main() {
     await sub.cancel();
     expect(emissions.last, ['a', 'b']);
   });
+}
+
+/// Stands in for the generated delegate of an app with only en/tr ARBs.
+class _EnTrOnlyDelegate extends LocalizationsDelegate<Object> {
+  const _EnTrOnlyDelegate();
+
+  @override
+  bool isSupported(Locale locale) =>
+      const ['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  Future<Object> load(Locale locale) async => Object();
+
+  @override
+  bool shouldReload(_EnTrOnlyDelegate old) => false;
 }

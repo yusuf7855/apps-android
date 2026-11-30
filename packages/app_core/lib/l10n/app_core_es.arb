@@ -1,0 +1,131 @@
+{
+  "@@locale": "es",
+  "commonContinue": "Continuar",
+  "commonGetStarted": "¡Empecemos!",
+  "commonSkip": "Omitir",
+  "commonClose": "Cerrar",
+  "commonCancel": "Cancelar",
+  "commonSave": "Guardar",
+  "commonDelete": "Eliminar",
+  "commonEdit": "Editar",
+  "commonDone": "Listo",
+  "commonOk": "Aceptar",
+  "commonRetry": "Reintentar",
+  "commonCopy": "Copiar",
+  "commonShare": "Compartir",
+  "commonToday": "Hoy",
+  "commonYesterday": "Ayer",
+  "commonSomethingWentWrong": "Algo salió mal. Inténtalo de nuevo.",
+  "commonNoConnection": "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+  "premiumBadge": "PRO",
+  "paywallTitle": "Desbloquea Premium",
+  "paywallSubtitle": "Todo ilimitado, sin anuncios y con todas las funciones.",
+  "paywallMostPopular": "Más popular",
+  "paywallBestValue": "Mejor precio",
+  "paywallSavePercent": "Ahorra un {percent}%",
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallWeekly": "Semanal",
+  "paywallMonthly": "Mensual",
+  "paywallAnnual": "Anual",
+  "paywallLifetime": "De por vida",
+  "paywallPerWeek": "{price} / semana",
+  "@paywallPerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOneTime": "Pago único",
+  "paywallCta": "Continuar",
+  "paywallCtaLifetime": "Desbloquear para siempre",
+  "paywallRestore": "Restaurar compras",
+  "paywallRestored": "Compras restauradas. ¡Qué bueno verte de nuevo!",
+  "paywallNothingToRestore": "No encontramos compras anteriores en esta cuenta.",
+  "paywallFailed": "No se pudo completar la compra.",
+  "paywallPending": "Tu compra está pendiente de aprobación.",
+  "paywallUnavailable": "Las compras no están disponibles en este momento.",
+  "paywallDisclaimer": "Las suscripciones se renuevan automáticamente salvo que las canceles al menos 24 horas antes de que termine el periodo. Puedes gestionarlas o cancelarlas cuando quieras en los ajustes de tu cuenta de la tienda.",
+  "paywallTerms": "Términos de uso",
+  "paywallPrivacy": "Política de privacidad",
+  "paywallPremiumActive": "Premium está activo",
+  "paywallThanks": "¡Gracias! Ya tienes Premium desbloqueado.",
+  "paywallLoading": "Cargando planes…",
+  "paywallDebugNote": "Modo de prueba: no se hará ningún cobro real.",
+  "settingsTitle": "Ajustes",
+  "settingsPremiumTitle": "Hazte Premium",
+  "settingsPremiumSubtitle": "Sin anuncios y con todo desbloqueado",
+  "settingsPremiumActiveSubtitle": "¡Gracias por apoyarnos!",
+  "settingsAppearance": "Apariencia",
+  "settingsTheme": "Tema",
+  "settingsThemeSystem": "Sistema",
+  "settingsThemeLight": "Claro",
+  "settingsThemeDark": "Oscuro",
+  "settingsLanguage": "Idioma",
+  "settingsLanguageSystem": "Idioma del sistema",
+  "settingsHaptics": "Vibración háptica",
+  "settingsData": "Datos",
+  "settingsBackup": "Copia de seguridad",
+  "settingsBackupSubtitle": "Pasa tus datos a un teléfono nuevo con un código",
+  "settingsSupport": "Ayuda",
+  "settingsRate": "Valorar la app",
+  "settingsShare": "Recomendar a un amigo",
+  "settingsShareText": "Uso {appName} y me encanta. Pruébala: {url}",
+  "@settingsShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFeedback": "Enviar comentarios",
+  "settingsMoreApps": "Más apps nuestras",
+  "settingsPrivacy": "Privacidad",
+  "settingsAnalytics": "Compartir datos de uso anónimos",
+  "settingsAnalyticsSubtitle": "Nos ayuda a mejorar. Sin datos personales.",
+  "settingsPrivacyOptions": "Privacidad de los anuncios",
+  "settingsRestore": "Restaurar compras",
+  "settingsVersion": "Versión {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDebug": "Desarrollador",
+  "settingsDebugPremium": "Simular Premium",
+  "backupTitle": "Copia de seguridad",
+  "backupIntro": "Crea una copia de seguridad cifrada y obtén un código personal. Introdúcelo en cualquier teléfono para recuperar tus datos.",
+  "backupCreate": "Crear copia",
+  "backupCreated": "Copia creada",
+  "backupCodeHint": "Guarda este código en un lugar seguro. Cualquiera que lo tenga puede restaurar esta copia, y no podemos recuperar un código perdido.",
+  "backupCopied": "Código copiado",
+  "backupRestoreTitle": "Restaurar con un código",
+  "backupRestoreHint": "XXXX-XXXX-XXXX-XXXX",
+  "backupRestoreAction": "Restaurar",
+  "backupRestoreConfirmTitle": "¿Reemplazar los datos actuales?",
+  "backupRestoreConfirmBody": "Al restaurar, los datos de este dispositivo se sustituyen por los de la copia.",
+  "backupRestoreSuccess": "Tus datos se han restaurado.",
+  "backupInvalidCode": "Este código no es válido. Revísalo e inténtalo de nuevo.",
+  "backupNotFound": "No hay ninguna copia asociada a este código.",
+  "backupUnavailable": "Las copias de seguridad no están disponibles en esta versión.",
+  "updateTitle": "Actualización necesaria",
+  "updateBody": "Hay una nueva versión con mejoras importantes. Actualiza para continuar.",
+  "updateAction": "Actualizar ahora",
+  "adsWatchToUnlock": "Mira un anuncio corto para desbloquear",
+  "adsNotReady": "No hay anuncios disponibles ahora. Inténtalo de nuevo en un momento.",
+  "adsRewardGranted": "¡Desbloqueado! Disfrútalo.",
+  "notificationsPermissionDenied": "Las notificaciones están desactivadas. Puedes activarlas en los ajustes del sistema.",
+  "notificationsChannelName": "Recordatorios",
+  "notificationsChannelDescription": "Recordatorios diarios para que no pierdas tu racha."
+}

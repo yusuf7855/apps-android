@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app/factory_app.dart';
 import '../l10n/gen/core_localizations.dart';
 import '../providers.dart';
 import '../services/remote_config.dart';
@@ -27,6 +28,7 @@ const Map<String, String> kLanguageNames = {
   'ru': 'Русский',
   'ar': 'العربية',
   'ja': '日本語',
+  'id': 'Bahasa Indonesia',
 };
 
 /// A titled group of settings rows inside one rounded card.
@@ -397,6 +399,11 @@ class SettingsPage extends ConsumerWidget {
   Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
     final l10n = CoreLocalizations.of(context);
     final config = ref.read(appConfigProvider);
+    final locales =
+        context.findAncestorWidgetOfExactType<FactoryApp>()?.effectiveLocales(
+          config,
+        ) ??
+        config.supportedLocales;
     final current = ref.read(settingsProvider).localeCode ?? '';
     final picked = await showAppSheet<String>(
       context,
@@ -405,7 +412,7 @@ class SettingsPage extends ConsumerWidget {
         selected: current,
         options: {
           '': l10n.settingsLanguageSystem,
-          for (final l in config.supportedLocales)
+          for (final l in locales)
             l.languageCode: kLanguageNames[l.languageCode] ?? l.languageCode,
         },
       ),
