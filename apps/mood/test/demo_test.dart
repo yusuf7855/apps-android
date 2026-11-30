@@ -25,7 +25,12 @@ const _lowering = {'work', 'unwell'};
 /// Problems the store screenshots would show for demo data generated on
 /// [now] with [seed]: an activity in the wrong list, or a dull month.
 List<String> _problems(DateTime now, int seed) {
-  final all = buildDemoEntries(now: now, tr: true, yogaId: 'yoga', seed: seed);
+  final all = buildDemoEntries(
+    now: now,
+    lang: 'tr',
+    yogaId: 'yoga',
+    seed: seed,
+  );
   final today = Dates.today(now);
   final month = entriesSince(all, InsightRange.month.since(today));
   final impacts = {for (final i in tagImpacts(month)) i.tagId: i};
