@@ -99,6 +99,47 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 **Short description – Play (80):** Temporizador Pomodoro con etiquetas, meta diaria, rachas y tus mejores horas ⏱️
 **Keywords – iOS (100):** temporizador,estudio,productividad,concentración,trabajo,tareas,pausa,hábitos,racha,meta,examen
 
+**Descripción:**
+Las grandes metas se logran con pasos pequeños y concentrados. Tempo te da 25 minutos de enfoque total, luego una pausa corta y, cada cuatro sesiones, una más larga. Descubre en qué se va tu tiempo y cumple tu meta diaria.
+
+⏱️ TEMPORIZADOR DE ENFOQUE
+• Un gran dial animado con el tiempo restante; empieza, pausa, salta o detén
+• 25 minutos de enfoque, 5 de pausa corta y 15 de pausa larga cada 4 sesiones
+• Si quieres, las pausas empiezan solas y, con la app abierta, también la siguiente sesión
+• El tiempo sigue siendo exacto aunque cierres la app; al volver, ves lo que terminó mientras no estabas
+• Una notificación cuando termina una sesión o una pausa
+
+🏷️ ETIQUETA EN QUÉ TRABAJAS
+• Trabajo, estudio, lectura, escritura, código, creatividad… con emoji
+• Crea tus propias etiquetas (por ejemplo, «Tesis» o «Inglés»)
+• ¿Te concentraste lejos del teléfono? Añade la sesión a mano; edita o borra cualquier sesión, con opción de deshacer
+
+🎯 META DIARIA Y RACHA
+• Elige cuántas sesiones quieres hacer al día (4 por defecto)
+• Tu progreso de hoy, directamente en el temporizador, y una pequeña celebración al llegar
+• Una racha con los días seguidos en que cumples tu meta
+
+📈 ESTADÍSTICAS
+• Tiempo de enfoque y sesiones de hoy, total y media diaria
+• Sesiones por día frente a tu meta
+• Enfoque por etiqueta: ¿en qué se va tu tiempo?
+• Tus mejores horas del día
+
+🔒 TU PRIVACIDAD, PRIMERO
+• Sin cuenta: tus sesiones y etiquetas se quedan en tu dispositivo
+• Los nombres de tus etiquetas nunca se envían a herramientas de análisis
+• ¿Cambias de teléfono? Llévate todo con un código de copia de seguridad cifrado
+
+✨ CLARA Y SENCILLA
+• Tema claro y oscuro, diseño animado
+• 7 idiomas: español, inglés, turco, portugués, alemán, francés e indonesio
+
+Preparar un examen, avanzar con tus tareas o con tu proyecto personal: Tempo divide tu tiempo en bloques de concentración y pausas. Una app de productividad sencilla, con un temporizador Pomodoro para tus rutinas de estudio y trabajo.
+
+PREMIUM: tus propias duraciones de enfoque y pausa (enfoque de 5 a 90 min, pausas de 1 a 30 min), etiquetas personalizadas ilimitadas, estadísticas de 30 y 90 días, tus mejores horas, sin anuncios.
+
+Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidad: https://api.187-77-66-202.sslip.io/privacy/focus
+
 **Screenshot captions:**
 1. Concentración total en tramos cortos ⏱️
 2. Etiqueta en qué trabajas
@@ -114,6 +155,47 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 **Subtitle – iOS (30):** Foco para estudar e trabalhar
 **Short description – Play (80):** Timer Pomodoro com etiquetas, meta diária, sequências e melhores horários ⏱️
 **Keywords – iOS (100):** timer,estudo,produtividade,concentração,trabalho,tarefas,pausa,hábitos,sequência,meta,prova
+
+**Descrição:**
+Grandes conquistas acontecem em passos pequenos e focados. O Tempo dá a você 25 minutos de foco total, depois uma pausa curta e, a cada quatro sessões, uma pausa mais longa. Veja para onde vai o seu tempo e bata sua meta do dia.
+
+⏱️ TIMER DE FOCO
+• Um mostrador grande e animado com o tempo restante; inicie, pause, pule ou encerre
+• 25 minutos de foco, 5 de pausa curta e 15 de pausa longa a cada 4 sessões
+• Se quiser, as pausas começam sozinhas e, com o app aberto, a próxima sessão também
+• O tempo continua certo mesmo se você fechar o app; ao voltar, você vê o que terminou enquanto estava fora
+• Uma notificação quando uma sessão ou pausa termina
+
+🏷️ ETIQUETE NO QUE VOCÊ TRABALHA
+• Trabalho, estudo, leitura, escrita, código, criativo… com emoji
+• Crie suas próprias etiquetas (por exemplo, "TCC" ou "Inglês")
+• Focou longe do celular? Adicione a sessão manualmente; edite ou apague qualquer sessão, com opção de desfazer
+
+🎯 META DO DIA E SEQUÊNCIA
+• Escolha quantas sessões você quer fazer por dia (4 por padrão)
+• Seu progresso de hoje direto no timer e uma pequena comemoração quando você chega lá
+• Uma sequência de dias seguidos batendo a meta
+
+📈 ESTATÍSTICAS
+• Tempo de foco e sessões de hoje, total e média diária
+• Sessões por dia em relação à sua meta
+• Foco por etiqueta: para onde vai o seu tempo?
+• Seus melhores horários do dia
+
+🔒 PRIVACIDADE EM PRIMEIRO LUGAR
+• Sem conta: suas sessões e etiquetas ficam no seu aparelho
+• Os nomes das etiquetas nunca são enviados para ferramentas de análise
+• Trocou de celular? Leve tudo com um código de backup criptografado
+
+✨ CLARO E SIMPLES
+• Tema claro e escuro, design animado
+• 7 idiomas: português, inglês, turco, espanhol, alemão, francês e indonésio
+
+Estudar para a prova, dar conta das tarefas do trabalho ou tocar um projeto pessoal: o Tempo divide seu tempo em blocos de concentração e pausas. Um app de produtividade simples, com um timer Pomodoro para seus hábitos de estudo e trabalho.
+
+PREMIUM: durações de foco e pausa do seu jeito (foco de 5 a 90 min, pausas de 1 a 30 min), etiquetas personalizadas ilimitadas, estatísticas de 30 e 90 dias, seus melhores horários, sem anúncios.
+
+As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidade: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Foco total em blocos curtos ⏱️
@@ -131,6 +213,47 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 **Short description – Play (80):** Pomodoro-Timer mit Labels, Tagesziel, Serien und deinen besten Stunden ⏱️
 **Keywords – iOS (100):** lernen,produktivität,konzentration,arbeit,aufgaben,pause,gewohnheit,serie,ziel,statistik,prüfung
 
+**Beschreibung:**
+Große Dinge entstehen in kleinen, fokussierten Schritten. Tempo schenkt dir 25 Minuten volle Konzentration, dann eine kurze Pause – und nach jeweils vier Sitzungen eine längere. Sieh, wohin deine Zeit fließt, und erreiche dein Tagesziel.
+
+⏱️ FOKUS-TIMER
+• Großes, animiertes Zifferblatt mit der verbleibenden Zeit; starten, pausieren, überspringen, beenden
+• 25 Minuten Fokus, 5 Minuten kurze Pause, nach jeweils 4 Sitzungen 15 Minuten lange Pause
+• Auf Wunsch starten Pausen automatisch und bei geöffneter App auch die nächste Sitzung
+• Die Zeit stimmt auch dann, wenn du die App schließt; zurück in der App siehst du, was in der Zwischenzeit fertig wurde
+• Eine Benachrichtigung, wenn eine Sitzung oder Pause endet
+
+🏷️ MARKIERE, WORAN DU ARBEITEST
+• Arbeit, Lernen, Lesen, Schreiben, Code, Kreativ … jeweils mit Emoji
+• Eigene Labels anlegen (z. B. „Abschlussarbeit“ oder „Spanisch“)
+• Fern vom Handy fokussiert? Sitzung von Hand nachtragen; jede Sitzung bearbeiten oder löschen, mit Rückgängig-Funktion
+
+🎯 TAGESZIEL UND SERIE
+• Lege fest, wie viele Sitzungen du pro Tag schaffen willst (standardmäßig 4)
+• Dein Fortschritt direkt auf dem Timer und eine kleine Feier, wenn du es geschafft hast
+• Eine Serie für alle Tage in Folge, an denen du dein Ziel erreichst
+
+📈 STATISTIK
+• Heutige Fokuszeit und Sitzungen, Gesamtzeit und Tagesdurchschnitt
+• Sitzungen pro Tag im Vergleich zu deinem Ziel
+• Fokus nach Label: Wohin fließt deine Zeit?
+• Deine besten Stunden am Tag
+
+🔒 PRIVATSPHÄRE ZUERST
+• Kein Konto: Sitzungen und Labels bleiben auf deinem Gerät
+• Label-Namen werden nie an Analysedienste gesendet
+• Neues Handy? Mit einem verschlüsselten Backup-Code nimmst du alles mit
+
+✨ KLAR UND EINFACH
+• Heller und dunkler Modus, animiertes Design
+• 7 Sprachen: Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch, Französisch und Indonesisch
+
+Lernen für die Prüfung, Aufgaben im Job oder das eigene Projekt: Tempo teilt deine Zeit in klare Fokus-Blöcke und Pausen. Eine schlichte Produktivitäts-App mit Pomodoro-Timer für deine tägliche Lern- und Arbeitsgewohnheit.
+
+PREMIUM: Eigene Fokus- und Pausenlängen (Fokus 5–90 Min., Pausen 1–30 Min.), unbegrenzt eigene Labels, Statistik über 30 und 90 Tage, deine besten Stunden, keine Werbung.
+
+Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/focus · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/focus
+
 **Screenshot captions:**
 1. Tiefer Fokus in kurzen Sprints ⏱️
 2. Markiere, woran du arbeitest
@@ -147,6 +270,47 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 **Short description – Play (80):** Minuteur Pomodoro : étiquettes, objectif du jour, séries et meilleures heures ⏱️
 **Keywords – iOS (100):** focus,révisions,productivité,tâches,pause,habitude,série,objectif,stats,examen,chrono,bac
 
+**Description :**
+Les grandes choses se font par petites étapes, en pleine concentration. Tempo t’offre 25 minutes de focus, puis une courte pause, et une pause plus longue toutes les quatre séances. Vois où passe ton temps et atteins ton objectif du jour.
+
+⏱️ MINUTEUR DE CONCENTRATION
+• Un grand cadran animé avec le temps restant ; lance, mets en pause, passe ou arrête
+• 25 minutes de focus, 5 minutes de pause courte, 15 minutes de pause longue toutes les 4 séances
+• Si tu veux, les pauses se lancent toutes seules et, appli ouverte, la séance suivante aussi
+• Le chrono reste juste même si tu fermes l’appli ; à ton retour, tu vois ce qui s’est terminé pendant ton absence
+• Une notification quand une séance ou une pause se termine
+
+🏷️ ÉTIQUETTE CE SUR QUOI TU TRAVAILLES
+• Travail, études, lecture, écriture, code, créatif… avec emoji
+• Crée tes propres étiquettes (par exemple « Mémoire » ou « Espagnol »)
+• Concentré loin de ton téléphone ? Ajoute la séance à la main ; modifie ou supprime n’importe quelle séance, avec annulation possible
+
+🎯 OBJECTIF DU JOUR ET SÉRIE
+• Choisis combien de séances tu veux faire par jour (4 par défaut)
+• Ta progression du jour directement sur le minuteur, et une petite célébration quand tu y arrives
+• Une série de jours d’affilée où tu atteins ton objectif
+
+📈 STATS
+• Temps de concentration et séances du jour, total et moyenne quotidienne
+• Séances par jour face à ton objectif
+• Concentration par étiquette : où passe ton temps ?
+• Tes meilleures heures de la journée
+
+🔒 TA VIE PRIVÉE D’ABORD
+• Pas de compte : tes séances et étiquettes restent sur ton appareil
+• Les noms de tes étiquettes ne sont jamais envoyés à un outil d’analyse
+• Nouveau téléphone ? Transfère tout grâce à un code de sauvegarde chiffré
+
+✨ CLAIRE ET SIMPLE
+• Thème clair et sombre, design animé
+• 7 langues : français, anglais, turc, espagnol, portugais, allemand et indonésien
+
+Révisions du bac ou d’un examen, tâches du boulot ou projet perso : Tempo découpe ton temps en blocs de concentration et en pauses. Une appli de productivité toute simple, avec un minuteur Pomodoro pour tes habitudes de travail et d’études.
+
+PREMIUM : tes propres durées de focus et de pause (focus de 5 à 90 min, pauses de 1 à 30 min), étiquettes personnalisées illimitées, stats sur 30 et 90 jours, tes meilleures heures, aucune pub.
+
+Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/focus · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/focus
+
 **Screenshot captions:**
 1. Concentration intense, par sprints ⏱️
 2. Étiquette ce sur quoi tu travailles
@@ -162,6 +326,47 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 **Subtitle – iOS (30):** Fokus belajar dan bekerja
 **Short description – Play (80):** Timer Pomodoro dengan label, target harian, runtunan, dan jam terbaikmu ⏱️
 **Keywords – iOS (100):** produktivitas,konsentrasi,kerja,tugas,istirahat,kebiasaan,runtunan,target,statistik,waktu,ujian
+
+**Deskripsi:**
+Hal besar selesai lewat langkah kecil yang fokus. Tempo memberimu 25 menit fokus penuh, lalu istirahat singkat, dan istirahat yang lebih panjang setiap empat sesi. Lihat ke mana waktumu pergi dan capai target harianmu.
+
+⏱️ TIMER FOKUS
+• Dial besar beranimasi dengan sisa waktu; mulai, jeda, lewati, atau hentikan
+• Fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setiap 4 sesi
+• Kalau mau, istirahat dimulai otomatis, dan selama aplikasi terbuka, sesi berikutnya juga
+• Waktu tetap akurat meski aplikasi ditutup; saat kembali, kamu bisa lihat apa yang selesai selama kamu pergi
+• Notifikasi saat sesi atau istirahat berakhir
+
+🏷️ BERI LABEL PADA PEKERJAANMU
+• Kerja, belajar, membaca, menulis, koding, kreatif… lengkap dengan emoji
+• Tambahkan label sendiri (misalnya "Skripsi" atau "Bahasa Inggris")
+• Fokus tanpa ponsel? Tambahkan sesinya secara manual; ubah atau hapus sesi apa pun, bisa diurungkan
+
+🎯 TARGET HARIAN DAN RUNTUNAN
+• Pilih berapa sesi yang ingin kamu selesaikan per hari (default 4)
+• Progres hari ini langsung di timer, plus perayaan kecil saat target tercapai
+• Runtunan untuk hari-hari berturut-turut saat targetmu tercapai
+
+📈 STATISTIK
+• Waktu fokus dan jumlah sesi hari ini, total, dan rata-rata harian
+• Sesi per hari dibandingkan targetmu
+• Fokus per label: ke mana waktumu paling banyak pergi?
+• Jam terbaikmu dalam sehari
+
+🔒 PRIVASI NOMOR SATU
+• Tanpa akun, sesi dan labelmu tetap di perangkatmu
+• Nama label tidak pernah dikirim ke layanan analitik
+• Ganti ponsel? Pindahkan semuanya dengan kode cadangan terenkripsi
+
+✨ RAPI DAN SIMPEL
+• Tema terang dan gelap, desain penuh animasi
+• 7 bahasa: Indonesia, Inggris, Turki, Spanyol, Portugis, Jerman, dan Prancis
+
+Belajar untuk ujian, mengerjakan tugas kantor, atau menggarap proyek pribadi: Tempo membagi waktumu menjadi blok fokus dan istirahat. Aplikasi produktivitas yang simpel, dengan timer Pomodoro untuk kebiasaan belajar dan kerjamu.
+
+PREMIUM: durasi fokus dan istirahat sesukamu (fokus 5–90 menit, istirahat 1–30 menit), label kustom tanpa batas, statistik 30 dan 90 hari, jam terbaikmu, tanpa iklan.
+
+Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/focus · Privasi: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Fokus penuh dalam sprint singkat ⏱️
