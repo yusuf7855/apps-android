@@ -10,8 +10,10 @@ import '../state/providers.dart';
 import 'format.dart';
 import 'widgets.dart';
 
-/// The traditional iftar dua (Abu Dawud): "O Allah, for You I fasted, in
-/// You I believe, on You I rely and with Your provision I break my fast."
+/// The traditional iftar dua: "O Allah, for You I fasted, in You I believe,
+/// on You I rely and with Your provision I break my fast." Its core ("for You
+/// I fasted … I break my fast") is narrated by Abu Dawud (Sawm 22, #2358);
+/// "in You I believe, on You I rely" is the common popular addition.
 const kIftarDuaArabic =
     'اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ';
 
