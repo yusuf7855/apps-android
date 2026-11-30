@@ -126,25 +126,46 @@ async function rawShots(browser, base, app, locale) {
   return out;
 }
 
+// The captured page has no status bar or home indicator, so content runs
+// into the frame's rounded corners. Add both (iPhone-style, 9:41) in colours
+// sampled from the screenshot's own top and bottom rows.
+const STATUS_PT = 50; // status bar height in phone points
+const HOME_PT = 34; // home indicator strip
+
+function statusBar(s) {
+  const px = (v) => Math.round(v * s);
+  return `<div class="sb" style="height:${px(STATUS_PT)}px">
+<span class="clock" style="left:${px(34)}px;top:${px(17)}px;font-size:${px(16.5)}px">9:41</span>
+<span class="island" style="width:${px(122)}px;height:${px(35)}px;top:${px(11)}px;border-radius:${px(18)}px"></span>
+<svg class="icons" style="right:${px(26)}px;top:${px(19)}px;height:${px(12)}px" viewBox="0 0 74 12" fill="currentColor">
+  <rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/>
+  <rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/>
+  <path d="M30.5 2.2a12 12 0 0 1 16 0l-1.6 1.7a9.6 9.6 0 0 0-12.8 0zM33.2 5a8 8 0 0 1 10.6 0l-1.7 1.7a5.6 5.6 0 0 0-7.2 0zM36 7.8a4 4 0 0 1 5 0L38.5 10.4z"/>
+  <rect x="49.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+  <rect x="51.5" y="2.5" width="17" height="7" rx="1.8"/><rect x="71.5" y="4" width="1.8" height="4" rx="0.9" fill-opacity=".45"/>
+</svg></div>`;
+}
+
 function frameHtml({ raw, caption, colors, fontB64, w, h, captionColor, captionScale = 1 }) {
-  const ratio = PHONE.height / PHONE.width;
+  const screenRatio = (PHONE.height + STATUS_PT + HOME_PT) / PHONE.width;
   const capTop = Math.round(0.06 * h);
   const capH = Math.round(0.19 * h);
   const fontSize = Math.round(0.066 * w * captionScale);
   const bezel = Math.round(0.017 * w);
   const bottom = Math.round(0.035 * h);
-  let imgH = h - capTop - capH - bottom - 2 * bezel;
-  let imgW = Math.round(imgH / ratio);
+  let screenH = h - capTop - capH - bottom - 2 * bezel;
+  let imgW = Math.round(screenH / screenRatio);
   const maxW = Math.round(0.76 * w) - 2 * bezel;
-  if (imgW > maxW) {
-    imgW = maxW;
-    imgH = Math.round(imgW * ratio);
-  }
+  if (imgW > maxW) imgW = maxW;
+  const s = imgW / PHONE.width;
+  const imgH = Math.round(PHONE.height * s);
+  screenH = imgH + Math.round(STATUS_PT * s) + Math.round(HOME_PT * s);
   const phoneW = imgW + 2 * bezel;
   const phoneTop = capTop + capH;
   const [c1, c2] = colors;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Cap;src:url(data:font/ttf;base64,${fontB64});font-weight:800}
+:root{--top:#fff;--bot:#fff;--topfg:#111;--botfg:#111}
 html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
 body{position:relative;font-family:Cap,'Noto Color Emoji',sans-serif;
   background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.28),transparent 38%),
@@ -156,9 +177,39 @@ body{position:relative;font-family:Cap,'Noto Color Emoji',sans-serif;
 .phone{position:absolute;top:${phoneTop}px;left:${Math.round((w - phoneW) / 2)}px;width:${imgW}px;padding:${bezel}px;
   border-radius:${Math.round(phoneW * 0.12)}px;background:#0B0B12;
   box-shadow:0 ${Math.round(w * 0.04)}px ${Math.round(w * 0.09)}px rgba(0,0,0,.35),inset 0 0 0 ${Math.max(2, Math.round(w * 0.003))}px #2E2E3A}
-.phone img{display:block;width:${imgW}px;height:${imgH}px;border-radius:${Math.round(phoneW * 0.1)}px}
+.screen{width:${imgW}px;height:${screenH}px;overflow:hidden;border-radius:${Math.round(phoneW * 0.1)}px;background:var(--bot)}
+.screen img{display:block;width:${imgW}px;height:${imgH}px}
+.sb{position:relative;background:var(--top);color:var(--topfg)}
+.clock{position:absolute;font:600 1px -apple-system,'Helvetica Neue',Arial,sans-serif;font-size:inherit;letter-spacing:-0.01em}
+.island{position:absolute;left:50%;transform:translateX(-50%);background:#000}
+.icons{position:absolute;width:auto}
+.hi{position:relative;height:${Math.round(HOME_PT * s)}px;background:var(--bot)}
+.hi span{position:absolute;left:50%;transform:translateX(-50%);bottom:${Math.round(8 * s)}px;width:${Math.round(134 * s)}px;
+  height:${Math.max(3, Math.round(5 * s))}px;border-radius:99px;background:var(--botfg);opacity:.85}
 </style></head><body><div class="cap">${caption}</div>
-<div class="phone"><img src="data:image/png;base64,${raw.toString('base64')}"></div></body></html>`;
+<div class="phone"><div class="screen">${statusBar(s)}<img src="data:image/png;base64,${raw.toString('base64')}"><div class="hi"><span></span></div></div></div>
+<script>
+(async () => {
+  const img = document.querySelector('.screen img');
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const avg = (y) => {
+    const xs = [0.04, 0.5, 0.96].map((f) => g.getImageData(Math.round(c.width * f), y, 1, 1).data);
+    return [0, 1, 2].map((i) => Math.round(xs.reduce((s, p) => s + p[i], 0) / xs.length));
+  };
+  const top = avg(1), bot = avg(c.height - 2);
+  const lum = (p) => (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+  const r = document.documentElement.style;
+  r.setProperty('--top', \`rgb(\${top.join(',')})\`);
+  r.setProperty('--bot', \`rgb(\${bot.join(',')})\`);
+  r.setProperty('--topfg', lum(top) > 0.55 ? '#111' : '#fff');
+  r.setProperty('--botfg', lum(bot) > 0.55 ? '#111' : '#fff');
+  window.__ready = true;
+})();
+</script></body></html>`;
 }
 
 // Google Play feature graphic (1024×500): icon, name, tagline and a tilted
@@ -203,6 +254,7 @@ async function compose(browser, app, locale, raws, outDir) {
         frameHtml({ raw: raws[i], caption, colors, fontB64, w: size.w, h: size.h, captionColor: spec.captionColor, captionScale: spec.captionScale }),
       );
       await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => window.__ready === true, null, { timeout: 15000 });
       await sleep(150);
       const file = path.join(dir, `${String(i + 1).padStart(2, '0')}.png`);
       await page.screenshot({ path: file });
