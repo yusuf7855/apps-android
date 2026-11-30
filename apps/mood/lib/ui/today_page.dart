@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -38,9 +39,6 @@ class _TodayPageState extends ConsumerState<TodayPage> {
   /// Streak milestone the current check-in reached (review prompt on Done).
   int? _milestone;
   int _taps = 0;
-
-  /// A new check-in is being written (ignores a fast second tap).
-  bool _saving = false;
 
   // Kept for dispose(), where ref can no longer be used.
   late final MoodRepository _repo;
@@ -83,21 +81,24 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       _update(draft.copyWith(mood: mood.value));
       return;
     }
-    if (_saving) return;
-    _saving = true;
     final firstToday = ref.read(todayEntriesProvider).isEmpty;
     final before = ref.read(allEntriesProvider);
-    final entry = await _repo.add(mood.value);
-    _saving = false;
-    if (!mounted) return;
-    _note.clear();
+    final entry = MoodEntry(
+      id: const Uuid().v4(),
+      at: DateTime.now(),
+      mood: mood.value,
+    );
     final streak = checkInStreak([...before, entry], ref.read(todayProvider));
     final milestone = milestoneReached(firstToday: firstToday, streak: streak);
+    // The panel opens at once; the write follows (storage can be slow,
+    // e.g. IndexedDB on the web).
+    _note.clear();
     setState(() {
       _draft = entry;
       _milestone = milestone;
     });
     if (milestone != null) _celebrate(milestone, entry);
+    await _repo.save(entry);
   }
 
   void _celebrate(int days, MoodEntry entry) {
@@ -203,9 +204,11 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     final todayMood = days[Dates.dayKey(today)];
 
     // The check-in being detailed was deleted elsewhere: close the panel.
-    ref.listen(allEntriesProvider, (_, next) {
+    ref.listen(allEntriesProvider, (previous, next) {
       final d = _draft;
-      if (d != null && !next.any((e) => e.id == d.id)) {
+      bool has(List<MoodEntry>? list) =>
+          list?.any((e) => e.id == d?.id) ?? false;
+      if (d != null && has(previous) && !has(next)) {
         setState(() => _draft = null);
       }
     });

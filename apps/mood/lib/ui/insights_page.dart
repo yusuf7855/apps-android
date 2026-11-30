@@ -186,6 +186,10 @@ class _InsightsPageState extends ConsumerState<InsightsPage> {
                     ],
                   ),
                 ),
+                // The most personal insight (and the premium hook) comes
+                // right after this week's chart.
+                SectionHeader(l10n.liftsTitle),
+                _TagImpacts(impacts: impacts, byId: byId, locked: !premium),
                 SectionHeader(l10n.trendTitle),
                 AppCard(
                   child: MoodLineChart(
@@ -221,8 +225,6 @@ class _InsightsPageState extends ConsumerState<InsightsPage> {
                 AppCard(
                   child: MoodDistribution(counts: moodDistribution(entries)),
                 ),
-                SectionHeader(l10n.liftsTitle),
-                _TagImpacts(impacts: impacts, byId: byId, locked: !premium),
               ],
               const Gap(Space.lg),
               const DisclaimerCard(),
