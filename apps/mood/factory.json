@@ -2,7 +2,15 @@
   "appId": "mood",
   "bundleId": "com.appfactory.mood",
   "defaultLocale": "en",
-  "displayName": { "en": "Hue", "tr": "Hal" },
+  "displayName": {
+    "en": "Hue",
+    "tr": "Hal",
+    "es": "Hue",
+    "pt": "Hue",
+    "de": "Hue",
+    "fr": "Hue",
+    "id": "Hue"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"
