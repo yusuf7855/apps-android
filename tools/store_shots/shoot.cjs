@@ -6,8 +6,9 @@
 //   node tools/store_shots/shoot.cjs                 # all apps, tr + en
 //   node tools/store_shots/shoot.cjs habit --locales tr --skip-build
 //
-// Output (git-ignored): build/store_shots/<app>/<locale>/<size>/NN.png and a
-// contact sheet build/store_shots/<app>/<locale>/overview.png.
+// Output (git-ignored): build/store_shots/<app>/<locale>/<size>/NN.png, a
+// contact sheet <app>/<locale>/overview.png, the Play feature graphic
+// <app>/<locale>/play_feature_1024x500.png and <app>/play_icon_512.png.
 //   appstore = 1290×2796 (iPhone 6.9"/6.7")   play = 1080×2160 (Play, ≤ 2:1)
 'use strict';
 
@@ -160,6 +161,31 @@ body{position:relative;font-family:Cap,'Noto Color Emoji',sans-serif;
 <div class="phone"><img src="data:image/png;base64,${raw.toString('base64')}"></div></body></html>`;
 }
 
+// Google Play feature graphic (1024×500): icon, name, tagline and a tilted
+// phone with the first screenshot.
+function featureHtml({ raw, icon, name, tagline, colors, fontB64, textColor }) {
+  const [c1, c2] = colors;
+  const color = textColor || '#fff';
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cap;src:url(data:font/ttf;base64,${fontB64});font-weight:800}
+html,body{margin:0;width:1024px;height:500px;overflow:hidden}
+body{position:relative;font-family:Cap,'Noto Color Emoji',sans-serif;
+  background:radial-gradient(circle at 12% 15%,rgba(255,255,255,.3),transparent 40%),linear-gradient(120deg,${c1},${c2})}
+.icon{position:absolute;left:64px;top:92px;width:132px;height:132px;border-radius:30px;
+  box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.name{position:absolute;left:64px;top:250px;width:520px;color:${color};font-weight:800;font-size:76px;
+  line-height:1;letter-spacing:-0.02em}
+.tag{position:absolute;left:66px;top:344px;width:500px;color:${color};opacity:.92;font-weight:800;
+  font-size:30px;line-height:1.2;text-wrap:balance}
+.phone{position:absolute;left:676px;top:42px;width:226px;padding:9px;border-radius:38px;background:#0B0B12;
+  transform:rotate(-7deg);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2E2E3A}
+.phone img{display:block;width:226px;border-radius:30px}
+</style></head><body>
+<img class="icon" src="data:image/png;base64,${icon.toString('base64')}">
+<div class="name">${name}</div><div class="tag">${tagline}</div>
+<div class="phone"><img src="data:image/png;base64,${raw.toString('base64')}"></div></body></html>`;
+}
+
 async function compose(browser, app, locale, raws, outDir) {
   const spec = SPEC[app];
   const colors = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', app, 'factory.json'), 'utf8')).icon.colors;
@@ -192,6 +218,33 @@ async function compose(browser, app, locale, raws, outDir) {
     <style>img{width:260px;height:${Math.round((260 * 2796) / 1290)}px;border-radius:14px}</style>${thumbs}</body>`);
   await page.screenshot({ path: path.join(outDir, app, locale, 'overview.png') });
   await ctx.close();
+
+  // Play feature graphic and 512×512 icon.
+  const factory = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', app, 'factory.json'), 'utf8'));
+  const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/seed/apps.json'), 'utf8')).find((a) => a.id === app);
+  const icon = fs.readFileSync(path.join(ROOT, 'apps', app, 'assets/branding/icon.png'));
+  const first = raws.find(Boolean);
+  const fctx = await browser.newContext({ viewport: { width: 1024, height: 500 } });
+  const fpage = await fctx.newPage();
+  await fpage.setContent(
+    featureHtml({
+      raw: first,
+      icon,
+      name: factory.displayName[locale] || factory.displayName.en,
+      tagline: (seed && (seed.tagline[locale] || seed.tagline.en)) || '',
+      colors,
+      fontB64,
+      textColor: spec.captionColor,
+    }),
+  );
+  await fpage.evaluate(() => document.fonts.ready);
+  await sleep(150);
+  await fpage.screenshot({ path: path.join(outDir, app, locale, 'play_feature_1024x500.png') });
+  await fpage.setViewportSize({ width: 512, height: 512 });
+  await fpage.setContent(`<body style="margin:0"><img style="width:512px;height:512px;display:block"
+    src="data:image/png;base64,${icon.toString('base64')}"></body>`);
+  await fpage.screenshot({ path: path.join(outDir, app, 'play_icon_512.png') });
+  await fctx.close();
 }
 
 (async () => {

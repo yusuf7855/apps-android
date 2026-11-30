@@ -50,7 +50,8 @@ flutter build ipa --release \
   (ör. `api.alanadin.com`) sunucuya yönlendirip bu adresi değiştir: mağazadaki sürümler bu adresi
   yıllarca kullanır, kullanıcı yedekleri de oradadır.
 - [ ] Mağaza ekran görüntüleri: `node tools/store_shots/shoot.cjs [uygulama] --locales tr,en`
-  → `build/store_shots/<uygulama>/<dil>/appstore` (1290×2796, iPhone 6.9"/6.7") ve `play` (1080×2160).
+  → `build/store_shots/<uygulama>/<dil>/appstore` (1290×2796, iPhone 6.9"/6.7") ve `play` (1080×2160),
+  ayrıca Play'in zorunlu öne çıkan görseli `<dil>/play_feature_1024x500.png` ve simgesi `play_icon_512.png`.
   Hangi ekranların, hangi başlıkla çekileceği `tools/store_shots/shots.json` içinde. Görseller demo
   verisiyle, internetsiz ve premium açık derlenir (`DEMO_DATA` + `DEMO_PREMIUM`; mağaza derlemesinde etkisizdir).
 - [ ] Android imza anahtarı (bir kez, **kaybetme**, yedekle):
