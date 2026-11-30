@@ -10,6 +10,22 @@ docker compose up -d            # mongo + api (localhost:8080)
 docker compose --profile prod up -d   # + Caddy ile otomatik HTTPS (API_DOMAIN gerekli)
 ```
 
+### Sunucuya tek tıkla kurulum (bilgisayar gerekmez)
+
+1. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   `SERVER_HOST` (sunucu IP'si) ve `SERVER_PASSWORD` (root şifresi).
+2. **Actions → "Deploy backend to server" → Run workflow**.
+   - `report`: sadece durumu ve hata veren servisleri raporlar, hiçbir şeyi değiştirmez.
+   - `install`: kurar, hata veren servislere dokunmaz.
+   - `all` (varsayılan): kurar ve **zaten hata veren** systemd servislerini / sürekli
+     yeniden başlayan Docker konteynerlerini / pm2 süreçlerini durdurur. Hiçbir şeyi silmez.
+3. Çalışma günlüğünün sonunda API adresi yazar (alan adı vermezsen `<ip-tireli>.sslip.io`).
+
+`deploy/server-setup.sh` tekrar çalıştırılabilir: `.env` (rastgele şifreler) bir kez
+oluşur ve korunur; dolu portları atlayıp boş port seçer; 80/443 nginx'teyse ona
+site ekler, boşsa Caddy ile otomatik HTTPS açar; MongoDB'yi her gün `/opt/backups`'a
+yedekler (14 gün saklanır). Kurulumdan sonra root şifresini değiştirip SSH anahtarına geçin.
+
 Docker olmadan (yerel MongoDB ile):
 
 ```bash
@@ -64,4 +80,4 @@ IP adresi **saklanmaz** (sadece bellekte hız sınırı için kullanılır). Kur
 - Tüm girdiler doğrulanır (desenler, boyut sınırları, olay/özellik sayısı); hatalı istemci zaman damgaları düzeltilir.
 - Yedekler: istemci kodu → `sha256("lookup:app:code")` kimlik + `sha256("key:app:code")` AES-256-GCM anahtarı. 80 bit entropi + okuma hız sınırı → tahmin saldırısı pratikte imkânsız.
 - Tek sunucu için bellek içi hız sınırlayıcı yeterli; yatay ölçeklenirken Redis'e taşıyın.
-- Yedekleme: `docker compose exec mongo mongodump --archive --gzip -u root -p ... > yedek.gz` (günlük cron önerilir).
+- Yedekleme: `docker compose exec mongo mongodump --archive --gzip -u root -p ... > yedek.gz` (sunucu kurulum betiği bunu günlük cron olarak ekler).
