@@ -439,7 +439,7 @@ EOF
     if have certbot; then
       # --reinstall: reuse a valid certificate and (re)write its HTTPS block.
       certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos --reinstall \
-        --register-unsafely-without-email --redirect >/dev/null 2>&1 ||
+        --register-unsafely-without-email --redirect >/tmp/apps-android-certbot.log 2>&1 ||
         warn "certbot sertifika alamadı; alan adının bu sunucuyu gösterdiğini kontrol et"
     else
       warn "certbot yok: HTTPS için 'apt install certbot python3-certbot-nginx' sonra betiği tekrar çalıştır"
@@ -450,6 +450,14 @@ EOF
       ok "HTTPS çalışıyor: https://$DOMAIN/health"
     else
       warn "https://$DOMAIN/health yanıt vermedi (nginx/certbot ayarını kontrol et)"
+      echo "    certbot çıktısı:"
+      tail -n 25 /tmp/apps-android-certbot.log 2>/dev/null | sed 's/^/      /'
+      echo "    $conf:"
+      grep -nE 'listen|server_name|ssl_certificate|return|include' "$conf" | sed 's/^/      /'
+      echo "    sertifikalar:"
+      certbot certificates 2>/dev/null | grep -E 'Certificate Name|Domains|Expiry|Certificate Path' | sed 's/^/      /'
+      echo "    443 dinleyen ve '$DOMAIN' içeren nginx blokları:"
+      nginx -T 2>/dev/null | grep -nE "^# configuration file|server_name .*$DOMAIN|listen .*443" | grep -B1 -E "$DOMAIN|443" | head -n 20 | sed 's/^/      /'
     fi
   else
     rm -f /etc/nginx/sites-enabled/portfolio-api.conf
