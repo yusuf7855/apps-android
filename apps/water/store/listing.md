@@ -57,3 +57,48 @@ Drinking enough water changes your energy, focus and skin. Drop makes it effortl
 PREMIUM: All drink types (tea, coffee, juice… with hydration factors), no ads, 30-day trend.
 
 Subscriptions renew automatically unless cancelled 24 hours before the end of the period. Terms: [URL] · Privacy: [URL]
+
+---
+
+## Español (es-ES, es-MX)
+
+**App name (30):** Drop: Recordatorio de Agua
+**Subtitle – iOS (30):** Control diario de hidratación
+**Short description – Play (80):** Registra el agua que bebes con un toque y cumple tu meta con avisos amables 💧
+**Keywords – iOS (100):** beber,hidratarse,salud,dieta,peso,vaso,botella,meta,litros,líquidos,hábito,tomar
+
+---
+
+## Português (pt-BR)
+
+**App name (30):** Drop: Lembrete de Beber Água
+**Subtitle – iOS (30):** Controle diário de hidratação
+**Short description – Play (80):** Registre a água que bebe com um toque e bata sua meta com lembretes gentis 💧
+**Keywords – iOS (100):** hidratar,saúde,dieta,peso,copo,garrafa,meta,litros,líquidos,hábito,emagrecer
+
+---
+
+## Deutsch (de-DE)
+
+**App name (30):** Drop: Trinkerinnerung Wasser
+**Subtitle – iOS (30):** Trinkmenge täglich tracken
+**Short description – Play (80):** Wasser per Tipp erfassen und mit sanften Erinnerungen dein Ziel erreichen 💧
+**Keywords – iOS (100):** trinken,tracker,gesundheit,diät,gewicht,glas,flasche,ziel,liter,abnehmen,hydration
+
+---
+
+## Français (fr-FR)
+
+**App name (30):** Drop : Rappel Boire de l'Eau
+**Subtitle – iOS (30):** Suivi quotidien d'hydratation
+**Short description – Play (80):** Note ce que tu bois d'un geste et atteins ton objectif avec de doux rappels 💧
+**Keywords – iOS (100):** hydratation,santé,régime,poids,verre,bouteille,objectif,litres,habitude,minceur
+
+---
+
+## Bahasa Indonesia (id)
+
+**App name (30):** Drop: Pengingat Minum Air
+**Subtitle – iOS (30):** Pelacak hidrasi harian
+**Short description – Play (80):** Catat air minummu sekali ketuk dan capai target dengan pengingat lembut 💧
+**Keywords – iOS (100):** air putih,kesehatan,diet,berat badan,gelas,botol,target,liter,cairan,tubuh,sehat
