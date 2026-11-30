@@ -339,6 +339,24 @@ cd "$APP_DIR" || { warn "$APP_DIR yok (dosyalar yüklenmemiş)"; exit 1; }
 IP=$(curl -fsS --max-time 5 https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')
 DOMAIN=${API_DOMAIN:-}
 if [ -z "$DOMAIN" ]; then DOMAIN="$(echo "$IP" | tr . -).sslip.io"; fi
+# Never take over a name another site on this server already serves.
+other_sites_with() {
+  grep -RlE "server_name[^;]*[[:space:]]${1//./\\.}([[:space:]]|;)" \
+    /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | grep -v 'portfolio-api.conf$'
+}
+if have nginx && [ -n "$(other_sites_with "$DOMAIN")" ]; then
+  if [ -z "${API_DOMAIN:-}" ]; then
+    warn "$DOMAIN başka bir sitede kullanılıyor ($(other_sites_with "$DOMAIN" | xargs -n1 basename | tr '\n' ' ')); API için api.$DOMAIN seçildi"
+    for f in $(other_sites_with "$DOMAIN"); do
+      echo "    $f:"
+      grep -nE 'listen|server_name|return|proxy_pass|root |ssl_certificate ' "$f" | sed 's/^/      /'
+    done
+    DOMAIN="api.$DOMAIN"
+  else
+    warn "$DOMAIN başka bir sitede kullanılıyor ($(other_sites_with "$DOMAIN" | xargs -n1 basename | tr '\n' ' ')); nginx'e eklenmeyecek, başka bir alan adı ver"
+    NGINX_CONFLICT=1
+  fi
+fi
 # The workflow passes API_DOMAIN='' when no domain is given; an (empty)
 # environment variable would override .env during compose interpolation.
 export API_DOMAIN="$DOMAIN"
@@ -409,7 +427,7 @@ else
   docker compose -p apps-android logs --tail 30 api mongo 2>&1 | sed 's/^/      /'
 fi
 
-if [ "$PROXY" = "nginx" ]; then
+if [ "$PROXY" = "nginx" ] && [ -z "${NGINX_CONFLICT:-}" ]; then
   conf=/etc/nginx/sites-available/portfolio-api.conf
   # certbot adds its HTTPS block to this file, so keep it on re-runs unless
   # the domain or the API port changed.
@@ -454,10 +472,7 @@ EOF
       tail -n 25 /tmp/apps-android-certbot.log 2>/dev/null | sed 's/^/      /'
       echo "    $conf:"
       grep -nE 'listen|server_name|ssl_certificate|return|include' "$conf" | sed 's/^/      /'
-      echo "    sertifikalar:"
-      certbot certificates 2>/dev/null | grep -E 'Certificate Name|Domains|Expiry|Certificate Path' | sed 's/^/      /'
-      echo "    443 dinleyen ve '$DOMAIN' içeren nginx blokları:"
-      nginx -T 2>/dev/null | grep -nE "^# configuration file|server_name .*$DOMAIN|listen .*443" | grep -B1 -E "$DOMAIN|443" | head -n 20 | sed 's/^/      /'
+      echo "    $DOMAIN adını kullanan diğer siteler: $(other_sites_with "$DOMAIN" | tr '\n' ' ')"
     fi
   else
     rm -f /etc/nginx/sites-enabled/portfolio-api.conf
