@@ -1,0 +1,54 @@
+$ flutter --version
+Flutter 3.38.6 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 8b87286849 (11 months ago) • 2026-01-08 10:49:17 -0800
+Engine • hash 6f3039bf7c3cb5306513c75092822d4d94716003 (revision 78fc3012e4) (10 months ago) • 2026-01-07 18:42:12.000Z
+Tools • Dart 3.10.7 • DevTools 2.51.1
+
+$ flutter doctor -v
+[✓] Flutter (Channel stable, 3.38.6, on macOS 26.3.1 25D771280a darwin-arm64, locale tr-TR) [306ms]
+    • Flutter version 3.38.6 on channel stable at /opt/flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 8b87286849 (11 months ago), 2026-01-08 10:49:17 -0800
+    • Engine revision 78fc3012e4
+    • Dart version 3.10.7
+    • DevTools version 2.51.1
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, omit-legacy-version-file, enable-lldb-debugging
+
+[✗] Android toolchain - develop for Android devices [267ms]
+    ✗ Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/to/macos-android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[✓] Xcode - develop for iOS and macOS (Xcode 26.2) [1.070ms]
+    • Xcode at /Applications/Xcode.app/Contents/Developer
+    • Build 17C52
+    • CocoaPods version 1.16.2
+
+[✓] Chrome - develop for the web [5ms]
+    • Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[✓] Connected device (3 available) [6,9s]
+    • loop (wireless) (mobile) • <udid> • ios            • iOS 26.5 23F77
+    • macOS (desktop)          • macos                     • darwin-arm64   • macOS 26.3.1 25D771280a darwin-arm64
+    • Chrome (web)             • chrome                    • web-javascript • Google Chrome 158.0.8127.38
+
+[✓] Network resources [464ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.
+
+$ adb devices
+adb: komut bulunamadı
+
+$ flutter emulators
+Unable to find any emulator sources. Please ensure you have some
+Android AVD images or an iOS Simulator available.
+
+$ /usr/libexec/java_home -V
+Matching Java Virtual Machines (1):
+    11.0.30 (arm64) "Amazon.com Inc." - "Amazon Corretto 11" /Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home
+/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home
