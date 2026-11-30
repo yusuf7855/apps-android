@@ -122,7 +122,11 @@ class _SessionSheetState extends ConsumerState<SessionSheet> {
   late DateTime _day;
   late int _startMinutes;
   late int _minutes;
-  late String? _labelId = widget.session?.labelId ?? _currentLabel();
+  /// A new session starts with the timer's label; an edited one keeps its
+  /// own (also "no label").
+  late String? _labelId = widget.session == null
+      ? ref.read(timerProvider).labelId
+      : widget.session!.labelId;
 
   /// The times were changed (else the session keeps its exact times,
   /// pauses and seconds).
@@ -134,8 +138,6 @@ class _SessionSheetState extends ConsumerState<SessionSheet> {
 
   /// Rebuilds the time wheel when the start moves without it.
   int _wheel = 0;
-
-  String? _currentLabel() => ref.read(timerProvider).labelId;
 
   @override
   void initState() {
