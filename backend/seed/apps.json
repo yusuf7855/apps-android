@@ -183,5 +183,23 @@
         "tr": "odak seansların ve etiketlerin"
       }
     }
+  },
+  {
+    "id": "budget",
+    "name": { "en": "Thrift", "tr": "Kumbara" },
+    "tagline": { "en": "Budget and spending in three taps", "tr": "Üç dokunuşla bütçe ve harcama" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.budget",
+    "color": "#10B981",
+    "order": 8,
+    "active": true,
+    "promote": false,
+    "config": {
+      "budget": { "freeCustomCategories": 3 },
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
