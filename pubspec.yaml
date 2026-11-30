@@ -7,6 +7,7 @@ environment:
 
 workspace:
   - apps/budget
+  - apps/prayer
   - apps/focus
   - packages/app_core
   - packages/app_ads

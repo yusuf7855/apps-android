@@ -212,5 +212,43 @@
         "tr": "Uygulama kişisel bir harcama defteridir, finansal tavsiye değildir. Tutarlar senin girdiklerindir; uygulama bankana bağlanmaz ve para hareketi yapamaz."
       }
     }
+  },
+  {
+    "id": "prayer",
+    "name": { "en": "Salah", "tr": "Vakit", "de": "Gebetszeit", "fr": "Prière", "es": "Oración", "pt": "Oração", "id": "Sholat" },
+    "tagline": {
+      "en": "Prayer times, adhan alerts & a daily verse",
+      "tr": "Ezan vakti, imsakiye ve günün ayeti",
+      "de": "Gebetszeiten, Erinnerungen und ein Vers am Tag",
+      "fr": "Horaires de prière, rappels et un verset par jour",
+      "es": "Horarios de oración, avisos y una aleya diaria",
+      "pt": "Horários de oração, avisos e um versículo por dia",
+      "id": "Jadwal sholat, pengingat, dan ayat harian"
+    },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.prayer",
+    "color": "#0F766E",
+    "order": 8,
+    "active": true,
+    "promote": false,
+    "config": {
+      "prayer": { "freeFavorites": 10 },
+      "ads": { "interstitial": false, "appOpen": false },
+      "paywall": { "launchEveryNSessions": 0 },
+      "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "sensitive": true,
+      "location": true,
+      "data": {
+        "en": "your city, calculation settings, notification choices and saved verses",
+        "tr": "şehrin, hesaplama ayarların, bildirim tercihlerin ve kaydettiğin ayetler"
+      },
+      "disclaimer": {
+        "en": "Prayer times are calculated on your phone with the method you choose. They can differ by a few minutes from your local mosque or an official timetable, and at high latitudes in summer some times are estimates; when in doubt, follow your mosque. Ramadan and Eid dates follow the announced calendar and may differ in your community.",
+        "tr": "Vakitler seçtiğin yönteme göre telefonunda hesaplanır. Mahallendeki caminin ya da resmî takvimin vakitlerinden birkaç dakika farklı olabilir; yüksek enlemlerde yaz aylarında bazı vakitler tahminidir. Şüphede kalırsan camine uy. Ramazan ve bayram tarihleri ilan edilen takvime göredir, bulunduğun toplulukta farklı olabilir."
+      }
+    }
   }
 ]

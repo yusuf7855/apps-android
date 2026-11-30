@@ -41,13 +41,30 @@ function parseArgs(argv) {
   return opts;
 }
 
-function buildWeb(app) {
-  console.log(`[${app}] flutter build web (demo data, offline)…`);
+// A shot may carry extra dart-defines (`"defines": {"DEMO_NOW": "…"}`, e.g.
+// a fixed date for Ramadan screens): each distinct set gets its own build,
+// in build/web (none) or build/web_<n>.
+function defineGroups(app) {
+  const groups = new Map();
+  SPEC[app].shots.forEach((s, i) => {
+    const key = JSON.stringify(s.defines || {});
+    if (!groups.has(key)) groups.set(key, { defines: s.defines || {}, shots: new Set(), dir: '' });
+    groups.get(key).shots.add(i);
+  });
+  [...groups.values()].forEach((g, n) => {
+    g.dir = Object.keys(g.defines).length === 0 ? 'build/web' : `build/web_${n}`;
+  });
+  return [...groups.values()];
+}
+
+function buildWeb(app, defines = {}, out = 'build/web') {
+  console.log(`[${app}] flutter build web (demo data, offline) ${JSON.stringify(defines)}…`);
   execFileSync(
     'flutter',
     // DEMO_PREMIUM: screenshots show the full app (premium features unlocked).
     ['build', 'web', '--release', '--no-web-resources-cdn', '--dart-define=DEMO_DATA=true',
-      '--dart-define=DEMO_PREMIUM=true', '--dart-define=API_BASE_URL=none'],
+      '--dart-define=DEMO_PREMIUM=true', '--dart-define=API_BASE_URL=none',
+      ...Object.entries(defines).map(([k, v]) => `--dart-define=${k}=${v}`), '-o', out],
     { cwd: path.join(ROOT, 'apps', app), stdio: ['ignore', 'ignore', 'inherit'] },
   );
 }
@@ -71,10 +88,12 @@ function serve(dir) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function rawShots(browser, base, app, locale) {
-  const shots = SPEC[app].shots;
-  const out = new Array(shots.length);
-  for (const theme of [...new Set(shots.map((s) => s.theme))]) {
+async function rawShots(browser, base, app, locale, only = null, out = null) {
+  const all = SPEC[app].shots;
+  // Shots outside [only] (another build's) are skipped like nulls.
+  const shots = all.map((s, i) => (only && !only.has(i) ? null : s));
+  out = out || new Array(all.length);
+  for (const theme of [...new Set(shots.filter(Boolean).map((s) => s.theme))]) {
     // One app session per theme: navigating by hash keeps it a single
     // session, so no launch paywall or rating prompt gets in the way.
     const ctx = await browser.newContext({
@@ -94,7 +113,7 @@ async function rawShots(browser, base, app, locale) {
     // `fresh` ones get a session of their own (opened straight at the route).
     const order = shots
       .map((_, i) => i)
-      .filter((i) => shots[i].theme === theme && !shots[i].fresh)
+      .filter((i) => shots[i] && shots[i].theme === theme && !shots[i].fresh)
       .sort((a, b) => Number(!!shots[a].clicks) - Number(!!shots[b].clicks));
     for (const i of order) {
       const s = shots[i];
@@ -127,7 +146,7 @@ async function rawShots(browser, base, app, locale) {
   }
   for (let i = 0; i < shots.length; i++) {
     const s = shots[i];
-    if (!s.fresh) continue;
+    if (!s || !s.fresh) continue;
     const ctx = await browser.newContext({
       viewport: PHONE,
       deviceScaleFactor: 3,
@@ -356,16 +375,23 @@ async function compose(browser, app, locale, raws, outDir) {
   try {
     for (const app of opts.apps) {
       if (!SPEC[app]) throw new Error(`unknown app ${app}`);
-      if (!opts.skipBuild) buildWeb(app);
-      const server = await serve(path.join(ROOT, 'apps', app, 'build', 'web'));
-      const base = `http://127.0.0.1:${server.address().port}`;
+      const groups = defineGroups(app);
+      const servers = [];
+      for (const g of groups) {
+        if (!opts.skipBuild) buildWeb(app, g.defines, g.dir);
+        const server = await serve(path.join(ROOT, 'apps', app, g.dir));
+        servers.push([g, server, `http://127.0.0.1:${server.address().port}`]);
+      }
       for (const locale of opts.locales) {
         console.log(`[${app}/${locale}] capturing…`);
-        const raws = await rawShots(browser, base, app, locale);
+        const raws = new Array(SPEC[app].shots.length);
+        for (const [g, , base] of servers) {
+          await rawShots(browser, base, app, locale, groups.length > 1 ? g.shots : null, raws);
+        }
         await compose(browser, app, locale, raws, opts.out);
         console.log(`[${app}/${locale}] done → ${path.join(opts.out, app, locale)}`);
       }
-      server.close();
+      for (const [, server] of servers) server.close();
     }
   } finally {
     await browser.close();

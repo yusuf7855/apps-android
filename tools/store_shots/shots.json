@@ -1,5 +1,16 @@
 {
-  "_doc": "Store screenshots: route (go_router path), theme (light|dark), caption per locale. Rendered by tools/store_shots/shoot.cjs.",
+  "_doc": "Store screenshots: route (go_router path), theme (light|dark), caption per locale; optional defines (extra dart-defines, one web build per distinct set, e.g. a fixed DEMO_NOW). Rendered by tools/store_shots/shoot.cjs.",
+  "prayer": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      {"route": "/", "theme": "light", "caption": {"tr": "Vakitler, saniyesi saniyesine 🕌", "en": "Prayer times to the second 🕌", "de": "Gebetszeiten auf die Sekunde 🕌", "es": "Horarios de oración al segundo 🕌", "fr": "Les horaires de prière à la seconde 🕌", "pt": "Horários de oração ao segundo 🕌", "id": "Jadwal sholat sampai ke detik 🕌"}},
+      {"route": "/", "theme": "dark", "defines": {"DEMO_NOW": "2027-02-20T16:40"}, "caption": {"tr": "İftara ne kadar kaldı? 🌙", "en": "How long until iftar? 🌙", "de": "Wie lange noch bis Iftar? 🌙", "es": "¿Cuánto falta para el iftar? 🌙", "fr": "Combien de temps avant l'iftar ? 🌙", "pt": "Quanto falta para o iftar? 🌙", "id": "Berapa lama lagi berbuka? 🌙"}},
+      {"route": "/imsakiye", "theme": "light", "defines": {"DEMO_NOW": "2027-02-20T16:40"}, "scroll": 600, "caption": {"tr": "Ramazan imsakiyesi cebinde", "en": "Your Ramadan timetable", "de": "Dein Ramadan-Kalender", "es": "Tu calendario de Ramadán", "fr": "Ton calendrier du Ramadan", "pt": "Seu calendário do Ramadã", "id": "Jadwal imsakiyah di genggaman"}},
+      {"route": "/verse/94:5-6", "theme": "light", "caption": {"tr": "Her gün Kur'an'dan bir ayet", "en": "A verse of the Quran every day", "de": "Jeden Tag ein Vers aus dem Koran", "es": "Cada día una aleya del Corán", "fr": "Chaque jour un verset du Coran", "pt": "Todo dia um versículo do Alcorão", "id": "Setiap hari satu ayat Al-Qur'an"}},
+      {"route": "/settings/notifications", "theme": "dark", "caption": {"tr": "Vakit girince nazikçe haber verir", "en": "A gentle reminder at every prayer", "de": "Sanft erinnert zu jedem Gebet", "es": "Un aviso suave en cada oración", "fr": "Un doux rappel à chaque prière", "pt": "Um lembrete suave a cada oração", "id": "Pengingat lembut di setiap sholat"}},
+      {"route": "/qibla", "theme": "light", "caption": {"tr": "Kıble yönü ve Kâbe'ye mesafe", "en": "Qibla direction and distance", "de": "Qibla-Richtung und Entfernung", "es": "Dirección y distancia de la alquibla", "fr": "Direction et distance de la qibla", "pt": "Direção e distância da qibla", "id": "Arah kiblat dan jaraknya"}}
+    ]
+  },
   "habit": {
     "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
     "shots": [
