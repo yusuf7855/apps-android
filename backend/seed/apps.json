@@ -47,5 +47,23 @@
     "config": {
       "minBuild": { "ios": 0, "android": 0 }
     }
+  },
+  {
+    "id": "fasting",
+    "name": { "en": "Window", "tr": "Pencere" },
+    "tagline": { "en": "Simple intermittent fasting timer", "tr": "Basit aralıklı oruç sayacı" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.fasting",
+    "color": "#F43F5E",
+    "order": 4,
+    "active": true,
+    "promote": false,
+    "config": {
+      "fasting": { "freePlans": ["13:11", "14:10", "16:8"] },
+      "ads": { "interstitialEveryN": 3, "interstitialMinSeconds": 180, "graceSessions": 2 },
+      "paywall": { "launchEveryNSessions": 5 },
+      "minBuild": { "ios": 0, "android": 0 }
+    }
   }
 ]
