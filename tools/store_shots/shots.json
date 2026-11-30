@@ -1,0 +1,35 @@
+{
+  "_doc": "Store screenshots: route (go_router path), theme (light|dark), caption per locale. Rendered by tools/store_shots/shoot.cjs.",
+  "habit": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Serini her gün büyüt 🔥", "en": "Grow your streak every day 🔥"  } },
+      { "route": "/", "theme": "dark", "caption": { "tr": "Tek dokunuşla işaretle", "en": "Check off with one tap"  } },
+      { "route": "/habit/demo-read", "theme": "light", "caption": { "tr": "İlerlemeni ısı haritasında gör", "en": "See your progress on a heatmap"  } },
+      { "route": "/stats", "theme": "dark", "caption": { "tr": "Haftalık ve aylık istatistikler", "en": "Weekly and monthly insights"  } },
+      { "route": "/habit/demo-read/edit", "theme": "light", "caption": { "tr": "Simge, renk ve sıklık senin elinde", "en": "Pick icons, colors and schedule" }, "scroll": 1400 },
+      { "route": "/settings", "theme": "dark", "caption": { "tr": "Karanlık tema, yedekleme ve fazlası", "en": "Dark mode, backup and more"  } }
+    ]
+  },
+  "water": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Günde bir dokunuşla daha sağlıklı 💧", "en": "Healthier, one tap at a time 💧"  } },
+      { "route": "/", "theme": "dark", "caption": { "tr": "Hedefine yaklaşmanı izle", "en": "Watch yourself reach your goal"  } },
+      { "route": "/history", "theme": "light", "caption": { "tr": "Gelişimini gör", "en": "See how you're doing"  } },
+      { "route": "/settings", "theme": "light", "caption": { "tr": "Sana özel hedef ve hatırlatıcılar", "en": "Your own goal and reminders"  } }
+    ]
+  },
+  "kids": {
+    "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
+    "captionColor": "#5A2A00",
+    "captionScale": 1.18,
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Reklamsız, güvenli oyun bahçesi", "en": "An ad-free, safe playground"  } },
+      { "route": "/memory", "theme": "light", "caption": { "tr": "Hafıza: eşleri bul", "en": "Memory: find the pairs"  }, "clicks": [[104, 312], [286, 542]], "clickGap": 350 },
+      { "route": "/balloons", "theme": "light", "caption": { "tr": "Balonları patlat, renkleri öğren", "en": "Pop balloons, learn colors"  }, "wait": 9000 },
+      { "route": "/count", "theme": "light", "caption": { "tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully"  } },
+      { "route": "/feed", "theme": "light", "caption": { "tr": "Hayvanları besle", "en": "Feed the animals"  } }
+    ]
+  }
+}

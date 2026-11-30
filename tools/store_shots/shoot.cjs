@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+// Store screenshots for every app: demo web build → raw phone screenshots
+// (Playwright) → framed marketing images with a caption, for the App Store
+// and Google Play.
+//
+//   node tools/store_shots/shoot.cjs                 # all apps, tr + en
+//   node tools/store_shots/shoot.cjs habit --locales tr --skip-build
+//
+// Output (git-ignored): build/store_shots/<app>/<locale>/<size>/NN.png and a
+// contact sheet build/store_shots/<app>/<locale>/overview.png.
+//   appstore = 1290×2796 (iPhone 6.9"/6.7")   play = 1080×2160 (Play, ≤ 2:1)
+'use strict';
+
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '../..');
+const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'shots.json'), 'utf8'));
+const PHONE = { width: 390, height: 844 }; // logical phone viewport
+const SIZES = [
+  { name: 'appstore', w: 1290, h: 2796 },
+  { name: 'play', w: 1080, h: 2160 },
+];
+const BROWSER_LOCALE = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', id: 'id-ID' };
+
+function parseArgs(argv) {
+  const opts = { apps: [], locales: ['tr', 'en'], skipBuild: false, out: path.join(ROOT, 'build/store_shots') };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--skip-build') opts.skipBuild = true;
+    else if (a === '--locales') opts.locales = argv[++i].split(',');
+    else if (a === '--out') opts.out = path.resolve(argv[++i]);
+    else opts.apps.push(a);
+  }
+  if (opts.apps.length === 0) opts.apps = Object.keys(SPEC).filter((k) => !k.startsWith('_'));
+  return opts;
+}
+
+function buildWeb(app) {
+  console.log(`[${app}] flutter build web (demo data, offline)…`);
+  execFileSync(
+    'flutter',
+    // DEMO_PREMIUM: screenshots show the full app (premium features unlocked).
+    ['build', 'web', '--release', '--no-web-resources-cdn', '--dart-define=DEMO_DATA=true',
+      '--dart-define=DEMO_PREMIUM=true', '--dart-define=API_BASE_URL=none'],
+    { cwd: path.join(ROOT, 'apps', app), stdio: ['ignore', 'ignore', 'inherit'] },
+  );
+}
+
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.webp': 'image/webp', '.ttf': 'font/ttf', '.otf': 'font/otf', '.css': 'text/css', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
+
+function serve(dir) {
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(req.url.split('?')[0]);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(dir, p);
+    if (!file.startsWith(dir) || !fs.existsSync(file)) {
+      res.writeHead(404);
+      return res.end();
+    }
+    res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function rawShots(browser, base, app, locale) {
+  const shots = SPEC[app].shots;
+  const out = new Array(shots.length);
+  for (const theme of [...new Set(shots.map((s) => s.theme))]) {
+    // One app session per theme: navigating by hash keeps it a single
+    // session, so no launch paywall or rating prompt gets in the way.
+    const ctx = await browser.newContext({
+      viewport: PHONE,
+      deviceScaleFactor: 3,
+      locale: BROWSER_LOCALE[locale] || locale,
+      colorScheme: theme,
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => console.warn(`[${app}/${locale}] page error: ${e.message}`));
+    await page.goto(`${base}/#/`);
+    await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
+    await sleep(7000); // demo seeding + fonts + first frames
+    for (let i = 0; i < shots.length; i++) {
+      const s = shots[i];
+      if (s.theme !== theme) continue;
+      await page.evaluate((r) => {
+        location.hash = '#' + r;
+      }, s.route);
+      await sleep(s.wait || 3500);
+      for (const [x, y] of s.clicks || []) {
+        // Mouse clicks (Flutter web ignores synthetic touch taps here).
+        await page.mouse.click(x, y);
+        await sleep(s.clickGap || 450);
+      }
+      if (s.scroll) {
+        // Flutter web scrolls on wheel events over the scrollable; small
+        // steps, as a single huge delta is clamped.
+        await page.mouse.move(PHONE.width / 2, PHONE.height * 0.3);
+        for (let left = s.scroll; left > 0; left -= 200) {
+          await page.mouse.wheel(0, Math.min(200, left));
+          await sleep(120);
+        }
+        await sleep(1500);
+      }
+      out[i] = await page.screenshot();
+    }
+    await ctx.close();
+  }
+  return out;
+}
+
+function frameHtml({ raw, caption, colors, fontB64, w, h, captionColor, captionScale = 1 }) {
+  const ratio = PHONE.height / PHONE.width;
+  const capTop = Math.round(0.06 * h);
+  const capH = Math.round(0.19 * h);
+  const fontSize = Math.round(0.066 * w * captionScale);
+  const bezel = Math.round(0.017 * w);
+  const bottom = Math.round(0.035 * h);
+  let imgH = h - capTop - capH - bottom - 2 * bezel;
+  let imgW = Math.round(imgH / ratio);
+  const maxW = Math.round(0.76 * w) - 2 * bezel;
+  if (imgW > maxW) {
+    imgW = maxW;
+    imgH = Math.round(imgW * ratio);
+  }
+  const phoneW = imgW + 2 * bezel;
+  const phoneTop = capTop + capH;
+  const [c1, c2] = colors;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cap;src:url(data:font/ttf;base64,${fontB64});font-weight:800}
+html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
+body{position:relative;font-family:Cap,'Noto Color Emoji',sans-serif;
+  background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.28),transparent 38%),
+             radial-gradient(circle at 90% 85%,rgba(255,255,255,.18),transparent 35%),
+             linear-gradient(160deg,${c1},${c2})}
+.cap{position:absolute;left:${Math.round(0.07 * w)}px;right:${Math.round(0.07 * w)}px;top:${capTop}px;height:${capH}px;
+  display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;color:${captionColor || '#fff'};font-weight:800;
+  font-size:${fontSize}px;line-height:1.12;letter-spacing:-0.01em;text-shadow:${captionColor ? `0 0 ${Math.round(w * 0.02)}px rgba(255,255,255,.55)` : `0 ${Math.round(w * 0.004)}px ${Math.round(w * 0.02)}px rgba(0,0,0,.22)`}}
+.phone{position:absolute;top:${phoneTop}px;left:${Math.round((w - phoneW) / 2)}px;width:${imgW}px;padding:${bezel}px;
+  border-radius:${Math.round(phoneW * 0.12)}px;background:#0B0B12;
+  box-shadow:0 ${Math.round(w * 0.04)}px ${Math.round(w * 0.09)}px rgba(0,0,0,.35),inset 0 0 0 ${Math.max(2, Math.round(w * 0.003))}px #2E2E3A}
+.phone img{display:block;width:${imgW}px;height:${imgH}px;border-radius:${Math.round(phoneW * 0.1)}px}
+</style></head><body><div class="cap">${caption}</div>
+<div class="phone"><img src="data:image/png;base64,${raw.toString('base64')}"></div></body></html>`;
+}
+
+async function compose(browser, app, locale, raws, outDir) {
+  const spec = SPEC[app];
+  const colors = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', app, 'factory.json'), 'utf8')).icon.colors;
+  const fontB64 = fs.readFileSync(path.join(ROOT, spec.font)).toString('base64');
+  const files = [];
+  for (const size of SIZES) {
+    const ctx = await browser.newContext({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    const dir = path.join(outDir, app, locale, size.name);
+    fs.mkdirSync(dir, { recursive: true });
+    for (let i = 0; i < raws.length; i++) {
+      if (!raws[i]) continue;
+      const caption = spec.shots[i].caption[locale] || spec.shots[i].caption.en;
+      await page.setContent(
+        frameHtml({ raw: raws[i], caption, colors, fontB64, w: size.w, h: size.h, captionColor: spec.captionColor, captionScale: spec.captionScale }),
+      );
+      await page.evaluate(() => document.fonts.ready);
+      await sleep(150);
+      const file = path.join(dir, `${String(i + 1).padStart(2, '0')}.png`);
+      await page.screenshot({ path: file });
+      if (size.name === 'appstore') files.push(file);
+    }
+    await ctx.close();
+  }
+  // Contact sheet for a quick look.
+  const thumbs = files.map((f) => `<img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}">`).join('');
+  const ctx = await browser.newContext({ viewport: { width: 280 * files.length + 40, height: 650 } });
+  const page = await ctx.newPage();
+  await page.setContent(`<body style="margin:0;padding:20px;background:#111;display:flex;gap:20px">
+    <style>img{width:260px;height:${Math.round((260 * 2796) / 1290)}px;border-radius:14px}</style>${thumbs}</body>`);
+  await page.screenshot({ path: path.join(outDir, app, locale, 'overview.png') });
+  await ctx.close();
+}
+
+(async () => {
+  const opts = parseArgs(process.argv.slice(2));
+  const browser = await chromium.launch();
+  try {
+    for (const app of opts.apps) {
+      if (!SPEC[app]) throw new Error(`unknown app ${app}`);
+      if (!opts.skipBuild) buildWeb(app);
+      const server = await serve(path.join(ROOT, 'apps', app, 'build', 'web'));
+      const base = `http://127.0.0.1:${server.address().port}`;
+      for (const locale of opts.locales) {
+        console.log(`[${app}/${locale}] capturing…`);
+        const raws = await rawShots(browser, base, app, locale);
+        await compose(browser, app, locale, raws, opts.out);
+        console.log(`[${app}/${locale}] done → ${path.join(opts.out, app, locale)}`);
+      }
+      server.close();
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

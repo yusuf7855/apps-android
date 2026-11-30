@@ -49,6 +49,10 @@ flutter build ipa --release \
   (`packages/app_core/lib/src/config/app_config.dart`). Mağazaya çıkmadan önce kendi alan adını
   (ör. `api.alanadin.com`) sunucuya yönlendirip bu adresi değiştir: mağazadaki sürümler bu adresi
   yıllarca kullanır, kullanıcı yedekleri de oradadır.
+- [ ] Mağaza ekran görüntüleri: `node tools/store_shots/shoot.cjs [uygulama] --locales tr,en`
+  → `build/store_shots/<uygulama>/<dil>/appstore` (1290×2796, iPhone 6.9"/6.7") ve `play` (1080×2160).
+  Hangi ekranların, hangi başlıkla çekileceği `tools/store_shots/shots.json` içinde. Görseller demo
+  verisiyle, internetsiz ve premium açık derlenir (`DEMO_DATA` + `DEMO_PREMIUM`; mağaza derlemesinde etkisizdir).
 - [ ] Android imza anahtarı (bir kez, **kaybetme**, yedekle):
   `keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
   → `android/key.properties` (repoya **ekleme**). Play App Signing'i aç.
