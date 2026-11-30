@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "all = kur + hata veren servisleri durdur · install = sadece kur · report = sadece raporla"
+        description: "all = kur + hata veren servisleri durdur · install = sadece kur · report = sadece raporla · cleanup-report = silinebilecekleri listele · cleanup = önbellek/eski imaj/günlük temizle"
         type: choice
-        options: [all, install, report]
+        options: [all, install, report, cleanup-report, cleanup]
         default: all
       api_domain:
         description: "API alan adı (boş bırakırsan <ip>.sslip.io kullanılır)"
@@ -39,6 +39,8 @@ jobs:
         ${{ inputs.mode
         || (contains(github.event.head_commit.message, '[deploy:all]') && 'all')
         || (contains(github.event.head_commit.message, '[deploy:install]') && 'install')
+        || (contains(github.event.head_commit.message, '[deploy:cleanup-report]') && 'cleanup-report')
+        || (contains(github.event.head_commit.message, '[deploy:cleanup]') && 'cleanup')
         || 'report' }}
       API_DOMAIN: ${{ inputs.api_domain }}
     steps:
@@ -70,7 +72,7 @@ jobs:
 
       # Compile on GitHub, not on the server (Dart AOT needs ~1 GB RAM).
       - name: Build API image
-        if: env.MODE != 'report'
+        if: env.MODE == 'all' || env.MODE == 'install'
         run: |
           docker build -t apps-android-api:latest backend
           docker save apps-android-api:latest | gzip > api-image.tar.gz
@@ -89,8 +91,8 @@ jobs:
           rsync -az --exclude .dart_tool --exclude build -e "$RUN" \
             $files "root@$HOST:/opt/apps-android/"
 
-      # The repo is public, so are its Actions logs. Only the one-line status
-      # lines are printed in clear; the full report (ports, service logs) is
+      # The repo is public, so are its Actions logs. Only the section headers
+      # are printed in clear; the full report (ports, service logs, names) is
       # encrypted to deploy/report.pub. Delete that file to print it in clear.
       - name: Run server setup
         run: |
@@ -100,7 +102,7 @@ jobs:
             > report.txt 2>&1
           status=$?
           set -e
-          sed 's/\x1b\[[0-9;]*m//g' report.txt | grep -E '^(== |✓ |! )' || true
+          sed 's/\x1b\[[0-9;]*m//g' report.txt | grep -E '^== ' || true
           if [ -f deploy/report.pub ]; then
             K=$(openssl rand -hex 32); export K
             echo "----- BEGIN ENCRYPTED REPORT -----"

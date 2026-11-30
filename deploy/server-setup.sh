@@ -4,6 +4,9 @@
 #   MODE=report   → only diagnose, change nothing
 #   MODE=install  → diagnose + install/start the backend
 #   MODE=all      → install + stop services that are already failing (default)
+#   MODE=cleanup-report → list what could be deleted, delete nothing
+#   MODE=cleanup  → delete only regenerable leftovers (caches, unused pulled
+#                   images, old logs, unreferenced expired certificates)
 #   API_DOMAIN=api.example.com (optional; default <ip>.sslip.io)
 #
 # Run by .github/workflows/deploy-backend.yml, or by hand on the server:
@@ -69,6 +72,192 @@ if ! have ss; then
   else
     warn "'ss' yok (iproute2): port bilgisi eksik olacak"
   fi
+fi
+
+# ---------------------------------------------------------------- cleanup
+# MODE=cleanup-report lists what could go; MODE=cleanup deletes only part A
+# (things that are regenerated automatically). Part B can hold data and is
+# never deleted by this script.
+if [ "$MODE" = cleanup-report ] || [ "$MODE" = cleanup ]; then
+  DO=0
+  [ "$MODE" = cleanup ] && DO=1
+  disk() { df -h / | awk 'NR==2{print "Disk /: "$2" (dolu "$5", boş "$4")"}'; }
+  say "Temizlik ($MODE)"
+  disk
+  DOCKER=0
+  if have docker && docker info >/dev/null 2>&1; then DOCKER=1; fi
+
+  say "A. Güvenle silinebilenler (gerektiğinde kendiliğinden yeniden oluşur)"
+  if [ "$DOCKER" = 1 ]; then
+    echo "Docker kullanımı:"
+    docker system df 2>/dev/null | sed 's/^/  /'
+    # One-off jobs (migrations…) that finished successfully over a week ago;
+    # `docker compose up` recreates them when needed.
+    now=$(date +%s)
+    for id in $(docker ps -aq --filter status=exited); do
+      code=$(docker inspect -f '{{.State.ExitCode}}' "$id")
+      fin=$(date -d "$(docker inspect -f '{{.State.FinishedAt}}' "$id")" +%s 2>/dev/null || echo "$now")
+      days=$(((now - fin) / 86400))
+      name=$(docker inspect -f '{{.Name}}' "$id" | sed 's#^/##')
+      if [ "$code" = 0 ] && [ "$days" -ge 7 ]; then
+        echo "  bitmiş tek seferlik konteyner: $name ($days gün önce bitti)"
+        [ "$DO" = 1 ] && docker rm "$id" >/dev/null && ok "silindi: konteyner $name"
+      elif [ "$code" != 0 ]; then
+        warn "hata ile kapanmış konteyner (silinmedi): $name (kod $code, $days gün önce)"
+      fi
+    done
+    used=$(docker ps -aq | xargs -r docker inspect -f '{{.Image}}' | sort -u)
+    # Images a compose project built here are kept (rebuilding them on this
+    # small server is slow); pulled images can always be pulled again.
+    echo "Hiçbir konteynerin kullanmadığı, 7 günden eski imajlar:"
+    docker images --no-trunc --format '{{.ID}}\t{{.Repository}}:{{.Tag}}\t{{.Size}}' |
+      while IFS=$'\t' read -r iid ref size; do
+        echo "$used" | grep -qx "$iid" && continue
+        created=$(date -d "$(docker image inspect -f '{{.Created}}' "$iid")" +%s 2>/dev/null || echo "$now")
+        days=$(((now - created) / 86400))
+        [ "$days" -ge 7 ] || continue
+        proj=$(docker image inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$iid" 2>/dev/null)
+        if [ -n "$proj" ] && [ "$proj" != "<no value>" ]; then
+          echo "  $ref  ($days gün, $size) — $proj projesinin kendi imajı, korunacak"
+        else
+          echo "  $ref  ($days gün, $size)"
+        fi
+      done
+    if [ "$DO" = 1 ]; then
+      docker image prune -a -f --filter until=168h --filter 'label!=com.docker.compose.project' 2>/dev/null |
+        tail -n 1 | sed 's/^/  /'
+      docker builder prune -a -f 2>/dev/null | tail -n 1 | sed 's/^/  /'
+      docker network prune -f >/dev/null 2>&1
+      ok "Docker: kullanılmayan imajlar, derleme önbelleği ve ağlar temizlendi"
+    fi
+  fi
+
+  echo "Paket önbelleği: $(du -sh /var/cache/apt/archives 2>/dev/null | cut -f1)"
+  AUTO=$(apt-get -s autoremove 2>/dev/null | awk '/^Remv/{print $2}' | tr '\n' ' ')
+  echo "Artık gerekmeyen paketler (eski çekirdekler dahil): ${AUTO:-yok}"
+  if [ "$DO" = 1 ]; then
+    apt-get clean
+    [ -n "$AUTO" ] && apt-get -y -qq autoremove --purge >/dev/null 2>&1 && ok "apt: $AUTO kaldırıldı"
+    ok "apt önbelleği temizlendi"
+  fi
+
+  echo "Sistem günlüğü (journal): $(journalctl --disk-usage 2>/dev/null | grep -oE '[0-9.]+[KMGT]' | head -n 1)"
+  OLDLOGS=$(find /var/log -type f \( -name '*.gz' -o -name '*.[0-9]' -o -name '*.old' \) -mtime +30 2>/dev/null)
+  echo "30 günden eski, döndürülmüş günlük dosyaları: $(echo "$OLDLOGS" | grep -c . ) dosya, $(echo "$OLDLOGS" | xargs -r du -ch 2>/dev/null | tail -n 1 | cut -f1)"
+  if [ "$DO" = 1 ]; then
+    journalctl --vacuum-time=30d --vacuum-size=500M >/dev/null 2>&1
+    echo "$OLDLOGS" | xargs -r rm -f
+    ok "30 günden eski günlükler silindi (journal en fazla 500 MB)"
+  fi
+
+  CACHES=$(ls -d /root/.npm/_cacache /home/*/.npm/_cacache /root/.cache/yarn /home/*/.cache/yarn \
+    /usr/local/share/.cache/yarn /root/.cache/pip /home/*/.cache/pip 2>/dev/null)
+  for c in $CACHES; do
+    echo "  indirme önbelleği: $c ($(du -sh "$c" 2>/dev/null | cut -f1))"
+    [ "$DO" = 1 ] && rm -rf "$c" && ok "silindi: $c"
+  done
+
+  if have snap; then
+    snap list --all 2>/dev/null | awk '/disabled/{print $1, $3}' | while read -r sn rev; do
+      echo "  eski snap sürümü: $sn (rev $rev)"
+      [ "$DO" = 1 ] && snap remove "$sn" --revision="$rev" >/dev/null 2>&1 && ok "silindi: snap $sn rev $rev"
+    done
+  fi
+
+  # Expired certificates that no config file refers to (certbot keeps
+  # failing to renew them). Referenced ones mean a broken HTTPS/mail setup.
+  if have certbot; then
+    certbot certificates 2>/dev/null | awk '/Certificate Name:/{n=$3} /INVALID: EXPIRED/{print n}' | while read -r cn; do
+      refs=$(grep -RIl "/etc/letsencrypt/live/$cn/" /etc 2>/dev/null | grep -v '^/etc/letsencrypt/')
+      if [ -z "$refs" ]; then
+        echo "  süresi dolmuş, hiçbir yerde kullanılmayan sertifika: $cn"
+        [ "$DO" = 1 ] && certbot delete --cert-name "$cn" --non-interactive >/dev/null 2>&1 && ok "silindi: sertifika $cn"
+      else
+        warn "süresi dolmuş ama KULLANILAN sertifika (silinmedi): $cn → $(echo "$refs" | tr '\n' ' ')"
+      fi
+    done
+  fi
+
+  for f in "$APP_DIR/api-image.tar.gz" /tmp/apps-android-certbot.log; do
+    if [ -f "$f" ]; then
+      echo "  kurulumdan kalan dosya: $f"
+      [ "$DO" = 1 ] && rm -f "$f"
+    fi
+  done
+
+  say "B. Karar gerektirenler (veri içerebilir, SİLİNMEDİ)"
+  # Everything that points at a directory: running processes, nginx,
+  # systemd units, docker mounts / compose folders, cron, pm2 dump files.
+  REFS=$(
+    for p in /proc/[0-9]*; do
+      readlink "$p/cwd" 2>/dev/null
+      tr '\0' ' ' <"$p/cmdline" 2>/dev/null
+      echo
+    done
+    nginx -T 2>/dev/null
+    cat /etc/systemd/system/*.service /etc/systemd/system/*/*.service 2>/dev/null
+    cat /var/spool/cron/crontabs/* /etc/crontab /etc/cron.d/* 2>/dev/null
+    cat /root/.pm2/dump.pm2 /home/*/.pm2/dump.pm2 2>/dev/null
+    if [ "$DOCKER" = 1 ]; then
+      docker ps -aq | xargs -r docker inspect -f \
+        '{{range .Mounts}}{{.Source}} {{end}}{{index .Config.Labels "com.docker.compose.project.working_dir"}}'
+    fi
+  )
+  echo "Hiçbir yerde kullanılmayan klasörler (site, proje):"
+  found=0
+  for d in /var/www/*/ /root/*/ /home/*/*/ /opt/*/; do
+    [ -d "$d" ] || continue
+    d=${d%/}
+    case "$d" in /opt/containerd | /opt/apps-android | /opt/backups | /var/www/html) continue ;; esac
+    echo "$REFS" | grep -qF "$d" && continue
+    found=1
+    echo "  $d  ($(du -sh "$d" 2>/dev/null | cut -f1), son değişiklik $(date -r "$d" +%F))"
+  done
+  [ "$found" = 1 ] || echo "  yok"
+
+  if [ "$DOCKER" = 1 ]; then
+    echo "Hiçbir konteynere bağlı olmayan Docker volume'ları (veritabanı verisi olabilir):"
+    vols=$(docker volume ls -qf dangling=true)
+    [ -n "$vols" ] || echo "  yok"
+    for v in $vols; do
+      mp=$(docker volume inspect -f '{{.Mountpoint}}' "$v")
+      echo "  $v  ($(du -sh "$mp" 2>/dev/null | cut -f1), oluşturma $(docker volume inspect -f '{{.CreatedAt}}' "$v" | cut -c1-10))"
+    done
+  fi
+
+  echo "14 günden eski büyük yedek/arşiv dosyaları (>50 MB):"
+  big=$(find /root /home /var/www /opt /var/backups -xdev -type f -size +50M -mtime +14 \
+    \( -name '*.sql*' -o -name '*.dump' -o -name '*.tar*' -o -name '*.zip' -o -name '*.gz' \
+    -o -name '*.bak' -o -name '*.rar' -o -name '*.7z' \) 2>/dev/null | grep -v '^/opt/backups/mongo-')
+  if [ -n "$big" ]; then
+    echo "$big" | while read -r f; do echo "  $f  ($(du -h "$f" | cut -f1), $(date -r "$f" +%F))"; done
+  else
+    echo "  yok"
+  fi
+
+  echo "Etkin olmayan nginx site dosyaları:"
+  for f in /etc/nginx/sites-available/*; do
+    [ -f "$f" ] || continue
+    [ -e "/etc/nginx/sites-enabled/$(basename "$f")" ] || echo "  $f"
+  done
+
+  echo "Durdurulmuş özel servisler:"
+  for f in /etc/systemd/system/*.service; do
+    [ -f "$f" ] || continue
+    u=$(basename "$f")
+    if ! systemctl is-active --quiet "$u" 2>/dev/null && ! systemctl is-enabled --quiet "$u" 2>/dev/null; then
+      echo "  $u"
+    fi
+  done
+
+  echo "Büyük klasörler:"
+  du -xsh /var/www /root /home /opt /var/lib/docker /var/lib/mongodb /var/log /var/mail /var/vmail /var/lib/redis 2>/dev/null |
+    sort -rh | sed 's/^/  /'
+
+  say "Sonuç"
+  disk
+  [ "$DO" = 1 ] || echo "Sadece liste: hiçbir şey silinmedi."
+  exit 0
 fi
 
 # ---------------------------------------------------------------- 1. state
@@ -405,6 +594,7 @@ BUILD="--build"
 if [ -f "$APP_DIR/api-image.tar.gz" ] && [ "$(uname -m)" = x86_64 ]; then
   # Prebuilt by the deploy workflow: no compiler run on this server.
   if docker load -i "$APP_DIR/api-image.tar.gz" >/dev/null; then
+    rm -f "$APP_DIR/api-image.tar.gz"
     BUILD="--no-build"
     ok "API imajı yüklendi (GitHub'da derlendi)"
   fi
