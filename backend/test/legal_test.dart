@@ -135,6 +135,29 @@ void main() {
     expect(html, contains('--accent: #7C5CFF'));
   });
 
+  test('the app validator keeps legal facts and drops anything else', () {
+    final doc = validateAppDoc({
+      'id': 'x',
+      'legal': {
+        'kids': true,
+        'location': 'yes',
+        'evil': true,
+        'data': {'en': 'stuff', 'tr': 5},
+        'disclaimer': {'en': 'careful'},
+      },
+    });
+    expect(doc['legal'], {
+      'kids': true,
+      'data': {'en': 'stuff'},
+      'disclaimer': {'en': 'careful'},
+    });
+    expect(validateAppDoc({'id': 'y'})['legal'], isEmpty);
+    expect(
+      () => validateAppDoc({'id': 'z', 'legal': 'no'}),
+      throwsA(isA<ApiError>()),
+    );
+  });
+
   test('page language: explicit, then Accept-Language, then English', () {
     expect(legalLanguage('tr', 'en'), 'tr');
     expect(legalLanguage(null, 'tr-TR,tr;q=0.9,en;q=0.8'), 'tr');

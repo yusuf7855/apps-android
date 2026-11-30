@@ -117,6 +117,14 @@ void main() {
       );
       expect(tr.body, contains('Seri — Gizlilik Politikası'));
       expect((await get('/privacy/habit/tr')).body, contains('Gizlilik'));
+      // The seed's per-app facts survive the admin upsert.
+      final kids = await get('/privacy/kids/en');
+      expect(kids.body, contains('Designed for children'));
+      expect(kids.body, isNot(contains('AdMob')));
+      expect(
+        (await get('/privacy/mood/en')).body,
+        contains('your mood check-ins, activities and notes'),
+      );
       expect((await get('/terms/kids/en')).statusCode, 200);
       expect((await get('/support/water/tr')).body, contains('Destek'));
       expect((await get('/privacy/habit/de')).statusCode, 404);
