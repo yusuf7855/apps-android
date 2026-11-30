@@ -539,6 +539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support an independent developer'**
   String get paywallF4;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a cup to change its size'**
+  String get quickAddHint;
+
+  /// No description provided for @paywallF5.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own cup sizes'**
+  String get paywallF5;
 }
 
 class _AppLocalizationsDelegate

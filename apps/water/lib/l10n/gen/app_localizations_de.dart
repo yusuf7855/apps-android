@@ -260,4 +260,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Unterstütze einen unabhängigen Entwickler';
+
+  @override
+  String get quickAddHint =>
+      'Halte einen Becher gedrückt, um die Größe zu ändern';
+
+  @override
+  String get paywallF5 => 'Deine eigenen Bechergrößen';
 }

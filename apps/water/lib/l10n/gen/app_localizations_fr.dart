@@ -263,4 +263,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Soutiens un développeur indépendant';
+
+  @override
+  String get quickAddHint =>
+      'Appuie longuement sur un verre pour changer sa taille';
+
+  @override
+  String get paywallF5 => 'Tes propres tailles de verre';
 }

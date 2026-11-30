@@ -253,4 +253,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Bağımsız bir geliştiriciyi destekle';
+
+  @override
+  String get quickAddHint => 'Boyutunu değiştirmek için bardağa uzun bas';
+
+  @override
+  String get paywallF5 => 'Kendi bardak boyutların';
 }

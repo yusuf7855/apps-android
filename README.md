@@ -5,8 +5,10 @@ Tek bir ortak çekirdek (`app_core`) üzerine **çok sayıda küçük uygulama**
 ```
 app_factory/
 ├── packages/app_core/      Ortak çekirdek (tüm uygulamalar bunu kullanır)
+├── packages/app_ads/       AdMob + GDPR/KVKK onayı + iOS ATT (sadece reklam gösteren uygulamalar)
 ├── apps/habit/             Uygulama 1: Seri — Alışkanlık Takibi
 ├── apps/water/             Uygulama 2: Damla — Su Takibi
+├── apps/kids/              Uygulama 3: Pofuduk — 2-6 yaş çocuk oyunları (reklamsız)
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -18,6 +20,19 @@ app_factory/
 
 *Seri: bugün, alışkanlık detayı (ısı haritası), istatistik (koyu), paywall · Damla: bugün (açık/koyu), geçmiş. Hepsi `--dart-define=DEMO_DATA=true` ile örnek verilerle.*
 
+## Uygulamalar
+
+| Uygulama | Ne yapar | Gelir |
+|---|---|---|
+| **Seri / Streak** | Alışkanlık takibi: seriler, ısı haritası, hatırlatıcılar, sıralama | Reklam + abonelik/ömür boyu |
+| **Damla / Drop** | Su takibi: dalga göstergesi, kişisel hedef, özel bardak boyutları | Reklam + abonelik/ömür boyu |
+| **Pofuduk / Poffy** | 4 mini oyun: Hafıza, Balon Patlat (renkler), Sayalım (sayılar), Hayvanları Besle | Reklamsız; ebeveyn kapısı arkasında tek seferlik "Tümünü Aç" |
+
+Seri ve Damla 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+
+### Çocuk uygulamaları (`kidsMode`)
+App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
+
 ## Teknoloji seçimleri ve nedenleri
 
 | Konu | Seçim | Neden |
@@ -28,7 +43,8 @@ app_factory/
 | Cihaz veritabanı | **sembast** (NoSQL, belge tabanlı) | MongoDB telefonda çalışamaz (Realm/Device SDK'nın desteği bitti). sembast, MongoDB'ye benzer JSON belgeleri saklar, internetsiz çalışır, web'de de çalışır. |
 | Sunucu veritabanı | **MongoDB 8** (yerel/kendi sunucun, Docker) | İstediğin MongoDB; Atlas'a bağlı değilsin |
 | Sunucu | Dart (shelf) | Aynı dil; ~9 MB tek dosya derlenir |
-| Reklam | Google AdMob + UMP (GDPR/KVKK) + iOS ATT | Banner + geçiş + ödüllü + (uzaktan açılabilir) açılış reklamı |
+| Reklam | Google AdMob + UMP (GDPR/KVKK) + iOS ATT, ayrı `app_ads` paketinde | Banner + geçiş + ödüllü + (uzaktan açılabilir) açılış reklamı; uygulama `adsBuilder: admobAds` ile dahil eder |
+| Oyun grafikleri | Microsoft Fluent Emoji 3D (MIT), Baloo 2 fontu (OFL), çizim manzaralar, sentez sesler, TTS | Lisansı temiz, internetsiz, düşük boyut |
 | Satın alma | RevenueCat | Makbuz doğrulama, iki mağaza tek API, $2.5k/ay'a kadar ücretsiz, tüm uygulamalar tek panel |
 | Bildirim | flutter_local_notifications | Hatırlatıcılar = günlük aktif kullanıcının 1 numaralı kaynağı |
 | Animasyon | flutter_animate + özel painter'lar | Aurora arka plan, ilerleme halkası, su dalgası, konfeti, ısı haritası |

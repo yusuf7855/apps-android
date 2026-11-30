@@ -4,12 +4,23 @@
   "navToday": "Bugün",
   "navHistory": "Geçmiş",
   "navSettings": "Ayarlar",
-
   "headline": "Su içmeyi unutma",
   "ofGoal": "hedef {goal}",
-  "@ofGoal": { "placeholders": { "goal": { "type": "String" } } },
+  "@ofGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "remaining": "{amount} kaldı",
-  "@remaining": { "placeholders": { "amount": { "type": "String" } } },
+  "@remaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "goalReached": "Hedefe ulaştın! 🎉",
   "goalReachedToast": "Günlük hedefe ulaştın! Vücudun sana teşekkür ediyor 💧",
   "quickAdd": "Hızlı ekle",
@@ -19,7 +30,13 @@
   "entryDeleted": "Kayıt silindi",
   "undo": "Geri al",
   "addAmount": "{amount} ekle",
-  "@addAmount": { "placeholders": { "amount": { "type": "String" } } },
+  "@addAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "drink": "İçecek",
   "drinkWater": "Su",
   "drinkTea": "Çay",
@@ -36,7 +53,6 @@
   "editEntry": "Kaydı düzenle",
   "entryTime": "Saat",
   "entryUpdated": "Kayıt güncellendi",
-
   "historyTitle": "Geçmiş",
   "lastSevenDays": "Son 7 gün",
   "average": "Günlük ortalama",
@@ -46,45 +62,78 @@
   "trendTitle": "30 günlük trend",
   "unlockStats": "Tüm geçmişi Premium ile aç",
   "days": "{count} gün",
-  "@days": { "placeholders": { "count": { "type": "int" } } },
-
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hydrationSection": "Su takibi",
   "dailyGoal": "Günlük hedef",
   "unit": "Birim",
   "reminders": "Hatırlatıcılar",
   "remindersSub": "{start}–{end} arası {hours} saatte bir",
-  "@remindersSub": { "placeholders": { "hours": { "type": "int" }, "start": { "type": "String" }, "end": { "type": "String" } } },
+  "@remindersSub": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "interval": "Aralık",
   "everyHours": "{count, plural, =1{Saatte bir} other{{count} saatte bir}}",
-  "@everyHours": { "placeholders": { "count": { "type": "int" } } },
+  "@everyHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "startTime": "Başlangıç",
   "endTime": "Bitiş",
-
   "goalCalcTitle": "Hedefini kişiselleştir",
   "goalCalcBody": "Kilonu söyle, sana sağlıklı bir günlük hedef önerelim.",
   "weight": "Kilo",
   "active": "Düzenli egzersiz yapıyorum",
   "suggested": "Önerilen: {amount}",
-  "@suggested": { "placeholders": { "amount": { "type": "String" } } },
+  "@suggested": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "useGoal": "Bu hedefi kullan",
   "setGoal": "Hedef belirle",
-
   "reminderTitle": "Damla 💧",
   "reminder1": "Bir bardak su zamanı.",
   "reminder2": "Vücudun sana teşekkür edecek. Birkaç yudum al!",
   "reminder3": "Zinde kal: su odaklanmana yardım eder.",
   "reminderRemaining": "Bugünkü hedefe {amount} kaldı.",
-  "@reminderRemaining": { "placeholders": { "amount": { "type": "String" } } },
-
+  "@reminderRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "onboarding1Title": "Daha çok iç, daha iyi hisset",
   "onboarding1Body": "Yeterli su enerjini, odağını ve ruh halini yükseltir. Damla bunu zahmetsiz kılar.",
   "onboarding2Title": "Tek dokunuşla kaydet",
   "onboarding2Body": "Her zamanki bardağını veya şişeni hızlıca ekle, dalganın yükselişini izle.",
   "onboarding3Title": "Nazik hatırlatıcılar",
   "onboarding3Body": "Gün içinde dostça hatırlatmalar al; hedefe ulaştıktan sonra asla.",
-
   "paywallF1": "Tüm içecek türleri",
   "paywallF2": "Reklamsız",
   "paywallF3": "Tüm geçmiş ve trendler",
-  "paywallF4": "Bağımsız bir geliştiriciyi destekle"
+  "paywallF4": "Bağımsız bir geliştiriciyi destekle",
+  "quickAddHint": "Boyutunu değiştirmek için bardağa uzun bas",
+  "paywallF5": "Kendi bardak boyutların"
 }

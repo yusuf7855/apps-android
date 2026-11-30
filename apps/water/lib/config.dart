@@ -51,6 +51,7 @@ final waterConfig = AppConfig(
       PaywallFeature(Icons.local_cafe_rounded, l10n.paywallF1),
       PaywallFeature(Icons.block_rounded, l10n.paywallF2),
       PaywallFeature(Icons.query_stats_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.local_drink_rounded, l10n.paywallF5),
       PaywallFeature(Icons.favorite_rounded, l10n.paywallF4),
     ];
   },

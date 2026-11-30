@@ -225,6 +225,17 @@ class _TodayPageState extends ConsumerState<TodayPage> {
                     ),
                   ],
                 ),
+                // Discoverability for long-press customization; hidden once
+                // the user has made the sizes their own.
+                if (profile.customSizes.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.xs),
+                    child: Text(
+                      l10n.quickAddHint,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
                 SectionHeader(l10n.drink),
                 SizedBox(
                   height: 44,

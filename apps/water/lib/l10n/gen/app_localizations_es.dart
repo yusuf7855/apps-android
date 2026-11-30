@@ -261,4 +261,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Apoya a un desarrollador independiente';
+
+  @override
+  String get quickAddHint => 'Mantén pulsado un vaso para cambiar su tamaño';
+
+  @override
+  String get paywallF5 => 'Tus propios tamaños de vaso';
 }

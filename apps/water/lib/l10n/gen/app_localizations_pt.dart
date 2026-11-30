@@ -259,4 +259,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Apoie um desenvolvedor independente';
+
+  @override
+  String get quickAddHint => 'Toque e segure um copo para mudar o tamanho';
+
+  @override
+  String get paywallF5 => 'Seus próprios tamanhos de copo';
 }

@@ -257,4 +257,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Support an independent developer';
+
+  @override
+  String get quickAddHint => 'Long-press a cup to change its size';
+
+  @override
+  String get paywallF5 => 'Your own cup sizes';
 }

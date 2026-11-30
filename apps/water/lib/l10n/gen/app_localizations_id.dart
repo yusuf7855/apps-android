@@ -259,4 +259,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Dukung pengembang independen';
+
+  @override
+  String get quickAddHint => 'Tekan lama gelas untuk mengubah ukurannya';
+
+  @override
+  String get paywallF5 => 'Ukuran gelas pilihanmu';
 }
