@@ -2,7 +2,15 @@
   "appId": "fasting",
   "bundleId": "com.appfactory.fasting",
   "defaultLocale": "en",
-  "displayName": { "en": "Window", "tr": "Pencere" },
+  "displayName": {
+    "en": "Window",
+    "tr": "Pencere",
+    "es": "Window",
+    "pt": "Window",
+    "de": "Window",
+    "fr": "Window",
+    "id": "Window"
+  },
   "admob": {
     "androidAppId": "ca-app-pub-3940256099942544~3347511713",
     "iosAppId": "ca-app-pub-3940256099942544~1458002511"
