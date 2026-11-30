@@ -234,6 +234,49 @@ void main() {
       expect(minutesOfDay(DateTime(2026, 1, 1, 6, 45)), 405);
     });
 
+    test('the bedtime ahead, or the one you are past in the small hours', () {
+      // Target 23:00.
+      expect(
+        upcomingBedtime(DateTime(2026, 11, 30, 21), 23 * 60),
+        DateTime(2026, 11, 30, 23),
+      );
+      expect(
+        upcomingBedtime(DateTime(2026, 11, 30, 9), 23 * 60),
+        DateTime(2026, 11, 30, 23),
+      );
+      expect(
+        upcomingBedtime(DateTime(2026, 12, 1, 0, 40), 23 * 60),
+        DateTime(2026, 11, 30, 23),
+      );
+      // Target 00:30: the next calendar date.
+      expect(
+        upcomingBedtime(DateTime(2026, 11, 30, 22), 30),
+        DateTime(2026, 12, 1, 0, 30),
+      );
+      expect(
+        upcomingBedtime(DateTime(2026, 12, 1, 0, 10), 30),
+        DateTime(2026, 12, 1, 0, 30),
+      );
+      expect(
+        upcomingBedtime(DateTime(2026, 12, 1, 6), 30),
+        DateTime(2026, 12, 2, 0, 30),
+      );
+    });
+
+    test('a forgotten night ends at the usual wake-up, if plausible', () {
+      DateTime suggest(DateTime bed) =>
+          suggestedWake(bed, usualWakeMinutes: 7 * 60, goalMinutes: 8 * 60);
+      expect(
+        suggest(DateTime(2026, 11, 28, 23, 10)),
+        DateTime(2026, 11, 29, 7),
+      );
+      expect(suggest(DateTime(2026, 11, 29, 1, 30)), DateTime(2026, 11, 29, 7));
+      // A night-shift sleep from 08:00: goal length instead of 23 hours.
+      expect(suggest(DateTime(2026, 11, 29, 8)), DateTime(2026, 11, 29, 16));
+      // Just before the usual time: not a 1-hour night either.
+      expect(suggest(DateTime(2026, 11, 29, 6)), DateTime(2026, 11, 29, 14));
+    });
+
     test('usual times: circular means of recent nights, else the targets', () {
       expect(usualTimes(const [], fallbackBed: 1380, fallbackWake: 420), (
         bed: 1380,

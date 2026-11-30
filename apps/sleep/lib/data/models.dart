@@ -243,6 +243,48 @@ int? clockSpread(Iterable<int> minutes) {
   return math.sqrt(squares / list.length).round();
 }
 
+/// The target bedtime of the night ahead — or, in the small hours (before
+/// 05:00), of the night you are in: with a 23:00 target it is "in 2 h" at
+/// 21:00 and "an hour ago" at midnight. A target after midnight (00:30)
+/// falls on the next calendar date.
+DateTime upcomingBedtime(DateTime now, int bedMinutes) {
+  final today = Dates.today(now);
+  final base = now.hour < 5 ? Dates.addDays(today, -1) : today;
+  final date = bedMinutes < 12 * 60 ? Dates.addDays(base, 1) : base;
+  return DateTime(
+    date.year,
+    date.month,
+    date.day,
+    bedMinutes ~/ 60,
+    bedMinutes % 60,
+  );
+}
+
+/// When a forgotten night probably ended: the first usual wake-up after
+/// [bedtime] when that makes a plausible night (3–14 hours), else bedtime
+/// plus the goal (odd hours, e.g. after a night shift).
+DateTime suggestedWake(
+  DateTime bedtime, {
+  required int usualWakeMinutes,
+  required int goalMinutes,
+}) {
+  DateTime on(DateTime day) => DateTime(
+    day.year,
+    day.month,
+    day.day,
+    usualWakeMinutes ~/ 60,
+    usualWakeMinutes % 60,
+  );
+  var wake = on(bedtime);
+  if (!wake.isAfter(bedtime)) wake = on(Dates.addDays(bedtime, 1));
+  final length = wake.difference(bedtime);
+  if (length >= const Duration(hours: 3) &&
+      length <= const Duration(hours: 14)) {
+    return wake;
+  }
+  return bedtime.add(Duration(minutes: goalMinutes));
+}
+
 /// Rounds a clock time to [step] minutes (wheel defaults).
 int roundClock(int minutes, [int step = 5]) =>
     ((minutes / step).round() * step) % kMinutesPerDay;
