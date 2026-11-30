@@ -88,9 +88,13 @@ async function rawShots(browser, base, app, locale) {
     await page.goto(`${base}/#/`);
     await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
     await sleep(7000); // demo seeding + fonts + first frames
-    for (let i = 0; i < shots.length; i++) {
+    // Shots that click (open sheets, flip cards…) go last in their session.
+    const order = shots
+      .map((_, i) => i)
+      .filter((i) => shots[i].theme === theme)
+      .sort((a, b) => Number(!!shots[a].clicks) - Number(!!shots[b].clicks));
+    for (const i of order) {
       const s = shots[i];
-      if (s.theme !== theme) continue;
       await page.evaluate((r) => {
         location.hash = '#' + r;
       }, s.route);
@@ -111,6 +115,10 @@ async function rawShots(browser, base, app, locale) {
         await sleep(1500);
       }
       out[i] = await page.screenshot();
+      if (s.clicks) {
+        await page.keyboard.press('Escape'); // close a sheet/dialog it opened
+        await sleep(800);
+      }
     }
     await ctx.close();
   }

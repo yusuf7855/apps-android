@@ -20,6 +20,16 @@
       { "route": "/settings", "theme": "light", "caption": { "tr": "Sana özel hedef ve hatırlatıcılar", "en": "Your own goal and reminders"  } }
     ]
   },
+  "fasting": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Orucunu tek dokunuşla başlat ⏳", "en": "Start your fast in one tap ⏳" } },
+      { "route": "/", "theme": "dark", "caption": { "tr": "Hedefine ne kadar kaldığını gör", "en": "See how close you are" } },
+      { "route": "/", "theme": "light", "caption": { "tr": "16:8, 18:6 ya da günde tek öğün", "en": "16:8, 18:6 or one meal a day" }, "clicks": [[333, 60]], "wait": 2500 },
+      { "route": "/history", "theme": "light", "caption": { "tr": "Serini ve gelişimini izle", "en": "Grow your streak" } },
+      { "route": "/settings", "theme": "dark", "caption": { "tr": "Hedefe ulaşınca haber verir", "en": "Know when your goal is reached" } }
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
