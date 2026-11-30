@@ -175,6 +175,56 @@ def draw_moon(draw, size, color):
     draw.ellipse([s * 0.79 - d, s * 0.52 - d, s * 0.79 + d, s * 0.52 + d], fill=color)
 
 
+def sparkle_points(x, y, radius, pinch=0.22):
+    """Outline of a four-point sparkle with concave sides (quadratic curves
+    pulled toward the centre)."""
+    pts = []
+    for k in range(4):
+        a = math.radians(-90 + k * 90)
+        tip = (x + radius * math.cos(a), y + radius * math.sin(a))
+        b = math.radians(-90 + k * 90 + 90)
+        nxt = (x + radius * math.cos(b), y + radius * math.sin(b))
+        ctrl = (x + radius * pinch * math.cos(a + math.pi / 4) * 1.4,
+                y + radius * pinch * math.sin(a + math.pi / 4) * 1.4)
+        for i in range(24):
+            t = i / 24
+            pts.append(((1 - t) ** 2 * tip[0] + 2 * (1 - t) * t * ctrl[0] + t * t * nxt[0],
+                        (1 - t) ** 2 * tip[1] + 2 * (1 - t) * t * ctrl[1] + t * t * nxt[1]))
+    return pts
+
+
+def draw_tempo(draw, size, color, width_ratio=0.085):
+    """Timer dial with a hand and a spark where the ring opens (focus
+    timers): the countdown arc runs out in a spark."""
+    s = size
+    w = s * width_ratio
+    cx, cy, r = s * 0.5, s * 0.53, s * 0.33
+
+    def brush(px, py, d=w):
+        draw.ellipse([px - d / 2, py - d / 2, px + d / 2, py + d / 2], fill=color)
+
+    # The ring, open around the spark: a round brush swept along the arc
+    # (round caps, same stroke as the other line glyphs). PIL angles run
+    # clockwise from 3 o'clock.
+    spark_at = -66
+    gap = 30
+    span = 360 - 2 * gap
+    for i in range(721):
+        a = math.radians(spark_at + gap + span * i / 720)
+        brush(cx + r * math.cos(a), cy + r * math.sin(a))
+    # The hand points at the spark, from a round hub.
+    ha = math.radians(spark_at)
+    reach = r * 0.6
+    for i in range(121):
+        t = i / 120
+        brush(cx + reach * t * math.cos(ha), cy + reach * t * math.sin(ha))
+    brush(cx, cy, w * 2.2)
+    # The spark sits on the ring line, in the gap.
+    draw.polygon(
+        sparkle_points(cx + r * math.cos(ha), cy + r * math.sin(ha), s * 0.125),
+        fill=color)
+
+
 GLYPHS = {
     'check': draw_check,
     'drop': draw_drop,
@@ -182,6 +232,7 @@ GLYPHS = {
     'timer': draw_timer,
     'smile': draw_smile,
     'moon': draw_moon,
+    'tempo': draw_tempo,
 }
 
 
