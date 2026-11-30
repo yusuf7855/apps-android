@@ -8,7 +8,7 @@
 **Anahtar kelimeler – iOS (100):** su,içme,hatırlatıcı,sağlık,diyet,kilo,hidrasyon,bardak,takip,günlük,hedef,sıvı
 
 **Açıklama:**
-Yeterli su içmek enerjini, odağını ve cildini değiştirir. Damla bunu zahmetsiz hale getirir.
+Gün boyu yeterli su içmeyi alışkanlık haline getir. Damla bunu zahmetsiz hale getirir.
 
 💧 TEK DOKUNUŞLA KAYDET
 • Bardak, şişe veya özel miktar — anında ekle
@@ -47,7 +47,7 @@ Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsi
 **Keywords – iOS (100):** water,drink,reminder,hydration,health,diet,weight,tracker,intake,daily,goal,bottle
 
 **Description:**
-Drinking enough water changes your energy, focus and skin. Drop makes it effortless.
+Make drinking enough water a daily habit. Drop makes it effortless.
 
 💧 ONE-TAP LOGGING — glass, bottle or custom amount; a live wave rises as you drink; swipe to delete with undo.
 🎯 PERSONAL GOAL — suggested from your weight and activity; ml or oz.

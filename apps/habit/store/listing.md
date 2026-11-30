@@ -20,7 +20,7 @@ Küçük adımlar, büyük değişimler. Seri ile her gün yapmak istediğin şe
 • Akşam hatırlatıcısı: sadece tamamlanmamış alışkanlığın varsa
 
 📈 İLERLEMENİ GÖR
-• GitHub tarzı ısı haritası, en iyi serin, 30 günlük başarı oranı
+• Takvim ısı haritası, en iyi serin, 30 günlük başarı oranı
 • Haftanın en güçlü günlerin, son 7 gün grafiği
 
 🔒 GİZLİLİK ÖNCELİKLİ
@@ -99,7 +99,7 @@ Pequeños pasos, grandes cambios. Con Racha marcas tus hábitos diarios en segun
 • Aviso nocturno solo si aún te queda algo pendiente
 
 📈 MIRA TU PROGRESO
-• Mapa de calor al estilo GitHub, tu mejor racha y tu porcentaje de éxito en 30 días
+• Mapa de calor de tu calendario, tu mejor racha y tu porcentaje de éxito en 30 días
 • Tus días más fuertes de la semana y un gráfico de los últimos 7 días
 
 🔒 TU PRIVACIDAD, PRIMERO
@@ -141,7 +141,7 @@ Pequenos passos, grandes mudanças. Com o Streak, você marca seus hábitos diá
 • Lembrete da noite só quando ainda falta alguma coisa
 
 📈 VEJA SEU PROGRESSO
-• Mapa de calor no estilo GitHub, melhor sequência e taxa de sucesso em 30 dias
+• Mapa de calor do seu calendário, melhor sequência e taxa de sucesso em 30 dias
 • Seus dias mais fortes da semana e um gráfico dos últimos 7 dias
 
 🔒 PRIVACIDADE EM PRIMEIRO LUGAR
@@ -183,7 +183,7 @@ Kleine Schritte, große Veränderungen. Mit Streak hakst du deine täglichen Gew
 • Abend-Erinnerung nur dann, wenn noch etwas offen ist
 
 📈 SIEH DEINEN FORTSCHRITT
-• Heatmap im GitHub-Stil, beste Serie und Erfolgsquote der letzten 30 Tage
+• Kalender-Heatmap, beste Serie und Erfolgsquote der letzten 30 Tage
 • Deine stärksten Wochentage und ein Diagramm der letzten 7 Tage
 
 🔒 PRIVATSPHÄRE ZUERST
@@ -225,7 +225,7 @@ Petits pas, grands changements. Avec Streak, coche tes habitudes du quotidien en
 • Un rappel du soir uniquement s'il te reste quelque chose à cocher
 
 📈 VOIS TES PROGRÈS
-• Carte de chaleur façon GitHub, meilleure série et taux de réussite sur 30 jours
+• Carte de chaleur de ton calendrier, meilleure série et taux de réussite sur 30 jours
 • Tes jours les plus solides de la semaine et un graphique des 7 derniers jours
 
 🔒 TA VIE PRIVÉE D'ABORD
@@ -267,7 +267,7 @@ Langkah kecil, perubahan besar. Dengan Streak, kamu bisa mencentang kebiasaan ha
 • Pengingat malam hanya muncul jika masih ada yang belum selesai
 
 📈 LIHAT PROGRESMU
-• Heatmap ala GitHub, runtunan terbaik, dan tingkat keberhasilan 30 hari
+• Heatmap kalender, runtunan terbaik, dan tingkat keberhasilan 30 hari
 • Hari-hari terkuatmu dalam seminggu dan grafik 7 hari terakhir
 
 🔒 PRIVASI NOMOR SATU
