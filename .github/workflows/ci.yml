@@ -25,6 +25,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Store listings
+        run: dart run tools/check_listings.dart
       - name: Generate localizations
         run: |
           for d in packages/app_core apps/*/; do (cd "$d" && flutter gen-l10n); done
