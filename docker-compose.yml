@@ -13,7 +13,7 @@ services:
     # Bound to localhost only: reachable from your machine (Compass, admin
     # CLI), never from the internet.
     ports:
-      - "127.0.0.1:27017:27017"
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
@@ -33,7 +33,7 @@ services:
       TRUST_PROXY: "true"
       CORS_ORIGIN: ${CORS_ORIGIN:-}
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${API_PORT:-8080}:8080"
 
   caddy:
     image: caddy:2
