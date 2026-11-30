@@ -146,9 +146,10 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     });
   }
 
-  Future<void> _finish() async {
+  /// Closes the panel and saves; returns the finished check-in.
+  Future<MoodEntry?> _finish() async {
     final draft = _draft;
-    if (draft == null) return;
+    if (draft == null) return null;
     _noteDebounce?.cancel();
     final done = draft.copyWith(note: _note.text.trim());
     final milestone = _milestone;
@@ -159,7 +160,7 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       _milestone = null;
     });
     await _repo.save(done);
-    ref.track('mood_logged', _props(done));
+    unawaited(_analytics.log('mood_logged', _props(done)));
     Haptics.success();
     if (isHappyMoment(mood: done.mood, milestone: milestone)) {
       // A good moment: the only place that asks for a store rating.
@@ -171,16 +172,15 @@ class _TodayPageState extends ConsumerState<TodayPage> {
         ),
       );
     }
+    return done;
   }
 
   Future<void> _openEntry(MoodEntry entry) async {
-    if (entry.id == _draft?.id) await _finish();
-    if (!mounted) return;
-    final fresh = ref
-        .read(allEntriesProvider)
-        .where((e) => e.id == entry.id)
-        .firstOrNull;
-    if (fresh != null) await editEntry(context, ref, fresh);
+    // The check-in still being detailed is finished first (and its latest
+    // note handed over: the list may not have caught up yet).
+    final current = entry.id == _draft?.id ? await _finish() : entry;
+    if (!mounted || current == null) return;
+    await editEntry(context, ref, current);
   }
 
   String _reaction(AppLocalizations l10n, Mood mood) => switch (mood) {
