@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "Thrift",
+  "navHome": "Home",
+  "navSettings": "Settings",
+  "homeTitle": "Thrift",
+  "emptyTitle": "Nothing here yet",
+  "emptyBody": "Add your first item to get started.",
+  "addItem": "Add item",
+  "itemHint": "What do you want to remember?",
+  "itemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemCount": { "placeholders": { "count": { "type": "int" } } },
+  "onboarding1Title": "Welcome to Thrift",
+  "onboarding1Body": "Describe the main benefit of your app in one sentence.",
+  "onboarding2Title": "Simple and fast",
+  "onboarding2Body": "Everything you need, nothing you don't.",
+  "onboarding3Title": "Private by design",
+  "onboarding3Body": "Your data stays on your device. Back it up with a code.",
+  "paywallF1": "Unlimited items",
+  "paywallF2": "No ads",
+  "paywallF3": "All premium features"
+}
