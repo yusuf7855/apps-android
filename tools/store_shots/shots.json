@@ -30,6 +30,16 @@
       { "route": "/settings", "theme": "dark", "caption": { "tr": "Hedefe ulaşınca haber verir", "en": "Know when your goal is reached" } }
     ]
   },
+  "mood": {
+    "font": "packages/app_core/assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+    "shots": [
+      { "route": "/", "theme": "light", "caption": { "tr": "Nasıl hissettiğini tek dokunuşla kaydet 🙂", "en": "Check in with one tap 🙂" } },
+      { "route": "/", "theme": "light", "caption": { "tr": "Ne yaptığını ve bir not ekle", "en": "Add what you did and a note" }, "clicks": [[325, 355], [97, 538], [85, 585], [198, 585]], "clickGap": 1000, "wait": 2500 },
+      { "route": "/calendar", "theme": "light", "caption": { "tr": "Günlerin renkli bir takvimde", "en": "Your days in color" } },
+      { "route": "/insights", "theme": "dark", "caption": { "tr": "Seni ne iyi hissettiriyor?", "en": "See what lifts your mood" }, "scroll": 5200 },
+      { "route": "/calendar", "theme": "dark", "caption": { "tr": "Piksel piksel bir yıl", "en": "Your year in pixels" }, "clicks": [[330, 32]] }
+    ]
+  },
   "kids": {
     "font": "apps/kids/assets/fonts/Baloo2-ExtraBold.ttf",
     "captionColor": "#5A2A00",
