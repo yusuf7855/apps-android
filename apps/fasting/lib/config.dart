@@ -1,13 +1,15 @@
 import 'package:app_core/app_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/models.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'state/providers.dart';
 
-/// Fill in AdMob unit ids, RevenueCat keys and store links before release.
-final appConfig = AppConfig(
+/// See apps/habit/lib/config.dart for what to fill in before release.
+final fastingConfig = AppConfig(
   appId: 'fasting',
-  appName: 'Window',
-  seedColor: const Color(0xFFF59E0B),
+  appName: 'Pencere',
+  seedColor: const Color(0xFFF43F5E),
   gradient: const [Color(0xFFF59E0B), Color(0xFFF43F5E)],
   ads: const AdConfig(),
   purchases: const PurchaseConfig(
@@ -20,22 +22,28 @@ final appConfig = AppConfig(
     termsUrl: 'https://example.com/fasting/terms',
     supportEmail: 'support@example.com',
   ),
-  backupStores: const ['items'],
+  backupStores: const [
+    FastingRepository.storeFasts,
+    FastingRepository.storeProfile,
+  ],
+  remoteDefaults: const {
+    'fasting': {'freePlans': kDefaultFreePlans},
+  },
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [
       OnboardingPageData(
-        emoji: '✨',
+        emoji: '⏳',
         title: l10n.onboarding1Title,
         body: l10n.onboarding1Body,
       ),
       OnboardingPageData(
-        emoji: '⚡',
+        emoji: '🍽️',
         title: l10n.onboarding2Title,
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🔒',
+        emoji: '🔔',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),
@@ -44,9 +52,10 @@ final appConfig = AppConfig(
   paywallFeatures: (context) {
     final l10n = AppLocalizations.of(context);
     return [
-      PaywallFeature(Icons.all_inclusive_rounded, l10n.paywallF1),
-      PaywallFeature(Icons.block_rounded, l10n.paywallF2),
-      PaywallFeature(Icons.workspace_premium_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.timelapse_rounded, l10n.paywallF1),
+      PaywallFeature(Icons.tune_rounded, l10n.paywallF2),
+      PaywallFeature(Icons.insights_rounded, l10n.paywallF3),
+      PaywallFeature(Icons.block_rounded, l10n.paywallF4),
     ];
   },
 );

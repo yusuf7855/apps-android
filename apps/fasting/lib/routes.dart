@@ -1,10 +1,12 @@
 import 'package:app_core/app_core.dart';
 import 'package:go_router/go_router.dart';
 
-import 'ui/home_page.dart';
+import 'ui/fasting_settings_section.dart';
+import 'ui/history_page.dart';
 import 'ui/home_shell.dart';
+import 'ui/timer_page.dart';
 
-final appRoutes = <RouteBase>[
+final fastingRoutes = <RouteBase>[
   StatefulShellRoute.indexedStack(
     builder: (context, state, shell) => HomeShell(shell: shell),
     branches: [
@@ -12,7 +14,15 @@ final appRoutes = <RouteBase>[
         routes: [
           GoRoute(
             path: '/',
-            pageBuilder: (c, s) => fadeThroughPage(s, const HomePage()),
+            pageBuilder: (c, s) => fadeThroughPage(s, const TimerPage()),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: [
+          GoRoute(
+            path: '/history',
+            pageBuilder: (c, s) => fadeThroughPage(s, const HistoryPage()),
           ),
         ],
       ),
@@ -20,7 +30,10 @@ final appRoutes = <RouteBase>[
         routes: [
           GoRoute(
             path: '/settings',
-            pageBuilder: (c, s) => fadeThroughPage(s, const SettingsPage()),
+            pageBuilder: (c, s) => fadeThroughPage(
+              s,
+              const SettingsPage(extraSections: [FastingSettingsSection()]),
+            ),
           ),
         ],
       ),

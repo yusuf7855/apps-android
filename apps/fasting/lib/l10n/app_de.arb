@@ -1,0 +1,286 @@
+{
+  "@@locale": "de",
+  "appTitle": "Window",
+  "navTimer": "Timer",
+  "navHistory": "Verlauf",
+  "navSettings": "Einstellungen",
+  "titleFasting": "Du fastest",
+  "titleEating": "Essensfenster",
+  "titleReady": "Bereit zum Fasten?",
+  "changePlan": "Plan ändern",
+  "elapsed": "Vergangen",
+  "eatingWindow": "Essensfenster",
+  "yourPlan": "Dein Plan",
+  "timeToFast": "Zeit zu fasten",
+  "readyWhenYouAre": "Starte, wann immer du bereit bist",
+  "nextFastAt": "Nächstes Fasten um {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} des Ziels",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Ziel erreicht! 🎉",
+  "started": "Start",
+  "goal": "Ziel",
+  "left": "Übrig",
+  "extra": "Extra",
+  "plan": "Plan",
+  "eating": "Essen",
+  "streak": "Serie",
+  "startFast": "Fasten starten",
+  "endFast": "Fasten beenden",
+  "editStart": "Startzeit bearbeiten",
+  "fastStartedToast": "Fasten gestartet. Ziel um {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Fasten geschafft: {duration}. Gut gemacht! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Fasten nach {duration} beendet",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "Du hast dein Ziel von {goal} erreicht! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "Fasten vorzeitig beenden?",
+  "endEarlyBody": "Du hast {elapsed} von {goal} gefastet. Es wird als nicht geschafft gespeichert.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Fastenphasen",
+  "stageRange": "{from}–{to} Std.",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "ab {from} Std.",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Jetzt",
+  "stageDigestingTitle": "Verdauung",
+  "stageDigestingBody": "Dein Körper ist noch mit deiner letzten Mahlzeit beschäftigt.",
+  "stageSettlingTitle": "Eingewöhnung",
+  "stageSettlingBody": "Die Verdauung kommt zur Ruhe. Hunger kann in Wellen kommen; Wasser, Tee oder schwarzer Kaffee können helfen.",
+  "stageFastingTitle": "Fasten",
+  "stageFastingBody": "Viele merken, dass der Hunger jetzt nachlässt. Trink weiter Wasser.",
+  "stageDeepTitle": "Tiefes Fasten",
+  "stageDeepBody": "Du hast die klassische 16-Stunden-Marke überschritten. Hör auf deinen Körper.",
+  "stageExtendedTitle": "Langes Fasten",
+  "stageExtendedBody": "Lange Fastenzeiten sind nicht für alle geeignet. Hör auf, wenn du dich unwohl fühlst.",
+  "disclaimer": "Nur zur Information, keine medizinische Beratung. Sprich vor dem Fasten mit deiner Ärztin oder deinem Arzt, wenn du schwanger bist oder stillst, Diabetes oder eine andere Erkrankung hast, Medikamente nimmst oder schon einmal eine Essstörung hattest.",
+  "choosePlan": "Wähle deinen Plan",
+  "planGentle": "Sanfter Einstieg",
+  "planEasy": "Leicht",
+  "planPopular": "Am beliebtesten",
+  "planIntermediate": "Fortgeschritten",
+  "planAdvanced": "Profi",
+  "planOmad": "Eine Mahlzeit am Tag",
+  "planCustom": "Eigener Plan",
+  "planCustomDesc": "Deine eigenen Stunden",
+  "customPlanTitle": "Eigener Plan",
+  "usePlan": "Diesen Plan nutzen",
+  "planChangedToast": "Plan auf {plan} geändert",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} Std. fasten",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} Std. essen",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Startzeit bearbeiten",
+  "editFastTitle": "Fasten bearbeiten",
+  "start": "Start",
+  "end": "Ende",
+  "durationOfGoal": "{duration} von {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Geschafft",
+  "notCompleted": "Nicht geschafft",
+  "errorEndBeforeStart": "Das Ende muss nach dem Start liegen.",
+  "errorFuture": "Zeiten dürfen nicht in der Zukunft liegen.",
+  "errorOverlap": "Überschneidet sich mit einem anderen Fasten.",
+  "deleteFast": "Fasten löschen",
+  "discardFast": "Dieses Fasten verwerfen",
+  "deleteFastTitle": "Dieses Fasten löschen?",
+  "deleteFastBody": "Es wird aus deinem Verlauf entfernt.",
+  "discardFastBody": "Der Timer stoppt und dieses Fasten wird nicht gespeichert.",
+  "fastDeleted": "Fasten gelöscht",
+  "fastUpdated": "Fasten aktualisiert",
+  "undo": "Rückgängig",
+  "historyTitle": "Verlauf",
+  "rangeWeek": "7 Tage",
+  "rangeMonth": "30 Tage",
+  "rangeQuarter": "90 Tage",
+  "rangeAll": "Gesamt",
+  "statStreak": "Aktuelle Serie",
+  "statLongest": "Längstes Fasten",
+  "statAverage": "Ø Fastendauer",
+  "statSuccess": "Ziele erreicht",
+  "lastSevenDays": "Letzte 7 Tage",
+  "lastThirtyDays": "Letzte 30 Tage",
+  "fastsTitle": "Deine Fastenzeiten",
+  "emptyHistoryTitle": "Noch kein Fasten",
+  "emptyHistoryBody": "Beende dein erstes Fasten, dann erscheint es hier.",
+  "days": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} Std.",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} Min.",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} Std. {minutes} Min.",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} Std.",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Fasten",
+  "notifyComplete": "Hinweis bei Zielerreichung",
+  "notifyCompleteSub": "Wenn du dein Ziel erreichst",
+  "notifyHalfway": "Halbzeit-Motivation",
+  "notifyHalfwaySub": "Ein kleiner Schub in der Mitte des Fastens",
+  "notifyStart": "Erinnerung ans Fasten",
+  "notifyStartSub": "Wenn dein Essensfenster endet",
+  "notifCompleteTitle": "Fasten geschafft 🎉",
+  "notifCompleteBody": "Du hast dein Ziel von {goal} erreicht. Beende dein Fasten, wann immer du bereit bist.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "Halbzeit 💪",
+  "notifHalfwayBody": "{done} geschafft, noch {left}. Du schaffst das.",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "Zeit, mit dem Fasten zu beginnen",
+  "notifStartBody": "Dein {plan}-Essensfenster ist vorbei. Tippe, um den Timer zu starten.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Fasten ganz einfach",
+  "onboarding1Body": "Starte dein Fasten mit einem Tipp und sieh zu, wie sich dein Fortschrittsring füllt.",
+  "onboarding2Title": "Finde dein Fenster",
+  "onboarding2Body": "13:11, 16:8, 18:6 oder eine Mahlzeit am Tag. Wechsle den Plan jederzeit.",
+  "onboarding3Title": "Sanfte Erinnerungen",
+  "onboarding3Body": "Wir sagen dir Bescheid, wenn dein Fasten geschafft ist. Deine Daten bleiben auf deinem Gerät.",
+  "paywallF1": "Alle Pläne: 18:6, 20:4 und OMAD",
+  "paywallF2": "Eigene Fastenzeiten",
+  "paywallF3": "Vollständiger Verlauf und Statistiken",
+  "paywallF4": "Keine Werbung"
+}

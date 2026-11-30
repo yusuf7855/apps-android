@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../services/fasting_notifications.dart';
 
 class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.shell});
@@ -12,6 +13,7 @@ class HomeShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(fastingNotificationSyncProvider);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
@@ -27,9 +29,14 @@ class HomeShell extends ConsumerWidget {
             },
             destinations: [
               NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: l10n.navHome,
+                icon: const Icon(Icons.timer_outlined),
+                selectedIcon: const Icon(Icons.timer_rounded),
+                label: l10n.navTimer,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.bar_chart_outlined),
+                selectedIcon: const Icon(Icons.bar_chart_rounded),
+                label: l10n.navHistory,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),

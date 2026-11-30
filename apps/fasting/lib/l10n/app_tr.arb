@@ -1,22 +1,286 @@
 {
   "@@locale": "tr",
   "appTitle": "Pencere",
-  "navHome": "Ana sayfa",
+  "navTimer": "Sayaç",
+  "navHistory": "Geçmiş",
   "navSettings": "Ayarlar",
-  "homeTitle": "Pencere",
-  "emptyTitle": "Henüz bir şey yok",
-  "emptyBody": "Başlamak için ilk öğeni ekle.",
-  "addItem": "Öğe ekle",
-  "itemHint": "Neyi hatırlamak istiyorsun?",
-  "itemCount": "{count} öğe",
-  "@itemCount": { "placeholders": { "count": { "type": "int" } } },
-  "onboarding1Title": "Pencere'ya hoş geldin",
-  "onboarding1Body": "Uygulamanın ana faydasını tek cümleyle anlat.",
-  "onboarding2Title": "Basit ve hızlı",
-  "onboarding2Body": "İhtiyacın olan her şey, fazlası değil.",
-  "onboarding3Title": "Gizlilik öncelikli",
-  "onboarding3Body": "Verilerin cihazında kalır. Bir kodla yedekleyebilirsin.",
-  "paywallF1": "Sınırsız öğe",
-  "paywallF2": "Reklamsız",
-  "paywallF3": "Tüm premium özellikler"
+  "titleFasting": "Oruçtasın",
+  "titleEating": "Yeme penceresi",
+  "titleReady": "Oruca hazır mısın?",
+  "changePlan": "Planı değiştir",
+  "elapsed": "Geçen süre",
+  "eatingWindow": "Yeme penceresi",
+  "yourPlan": "Planın",
+  "timeToFast": "Oruç zamanı",
+  "readyWhenYouAre": "Hazır olduğunda başla",
+  "nextFastAt": "Sonraki oruç: {time}",
+  "@nextFastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfGoal": "{percent} tamamlandı",
+  "@percentOfGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Hedefe ulaştın! 🎉",
+  "started": "Başlangıç",
+  "goal": "Hedef",
+  "left": "Kalan",
+  "extra": "Fazladan",
+  "plan": "Plan",
+  "eating": "Yeme",
+  "streak": "Seri",
+  "startFast": "Oruca başla",
+  "endFast": "Orucu bitir",
+  "editStart": "Başlangıç saatini düzenle",
+  "fastStartedToast": "Oruç başladı. Hedef: {time}",
+  "@fastStartedToast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastCompleteToast": "Oruç tamamlandı: {duration}. Harikasın! 🎉",
+  "@fastCompleteToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastEndedToast": "Oruç bitti: {duration}",
+  "@fastEndedToast": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedToast": "{goal} hedefine ulaştın! 🎉",
+  "@goalReachedToast": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "endEarlyTitle": "Orucu erken mi bitireceksin?",
+  "endEarlyBody": "Hedefin {goal}, şu ana kadar {elapsed} oruç tuttun. Tamamlanmamış olarak kaydedilecek.",
+  "@endEarlyBody": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stagesTitle": "Oruç evreleri",
+  "stageRange": "{from}–{to} sa",
+  "@stageRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "stageFrom": "{from}+ sa",
+  "@stageFrom": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "stageNow": "Şimdi",
+  "stageDigestingTitle": "Sindirim",
+  "stageDigestingBody": "Vücudun hâlâ son öğününle meşgul.",
+  "stageSettlingTitle": "Alışma",
+  "stageSettlingBody": "Sindirim yavaşlar. Açlık dalga dalga gelebilir; su, çay ya da sade kahve yardımcı olabilir.",
+  "stageFastingTitle": "Oruç",
+  "stageFastingBody": "Birçok kişi bu saatlerde açlığın hafiflediğini fark eder. Su içmeyi unutma.",
+  "stageDeepTitle": "Derin oruç",
+  "stageDeepBody": "Klasik 16 saatlik eşiği geçtin. Vücudunu dinle.",
+  "stageExtendedTitle": "Uzun oruç",
+  "stageExtendedBody": "Uzun oruçlar herkese uygun değildir. Kendini iyi hissetmezsen bırak.",
+  "disclaimer": "Yalnızca bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Hamileysen veya emziriyorsan, diyabet ya da başka bir sağlık sorunun varsa, ilaç kullanıyorsan veya yeme bozukluğu geçmişin varsa oruç tutmadan önce doktoruna danış.",
+  "choosePlan": "Planını seç",
+  "planGentle": "Yumuşak başlangıç",
+  "planEasy": "Kolay",
+  "planPopular": "En popüler",
+  "planIntermediate": "Orta seviye",
+  "planAdvanced": "İleri seviye",
+  "planOmad": "Günde tek öğün",
+  "planCustom": "Özel",
+  "planCustomDesc": "Kendi saatlerin",
+  "customPlanTitle": "Özel plan",
+  "usePlan": "Bu planı kullan",
+  "planChangedToast": "Plan {plan} olarak değişti",
+  "@planChangedToast": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursLabel": "{hours} sa oruç",
+  "@fastHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "eatHoursLabel": "{hours} sa yeme",
+  "@eatHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "editStartTitle": "Başlangıç saatini düzenle",
+  "editFastTitle": "Orucu düzenle",
+  "start": "Başlangıç",
+  "end": "Bitiş",
+  "durationOfGoal": "{duration} / {goal}",
+  "@durationOfGoal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Tamamlandı",
+  "notCompleted": "Tamamlanmadı",
+  "errorEndBeforeStart": "Bitiş, başlangıçtan sonra olmalı.",
+  "errorFuture": "Gelecekte bir saat seçilemez.",
+  "errorOverlap": "Başka bir oruçla çakışıyor.",
+  "deleteFast": "Orucu sil",
+  "discardFast": "Bu orucu iptal et",
+  "deleteFastTitle": "Bu oruç silinsin mi?",
+  "deleteFastBody": "Geçmişinden kaldırılacak.",
+  "discardFastBody": "Sayaç durur ve bu oruç kaydedilmez.",
+  "fastDeleted": "Oruç silindi",
+  "fastUpdated": "Oruç güncellendi",
+  "undo": "Geri al",
+  "historyTitle": "Geçmiş",
+  "rangeWeek": "7 gün",
+  "rangeMonth": "30 gün",
+  "rangeQuarter": "90 gün",
+  "rangeAll": "Tümü",
+  "statStreak": "Güncel seri",
+  "statLongest": "En uzun oruç",
+  "statAverage": "Ortalama oruç",
+  "statSuccess": "Ulaşılan hedef",
+  "lastSevenDays": "Son 7 gün",
+  "lastThirtyDays": "Son 30 gün",
+  "fastsTitle": "Oruçların",
+  "emptyHistoryTitle": "Henüz oruç yok",
+  "emptyHistoryBody": "İlk orucunu bitirdiğinde burada görünecek.",
+  "days": "{count} gün",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} sa",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{minutes} dk",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHm": "{hours} sa {minutes} dk",
+  "@durationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursValue": "{hours} sa",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingSection": "Oruç",
+  "notifyComplete": "Oruç tamamlandı bildirimi",
+  "notifyCompleteSub": "Hedefine ulaştığında",
+  "notifyHalfway": "Yarı yol hatırlatması",
+  "notifyHalfwaySub": "Orucun ortasında küçük bir motivasyon",
+  "notifyStart": "Oruç zamanı hatırlatıcısı",
+  "notifyStartSub": "Yeme pencerin kapandığında",
+  "notifCompleteTitle": "Oruç tamamlandı 🎉",
+  "notifCompleteBody": "{goal} hedefine ulaştın. Hazır olduğunda orucunu bitirebilirsin.",
+  "@notifCompleteBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHalfwayTitle": "Yarı yoldasın 💪",
+  "notifHalfwayBody": "{done} geride kaldı, {left} kaldı. Başaracaksın.",
+  "@notifHalfwayBody": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStartTitle": "Oruca başlama zamanı",
+  "notifStartBody": "{plan} planındaki yeme pencerin kapandı. Sayacı başlatmak için dokun.",
+  "@notifStartBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Title": "Oruç artık çok kolay",
+  "onboarding1Body": "Tek dokunuşla orucunu başlat, ilerleme halkasının dolmasını izle.",
+  "onboarding2Title": "Pencereni bul",
+  "onboarding2Body": "13:11, 16:8, 18:6 ya da günde tek öğün. Planını istediğin zaman değiştir.",
+  "onboarding3Title": "Nazik hatırlatıcılar",
+  "onboarding3Body": "Orucun tamamlandığında haber veririz. Verilerin cihazında kalır.",
+  "paywallF1": "Tüm planlar: 18:6, 20:4 ve tek öğün",
+  "paywallF2": "Özel oruç süreleri",
+  "paywallF3": "Tüm geçmiş ve istatistikler",
+  "paywallF4": "Reklamsız"
 }
