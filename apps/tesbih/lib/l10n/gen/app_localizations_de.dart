@@ -111,6 +111,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customTargetHint => '1 bis 9999';
 
   @override
+  String get numberTooLow => 'Mindestens 1';
+
+  @override
+  String numberTooHigh(String max) {
+    return 'Höchstens $max';
+  }
+
+  @override
   String get guidedShort => 'Nach dem Gebet';
 
   @override
@@ -217,6 +225,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dhikrDeleted => 'Dhikr gelöscht';
+
+  @override
+  String get undo => 'Rückgängig';
 
   @override
   String get statsTitle => 'Statistik';
@@ -368,6 +379,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reminderTime => 'Uhrzeit der Erinnerung';
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App blockiert';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
 
   @override
   String get reminderTitle => 'Tasbih';

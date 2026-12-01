@@ -28,6 +28,8 @@
   "endlessBody": "Terus menghitung, per putaran 33.",
   "customTarget": "Lainnya",
   "customTargetHint": "1 sampai 9999",
+  "numberTooLow": "Minimal 1",
+  "numberTooHigh": "Maksimal {max}",
 
   "guidedShort": "Setelah salat",
   "guidedTitle": "Dzikir setelah salat",
@@ -59,6 +61,7 @@
   "deleteDhikrBody": "Yang sudah kamu hitung tetap tercatat di statistik.",
   "dhikrAdded": "{name} ditambahkan",
   "dhikrDeleted": "Dzikir dihapus",
+  "undo": "Urungkan",
 
   "statsTitle": "Statistik",
   "goalLeft": "{count, plural, other{{count} lagi menuju target harian}}",
@@ -103,6 +106,11 @@
   "reminder": "Pengingat harian",
   "reminderSub": "Setiap hari pukul {time}",
   "reminderTime": "Waktu pengingat",
+  "reminderBlocked": "Notifikasi untuk aplikasi ini diblokir",
+  "reminderNeedsPermission": "Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
   "reminderTitle": "Tasbih",
   "reminderBody": "Dzikirmu hari ini sedang menunggumu",
 

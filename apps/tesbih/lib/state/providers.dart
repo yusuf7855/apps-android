@@ -290,6 +290,15 @@ class CounterNotifier extends Notifier<CounterState> {
 
   /// A custom dhikr was deleted.
   void forget(String id) => _set(state.forget(id));
+
+  /// Undoes [forget]: [id]'s [count] is back and, if it was being
+  /// counted ([active]), so is it.
+  void bringBack(String id, {required int count, required bool active}) => _set(
+    CounterState(
+      activeId: active ? id : state.activeId,
+      counts: {...state.counts, if (count > 0) id: count},
+    ),
+  );
 }
 
 final counterProvider = NotifierProvider<CounterNotifier, CounterState>(

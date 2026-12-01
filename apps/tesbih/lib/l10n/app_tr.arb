@@ -28,6 +28,8 @@
   "endlessBody": "33'lük turlarla durmadan sayar.",
   "customTarget": "Özel",
   "customTargetHint": "1 ile 9999 arası",
+  "numberTooLow": "Hedef en az 1 olmalı",
+  "numberTooHigh": "En fazla {max} olabilir",
 
   "guidedShort": "Namaz tesbihatı",
   "guidedTitle": "Namaz sonrası tesbihat",
@@ -59,6 +61,7 @@
   "deleteDhikrBody": "Saydıkların istatistiklerinde kalır.",
   "dhikrAdded": "{name} eklendi",
   "dhikrDeleted": "Zikir silindi",
+  "undo": "Geri al",
 
   "statsTitle": "İstatistik",
   "goalLeft": "{count, plural, other{Günlük hedefine {count} kaldı}}",
@@ -103,6 +106,11 @@
   "reminder": "Günlük hatırlatıcı",
   "reminderSub": "Her gün {time}",
   "reminderTime": "Hatırlatma saati",
+  "reminderBlocked": "Bu uygulamanın bildirimleri engelli",
+  "reminderNeedsPermission": "Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.",
+  "notificationsOffTitle": "Bildirimler kapalı",
+  "notificationsOffAndroid": "Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "notificationsOffIos": "Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › {app} › Bildirimler'den bildirimlere izin ver.",
   "reminderTitle": "Tesbih",
   "reminderBody": "Bugünkü zikrin seni bekliyor",
 

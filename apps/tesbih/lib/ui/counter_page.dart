@@ -249,7 +249,7 @@ class _TopBar extends ConsumerWidget {
                     '${l10n.today} ${l10n.todayOfGoal(formatCount(context, today), formatCount(context, goal))}',
                 child: Row(
                   children: [
-                    ProgressRing(
+                    PercentRing(
                       progress: today / goal,
                       size: 44,
                       stroke: 5,

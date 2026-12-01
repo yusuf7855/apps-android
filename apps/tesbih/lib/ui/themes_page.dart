@@ -8,6 +8,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
 import 'palette_theme.dart';
+import 'widgets.dart';
 
 /// The looks: the free rose-gold one and the premium bead themes, each
 /// previewed in the current brightness.
@@ -138,7 +139,7 @@ class _PaletteCard extends StatelessWidget {
                   ),
                 ),
                 child: Center(
-                  child: ProgressRing(
+                  child: PercentRing(
                     progress: 0.7,
                     size: 72,
                     stroke: 8,

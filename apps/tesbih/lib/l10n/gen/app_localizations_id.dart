@@ -110,6 +110,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get customTargetHint => '1 sampai 9999';
 
   @override
+  String get numberTooLow => 'Minimal 1';
+
+  @override
+  String numberTooHigh(String max) {
+    return 'Maksimal $max';
+  }
+
+  @override
   String get guidedShort => 'Setelah salat';
 
   @override
@@ -215,6 +223,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dhikrDeleted => 'Dzikir dihapus';
+
+  @override
+  String get undo => 'Urungkan';
 
   @override
   String get statsTitle => 'Statistik';
@@ -365,6 +376,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reminderTime => 'Waktu pengingat';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
 
   @override
   String get reminderTitle => 'Tasbih';
