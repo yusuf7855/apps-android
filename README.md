@@ -68,7 +68,7 @@ Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara, Vakit ve Tesbih 7 dilde (TR, EN,
 
 ![Vakit](docs/screenshots/prayer_overview.png)
 
-*Vakit: bugün (İstanbul, açık, TR), Ramazan'da iftara geri sayım (İstanbul, koyu, TR), dini günler (Diyanet takvimi) ve kıble (web'de pusula olmadığından sabit kadran; telefonda canlı pusula). Diyanet yöntemi kendi motorumuz ve resmî 2026 cetvelleriyle (25 şehir × 365 gün) ±1 dakika test edildi; diğer yöntemler `adhan_dart` + adhan-js test tabloları. Vakitler seçili şehrin saat diliminde gösterilir. Bildirimler saf bir planlayıcıdan gelir (iOS'ta 64 bildirim sınırı, Android'de tam zamanlı alarm izni `SCHEDULE_EXACT_ALARM`). Geçiş/açılış reklamı ve açılış paywall'ı yok; ücretsiz favori sayısı uzaktan ayarlanır (`prayer.freeFavorites`). Şehir ve konum analitiğe gitmez. Kaynaklar ve lisanslar: `apps/prayer/ASSETS.md`.*
+*Vakit: bugün (İstanbul, açık, TR), Ramazan'da iftara geri sayım (İstanbul, koyu, TR), dini günler (Diyanet takvimi) ve canlı kıble pusulası (web demosunda telefon kıbleye dönük varsayılır). Diyanet yöntemi kendi motorumuz ve resmî 2026 cetvelleriyle (25 şehir × 365 gün) ±1 dakika test edildi; diğer yöntemler `adhan_dart` + adhan-js test tabloları. Vakitler seçili şehrin saat diliminde gösterilir. Bildirimler saf bir planlayıcıdan gelir (iOS'ta 64 bildirim sınırı, Android'de tam zamanlı alarm izni `SCHEDULE_EXACT_ALARM`). Geçiş/açılış reklamı ve açılış paywall'ı yok; ücretsiz favori sayısı uzaktan ayarlanır (`prayer.freeFavorites`). Şehir ve konum analitiğe gitmez. Kaynaklar ve lisanslar: `apps/prayer/ASSETS.md`.*
 
 ![Tesbih](docs/screenshots/tesbih_overview.png)
 
