@@ -4,9 +4,9 @@
   "type": "keystore",
   "app": "",
   "notes": "Vakit'i Play'e yüklemek için imzalı AAB gerekecek. docs/PC_CALISANI.md'deki keystore tarifini uygula (main'i çek). t027'den sonra yap.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-12-01T06:34:32Z",
   "started_at": "2026-12-01T06:45:49Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T06:46:06Z",
+  "summary": "Play yükleme anahtarı oluşturuldu: ~/appfactory-keys/upload.jks (PKCS12, RSA 4096, alias upload, geçerlilik 2054-04-18'e kadar, CN=App Factory Upload, C=TR) ve ~/appfactory-keys/key.properties; klasör 700, dosyalar 600. Şifre rastgele üretildi, hiçbir yere yazdırılmadı; hiçbir şey commit edilmedi. SHA-1: 02:7A:F7:88:62:E4:D2:38:D9:AA:1F:5F:95:2A:93:11:B9:41:03:B5 — SHA-256: 5B:8C:3B:A7:38:EC:CA:A9:E8:C7:DE:D5:47:59:AC:78:A7:D9:17:15:A5:EB:1E:A2:6C:D4:8D:24:7A:1C:44:BC. SAHİBİNE NOT: ~/appfactory-keys klasörünü şifre yöneticisine/USB'ye yedekle; kaybolursa Play Console'dan yükleme anahtarı sıfırlatmak gerekir."
 }
