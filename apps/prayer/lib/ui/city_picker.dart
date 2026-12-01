@@ -66,6 +66,8 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
         widget.onPicked(now.place!);
       case LocateStatus.deniedForever:
       case LocateStatus.disabled:
+        // Back from the settings with nothing changed: the card says it.
+        if (now.quiet) return;
         final open = await _ask(
           title: now.status == LocateStatus.disabled
               ? l10n.locationOffTitle

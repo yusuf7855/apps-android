@@ -26,7 +26,12 @@ enum LocateStatus {
 
 @immutable
 class LocateState {
-  const LocateState(this.status, {this.place, this.attempt = 0});
+  const LocateState(
+    this.status, {
+    this.place,
+    this.attempt = 0,
+    this.quiet = false,
+  });
 
   final LocateStatus status;
 
@@ -36,6 +41,10 @@ class LocateState {
   /// Counts taps on "use my location", so every outcome is a new state.
   final int attempt;
 
+  /// An automatic retry (back from the system settings): its outcome only
+  /// updates the card, it never opens a dialog again.
+  final bool quiet;
+
   bool get busy =>
       status == LocateStatus.locating || status == LocateStatus.found;
 
@@ -44,10 +53,11 @@ class LocateState {
       other is LocateState &&
       other.status == status &&
       other.place == place &&
-      other.attempt == attempt;
+      other.attempt == attempt &&
+      other.quiet == quiet;
 
   @override
-  int get hashCode => Object.hash(status, place, attempt);
+  int get hashCode => Object.hash(status, place, attempt, quiet);
 }
 
 /// "Use my location", start to end, outside the widget tree: the system
@@ -68,14 +78,40 @@ class LocateNotifier extends Notifier<LocateState> {
 
   bool _settingsOpened = false;
 
+  /// Times the app went to the background, and that count when the card's
+  /// last outcome was set: an outcome set before the user left (not one
+  /// that arrived while the permission dialog had the app paused) may be
+  /// outdated when they come back.
+  int _pauses = 0;
+  int _outcomePauses = 0;
+
+  @override
+  set state(LocateState value) {
+    super.state = value;
+    _outcomePauses = _pauses;
+  }
+
   @override
   LocateState build() {
-    // Back from the system settings after "open settings": try again.
     final lifecycle = AppLifecycleListener(
+      onPause: () => _pauses++,
       onResume: () {
-        if (!_settingsOpened) return;
-        _settingsOpened = false;
-        unawaited(locate());
+        if (_settingsOpened) {
+          // Back from "open settings": try again, without asking again
+          // if nothing changed there.
+          _settingsOpened = false;
+          unawaited(locate(quiet: true));
+        } else if (_outcomePauses < _pauses &&
+            const {
+              LocateStatus.denied,
+              LocateStatus.deniedForever,
+              LocateStatus.disabled,
+              LocateStatus.notFound,
+            }.contains(state.status)) {
+          // Location or the permission may have been changed outside the
+          // app: don't keep showing an outdated message.
+          state = LocateState(LocateStatus.idle, attempt: state.attempt);
+        }
       },
     );
     ref.onDispose(lifecycle.dispose);
@@ -84,10 +120,10 @@ class LocateNotifier extends Notifier<LocateState> {
 
   LocationService get _service => ref.read(locationServiceProvider);
 
-  Future<void> locate() async {
+  Future<void> locate({bool quiet = false}) async {
     if (state.busy) return;
     final attempt = state.attempt + 1;
-    state = LocateState(LocateStatus.locating, attempt: attempt);
+    state = LocateState(LocateStatus.locating, attempt: attempt, quiet: quiet);
     LocateStatus outcome;
     Place? place;
     try {
@@ -132,7 +168,7 @@ class LocateNotifier extends Notifier<LocateState> {
         'outcome': outcome.name,
       }),
     );
-    state = LocateState(outcome, place: place, attempt: attempt);
+    state = LocateState(outcome, place: place, attempt: attempt, quiet: quiet);
     if (place == null) return;
     await Future<void>.delayed(confirmFor);
     if (!ref.mounted) return;

@@ -163,6 +163,56 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('back from settings unchanged: no second dialog; '
+      'a stale message clears on resume', (tester) async {
+    final services = await createServices(tester);
+    final clock = FakeClock.istanbul(DateTime(2026, 11, 30), 10, 0);
+    final location = FakeLocation(
+      const LocationResult(LocationOutcome.disabled),
+    );
+    await launchApp(tester, services, clock: clock, location: location);
+    await tester.tap(find.text('Use my location'));
+    await pumpFrames(tester, 6);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Open settings'),
+      ),
+    );
+    await pumpFrames(tester, 6);
+    expect(location.settingsOpened, 1);
+
+    // The user comes back without turning location on: the app retries
+    // quietly and the card says it, but no dialog pops up again.
+    Future<void> background() async {
+      for (final s in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await pumpFrames(tester, 6);
+    }
+
+    await background();
+    expect(location.calls, 2);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Location services are off'), findsWidgets);
+
+    // Location turned on elsewhere (quick settings): back in the app the
+    // outdated message is gone.
+    location.result = const LocationResult(LocationOutcome.unavailable);
+    await background();
+    expect(find.text('Location services are off'), findsNothing);
+    expect(find.text('Use my location'), findsOneWidget);
+    await unmount(tester);
+  });
+
   testWidgets('found from the full-screen picker: saved, then it closes', (
     tester,
   ) async {
