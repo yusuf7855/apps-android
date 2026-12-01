@@ -20,12 +20,14 @@
 //   * `"notificationSounds": ["chime"]` → keeps res/raw/chime.* through
 //     resource shrinking (it is only referenced by name from Dart)
 //   * scheduled-notification + boot receivers (reminders survive reboots)
-//   * AdMob APPLICATION_ID meta-data (the app crashes on start without it)
+//   * AdMob APPLICATION_ID meta-data (the app crashes on start without it);
+//     removed again for `"ads": false` (apps for children)
 //   * localized app name, monochrome notification icon, predictive back
 //   * cleartext HTTP allowed in debug builds only (local backend)
 // iOS
 //   * bundle identifier, display name, supported localizations
 //   * GADApplicationIdentifier, SKAdNetworkItems, ATT usage description
+//     (all removed for `"ads": false`)
 //   * `"location"` → NSLocationWhenInUseUsageDescription, plus the "always"
 //     key with the same text: the location plugin's binary references that
 //     API and App Store processing flags a build without the key (the app
@@ -255,6 +257,17 @@ plugins {''');
             tools:node="remove"/>
     </application>''');
     }
+    if (!cfg.usesAds) {
+      // An app scaffolded with ads that turned into a kids app: drop the id.
+      s = s.replaceFirst(
+        RegExp(
+          r'\n\s*<!-- AdMob app id[^\n]*-->\s*<meta-data\s*'
+          r'android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"'
+          r'\s*android:value="[^"]*"/>',
+        ),
+        '',
+      );
+    }
     if (cfg.usesAds) {
       if (!s.contains('com.google.android.gms.ads.APPLICATION_ID')) {
         s = s.replaceFirst('    </application>', '''
@@ -429,6 +442,25 @@ class IosPatcher extends Patcher {
   void _infoPlist() {
     var s = read(_plist);
     s = _setString(s, 'CFBundleDisplayName', cfg.defaultName);
+    if (!cfg.usesAds) {
+      // No ads: no AdMob id, no tracking prompt text, no SKAdNetwork ids.
+      for (final key in [
+        'GADApplicationIdentifier',
+        'NSUserTrackingUsageDescription',
+      ]) {
+        s = s.replaceFirst(
+          RegExp('\\s*<key>$key</key>\\s*<string>[^<]*</string>'),
+          '',
+        );
+      }
+      s = s.replaceFirst(
+        RegExp(
+          r'\s*<key>SKAdNetworkItems</key>\s*<array>.*?</array>',
+          dotAll: true,
+        ),
+        '',
+      );
+    }
     if (cfg.usesAds) {
       s = _setString(s, 'GADApplicationIdentifier', cfg.admobIos);
       s = _setString(
