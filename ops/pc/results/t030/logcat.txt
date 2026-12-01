@@ -1,0 +1,126 @@
+12-01 10:30:34.590 E/pfactory.tesbih( 8064): Not starting debugger since process cannot load the jdwp agent.
+12-01 10:30:34.729 E/ashmem  ( 8064): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 10:30:34.772 W/pfactory.tesbih( 8064): type=1400 audit(0.0:123): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c224,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.tesbih
+12-01 10:31:17.479 W/ResourcesManager( 8064): Found a null ResourcesImpl, skipped.
+12-01 10:31:17.483 W/pfactory.tesbih( 8064): Failed to find entry 'classes.dex': Entry not found
+12-01 10:31:17.693 E/adservices( 8064): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 10:31:18.803 W/chromium( 8064): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 10:32:39.855 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:33:04.221 W/InteractionJankMonitor( 8064): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.appfactory.tesbih
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1035888, 53012762, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1035902, 41764387, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1035960, 109709806, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1035989, 95675557, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1036047, 23530227, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1036069, 21573477, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:04.564 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1036098, 21839520, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:25.160 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e8844b0
+12-01 10:33:25.400 W/RemoteInputConnectionImpl( 8064): requestCursorUpdates on inactive InputConnection
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046300, 5637276, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046322, 5380569, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046344, 3425278, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046366, 5253570, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046388, 6689404, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046410, 2491321, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046432, 5903655, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046454, 1878239, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046476, 5300240, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046498, 5577449, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046520, 5124825, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046542, 5917075, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:25.448 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1046564, 6187243, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:28.326 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056757, 2224186, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056786, 5519728, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056815, 7960229, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056844, 6333230, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056873, 5971064, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056902, 5702523, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056931, 6887273, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056960, 3966316, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1056989, 3806441, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1057018, 3057025, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1057047, 6437026, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1057076, 5679693, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:45.864 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1057105, 6097861, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:33:59.028 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e8844b0
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063747, 6103605, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063769, 6264523, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063791, 9001607, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063813, 5537733, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063835, 5232608, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063857, 5339484, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063879, 7349943, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063901, 5281110, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063923, 5001319, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063945, 5425612, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063967, 5034196, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1063989, 1688905, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:33:59.314 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1064011, 5378655, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1073907, 5484123, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1073936, 4372498, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1073965, 4624166, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1073994, 10196000, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074023, 2542167, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074052, 3784459, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074081, 3828210, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074110, 5024669, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074139, 6280336, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074168, 4249754, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074197, 2369588, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074226, 4369505, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:19.301 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1074255, 7876339, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:34:21.520 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e8844b0
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075661, 5953891, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075683, 5320267, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075705, 5378726, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075727, 5972227, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075749, 1533894, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075771, 5294311, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075793, 6160770, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075815, 2064771, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075837, 6051563, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075859, 2994397, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075881, 1812523, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075903, 5289107, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:21.819 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1075925, 8605358, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:34:36.491 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:35:21.910 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:35:48.413 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135773, 12335277, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135809, 9231861, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135838, 6277570, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135867, 5248654, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135896, 6151654, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135925, 5831030, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135954, 5591156, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1135983, 5273073, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1136012, 5828032, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1136041, 5623575, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1136070, 1869992, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1136099, 5752743, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:22.515 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1136128, 7669952, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.tesbih>
+12-01 10:36:40.547 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e8844b0
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145153, 5759477, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145168, 5685352, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145190, 5589311, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145212, 2327020, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145234, 2213563, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145256, 2034605, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145278, 6377022, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145300, 5988981, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145322, 5247815, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145344, 5213149, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145366, 2140817, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145388, 5383651, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:40.832 W/FrameTracker( 8064): Missed SF frame:JANK_COMPOSER, 1145410, 6253776, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.tesbih>
+12-01 10:36:50.633 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:38:51.356 W/WindowOnBackDispatcher( 8064): sendCancelIfRunning: isInProgress=false callback=m70@2261e2c
+12-01 10:40:32.717 E/pfactory.tesbih(11630): Not starting debugger since process cannot load the jdwp agent.
+12-01 10:40:32.844 E/ashmem  (11630): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 10:40:32.948 W/pfactory.tesbih(11630): type=1400 audit(0.0:130): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c224,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.tesbih
+12-01 10:40:33.268 W/pfactory.tesbih(11630): Failed to find entry 'classes.dex': Entry not found
+12-01 10:40:33.331 E/chromium(11630): [1201/104033.331190:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-01 10:40:33.646 E/adservices(11630): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 10:40:34.990 W/chromium(11630): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 10:41:51.152 W/WindowOnBackDispatcher(11630): sendCancelIfRunning: isInProgress=false callback=m70@14ed468
