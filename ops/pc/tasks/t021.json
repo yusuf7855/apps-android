@@ -4,9 +4,9 @@
   "type": "ios_sim",
   "app": "prayer",
   "notes": "Yeni ezan vakti uygulaması. Açılışta çökme var mı, karşılama ekranında şehir seçimi düzgün mü, Arapça ayet metni doğru (sağdan sola, harekeli) görünüyor mu bak.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T19:49:42Z",
   "started_at": "2026-12-01T05:24:13Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T05:27:11Z",
+  "summary": "Vakit (prayer) iOS simülatöründe (AppFactory iPhone, iOS 26.2) debug derlendi (main 2b60566), kuruldu, açıldı; 20 sn sonra süreç çalışıyordu, çökme yok. Karşılama/şehir seçimi düzgün: 'Nerede namaz kılıyorsunuz?', arama kutusu, 'Konumumu kullan', Popüler listesi (İstanbul, Ankara, İzmir, Bursa, Konya, Antalya). Gözlemler: (1) 'Konumumu kullan' kartında dokunulmadan yükleme çarkı dönüyor (otomatik konum isteği mi? izin penceresi görünmedi). (2) Başlıktaki güneş görseli alt metindeki 'seçin.' kelimesinin üzerine biniyor. (3) Arapça ayet bu ekranda yok; şehir seçimi sonrası olduğundan bu adımlarla (dokunma yok) kontrol edilemedi. Ekran: results/t021/ios.png"
 }
