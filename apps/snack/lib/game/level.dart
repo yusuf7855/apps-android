@@ -25,7 +25,6 @@ enum Snack {
   cherries,
   donut,
   cupcake,
-  carrot,
   grapes,
   watermelon,
   candy,
@@ -37,7 +36,6 @@ enum Snack {
   blueberries,
   pineapple,
   cheese,
-  pretzel,
 }
 
 /// How a static block is painted (and how it feels).

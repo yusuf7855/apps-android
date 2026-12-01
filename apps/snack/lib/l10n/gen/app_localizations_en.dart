@@ -13,63 +13,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Yum Drop';
 
   @override
-  String get navHome => 'Home';
+  String get play => 'Play';
 
   @override
-  String get navSettings => 'Settings';
+  String get worldMeadow => 'Sunny Meadow';
 
   @override
-  String get homeTitle => 'Yum Drop';
+  String get worldClouds => 'Candy Clouds';
 
   @override
-  String get emptyTitle => 'Nothing here yet';
+  String get worldBeach => 'Sunny Beach';
 
   @override
-  String get emptyBody => 'Add your first item to get started.';
-
-  @override
-  String get addItem => 'Add item';
-
-  @override
-  String get itemHint => 'What do you want to remember?';
-
-  @override
-  String itemCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count items',
-      one: '1 item',
-    );
-    return '$_temp0';
+  String levelN(int n) {
+    return 'Level $n';
   }
 
   @override
-  String get onboarding1Title => 'Welcome to Yum Drop';
+  String starsOf(int count) {
+    return '$count of 3 stars';
+  }
 
   @override
-  String get onboarding1Body =>
-      'Describe the main benefit of your app in one sentence.';
+  String totalStars(int count) {
+    return '$count stars';
+  }
 
   @override
-  String get onboarding2Title => 'Simple and fast';
+  String get win3 => 'Delicious!';
 
   @override
-  String get onboarding2Body => 'Everything you need, nothing you don\'t.';
+  String get win2 => 'Yummy!';
 
   @override
-  String get onboarding3Title => 'Private by design';
+  String get win1 => 'Yum!';
 
   @override
-  String get onboarding3Body =>
-      'Your data stays on your device. Back it up with a code.';
+  String get oops => 'Oops!';
 
   @override
-  String get paywallF1 => 'Unlimited items';
+  String get tryAgain => 'Try again';
 
   @override
-  String get paywallF2 => 'No ads';
+  String get next => 'Next';
 
   @override
-  String get paywallF3 => 'All premium features';
+  String get again => 'Again';
+
+  @override
+  String get map => 'Map';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get locked => 'Locked';
+
+  @override
+  String get askGrownUp => 'Ask a grown-up';
+
+  @override
+  String get parentsTitle => 'For parents';
+
+  @override
+  String get gateTitle => 'Ask a grown-up';
+
+  @override
+  String gateBody(String numbers) {
+    return 'Enter these numbers: $numbers';
+  }
+
+  @override
+  String get num0 => 'zero';
+
+  @override
+  String get num1 => 'one';
+
+  @override
+  String get num2 => 'two';
+
+  @override
+  String get num3 => 'three';
+
+  @override
+  String get num4 => 'four';
+
+  @override
+  String get num5 => 'five';
+
+  @override
+  String get num6 => 'six';
+
+  @override
+  String get num7 => 'seven';
+
+  @override
+  String get num8 => 'eight';
+
+  @override
+  String get num9 => 'nine';
+
+  @override
+  String get unlockTitle => 'Unlock every world';
+
+  @override
+  String get unlockBody =>
+      'Candy Clouds and Sunny Beach: 24 more levels with balloons, see-saws, puff clouds and soap bubbles. One-time purchase: no subscription, no ads.';
+
+  @override
+  String unlockCta(String price) {
+    return 'Unlock for $price';
+  }
+
+  @override
+  String get unlocked => 'Every world is unlocked. Thank you!';
+
+  @override
+  String get restore => 'Restore purchase';
+
+  @override
+  String get sound => 'Sound effects';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get systemLanguage => 'Phone language';
+
+  @override
+  String get backup => 'Move progress to a new phone';
+
+  @override
+  String get privacy => 'Privacy policy';
+
+  @override
+  String get terms => 'Terms of use';
+
+  @override
+  String get noAdsNote =>
+      'No ads. No tracking. No accounts. Made with love for little ones.';
+
+  @override
+  String get credits => 'Credits';
+
+  @override
+  String get creditsBody =>
+      '3D art: Microsoft Fluent Emoji (MIT License). Font: Baloo 2 (SIL Open Font License). The friends, the scenery, the sounds and the physics were made for this game.';
+
+  @override
+  String get aboutGame =>
+      'A gentle physics puzzle for ages 4–8: cut vines, pop balloons and bubbles, move planks and puff clouds so the snack reaches a hungry friend. No timers, no lives: every try is fine.';
 }

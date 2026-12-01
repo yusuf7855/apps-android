@@ -13,56 +13,154 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'Hapır Hupur';
 
   @override
-  String get navHome => 'Ana sayfa';
+  String get play => 'Oyna';
 
   @override
-  String get navSettings => 'Ayarlar';
+  String get worldMeadow => 'Güneşli Çayır';
 
   @override
-  String get homeTitle => 'Hapır Hupur';
+  String get worldClouds => 'Şeker Bulutlar';
 
   @override
-  String get emptyTitle => 'Henüz bir şey yok';
+  String get worldBeach => 'Güneşli Kumsal';
 
   @override
-  String get emptyBody => 'Başlamak için ilk öğeni ekle.';
-
-  @override
-  String get addItem => 'Öğe ekle';
-
-  @override
-  String get itemHint => 'Neyi hatırlamak istiyorsun?';
-
-  @override
-  String itemCount(int count) {
-    return '$count öğe';
+  String levelN(int n) {
+    return 'Seviye $n';
   }
 
   @override
-  String get onboarding1Title => 'Hapır Hupur\'ya hoş geldin';
+  String starsOf(int count) {
+    return '3 yıldızdan $count';
+  }
 
   @override
-  String get onboarding1Body => 'Uygulamanın ana faydasını tek cümleyle anlat.';
+  String totalStars(int count) {
+    return '$count yıldız';
+  }
 
   @override
-  String get onboarding2Title => 'Basit ve hızlı';
+  String get win3 => 'Nefis!';
 
   @override
-  String get onboarding2Body => 'İhtiyacın olan her şey, fazlası değil.';
+  String get win2 => 'Hapır hupur!';
 
   @override
-  String get onboarding3Title => 'Gizlilik öncelikli';
+  String get win1 => 'Ham!';
 
   @override
-  String get onboarding3Body =>
-      'Verilerin cihazında kalır. Bir kodla yedekleyebilirsin.';
+  String get oops => 'Hay aksi!';
 
   @override
-  String get paywallF1 => 'Sınırsız öğe';
+  String get tryAgain => 'Yeniden dene';
 
   @override
-  String get paywallF2 => 'Reklamsız';
+  String get next => 'Sonraki';
 
   @override
-  String get paywallF3 => 'Tüm premium özellikler';
+  String get again => 'Tekrar';
+
+  @override
+  String get map => 'Harita';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get locked => 'Kilitli';
+
+  @override
+  String get askGrownUp => 'Bir büyüğüne sor';
+
+  @override
+  String get parentsTitle => 'Ebeveynler için';
+
+  @override
+  String get gateTitle => 'Bir büyüğüne sor';
+
+  @override
+  String gateBody(String numbers) {
+    return 'Şu sayıları gir: $numbers';
+  }
+
+  @override
+  String get num0 => 'sıfır';
+
+  @override
+  String get num1 => 'bir';
+
+  @override
+  String get num2 => 'iki';
+
+  @override
+  String get num3 => 'üç';
+
+  @override
+  String get num4 => 'dört';
+
+  @override
+  String get num5 => 'beş';
+
+  @override
+  String get num6 => 'altı';
+
+  @override
+  String get num7 => 'yedi';
+
+  @override
+  String get num8 => 'sekiz';
+
+  @override
+  String get num9 => 'dokuz';
+
+  @override
+  String get unlockTitle => 'Tüm dünyaları aç';
+
+  @override
+  String get unlockBody =>
+      'Şeker Bulutlar ve Güneşli Kumsal: balon, tahterevalli, üfleyen bulut ve sabun köpüğüyle 24 yeni seviye. Tek seferlik ödeme: abonelik yok, reklam yok.';
+
+  @override
+  String unlockCta(String price) {
+    return '$price ile aç';
+  }
+
+  @override
+  String get unlocked => 'Tüm dünyalar açık. Teşekkürler!';
+
+  @override
+  String get restore => 'Satın alımı geri yükle';
+
+  @override
+  String get sound => 'Ses efektleri';
+
+  @override
+  String get language => 'Dil';
+
+  @override
+  String get systemLanguage => 'Telefonun dili';
+
+  @override
+  String get backup => 'İlerlemeyi yeni telefona taşı';
+
+  @override
+  String get privacy => 'Gizlilik politikası';
+
+  @override
+  String get terms => 'Kullanım koşulları';
+
+  @override
+  String get noAdsNote =>
+      'Reklam yok. Takip yok. Hesap yok. Minikler için sevgiyle yapıldı.';
+
+  @override
+  String get credits => 'Emeği geçenler';
+
+  @override
+  String get creditsBody =>
+      '3B çizimler: Microsoft Fluent Emoji (MIT Lisansı). Yazı tipi: Baloo 2 (SIL Open Font License). Arkadaşlar, manzaralar, sesler ve fizik bu oyun için yapıldı.';
+
+  @override
+  String get aboutGame =>
+      '4–8 yaş için sakin bir fizik bulmacası: sarmaşıkları kes, balonları ve köpükleri patlat, tahtaları kaldır, bulutları üflet; atıştırmalık aç arkadaşa ulaşsın. Süre yok, can yok: her deneme olur.';
 }

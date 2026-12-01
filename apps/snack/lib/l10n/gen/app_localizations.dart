@@ -5,7 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -94,117 +99,296 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('pt'),
     Locale('tr'),
   ];
 
-  /// No description provided for @appTitle.
+  /// App name shown on the title screen (store name in this language).
   ///
   /// In en, this message translates to:
   /// **'Yum Drop'**
   String get appTitle;
 
-  /// No description provided for @navHome.
+  /// No description provided for @play.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
-  String get navHome;
+  /// **'Play'**
+  String get play;
 
-  /// No description provided for @navSettings.
+  /// No description provided for @worldMeadow.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
-  String get navSettings;
+  /// **'Sunny Meadow'**
+  String get worldMeadow;
 
-  /// No description provided for @homeTitle.
+  /// No description provided for @worldClouds.
   ///
   /// In en, this message translates to:
-  /// **'Yum Drop'**
-  String get homeTitle;
+  /// **'Candy Clouds'**
+  String get worldClouds;
 
-  /// No description provided for @emptyTitle.
+  /// No description provided for @worldBeach.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get emptyTitle;
+  /// **'Sunny Beach'**
+  String get worldBeach;
 
-  /// No description provided for @emptyBody.
+  /// No description provided for @levelN.
   ///
   /// In en, this message translates to:
-  /// **'Add your first item to get started.'**
-  String get emptyBody;
+  /// **'Level {n}'**
+  String levelN(int n);
 
-  /// No description provided for @addItem.
+  /// No description provided for @starsOf.
   ///
   /// In en, this message translates to:
-  /// **'Add item'**
-  String get addItem;
+  /// **'{count} of 3 stars'**
+  String starsOf(int count);
 
-  /// No description provided for @itemHint.
+  /// No description provided for @totalStars.
   ///
   /// In en, this message translates to:
-  /// **'What do you want to remember?'**
-  String get itemHint;
+  /// **'{count} stars'**
+  String totalStars(int count);
 
-  /// No description provided for @itemCount.
+  /// No description provided for @win3.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 item} other{{count} items}}'**
-  String itemCount(int count);
+  /// **'Delicious!'**
+  String get win3;
 
-  /// No description provided for @onboarding1Title.
+  /// No description provided for @win2.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Yum Drop'**
-  String get onboarding1Title;
+  /// **'Yummy!'**
+  String get win2;
 
-  /// No description provided for @onboarding1Body.
+  /// No description provided for @win1.
   ///
   /// In en, this message translates to:
-  /// **'Describe the main benefit of your app in one sentence.'**
-  String get onboarding1Body;
+  /// **'Yum!'**
+  String get win1;
 
-  /// No description provided for @onboarding2Title.
+  /// No description provided for @oops.
   ///
   /// In en, this message translates to:
-  /// **'Simple and fast'**
-  String get onboarding2Title;
+  /// **'Oops!'**
+  String get oops;
 
-  /// No description provided for @onboarding2Body.
+  /// No description provided for @tryAgain.
   ///
   /// In en, this message translates to:
-  /// **'Everything you need, nothing you don\'t.'**
-  String get onboarding2Body;
+  /// **'Try again'**
+  String get tryAgain;
 
-  /// No description provided for @onboarding3Title.
+  /// No description provided for @next.
   ///
   /// In en, this message translates to:
-  /// **'Private by design'**
-  String get onboarding3Title;
+  /// **'Next'**
+  String get next;
 
-  /// No description provided for @onboarding3Body.
+  /// No description provided for @again.
   ///
   /// In en, this message translates to:
-  /// **'Your data stays on your device. Back it up with a code.'**
-  String get onboarding3Body;
+  /// **'Again'**
+  String get again;
 
-  /// No description provided for @paywallF1.
+  /// No description provided for @map.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited items'**
-  String get paywallF1;
+  /// **'Map'**
+  String get map;
 
-  /// No description provided for @paywallF2.
+  /// No description provided for @back.
   ///
   /// In en, this message translates to:
-  /// **'No ads'**
-  String get paywallF2;
+  /// **'Back'**
+  String get back;
 
-  /// No description provided for @paywallF3.
+  /// No description provided for @locked.
   ///
   /// In en, this message translates to:
-  /// **'All premium features'**
-  String get paywallF3;
+  /// **'Locked'**
+  String get locked;
+
+  /// No description provided for @askGrownUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a grown-up'**
+  String get askGrownUp;
+
+  /// No description provided for @parentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For parents'**
+  String get parentsTitle;
+
+  /// No description provided for @gateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a grown-up'**
+  String get gateTitle;
+
+  /// No description provided for @gateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter these numbers: {numbers}'**
+  String gateBody(String numbers);
+
+  /// No description provided for @num0.
+  ///
+  /// In en, this message translates to:
+  /// **'zero'**
+  String get num0;
+
+  /// No description provided for @num1.
+  ///
+  /// In en, this message translates to:
+  /// **'one'**
+  String get num1;
+
+  /// No description provided for @num2.
+  ///
+  /// In en, this message translates to:
+  /// **'two'**
+  String get num2;
+
+  /// No description provided for @num3.
+  ///
+  /// In en, this message translates to:
+  /// **'three'**
+  String get num3;
+
+  /// No description provided for @num4.
+  ///
+  /// In en, this message translates to:
+  /// **'four'**
+  String get num4;
+
+  /// No description provided for @num5.
+  ///
+  /// In en, this message translates to:
+  /// **'five'**
+  String get num5;
+
+  /// No description provided for @num6.
+  ///
+  /// In en, this message translates to:
+  /// **'six'**
+  String get num6;
+
+  /// No description provided for @num7.
+  ///
+  /// In en, this message translates to:
+  /// **'seven'**
+  String get num7;
+
+  /// No description provided for @num8.
+  ///
+  /// In en, this message translates to:
+  /// **'eight'**
+  String get num8;
+
+  /// No description provided for @num9.
+  ///
+  /// In en, this message translates to:
+  /// **'nine'**
+  String get num9;
+
+  /// No description provided for @unlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock every world'**
+  String get unlockTitle;
+
+  /// No description provided for @unlockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Candy Clouds and Sunny Beach: 24 more levels with balloons, see-saws, puff clouds and soap bubbles. One-time purchase: no subscription, no ads.'**
+  String get unlockBody;
+
+  /// No description provided for @unlockCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for {price}'**
+  String unlockCta(String price);
+
+  /// No description provided for @unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Every world is unlocked. Thank you!'**
+  String get unlocked;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get restore;
+
+  /// No description provided for @sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get sound;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @systemLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get systemLanguage;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Move progress to a new phone'**
+  String get backup;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacy;
+
+  /// No description provided for @terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get terms;
+
+  /// No description provided for @noAdsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads. No tracking. No accounts. Made with love for little ones.'**
+  String get noAdsNote;
+
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get credits;
+
+  /// No description provided for @creditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'3D art: Microsoft Fluent Emoji (MIT License). Font: Baloo 2 (SIL Open Font License). The friends, the scenery, the sounds and the physics were made for this game.'**
+  String get creditsBody;
+
+  /// No description provided for @aboutGame.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle physics puzzle for ages 4–8: cut vines, pop balloons and bubbles, move planks and puff clouds so the snack reaches a hungry friend. No timers, no lives: every try is fine.'**
+  String get aboutGame;
 }
 
 class _AppLocalizationsDelegate
@@ -217,8 +401,15 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'id',
+    'pt',
+    'tr',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -227,8 +418,18 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'tr':
       return AppLocalizationsTr();
   }
