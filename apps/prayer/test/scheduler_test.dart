@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prayer_app/data/calc/prayer_times.dart';
+import 'package:prayer_app/data/holy_days.dart';
 import 'package:prayer_app/data/models.dart';
 import 'package:prayer_app/data/places.dart';
 import 'package:prayer_app/data/scheduler.dart';
@@ -61,6 +62,19 @@ class _Texts implements NotificationTexts {
   String channelVerse() => 'Daily verse';
   @override
   String channelVerseDescription() => 'A verse a day';
+  @override
+  String holyDayTitle(HolyDay day) =>
+      '${day.kind.isNight ? 'Tonight' : 'Tomorrow'} ${day.kind.name}';
+  @override
+  String holyDayBody(HolyDay day) => 'blessed';
+  @override
+  String fridayTitle() => 'Jumuah';
+  @override
+  String fridayBody(String time, String place) => 'Dhuhr $time $place';
+  @override
+  String channelHolyDays() => 'Holy days';
+  @override
+  String channelHolyDaysDescription() => 'Holy nights, Eids, Friday';
 }
 
 void main() {

@@ -946,4 +946,138 @@ class AppLocalizationsFr extends AppLocalizations {
   String qiblaDeclination(String degrees) {
     return 'La déclinaison magnétique ici ($degrees°) est prise en compte.';
   }
+
+  @override
+  String get holyThreeMonths => 'Début des trois mois sacrés';
+
+  @override
+  String get holyRegaip => 'Nuit de Ragaïb';
+
+  @override
+  String get holyMirac => 'Nuit du Mi\'raj';
+
+  @override
+  String get holyBerat => 'Nuit de la Bara\'a';
+
+  @override
+  String get holyRamadanStart => 'Premier jour du Ramadan';
+
+  @override
+  String get holyQadr => 'Nuit du Destin';
+
+  @override
+  String get holyEidFitr => 'Aïd al-Fitr';
+
+  @override
+  String get holyEidAdha => 'Aïd al-Adha';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Nouvel An de l\'Hégire $year';
+  }
+
+  @override
+  String get holyAshura => 'Jour d\'Achoura';
+
+  @override
+  String get holyMawlid => 'Nuit du Mawlid';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Cette nuit : $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Demain : $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Que cette nuit soit bénie et tes prières exaucées.';
+
+  @override
+  String get holyQadrBody =>
+      'Meilleure que mille mois. Que tes prières soient exaucées.';
+
+  @override
+  String get holyEidBody => 'Aïd Moubarak par avance !';
+
+  @override
+  String get holyRamadanBody =>
+      'Le premier shour est cette nuit. Ramadan Moubarak !';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Rajab, Chaabane et Ramadan : que ces mois soient bénis.';
+
+  @override
+  String get holyDayBody => 'Qu\'il t\'apporte le bien.';
+
+  @override
+  String get fridayTitle => 'Joumou\'a Moubarak';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Le Dhuhr est à $time ($city) : un bon moment pour se préparer à la prière du vendredi.';
+  }
+
+  @override
+  String get channelHolyDays => 'Jours saints et vendredi';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Nuits saintes, Aïds et rappel du vendredi';
+
+  @override
+  String get holyDaysTitle => 'Jours saints';
+
+  @override
+  String get holyDaysSubtitle => 'Nuits saintes, Aïds, Nouvel An de l\'Hégire';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dans $days jours',
+      one: 'Demain',
+      zero: 'Aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Cette nuit';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date, le soir';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Dates selon le calendrier religieux de la Présidence des affaires religieuses de Turquie (Diyanet). Les annonces locales peuvent différer d\'un jour.';
+
+  @override
+  String get holyDaysEmpty =>
+      'C\'est tout pour le calendrier actuel. Une mise à jour apportera l\'année suivante.';
+
+  @override
+  String get holyDaysNotify => 'Me rappeler les nuits saintes et les Aïds';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Avant le Maghrib d\'une nuit sainte ; la veille d\'un Aïd ou d\'un jour saint';
+
+  @override
+  String get fridayNotify => 'Rappel du vendredi';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Le vendredi, $minutes minutes avant le Dhuhr';
+  }
+
+  @override
+  String get holyDaysAll => 'Tous les jours saints';
 }

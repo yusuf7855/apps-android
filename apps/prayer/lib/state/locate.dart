@@ -54,9 +54,10 @@ class LocateState {
 /// permission dialog pauses and resumes the app, and whatever happens to
 /// the picker's widgets meanwhile, the outcome lands here, where the
 /// picker (or a new one) reads it. The found city is saved here too.
-final locateProvider = NotifierProvider.autoDispose<LocateNotifier, LocateState>(
-  LocateNotifier.new,
-);
+final locateProvider =
+    NotifierProvider.autoDispose<LocateNotifier, LocateState>(
+      LocateNotifier.new,
+    );
 
 class LocateNotifier extends Notifier<LocateState> {
   /// How long the found city is shown before it is saved.

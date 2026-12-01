@@ -274,9 +274,7 @@ class VersePage extends ConsumerWidget {
                 VerseCard(verse: verse, title: l10n.verseTitle, arabicSize: 30),
                 if (verse.themes.isNotEmpty) ...[
                   SectionHeader(
-                    l10n.relatedVerses(
-                      themeName(l10n, verse.themes.first),
-                    ),
+                    l10n.relatedVerses(themeName(l10n, verse.themes.first)),
                   ),
                   for (final other in _related(book, verse))
                     Padding(

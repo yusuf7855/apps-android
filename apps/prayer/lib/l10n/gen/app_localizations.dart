@@ -1715,6 +1715,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Magnetic declination here ({degrees}°) is taken into account.'**
   String qiblaDeclination(String degrees);
+
+  /// No description provided for @holyThreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of the three holy months'**
+  String get holyThreeMonths;
+
+  /// No description provided for @holyRegaip.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Raghaib'**
+  String get holyRegaip;
+
+  /// No description provided for @holyMirac.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Mi\'raj'**
+  String get holyMirac;
+
+  /// No description provided for @holyBerat.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Bara\'at'**
+  String get holyBerat;
+
+  /// No description provided for @holyRamadanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of Ramadan'**
+  String get holyRamadanStart;
+
+  /// No description provided for @holyQadr.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Qadr'**
+  String get holyQadr;
+
+  /// No description provided for @holyEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get holyEidFitr;
+
+  /// No description provided for @holyEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get holyEidAdha;
+
+  /// No description provided for @holyHijriNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year {year}'**
+  String holyHijriNewYear(int year);
+
+  /// No description provided for @holyAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Ashura'**
+  String get holyAshura;
+
+  /// No description provided for @holyMawlid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mawlid an-Nabi'**
+  String get holyMawlid;
+
+  /// No description provided for @holyTonightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight: {name}'**
+  String holyTonightTitle(String name);
+
+  /// No description provided for @holyTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {name}'**
+  String holyTomorrowTitle(String name);
+
+  /// No description provided for @holyNightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May it be a blessed night, and may your prayers be accepted.'**
+  String get holyNightBody;
+
+  /// No description provided for @holyQadrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Better than a thousand months. May your prayers be accepted.'**
+  String get holyQadrBody;
+
+  /// No description provided for @holyEidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Mubarak in advance!'**
+  String get holyEidBody;
+
+  /// No description provided for @holyRamadanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The first suhoor is tonight. Ramadan Mubarak!'**
+  String get holyRamadanBody;
+
+  /// No description provided for @holyThreeMonthsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab, Sha\'ban and Ramadan: may these months be blessed for you.'**
+  String get holyThreeMonthsBody;
+
+  /// No description provided for @holyDayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May it bring you goodness.'**
+  String get holyDayBody;
+
+  /// No description provided for @fridayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah Mubarak'**
+  String get fridayTitle;
+
+  /// No description provided for @fridayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr is at {time} ({city}): a good moment to get ready for the Friday prayer.'**
+  String fridayBody(String time, String city);
+
+  /// No description provided for @channelHolyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy days and Friday'**
+  String get channelHolyDays;
+
+  /// No description provided for @channelHolyDaysDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy nights, Eids and the Friday reminder'**
+  String get channelHolyDaysDescription;
+
+  /// No description provided for @holyDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy days'**
+  String get holyDaysTitle;
+
+  /// No description provided for @holyDaysSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy nights, Eids, Islamic New Year'**
+  String get holyDaysSubtitle;
+
+  /// No description provided for @holyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String holyIn(int days);
+
+  /// No description provided for @holyTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get holyTonight;
+
+  /// No description provided for @holyNightOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, evening'**
+  String holyNightOf(String date);
+
+  /// No description provided for @holyDaysSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates from the religious calendar of Turkey\'s Presidency of Religious Affairs (Diyanet). Local announcements may differ by a day.'**
+  String get holyDaysSource;
+
+  /// No description provided for @holyDaysEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all in the current calendar. An update will bring next year\'s.'**
+  String get holyDaysEmpty;
+
+  /// No description provided for @holyDaysNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me of holy nights and Eids'**
+  String get holyDaysNotify;
+
+  /// No description provided for @holyDaysNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Maghrib on a holy night; the evening before an Eid or a holy day'**
+  String get holyDaysNotifyHint;
+
+  /// No description provided for @fridayNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday reminder'**
+  String get fridayNotify;
+
+  /// No description provided for @fridayNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Fridays, {minutes} minutes before Dhuhr'**
+  String fridayNotifyHint(int minutes);
+
+  /// No description provided for @holyDaysAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All holy days'**
+  String get holyDaysAll;
 }
 
 class _AppLocalizationsDelegate

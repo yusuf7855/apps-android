@@ -62,10 +62,7 @@ void main() {
   testWidgets('home and pages scroll with Android physics', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     try {
-      final services = await createServices(
-        tester,
-        profile: istanbulProfile(),
-      );
+      final services = await createServices(tester, profile: istanbulProfile());
       final clock = FakeClock.istanbul(DateTime(2026, 11, 30), 10, 0);
       await launchApp(tester, services, clock: clock);
       final home = tester.state<ScrollableState>(pageScrollable);

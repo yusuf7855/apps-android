@@ -941,4 +941,137 @@ class AppLocalizationsId extends AppLocalizations {
   String qiblaDeclination(String degrees) {
     return 'Deklinasi magnetik di sini ($degrees°) sudah diperhitungkan.';
   }
+
+  @override
+  String get holyThreeMonths => 'Awal tiga bulan mulia';
+
+  @override
+  String get holyRegaip => 'Malam Raghaib';
+
+  @override
+  String get holyMirac => 'Malam Isra Mi\'raj';
+
+  @override
+  String get holyBerat => 'Malam Nisfu Syakban';
+
+  @override
+  String get holyRamadanStart => 'Hari pertama Ramadan';
+
+  @override
+  String get holyQadr => 'Lailatul Qadar';
+
+  @override
+  String get holyEidFitr => 'Idulfitri';
+
+  @override
+  String get holyEidAdha => 'Iduladha';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Tahun Baru Islam $year';
+  }
+
+  @override
+  String get holyAshura => 'Hari Asyura';
+
+  @override
+  String get holyMawlid => 'Malam Maulid Nabi';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Malam ini: $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Besok: $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Semoga malam ini penuh berkah dan doamu dikabulkan.';
+
+  @override
+  String get holyQadrBody =>
+      'Lebih baik dari seribu bulan. Semoga doamu dikabulkan.';
+
+  @override
+  String get holyEidBody => 'Selamat hari raya, mohon maaf lahir dan batin.';
+
+  @override
+  String get holyRamadanBody => 'Sahur pertama malam ini. Marhaban ya Ramadan!';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Rajab, Syakban, dan Ramadan: semoga penuh berkah.';
+
+  @override
+  String get holyDayBody => 'Semoga membawa kebaikan.';
+
+  @override
+  String get fridayTitle => 'Jumat Berkah';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Dzuhur pukul $time ($city): saat yang baik untuk bersiap sholat Jumat.';
+  }
+
+  @override
+  String get channelHolyDays => 'Hari besar dan Jumat';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Malam mulia, hari raya, dan pengingat Jumat';
+
+  @override
+  String get holyDaysTitle => 'Hari besar Islam';
+
+  @override
+  String get holyDaysSubtitle => 'Malam mulia, hari raya, Tahun Baru Islam';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lagi',
+      one: 'Besok',
+      zero: 'Hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Malam ini';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date, malam';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Tanggal menurut kalender keagamaan Diyanet (Kepresidenan Urusan Agama Turki). Pengumuman setempat bisa berbeda sehari.';
+
+  @override
+  String get holyDaysEmpty =>
+      'Itu saja di kalender saat ini. Pembaruan akan membawa tahun berikutnya.';
+
+  @override
+  String get holyDaysNotify => 'Ingatkan malam mulia dan hari raya';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Sebelum Maghrib di malam mulia; sehari sebelum hari raya atau hari besar';
+
+  @override
+  String get fridayNotify => 'Pengingat Jumat';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Setiap Jumat, $minutes menit sebelum Dzuhur';
+  }
+
+  @override
+  String get holyDaysAll => 'Semua hari besar';
 }

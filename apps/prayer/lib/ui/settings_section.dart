@@ -113,6 +113,13 @@ class PrayerSettingsSection extends ConsumerWidget {
               onTap: () => context.push('/settings/notifications'),
             ),
             SettingsTile(
+              icon: Icons.light_rounded,
+              color: const Color(0xFF16A34A),
+              title: l10n.holyDaysTitle,
+              subtitle: l10n.holyDaysSubtitle,
+              onTap: () => context.push('/holy-days'),
+            ),
+            SettingsTile(
               icon: Icons.explore_rounded,
               color: const Color(0xFFB7791F),
               title: l10n.qiblaTitle,

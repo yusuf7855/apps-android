@@ -136,6 +136,7 @@ Future<ProviderContainer> launchApp(
   CoreServices services, {
   required FakeClock clock,
   LocationService? location,
+
   /// The language picked in settings; null = none picked (Vakit's
   /// default, Turkish).
   Locale? locale = const Locale('en'),

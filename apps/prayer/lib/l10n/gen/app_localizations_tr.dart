@@ -938,4 +938,136 @@ class AppLocalizationsTr extends AppLocalizations {
   String qiblaDeclination(String degrees) {
     return 'Buradaki manyetik sapma ($degrees°) hesaba katılır.';
   }
+
+  @override
+  String get holyThreeMonths => 'Üç ayların başlangıcı';
+
+  @override
+  String get holyRegaip => 'Regaip Kandili';
+
+  @override
+  String get holyMirac => 'Miraç Kandili';
+
+  @override
+  String get holyBerat => 'Berat Kandili';
+
+  @override
+  String get holyRamadanStart => 'Ramazan\'ın ilk günü';
+
+  @override
+  String get holyQadr => 'Kadir Gecesi';
+
+  @override
+  String get holyEidFitr => 'Ramazan Bayramı';
+
+  @override
+  String get holyEidAdha => 'Kurban Bayramı';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Hicri yılbaşı ($year)';
+  }
+
+  @override
+  String get holyAshura => 'Aşure Günü';
+
+  @override
+  String get holyMawlid => 'Mevlid Kandili';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Bu gece $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Yarın $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Kandiliniz mübarek olsun; dualarınız kabul olsun.';
+
+  @override
+  String get holyQadrBody => 'Bin aydan hayırlı gece. Dualarınız kabul olsun.';
+
+  @override
+  String get holyEidBody => 'Bayramınız şimdiden mübarek olsun.';
+
+  @override
+  String get holyRamadanBody => 'İlk sahur bu gece. Hayırlı Ramazanlar!';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Recep, Şaban ve Ramazan: üç aylarınız mübarek olsun.';
+
+  @override
+  String get holyDayBody => 'Hayırlara vesile olsun.';
+
+  @override
+  String get fridayTitle => 'Hayırlı Cumalar';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Öğle vakti saat $time ($city). Cuma namazına hazırlanmak için güzel bir zaman.';
+  }
+
+  @override
+  String get channelHolyDays => 'Dini günler ve Cuma';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Kandiller, bayramlar ve Cuma hatırlatması';
+
+  @override
+  String get holyDaysTitle => 'Dini günler';
+
+  @override
+  String get holyDaysSubtitle => 'Kandiller, bayramlar, Hicri yılbaşı';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün sonra',
+      one: 'Yarın',
+      zero: 'Bugün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Bu gece';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date akşamı';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Tarihler Diyanet İşleri Başkanlığı\'nın dini günler takvimine göredir.';
+
+  @override
+  String get holyDaysEmpty =>
+      'Takvimdeki günler bu kadar. Gelecek yılınkiler bir güncellemeyle gelecek.';
+
+  @override
+  String get holyDaysNotify => 'Kandil ve bayramları hatırlat';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Kandil gecelerinde akşam ezanından önce; bayram ve özel günlerde bir akşam önceden';
+
+  @override
+  String get fridayNotify => 'Cuma hatırlatması';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Cuma günleri öğleden $minutes dakika önce';
+  }
+
+  @override
+  String get holyDaysAll => 'Tüm dini günler';
 }

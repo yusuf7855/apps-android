@@ -13,6 +13,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/permissions.dart';
 import '../state/providers.dart';
 import 'format.dart';
+import 'holy_days_page.dart';
 import 'ramadan_cards.dart';
 import 'setup_view.dart';
 import 'sky.dart';
@@ -48,6 +49,7 @@ class _Today extends ConsumerWidget {
       if (ramadan.isEid) const EidCard(),
       if (ramadan.isRamadan) const RamadanTodayCard(),
       if (ramadan.showCountdown) const RamadanCountdownCard(),
+      const NextHolyDayCard(),
       if (verse != null)
         VerseCard(
           verse: verse,

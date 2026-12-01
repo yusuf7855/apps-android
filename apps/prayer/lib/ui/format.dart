@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/calc/prayer_times.dart';
 import '../data/hijri.dart';
+import '../data/holy_days.dart';
 import '../data/models.dart';
 import '../data/verses.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -122,3 +123,25 @@ String compassPoint(AppLocalizations l10n, double bearing) {
   final i = ((bearing % 360) / 45).round() % 8;
   return points[i];
 }
+
+String holyDayName(AppLocalizations l10n, HolyDay day) => switch (day.kind) {
+  HolyDayKind.threeMonths => l10n.holyThreeMonths,
+  HolyDayKind.regaip => l10n.holyRegaip,
+  HolyDayKind.mirac => l10n.holyMirac,
+  HolyDayKind.berat => l10n.holyBerat,
+  HolyDayKind.ramadanStart => l10n.holyRamadanStart,
+  HolyDayKind.qadr => l10n.holyQadr,
+  HolyDayKind.eidFitr => l10n.holyEidFitr,
+  HolyDayKind.eidAdha => l10n.holyEidAdha,
+  HolyDayKind.hijriNewYear => l10n.holyHijriNewYear(day.hijriYear ?? 0),
+  HolyDayKind.ashura => l10n.holyAshura,
+  HolyDayKind.mawlid => l10n.holyMawlid,
+};
+
+IconData holyDayIcon(HolyDayKind kind) => switch (kind) {
+  HolyDayKind.eidFitr || HolyDayKind.eidAdha => Icons.celebration_rounded,
+  HolyDayKind.ramadanStart || HolyDayKind.qadr => Icons.nightlight_round,
+  HolyDayKind.hijriNewYear => Icons.event_rounded,
+  HolyDayKind.threeMonths => Icons.auto_awesome_rounded,
+  _ => Icons.light_rounded,
+};

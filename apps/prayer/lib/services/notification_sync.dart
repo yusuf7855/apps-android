@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/calc/prayer_times.dart';
 import '../data/high_latitude.dart';
+import '../data/holy_days.dart';
 import '../data/scheduler.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
@@ -97,6 +98,39 @@ class L10nNotificationTexts implements NotificationTexts {
 
   @override
   String channelVerseDescription() => l10n.channelVerseDescription;
+
+  @override
+  String holyDayTitle(HolyDay day) {
+    final name = holyDayName(l10n, day);
+    return day.kind.isNight
+        ? l10n.holyTonightTitle(name)
+        : l10n.holyTomorrowTitle(name);
+  }
+
+  @override
+  String holyDayBody(HolyDay day) => switch (day.kind) {
+    HolyDayKind.qadr => l10n.holyQadrBody,
+    HolyDayKind.regaip ||
+    HolyDayKind.mirac ||
+    HolyDayKind.berat ||
+    HolyDayKind.mawlid => l10n.holyNightBody,
+    HolyDayKind.eidFitr || HolyDayKind.eidAdha => l10n.holyEidBody,
+    HolyDayKind.ramadanStart => l10n.holyRamadanBody,
+    HolyDayKind.threeMonths => l10n.holyThreeMonthsBody,
+    HolyDayKind.hijriNewYear || HolyDayKind.ashura => l10n.holyDayBody,
+  };
+
+  @override
+  String fridayTitle() => l10n.fridayTitle;
+
+  @override
+  String fridayBody(String time, String place) => l10n.fridayBody(time, place);
+
+  @override
+  String channelHolyDays() => l10n.channelHolyDays;
+
+  @override
+  String channelHolyDaysDescription() => l10n.channelHolyDaysDescription;
 }
 
 /// AppLocalizations for the app's language, outside the widget tree.
