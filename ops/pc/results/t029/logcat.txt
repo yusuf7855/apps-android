@@ -1,0 +1,96 @@
+12-01 10:16:18.472 E/pfactory.budget( 6162): Not starting debugger since process cannot load the jdwp agent.
+12-01 10:16:18.538 E/ashmem  ( 6162): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 10:16:18.600 W/pfactory.budget( 6162): type=1400 audit(0.0:108): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c223,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.budget
+12-01 10:17:24.130 W/ResourcesManager( 6162): Found a null ResourcesImpl, skipped.
+12-01 10:17:24.132 W/pfactory.budget( 6162): Failed to find entry 'classes.dex': Entry not found
+12-01 10:17:24.312 E/adservices( 6162): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 10:17:25.220 W/libc    ( 6162): Access denied finding property "vendor.mesa.log"
+12-01 10:17:25.220 W/libc    ( 6162): Access denied finding property "vendor.mesa.log.file"
+12-01 10:17:25.220 E/MESA    ( 6162): Failed to open rendernode: No such file or directory
+12-01 10:17:25.261 W/libc    ( 6162): Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-01 10:17:25.262 W/libc    ( 6162): Access denied finding property "vendor.mesa.gallium.print.optio"
+12-01 10:17:25.262 W/libc    ( 6162): Access denied finding property "vendor.mesa.vk.trace.frame"
+12-01 10:17:25.272 W/libc    ( 6162): Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-01 10:17:25.292 W/chromium( 6162): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 10:19:41.355 W/InteractionJankMonitor( 6162): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.appfactory.budget
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642766, 7677681, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642795, 12634557, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642824, 4488349, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642853, 8672808, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642882, 6113517, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642911, 5579059, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642940, 5983435, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642969, 5567686, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 642998, 5857270, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 643027, 6775854, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 643056, 7389188, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 643085, 8381897, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:41.631 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 643114, 5718939, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:19:44.737 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@546a57d
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 644944, 6329818, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 644966, 5584652, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 644988, 1550236, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645010, 5358987, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645032, 5635279, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645054, 5369280, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645076, 5250739, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645098, 5396323, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645120, 1716657, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645142, 4630283, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645164, 2085992, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645186, 1937118, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:45.031 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 645208, 6245952, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:19:49.865 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:20:34.249 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:20:50.373 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:21:24.043 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:22:13.508 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:22:40.192 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772534, 3656923, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772570, 1993174, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772599, 1700508, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772628, 4106633, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772657, 1896301, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772686, 1992551, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772715, 1990177, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772744, 5174428, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772773, 1878470, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772802, 5784804, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772831, 5242305, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772860, 6073764, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:08.048 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 772889, 5618639, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.budget>
+12-01 10:24:21.177 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@546a57d
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779501, 5534841, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779523, 7931550, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779545, 1839509, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779567, 7796218, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779589, 5939052, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779611, 5303344, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779633, 1838678, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779655, 1891262, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779677, 2030305, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779699, 2185805, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779721, 5389848, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779743, 1751598, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:21.466 W/FrameTracker( 6162): Missed SF frame:JANK_COMPOSER, 779765, 6097016, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.budget>
+12-01 10:24:33.543 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:25:17.629 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:25:42.244 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:27:09.529 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:27:38.311 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:28:18.840 W/WindowOnBackDispatcher( 6162): sendCancelIfRunning: isInProgress=false callback=m70@c869b4b
+12-01 10:28:49.161 E/pfactory.budget( 7773): Not starting debugger since process cannot load the jdwp agent.
+12-01 10:28:49.202 E/ashmem  ( 7773): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 10:28:49.252 W/pfactory.budget( 7773): type=1400 audit(0.0:115): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c223,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.budget
+12-01 10:28:49.465 W/pfactory.budget( 7773): Failed to find entry 'classes.dex': Entry not found
+12-01 10:28:49.490 E/chromium( 7773): [1201/102849.490557:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-01 10:28:49.561 E/adservices( 7773): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 10:28:50.466 W/libc    ( 7773): Access denied finding property "vendor.mesa.log"
+12-01 10:28:50.466 W/libc    ( 7773): Access denied finding property "vendor.mesa.log.file"
+12-01 10:28:50.466 E/MESA    ( 7773): Failed to open rendernode: No such file or directory
+12-01 10:28:50.496 W/libc    ( 7773): Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-01 10:28:50.496 W/libc    ( 7773): Access denied finding property "vendor.mesa.gallium.print.optio"
+12-01 10:28:50.496 W/libc    ( 7773): Access denied finding property "vendor.mesa.vk.trace.frame"
+12-01 10:28:50.501 W/libc    ( 7773): Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-01 10:28:50.549 W/chromium( 7773): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 10:29:31.291 W/WindowOnBackDispatcher( 7773): sendCancelIfRunning: isInProgress=false callback=m70@f95525a
