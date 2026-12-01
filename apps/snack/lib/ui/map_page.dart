@@ -51,6 +51,17 @@ class _MapPageState extends ConsumerState<MapPage> {
   }
 
   @override
+  void didUpdateWidget(MapPage old) {
+    super.didUpdateWidget(old);
+    // Same page, new ?world= (e.g. back from a level of another world).
+    final w = widget.world;
+    if (w != null && w != old.world && _pages!.hasClients) {
+      _pages!.jumpToPage(w);
+      _world = w;
+    }
+  }
+
+  @override
   void dispose() {
     _pages?.dispose();
     super.dispose();

@@ -57,7 +57,7 @@ const kCloudLevels = <LevelDef>[
     balloons: [BalloonDef(length: 60)],
     blocks: [
       _floor,
-      BlockDef(300, 520, 90, 16, kind: BlockKind.wood, removable: true),
+      BlockDef(300, 440, 90, 16, kind: BlockKind.wood, removable: true),
       BlockDef(180, 130, 420, 22, angle: 0.4, kind: BlockKind.rock),
       BlockDef(80, 370, 130, 22),
       BlockDef(230, 400, 22, 200, kind: BlockKind.rock),

@@ -130,6 +130,35 @@ void _ground(
           _line,
         );
       }
+      // A few flowers on wide meadows.
+      if (rect.width > 150) {
+        final fr = math.Random(seed * 7 + 1);
+        const petals = [
+          Color(0xFFFF6B9A),
+          Color(0xFFFFD54F),
+          Color(0xFFFFFFFF),
+          Color(0xFFB388FF),
+        ];
+        for (var i = 0; i < rect.width / 70; i++) {
+          final x = rect.left + 14 + fr.nextDouble() * (rect.width - 28);
+          final y = rect.top + 3 + fr.nextDouble() * 6;
+          _line
+            ..color = const Color(0xFF3E9E44)
+            ..strokeWidth = 1.4;
+          canvas.drawLine(Offset(x, y), Offset(x, y - 7), _line);
+          _fill.color = petals[fr.nextInt(petals.length)];
+          for (var k = 0; k < 5; k++) {
+            final a = k * math.pi * 2 / 5;
+            canvas.drawCircle(
+              Offset(x + math.cos(a) * 2.6, y - 8 + math.sin(a) * 2.6),
+              2,
+              _fill,
+            );
+          }
+          _fill.color = const Color(0xFFFFB300);
+          canvas.drawCircle(Offset(x, y - 8), 1.5, _fill);
+        }
+      }
     case WorldTheme.clouds:
       // A fluffy cloud slab: puffs along the top, soft lilac shading.
       final puffR = math.min(18.0, rect.height * 0.55);

@@ -7,8 +7,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../game/catalog.dart';
 import '../game/progress.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'game/friend.dart';
 import 'kit.dart';
 
 /// Opens the parents area behind the parental gate.
@@ -334,6 +336,20 @@ class _ParentsPageState extends ConsumerState<ParentsPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          // The three friends say hello.
+          const Padding(
+            padding: EdgeInsets.only(bottom: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                FriendView(species: Species.hamster, size: 72),
+                SizedBox(width: 10),
+                FriendView(species: Species.lamb, size: 72),
+                SizedBox(width: 10),
+                FriendView(species: Species.seal, size: 72),
+              ],
+            ),
+          ),
           if (canBuy)
             card(
               Column(
