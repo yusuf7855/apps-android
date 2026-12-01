@@ -4,9 +4,9 @@
   "type": "emulator",
   "app": "budget",
   "notes": "Yayın APK'sı. Açılışta çökme var mı bak; ekran görüntüsünü results'a koy.",
-  "status": "bekliyor",
+  "status": "yapiliyor",
   "created_at": "2026-11-30T18:11:13Z",
-  "started_at": null,
+  "started_at": "2026-12-01T03:15:35Z",
   "finished_at": null,
   "summary": null
 }
