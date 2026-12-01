@@ -143,5 +143,5 @@ IconData holyDayIcon(HolyDayKind kind) => switch (kind) {
   HolyDayKind.ramadanStart || HolyDayKind.qadr => Icons.nightlight_round,
   HolyDayKind.hijriNewYear => Icons.event_rounded,
   HolyDayKind.threeMonths => Icons.auto_awesome_rounded,
-  _ => Icons.light_rounded,
+  _ => Icons.mode_night_rounded,
 };

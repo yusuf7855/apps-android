@@ -59,7 +59,7 @@ class HolyDaysPage extends ConsumerWidget {
                   children: [
                     SettingsSwitchTile(
                       key: const ValueKey('holy-notify'),
-                      icon: Icons.light_rounded,
+                      icon: Icons.mode_night_rounded,
                       color: kGoldDeep,
                       title: l10n.holyDaysNotify,
                       subtitle: l10n.holyDaysNotifyHint,

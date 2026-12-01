@@ -8,6 +8,16 @@ import 'state/providers.dart';
 final appConfig = AppConfig(
   appId: 'prayer',
   appName: 'Salah',
+  // As on the home screen (factory.json displayName).
+  appNames: const {
+    'en': 'Salah',
+    'tr': 'Vakit',
+    'id': 'Sholat',
+    'de': 'Gebetszeit',
+    'fr': 'Prière',
+    'es': 'Oración',
+    'pt': 'Oração',
+  },
   seedColor: const Color(0xFF0F766E),
   gradient: const [Color(0xFF0F766E), Color(0xFF312E81)],
   ads: const AdConfig(),

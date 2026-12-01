@@ -21,6 +21,10 @@ void main() {
     expect(remote.paywallLaunchEveryNSessions, 0);
     expect(appConfig.showPaywallAfterOnboarding, isFalse);
     expect(appConfig.kidsMode, isFalse);
+    // Turkish first, and the name on the home screen per language.
+    expect(appConfig.defaultLocale?.languageCode, 'tr');
+    expect(appConfig.nameFor('tr'), 'Vakit');
+    expect(appConfig.nameFor('en'), 'Salah');
     expect(
       (remote.raw['prayer']! as Map)['freeFavorites'],
       kDefaultFreeFavorites,

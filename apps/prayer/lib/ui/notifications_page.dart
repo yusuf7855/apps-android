@@ -155,7 +155,7 @@ class NotificationsPage extends ConsumerWidget {
         title: l10n.holyDaysTitle,
         children: [
           SettingsSwitchTile(
-            icon: Icons.light_rounded,
+            icon: Icons.mode_night_rounded,
             color: kGoldDeep,
             title: l10n.holyDaysNotify,
             subtitle: l10n.holyDaysNotifyHint,
