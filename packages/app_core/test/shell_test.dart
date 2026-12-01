@@ -32,6 +32,7 @@ AppConfig _config({Locale? defaultLocale}) => AppConfig(
     supportEmail: 'support@example.com',
   ),
   defaultLocale: defaultLocale,
+  appNames: const {'tr': 'Kabuk'},
   showPaywallAfterOnboarding: true,
   askNotificationsInOnboarding: false,
   onboarding: (_) => const [
@@ -142,6 +143,16 @@ void main() {
       // The row says which language, and is findable in English too.
       expect(find.text('Dil · Language'), findsOneWidget);
       expect(find.text('Türkçe'), findsOneWidget);
+      // The app's own name for the language (as on the home screen).
+      expect(container.read(appConfigProvider).nameFor('tr'), 'Kabuk');
+      expect(container.read(appConfigProvider).nameFor('de'), 'Shell');
+      await tester.scrollUntilVisible(
+        find.textContaining('Kabuk ·'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 4000));
+      await _pump(tester, 4);
 
       await tester.tap(find.byKey(const ValueKey('settings-language')));
       await _pump(tester);

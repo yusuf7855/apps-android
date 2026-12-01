@@ -250,7 +250,10 @@ class SettingsPage extends ConsumerWidget {
                 ref.track('share_app');
                 SharePlus.instance.share(
                   ShareParams(
-                    text: l10n.settingsShareText(config.appName, storeUrl),
+                    text: l10n.settingsShareText(
+                      config.nameFor(lang),
+                      storeUrl,
+                    ),
                   ),
                 );
               },
@@ -330,7 +333,7 @@ class SettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.only(top: Space.xxl),
         child: Center(
           child: Text(
-            '${config.appName} · ${l10n.settingsVersion(info.fullVersion)}',
+            '${config.nameFor(lang)} · ${l10n.settingsVersion(info.fullVersion)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
