@@ -150,6 +150,13 @@
   "autoStartFocusSub": "Sesi berikutnya dimulai saat istirahat selesai, selama aplikasi terbuka.",
   "alerts": "Notifikasi sesi",
   "alertsSub": "Notifikasi saat sesi atau istirahat selesai, bahkan saat aplikasi ditutup.",
+  "alertsBlocked": "Notifikasi untuk aplikasi ini nonaktif",
+  "alertsNeedPermission": "Notifikasi sesi butuh izin notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima notifikasi sesi, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima notifikasi sesi, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
+  "silentSessionHint": "Notifikasi nonaktif: tidak ada pemberitahuan saat waktu habis.",
+  "allowNotifications": "Izinkan",
 
   "alertFocusDoneTitle": "Sesi fokus selesai ✓",
   "alertGoalTitle": "Target harian tercapai! 🎉",

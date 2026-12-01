@@ -155,6 +155,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteEntry => 'Supprimer';
 
   @override
+  String get discardEntryTitle => 'Abandonner cette humeur ?';
+
+  @override
+  String get discardChangesTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get discardBody => 'Ce que tu as saisi ne sera pas enregistré.';
+
+  @override
+  String get discard => 'Abandonner';
+
+  @override
+  String get keepEditing => 'Continuer la saisie';
+
+  @override
   String get tagSleep => 'Bien dormi';
 
   @override
@@ -403,6 +418,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Heure du rappel';
+
+  @override
+  String get reminderBlocked =>
+      'Les notifications de cette app sont désactivées';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › $app › Notifications.';
+  }
 
   @override
   String get notMedicalTitle => 'Pas un outil médical';

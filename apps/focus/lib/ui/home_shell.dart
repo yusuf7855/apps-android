@@ -9,9 +9,11 @@ import '../data/timer.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/focus_alerts.dart';
 import '../state/providers.dart';
+import 'widgets.dart';
 
 /// Tabs, the banner, and the reactions to the timer wherever you are:
-/// a toast when a phase ends, confetti when the daily goal is reached, an
+/// a note at the top when a phase ends (a toast at the bottom covered the
+/// timer's buttons), confetti when the daily goal is reached, an
 /// interstitial (if the ad policy allows) when a break begins.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.shell});
@@ -38,7 +40,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     if (update.goalReached) {
       _confetti.burst();
       Haptics.success();
-      showToast(context, l10n.goalReachedToast);
+      showConfirmation(context, l10n.goalReachedToast);
       // The happy moment: the only place that asks for a store rating.
       if (live) {
         final review = ref.read(reviewServiceProvider);
@@ -53,7 +55,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       final state = update.state;
       if (last.completed && last.phase == Phase.focus) {
         Haptics.success();
-        showToast(
+        showConfirmation(
           context,
           state.isRunning && state.phase.isBreak
               ? l10n.focusDoneBreakToast(state.planned.inMinutes)
@@ -61,7 +63,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         );
       } else if (last.completed) {
         Haptics.medium();
-        showToast(
+        showConfirmation(
           context,
           state.isRunning ? l10n.backToFocusToast : l10n.breakOverToast,
         );
@@ -89,34 +91,39 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         mainAxisSize: MainAxisSize.min,
         children: [
           const BannerAdSlot(placement: 'home'),
-          NavigationBar(
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: (i) {
-              Haptics.selection();
-              shell.goBranch(i, initialLocation: i == shell.currentIndex);
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.timer_outlined),
-                selectedIcon: const Icon(Icons.timer_rounded),
-                label: l10n.navTimer,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.history_rounded),
-                selectedIcon: const Icon(Icons.history_toggle_off_rounded),
-                label: l10n.navHistory,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.insights_outlined),
-                selectedIcon: const Icon(Icons.insights_rounded),
-                label: l10n.navStats,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings_rounded),
-                label: l10n.navSettings,
-              ),
-            ],
+          // Tab labels grow with the text size only so far: past that
+          // "Statistik" broke over two lines and out of the bar.
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.1,
+            child: NavigationBar(
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) {
+                Haptics.selection();
+                shell.goBranch(i, initialLocation: i == shell.currentIndex);
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.timer_outlined),
+                  selectedIcon: const Icon(Icons.timer_rounded),
+                  label: l10n.navTimer,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.history_rounded),
+                  selectedIcon: const Icon(Icons.history_toggle_off_rounded),
+                  label: l10n.navHistory,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.insights_outlined),
+                  selectedIcon: const Icon(Icons.insights_rounded),
+                  label: l10n.navStats,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_rounded),
+                  label: l10n.navSettings,
+                ),
+              ],
+            ),
           ),
         ],
       ),

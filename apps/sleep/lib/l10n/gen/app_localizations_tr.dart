@@ -259,6 +259,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deleteNight => 'Geceyi sil';
 
   @override
+  String get discardChangesTitle => 'Değişikliklerden vazgeçilsin mi?';
+
+  @override
+  String get discardBody => 'Girdiklerin kaydedilmeyecek.';
+
+  @override
+  String get discard => 'Vazgeç';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
+  String get discardNewNightTitle => 'Bu geceden vazgeçilsin mi?';
+
+  @override
   String get deleteNightTitle => 'Bu gece silinsin mi?';
 
   @override
@@ -451,6 +466,26 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'Saat $time, dün gece kaydedilmediyse';
+  }
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri kapalı';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
   }
 
   @override

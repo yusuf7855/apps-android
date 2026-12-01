@@ -542,6 +542,33 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une notification à la fin d’une séance ou d’une pause, même app fermée.';
 
   @override
+  String get alertsBlocked => 'Les notifications de cette app sont désactivées';
+
+  @override
+  String get alertsNeedPermission =>
+      'Les alertes de séance ont besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les alertes de séance, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les alertes de séance, autorise les notifications dans Réglages › $app › Notifications.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Notifications désactivées : pas d’alerte à la fin du temps.';
+
+  @override
+  String get allowNotifications => 'Autoriser';
+
+  @override
   String get alertFocusDoneTitle => 'Séance terminée ✓';
 
   @override

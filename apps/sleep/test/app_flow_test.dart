@@ -546,9 +546,14 @@ void main() {
     expect(find.text('Nacht bearbeiten'), findsOneWidget);
     await scrollThrough();
     // A sheet taller than this small screen leaves no barrier to tap:
-    // close it the way the back gesture does.
+    // close it the way the back gesture does. Scrolling through may have
+    // turned a wheel: then back asks first.
     await tester.binding.handlePopRoute();
     await _pump(tester, 12);
+    if (find.text('Änderungen verwerfen?').evaluate().isNotEmpty) {
+      await _tap(tester, find.text('Verwerfen'), 12);
+    }
+    expect(find.text('Nacht bearbeiten'), findsNothing);
     await scrollBack();
 
     for (final tab in ['Verlauf', 'Einblicke', 'Optionen']) {

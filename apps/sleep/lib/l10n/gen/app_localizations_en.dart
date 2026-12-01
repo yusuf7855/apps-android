@@ -265,6 +265,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteNight => 'Delete night';
 
   @override
+  String get discardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get discardBody => 'What you entered won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discardNewNightTitle => 'Discard this night?';
+
+  @override
   String get deleteNightTitle => 'Delete this night?';
 
   @override
@@ -458,6 +473,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'At $time if last night isn\'t logged';
+  }
+
+  @override
+  String get reminderBlocked => 'Notifications are off for this app';
+
+  @override
+  String get reminderNeedsPermission =>
+      'The reminder needs notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › $app › Notifications.';
   }
 
   @override

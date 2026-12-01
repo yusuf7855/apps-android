@@ -150,6 +150,13 @@
   "autoStartFocusSub": "La séance suivante démarre à la fin de la pause, si l’app est ouverte.",
   "alerts": "Alertes de séance",
   "alertsSub": "Une notification à la fin d’une séance ou d’une pause, même app fermée.",
+  "alertsBlocked": "Les notifications de cette app sont désactivées",
+  "alertsNeedPermission": "Les alertes de séance ont besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir les alertes de séance, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir les alertes de séance, autorise les notifications dans Réglages › {app} › Notifications.",
+  "silentSessionHint": "Notifications désactivées : pas d’alerte à la fin du temps.",
+  "allowNotifications": "Autoriser",
 
   "alertFocusDoneTitle": "Séance terminée ✓",
   "alertGoalTitle": "Objectif du jour atteint ! 🎉",

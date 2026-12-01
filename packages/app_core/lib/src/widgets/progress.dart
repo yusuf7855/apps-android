@@ -268,11 +268,15 @@ class AnimatedBarChart extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: labelSpace,
-                                child: Center(
+                                // Shrinks to fit rather than wrapping out of
+                                // sight: "Cum" (Friday in Turkish) showed as
+                                // "Cu" at large text.
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
                                   child: Text(
                                     bars[i].label,
                                     maxLines: 1,
-                                    overflow: TextOverflow.clip,
+                                    softWrap: false,
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: bars[i].highlight
                                           ? theme.colorScheme.onSurface

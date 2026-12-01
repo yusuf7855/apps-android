@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:app_core/app_core.dart';
+import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -118,9 +120,11 @@ class StatTile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(value, style: theme.textTheme.headlineSmall),
           ),
+          // Room to wrap: "Ortalama ruh hâli" was cut short on small
+          // phones.
           Text(
             label,
-            maxLines: 1,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall,
           ),
@@ -296,6 +300,223 @@ class WeekStrip extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// "Deleted · Undo" in place, for sheets: a toast would show on the screen
+/// under the sheet, where nobody sees it (or can tap Undo).
+class UndoRow extends StatelessWidget {
+  const UndoRow({super.key, required this.message, required this.onUndo});
+
+  final String message;
+  final VoidCallback onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        Space.md,
+        Space.xxs,
+        Space.xxs,
+        Space.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.inverseSurface,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.delete_outline_rounded,
+            size: 20,
+            color: scheme.onInverseSurface,
+          ),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onInverseSurface,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: onUndo,
+            style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
+            child: Text(AppLocalizations.of(context).undo),
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: Motion.fast).slideY(begin: 0.15);
+  }
+}
+
+/// A bottom sheet for editing something: like [showAppSheet], but it can't
+/// be dragged away (a swipe would throw away what was typed without the
+/// "discard?" question the sheet asks on back and on a tap outside).
+Future<T?> showEditorSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+}) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  return showModalBottomSheet<T>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    enableDrag: false,
+    builder: (c) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),
+      child: builder(c),
+    ),
+  );
+}
+
+/// Asks before a sheet with unsaved input closes; true to throw it away.
+Future<bool> confirmDiscard(BuildContext context, {required bool isNew}) async {
+  final l10n = AppLocalizations.of(context);
+  final discard = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(isNew ? l10n.discardEntryTitle : l10n.discardChangesTitle),
+      content: Text(l10n.discardBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(false),
+          child: Text(l10n.keepEditing),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(true),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(c).colorScheme.error,
+          ),
+          child: Text(l10n.discard),
+        ),
+      ],
+    ),
+  );
+  return discard ?? false;
+}
+
+OverlayEntry? _confirmation;
+
+/// How long a confirmation stays (fading in and out included).
+const kConfirmationDuration = Duration(milliseconds: 2600);
+
+/// "Check-in updated": a short note at the top of the screen that lets
+/// taps through and goes away by itself. (A toast at the bottom sat on the
+/// newest check-ins and the panel's buttons, and took the taps.) Screen
+/// readers hear it too.
+void showConfirmation(BuildContext context, String message) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  final previous = _confirmation;
+  if (previous != null && previous.mounted) previous.remove();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => _ConfirmationPill(
+      message: message,
+      onDone: () {
+        if (entry.mounted) entry.remove();
+        if (_confirmation == entry) _confirmation = null;
+      },
+    ),
+  );
+  _confirmation = entry;
+  Overlay.of(context, rootOverlay: true).insert(entry);
+  unawaited(
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      message,
+      Directionality.of(context),
+    ),
+  );
+}
+
+class _ConfirmationPill extends StatefulWidget {
+  const _ConfirmationPill({required this.message, required this.onDone});
+
+  final String message;
+  final VoidCallback onDone;
+
+  @override
+  State<_ConfirmationPill> createState() => _ConfirmationPillState();
+}
+
+class _ConfirmationPillState extends State<_ConfirmationPill>
+    with SingleTickerProviderStateMixin {
+  late final _controller =
+      AnimationController(vsync: this, duration: kConfirmationDuration)
+        ..forward().whenComplete(() {
+          if (mounted) widget.onDone();
+        });
+
+  // In over the first 8%, out over the last 12%.
+  late final _opacity = TweenSequence<double>([
+    TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 8),
+    TweenSequenceItem(tween: ConstantTween(1), weight: 80),
+    TweenSequenceItem(tween: Tween(begin: 1, end: 0), weight: 12),
+  ]).animate(_controller);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    return Positioned(
+      top: MediaQuery.paddingOf(context).top + Space.xs,
+      left: Space.page,
+      right: Space.page,
+      child: IgnorePointer(
+        child: ExcludeSemantics(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: FadeTransition(
+              opacity: _opacity,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, -0.4), end: Offset.zero)
+                    .animate(
+                      CurvedAnimation(
+                        parent: _controller,
+                        curve: const Interval(0, 0.1, curve: Motion.standard),
+                      ),
+                    ),
+                child: Material(
+                  key: const ValueKey('confirmation'),
+                  color: dark
+                      ? const Color(0xFF2A2E38)
+                      : const Color(0xFF1B1E26),
+                  elevation: 6,
+                  shape: const StadiumBorder(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.md,
+                      vertical: Space.sm,
+                    ),
+                    child: Text(
+                      widget.message,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

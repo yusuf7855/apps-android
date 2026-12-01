@@ -6,6 +6,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -208,6 +209,20 @@ void main() {
       expect(container.read(settingsProvider).localeCode, 'de');
       await _unmount(tester);
     });
+  });
+
+  testWidgets('onboarding: the language pill gets the room the skip button '
+      'leaves (a small phone, large text)', (tester) async {
+    final services = await _services(tester, _config(), onboarded: false);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _launch(tester, services);
+    tester.view.physicalSize = const Size(1080, 1920); // 360 × 640
+    await _pump(tester, 4);
+    // Half of the free row cut "Deutsch" to "De…" (and "English" here).
+    final label = tester.renderObject<RenderParagraph>(find.text('English'));
+    expect(label.didExceedMaxLines, isFalse);
+    await _unmount(tester);
   });
 
   group('premium without store keys', () {

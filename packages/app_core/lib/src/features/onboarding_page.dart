@@ -87,11 +87,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   padding: const EdgeInsets.only(left: Space.md),
                   child: Row(
                     children: [
+                      // All the room the skip button leaves: half of it cut
+                      // "Deutsch" to "De…" at large text.
                       if (languages)
-                        const Flexible(child: LanguagePill())
+                        const Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: LanguagePill(),
+                          ),
+                        )
                       else
                         const Spacer(),
-                      const Spacer(),
                       AnimatedOpacity(
                         opacity: isLast ? 0 : 1,
                         duration: Motion.normal,

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'format.dart';
 
@@ -30,13 +31,19 @@ class SleepSettingsSection extends ConsumerWidget {
       return picked == null ? null : picked.hour * 60 + picked.minute;
     }
 
+    // Reminders are on only with notifications allowed: turned off in the
+    // system settings, the switches show off and say why.
+    final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
+    final bedtimeOn = profile.bedtimeReminder && allowed;
+    final morningOn = profile.morningNudge && allowed;
+
     Future<void> toggle(
       String name,
       bool value,
       SleepProfile Function(SleepProfile p) update,
     ) async {
-      if (value) {
-        await ref.read(notificationServiceProvider).requestPermission();
+      if (value && !await allowNotificationsForReminder(context, ref)) {
+        return;
       }
       ref.track('reminder_toggle', {'kind': name, 'on': value});
       await save(update);
@@ -94,17 +101,19 @@ class SleepSettingsSection extends ConsumerWidget {
           icon: Icons.notifications_active_rounded,
           color: const Color(0xFF8B5CF6),
           title: l10n.bedtimeReminder,
-          subtitle: profile.reminderLead == 0
+          subtitle: profile.bedtimeReminder && !allowed
+              ? l10n.reminderBlocked
+              : profile.reminderLead == 0
               ? l10n.bedtimeReminderAtSub(formatClock(context, reminderAt))
               : l10n.bedtimeReminderSub(
                   profile.reminderLead,
                   formatClock(context, reminderAt),
                 ),
-          value: profile.bedtimeReminder,
+          value: bedtimeOn,
           onChanged: (v) =>
               toggle('bedtime', v, (p) => p.copyWith(bedtimeReminder: v)),
         ),
-        if (profile.bedtimeReminder)
+        if (bedtimeOn)
           SettingsTile(
             icon: Icons.timer_outlined,
             color: const Color(0xFF0EA5E9),
@@ -126,10 +135,12 @@ class SleepSettingsSection extends ConsumerWidget {
           icon: Icons.light_mode_rounded,
           color: const Color(0xFFF97316),
           title: l10n.morningNudge,
-          subtitle: l10n.morningNudgeSub(
-            formatClock(context, profile.morningNudgeMinutes),
-          ),
-          value: profile.morningNudge,
+          subtitle: profile.morningNudge && !allowed
+              ? l10n.reminderBlocked
+              : l10n.morningNudgeSub(
+                  formatClock(context, profile.morningNudgeMinutes),
+                ),
+          value: morningOn,
           onChanged: (v) =>
               toggle('morning', v, (p) => p.copyWith(morningNudge: v)),
         ),

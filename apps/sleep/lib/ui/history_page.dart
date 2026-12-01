@@ -40,6 +40,7 @@ class HistoryPage extends ConsumerWidget {
         wakeDay: missedNightDay(
           DateTime.now(),
           loggedToday: ref.read(lastNightProvider) != null,
+          loggedDays: ref.read(daysProvider).keys.toSet(),
         ),
       );
     }

@@ -155,6 +155,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteEntry => 'Eliminar registro';
 
   @override
+  String get discardEntryTitle => '¿Descartar este registro?';
+
+  @override
+  String get discardChangesTitle => '¿Descartar los cambios?';
+
+  @override
+  String get discardBody => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
   String get tagSleep => 'Dormí bien';
 
   @override
@@ -403,6 +418,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hora del recordatorio';
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están desactivadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
 
   @override
   String get notMedicalTitle => 'No es una herramienta médica';

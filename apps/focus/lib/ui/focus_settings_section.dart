@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'format.dart';
 import 'labels.dart';
@@ -24,6 +25,9 @@ class FocusSettingsSection extends ConsumerWidget {
     final labels = ref.watch(customLabelsProvider);
     final repo = ref.read(focusRepositoryProvider);
     final value = theme.textTheme.titleMedium;
+    // Alerts are on only with notifications allowed: turned off in the
+    // system settings, the switch shows off and says why.
+    final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
 
     Future<void> save(FocusProfile Function(FocusProfile p) update) =>
         repo.saveProfile(update(ref.read(profileProvider)));
@@ -116,11 +120,13 @@ class FocusSettingsSection extends ConsumerWidget {
           icon: Icons.notifications_active_rounded,
           color: const Color(0xFFEF4444),
           title: l10n.alerts,
-          subtitle: l10n.alertsSub,
-          value: profile.alerts,
+          subtitle: profile.alerts && !allowed
+              ? l10n.alertsBlocked
+              : l10n.alertsSub,
+          value: profile.alerts && allowed,
           onChanged: (v) async {
-            if (v) {
-              await ref.read(notificationServiceProvider).requestPermission();
+            if (v && !await allowNotificationsForAlerts(context, ref)) {
+              return;
             }
             ref.track('alerts_toggle', {'on': v});
             await save((p) => p.copyWith(alerts: v));

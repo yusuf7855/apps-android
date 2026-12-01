@@ -89,7 +89,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
     if (!mounted) return;
     _clock.value = DateTime.now();
     setState(() => _busy = false);
-    showToast(context, l10n.sleepWellToast);
+    showConfirmation(context, l10n.sleepWellToast);
   }
 
   Future<void> _wakeUp(Night open) async {
@@ -124,7 +124,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
       usualWakeMinutes: ref.read(usualTimesProvider).wake,
       goalMinutes: ref.read(profileProvider).goalMinutes,
     );
-    final result = await showAppSheet<NightEdit>(
+    final result = await showEditorSheet<NightEdit>(
       context,
       builder: (_) => NightSheet(
         night: open.copyWith(wake: suggested),
@@ -137,7 +137,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
         await _repo.save(night);
         ref.track('night_logged', {...nightProps(night), 'manual': true});
         Haptics.success();
-        if (mounted) showToast(context, l10n.nightSaved);
+        if (mounted) showConfirmation(context, l10n.nightSaved);
       case NightDeleted():
         await deleteNightWithUndo(context, ref, open);
     }
@@ -173,7 +173,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
     ref.track('goal_streak', {'nights': nights});
     _confetti.burst();
     Haptics.success();
-    showToast(context, l10n.goalStreakToast(nights));
+    showConfirmation(context, l10n.goalStreakToast(nights));
   }
 
   void _update(Night night) {
@@ -335,7 +335,11 @@ class _TonightPageState extends ConsumerState<TonightPage> {
           onLogPast: () => logNight(
             context,
             ref,
-            wakeDay: missedNightDay(now, loggedToday: last != null),
+            wakeDay: missedNightDay(
+              now,
+              loggedToday: last != null,
+              loggedDays: ref.read(daysProvider).keys.toSet(),
+            ),
           ),
         ),
       );
@@ -430,7 +434,10 @@ class _AwakeHero extends StatelessWidget {
         ? l10n.pastBedtime
         : until.inMinutes < 1
         ? l10n.bedtimeNow
-        : l10n.bedtimeIn(formatDuration(l10n, until));
+        // The duration never breaks ("… 12 sa 23" / "dk" at large text).
+        : l10n.bedtimeIn(
+            formatDuration(l10n, until).replaceAll(' ', '\u00A0'),
+          );
     const white = Colors.white;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

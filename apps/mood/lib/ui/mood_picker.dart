@@ -112,9 +112,14 @@ class MoodPicker extends StatelessWidget {
                                 ),
                         // Long words (Furchtbar, İdare eder) shrink a
                         // little instead of being cut off.
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(moodLabel(l10n, mood), maxLines: 1),
+                        // A little air on both sides: shrunk to the full
+                        // width, neighbours ran together ("FurchtbarSchlecht").
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(moodLabel(l10n, mood), maxLines: 1),
+                          ),
                         ),
                       ),
                     ],

@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'mood_style.dart';
+import 'widgets.dart';
 
 /// A pill with an activity's emoji and name.
 class TagChip extends StatelessWidget {
@@ -167,7 +168,7 @@ Future<String?> createCustomTag(BuildContext context, WidgetRef ref) async {
   ref.track('tag_created');
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).tagCreated(tag.name!));
+    showConfirmation(context, AppLocalizations.of(context).tagCreated(tag.name!));
   }
   return tag.id;
 }
@@ -277,11 +278,20 @@ class _NewTagSheetState extends State<NewTagSheet> {
   }
 }
 
-/// Settings → activities: hide built-in tags, delete own ones, add new.
-class ManageTagsSheet extends ConsumerWidget {
+/// Settings → activities: hide built-in tags, delete own ones (with undo
+/// right in the sheet), add new.
+class ManageTagsSheet extends ConsumerStatefulWidget {
   const ManageTagsSheet({super.key});
 
-  Future<void> _delete(BuildContext context, WidgetRef ref, MoodTag tag) async {
+  @override
+  ConsumerState<ManageTagsSheet> createState() => _ManageTagsSheetState();
+}
+
+class _ManageTagsSheetState extends ConsumerState<ManageTagsSheet> {
+  /// The activity just deleted, until undone or the sheet closes.
+  MoodTag? _deleted;
+
+  Future<void> _delete(MoodTag tag) async {
     final l10n = AppLocalizations.of(context);
     final ok = await showConfirmDialog(
       context,
@@ -290,26 +300,21 @@ class ManageTagsSheet extends ConsumerWidget {
       confirmLabel: CoreLocalizations.of(context).commonDelete,
       destructive: true,
     );
-    if (!ok || !context.mounted) return;
-    final repo = ref.read(moodRepositoryProvider);
-    await repo.removeTag(tag.id);
+    if (!ok || !mounted) return;
+    await ref.read(moodRepositoryProvider).removeTag(tag.id);
     ref.track('tag_deleted');
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.tagDeleted),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => repo.saveTag(tag),
-          ),
-        ),
-      );
+    if (mounted) setState(() => _deleted = tag);
+  }
+
+  Future<void> _undo() async {
+    final tag = _deleted;
+    if (tag == null) return;
+    setState(() => _deleted = null);
+    await ref.read(moodRepositoryProvider).saveTag(tag);
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final profile = ref.watch(currentProfileProvider);
@@ -357,7 +362,7 @@ class ManageTagsSheet extends ConsumerWidget {
               style: theme.textTheme.titleLarge,
             ),
             SectionHeader(l10n.yourTags),
-            if (custom.isEmpty)
+            if (custom.isEmpty && _deleted == null)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.sm),
                 child: Text(
@@ -373,7 +378,16 @@ class ManageTagsSheet extends ConsumerWidget {
                 IconButton(
                   tooltip: CoreLocalizations.of(context).commonDelete,
                   icon: const Icon(Icons.delete_outline_rounded),
-                  onPressed: () => _delete(context, ref, tag),
+                  onPressed: () => _delete(tag),
+                ),
+              ),
+            if (_deleted case final deleted?)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.xs),
+                child: UndoRow(
+                  key: ValueKey(deleted.id),
+                  message: l10n.tagDeleted,
+                  onUndo: _undo,
                 ),
               ),
             if (!premium)

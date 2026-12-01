@@ -279,6 +279,43 @@ void main() {
       );
     });
 
+    test('missed nights skip nights already logged', () {
+      // Daily logger: today's and yesterday's nights are in, so the sheet
+      // offers the night before (it used to open on a logged one and say
+      // "overlaps another night" before anything was touched).
+      expect(
+        missedNightDay(
+          DateTime(2026, 12, 1, 9),
+          loggedToday: true,
+          loggedDays: {'20261201', '20261130'},
+        ),
+        DateTime(2026, 11, 29),
+      );
+      // Across a month end.
+      expect(
+        missedNightDay(
+          DateTime(2026, 3, 2, 9),
+          loggedToday: false,
+          loggedDays: {'20260302', '20260301', '20260228'},
+        ),
+        DateTime(2026, 2, 27),
+      );
+      // A whole week logged: the first candidate after all, not a night
+      // from weeks ago.
+      final all = {
+        for (var i = 0; i < 8; i++)
+          Dates.dayKey(Dates.addDays(DateTime(2026, 12, 1), -i)),
+      };
+      expect(
+        missedNightDay(
+          DateTime(2026, 12, 1, 9),
+          loggedToday: true,
+          loggedDays: all,
+        ),
+        DateTime(2026, 11, 30),
+      );
+    });
+
     test('a forgotten night ends at the usual wake-up, if plausible', () {
       DateTime suggest(DateTime bed) =>
           suggestedWake(bed, usualWakeMinutes: 7 * 60, goalMinutes: 8 * 60);

@@ -541,6 +541,33 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Mitteilung, wenn eine Sitzung oder Pause endet, auch bei geschlossener App.';
 
   @override
+  String get alertsBlocked => 'Mitteilungen sind für diese App aus';
+
+  @override
+  String get alertsNeedPermission =>
+      'Sitzungs-Hinweise brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Sitzungs-Hinweise erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Sitzungs-Hinweise erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Mitteilungen sind aus: kein Hinweis, wenn die Zeit um ist.';
+
+  @override
+  String get allowNotifications => 'Erlauben';
+
+  @override
   String get alertFocusDoneTitle => 'Fokussitzung geschafft ✓';
 
   @override

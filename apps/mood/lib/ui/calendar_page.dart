@@ -425,14 +425,16 @@ class _MonthGrid extends StatelessWidget {
                             ),
                           ),
                         );
-                        if (!inMonth || future) return cell;
+                        // Days of the months around are only filler.
+                        if (!inMonth) return ExcludeSemantics(child: cell);
+                        if (future) return cell;
                         return Pressable(
                           onTap: () => onDay(d),
                           semanticLabel: [
                             DateFormat.MMMMd(locale).format(d),
                             if (day != null) moodLabel(l10n, day.mood),
                           ].join(', '),
-                          child: cell,
+                          child: ExcludeSemantics(child: cell),
                         );
                       },
                     ),
@@ -449,7 +451,9 @@ class _MonthGrid extends StatelessWidget {
       title: l10n.lockedMonthTitle,
       body: l10n.lockedMonthBody,
       onUnlock: onLocked,
-      child: grid,
+      // A page of the pager is one semantics node that would swallow the
+      // days: each day stays its own button for screen readers.
+      child: Semantics(container: true, explicitChildNodes: true, child: grid),
     );
   }
 }
@@ -474,44 +478,58 @@ class _MonthSummary extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: AppCard(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.md,
-              vertical: Space.sm,
-            ),
-            child: Row(
-              children: [
-                if (average != null)
-                  MoodFace(mood: average, size: 34, shadow: false)
-                else
-                  const Text('🌱', style: TextStyle(fontSize: 26)),
-                const Gap(Space.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        average == null
-                            ? '–'
-                            : '${moodLabel(l10n, Mood.nearest(average))} · '
-                                  '${formatAverage(context, average)}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          l10n.monthAverage,
-                          maxLines: 1,
-                          style: theme.textTheme.bodySmall,
+          child: Semantics(
+            // The face shows the mood; screen readers hear it in words.
+            container: true,
+            excludeSemantics: average != null,
+            label: average == null
+                ? null
+                : '${l10n.monthAverage}: '
+                      '${moodLabel(l10n, Mood.nearest(average))}, '
+                      '${formatAverage(context, average)}',
+            child: AppCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.md,
+                vertical: Space.sm,
+              ),
+              child: Row(
+                children: [
+                  if (average != null)
+                    MoodFace(mood: average, size: 34, shadow: false)
+                  else
+                    const Text('🌱', style: TextStyle(fontSize: 26)),
+                  const Gap(Space.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Just the number, like the days card next to it:
+                        // "Harika · 4,5" was cut to "Harik…" on a 360 dp
+                        // phone even at normal text size.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            average == null
+                                ? '–'
+                                : formatAverage(context, average),
+                            style: theme.textTheme.titleMedium,
+                          ),
                         ),
-                      ),
-                    ],
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            l10n.monthAverage,
+                            maxLines: 1,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -515,6 +515,33 @@ class AppLocalizationsId extends AppLocalizations {
       'Notifikasi saat sesi atau istirahat selesai, bahkan saat aplikasi ditutup.';
 
   @override
+  String get alertsBlocked => 'Notifikasi untuk aplikasi ini nonaktif';
+
+  @override
+  String get alertsNeedPermission =>
+      'Notifikasi sesi butuh izin notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima notifikasi sesi, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima notifikasi sesi, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Notifikasi nonaktif: tidak ada pemberitahuan saat waktu habis.';
+
+  @override
+  String get allowNotifications => 'Izinkan';
+
+  @override
   String get alertFocusDoneTitle => 'Sesi fokus selesai ✓';
 
   @override
