@@ -212,6 +212,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your spending by category and month shows up here once you log a few expenses.';
 
   @override
+  String get statsEmptyCurrentTitle => 'Nothing logged this month yet';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'This month\'s numbers show up here as you add expenses.';
+
+  @override
+  String get statsEmptyPastTitle => 'Nothing logged that month';
+
+  @override
+  String get statsEmptyPastBody => 'Use the arrows to see other months.';
+
+  @override
   String ofLimit(String spent, String limit) {
     return '$spent of $limit';
   }

@@ -63,6 +63,10 @@
   "chartLegend": "Gestrichelte Linie: dein Monatsbudget",
   "emptyStatsTitle": "Noch keine Zahlen",
   "emptyStatsBody": "Sobald du ein paar Ausgaben erfasst hast, siehst du hier Kategorien und Monate.",
+  "statsEmptyCurrentTitle": "Diesen Monat noch nichts erfasst",
+  "statsEmptyCurrentBody": "Die Zahlen dieses Monats erscheinen hier, sobald du Ausgaben erfasst.",
+  "statsEmptyPastTitle": "In diesem Monat nichts erfasst",
+  "statsEmptyPastBody": "Mit den Pfeilen siehst du andere Monate.",
   "ofLimit": "{spent} von {limit}",
   "overLimit": "{amount} über dem Limit",
 

@@ -213,6 +213,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Catat beberapa pengeluaran, lalu lihat kategori dan bulananmu di sini.';
 
   @override
+  String get statsEmptyCurrentTitle => 'Belum ada catatan bulan ini';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Angka bulan ini muncul di sini saat kamu menambah pengeluaran.';
+
+  @override
+  String get statsEmptyPastTitle => 'Tidak ada catatan bulan itu';
+
+  @override
+  String get statsEmptyPastBody => 'Pakai panah untuk melihat bulan lain.';
+
+  @override
   String ofLimit(String spent, String limit) {
     return '$spent dari $limit';
   }

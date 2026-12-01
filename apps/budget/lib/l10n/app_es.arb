@@ -63,6 +63,10 @@
   "chartLegend": "Línea discontinua: tu presupuesto mensual",
   "emptyStatsTitle": "Aún no hay cifras",
   "emptyStatsBody": "Cuando registres algunos gastos, verás aquí tus categorías y meses.",
+  "statsEmptyCurrentTitle": "Aún no hay nada este mes",
+  "statsEmptyCurrentBody": "Las cifras de este mes aparecerán aquí cuando añadas gastos.",
+  "statsEmptyPastTitle": "Nada registrado ese mes",
+  "statsEmptyPastBody": "Usa las flechas para ver otros meses.",
   "ofLimit": "{spent} de {limit}",
   "overLimit": "{amount} por encima del límite",
 

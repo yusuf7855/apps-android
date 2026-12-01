@@ -118,6 +118,14 @@ void main() {
         d(2026, 11, 15),
       ]);
     });
+
+    test('periods between two periods, across years', () {
+      final p = BudgetPeriod.of(d(2026, 11, 30), 15);
+      for (final n in [-13, -1, 0, 1, 11, 12, 25]) {
+        expect(p.periodsSince(p.shift(-n)), n, reason: '$n');
+        expect(p.shift(-p.periodsSince(p.shift(-n))), p.shift(-n));
+      }
+    });
   });
 
   group('days in a period', () {

@@ -63,6 +63,10 @@
   "chartLegend": "Garis putus-putus: anggaran bulananmu",
   "emptyStatsTitle": "Belum ada angka",
   "emptyStatsBody": "Catat beberapa pengeluaran, lalu lihat kategori dan bulananmu di sini.",
+  "statsEmptyCurrentTitle": "Belum ada catatan bulan ini",
+  "statsEmptyCurrentBody": "Angka bulan ini muncul di sini saat kamu menambah pengeluaran.",
+  "statsEmptyPastTitle": "Tidak ada catatan bulan itu",
+  "statsEmptyPastBody": "Pakai panah untuk melihat bulan lain.",
   "ofLimit": "{spent} dari {limit}",
   "overLimit": "{amount} melebihi batas",
 

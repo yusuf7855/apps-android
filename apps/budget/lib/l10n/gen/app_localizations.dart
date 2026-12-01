@@ -468,6 +468,30 @@ abstract class AppLocalizations {
   /// **'Your spending by category and month shows up here once you log a few expenses.'**
   String get emptyStatsBody;
 
+  /// No description provided for @statsEmptyCurrentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged this month yet'**
+  String get statsEmptyCurrentTitle;
+
+  /// No description provided for @statsEmptyCurrentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s numbers show up here as you add expenses.'**
+  String get statsEmptyCurrentBody;
+
+  /// No description provided for @statsEmptyPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged that month'**
+  String get statsEmptyPastTitle;
+
+  /// No description provided for @statsEmptyPastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the arrows to see other months.'**
+  String get statsEmptyPastBody;
+
   /// No description provided for @ofLimit.
   ///
   /// In en, this message translates to:

@@ -63,6 +63,10 @@
   "chartLegend": "Pointillés : ton budget mensuel",
   "emptyStatsTitle": "Pas encore de chiffres",
   "emptyStatsBody": "Ajoute quelques dépenses pour voir ici tes catégories et tes mois.",
+  "statsEmptyCurrentTitle": "Rien de noté ce mois-ci",
+  "statsEmptyCurrentBody": "Les chiffres du mois apparaissent ici dès que tu ajoutes des dépenses.",
+  "statsEmptyPastTitle": "Rien de noté ce mois-là",
+  "statsEmptyPastBody": "Utilise les flèches pour voir d'autres mois.",
   "ofLimit": "{spent} sur {limit}",
   "overLimit": "{amount} au-dessus de la limite",
 

@@ -213,6 +213,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando registres algunos gastos, verás aquí tus categorías y meses.';
 
   @override
+  String get statsEmptyCurrentTitle => 'Aún no hay nada este mes';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Las cifras de este mes aparecerán aquí cuando añadas gastos.';
+
+  @override
+  String get statsEmptyPastTitle => 'Nada registrado ese mes';
+
+  @override
+  String get statsEmptyPastBody => 'Usa las flechas para ver otros meses.';
+
+  @override
   String ofLimit(String spent, String limit) {
     return '$spent de $limit';
   }

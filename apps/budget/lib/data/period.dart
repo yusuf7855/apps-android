@@ -54,6 +54,14 @@ class BudgetPeriod {
           startDay,
         );
 
+  /// How many periods [earlier] is before this one (negative when it is
+  /// later): `shift(-periodsSince(p)) == p` for periods of the same start
+  /// day.
+  int periodsSince(BudgetPeriod earlier) =>
+      (start.year - earlier.start.year) * 12 +
+      start.month -
+      earlier.start.month;
+
   BudgetPeriod get previous => shift(-1);
 
   BudgetPeriod get next => shift(1);

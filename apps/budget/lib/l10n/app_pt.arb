@@ -63,6 +63,10 @@
   "chartLegend": "Linha tracejada: seu orçamento mensal",
   "emptyStatsTitle": "Ainda sem números",
   "emptyStatsBody": "Registre alguns gastos para ver aqui suas categorias e meses.",
+  "statsEmptyCurrentTitle": "Nada registrado neste mês ainda",
+  "statsEmptyCurrentBody": "Os números deste mês aparecem aqui conforme você adiciona gastos.",
+  "statsEmptyPastTitle": "Nada registrado naquele mês",
+  "statsEmptyPastBody": "Use as setas para ver outros meses.",
   "ofLimit": "{spent} de {limit}",
   "overLimit": "{amount} acima do limite",
 

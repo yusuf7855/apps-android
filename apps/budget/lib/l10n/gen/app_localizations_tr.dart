@@ -212,6 +212,19 @@ class AppLocalizationsTr extends AppLocalizations {
       'Birkaç harcama ekleyince kategori ve aylara göre dağılım burada görünür.';
 
   @override
+  String get statsEmptyCurrentTitle => 'Bu ay henüz kayıt yok';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Harcama ekledikçe bu ayın rakamları burada görünür.';
+
+  @override
+  String get statsEmptyPastTitle => 'O ay hiçbir şey kaydedilmemiş';
+
+  @override
+  String get statsEmptyPastBody => 'Diğer aylara oklarla geçebilirsin.';
+
+  @override
   String ofLimit(String spent, String limit) {
     return '$spent / $limit';
   }

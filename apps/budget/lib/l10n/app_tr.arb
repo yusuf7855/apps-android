@@ -63,6 +63,10 @@
   "chartLegend": "Kesikli çizgi: aylık bütçen",
   "emptyStatsTitle": "Henüz rakam yok",
   "emptyStatsBody": "Birkaç harcama ekleyince kategori ve aylara göre dağılım burada görünür.",
+  "statsEmptyCurrentTitle": "Bu ay henüz kayıt yok",
+  "statsEmptyCurrentBody": "Harcama ekledikçe bu ayın rakamları burada görünür.",
+  "statsEmptyPastTitle": "O ay hiçbir şey kaydedilmemiş",
+  "statsEmptyPastBody": "Diğer aylara oklarla geçebilirsin.",
   "ofLimit": "{spent} / {limit}",
   "overLimit": "Limit {amount} aşıldı",
 
