@@ -1,0 +1,12 @@
+{
+  "id": "t036",
+  "title": "Odak'i test kullanıcısı gibi baştan sona dene, sorunları raporla",
+  "type": "qa_android",
+  "app": "focus",
+  "notes": "Pomodoro. Özellikle: başlat/duraklat/atla/bitir, uygulama arka plandayken sürenin doğru kalması, oturum bitince bildirim (izin reddi dahil), etiketler, elle oturum ekleme/düzenleme, istatistik. Uygulamayı Türkçe yapıp (Ayarlar > Dil) bir tur da Türkçe dolaş. Bilinen sorunlar (zaten düzeltiliyor, raporlama): uygulamanın emülatör dili yüzünden İngilizce açılması / ilk ekranda dil seçici olmaması; Premium/ödeme bağlantılarının görünmesi (ödeme sistemi henüz kurulu değil); sayfaların fazla esneyerek kayması; kaydırınca başlığın durum çubuğunun (saat/simgeler) üstüne binmesi; alt pencerelerin alttaki sekme çubuğunu karartmaması.",
+  "status": "bekliyor",
+  "created_at": "2026-12-01T07:43:31Z",
+  "started_at": null,
+  "finished_at": null,
+  "summary": null
+}
