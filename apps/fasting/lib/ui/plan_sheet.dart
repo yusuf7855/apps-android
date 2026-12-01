@@ -73,10 +73,12 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
     final theme = Theme.of(context);
     final active = ref.watch(activePlanProvider);
     final customUnlocked = ref.watch(planUnlockedProvider(kCustomPlanId));
-    // Text width inside a card (bottom sheets are at most 640 wide): long
-    // single words shrink to fit it rather than break.
+    // Text width inside a card (bottom sheets are at most 640 wide; less
+    // the card's padding, its 1 px border and a little rounding room):
+    // long single words shrink to fit it rather than break.
     final sheet = math.min(MediaQuery.sizeOf(context).width, 640.0);
-    final cardText = (sheet - 2 * Space.lg - Space.sm) / 2 - 2 * Space.md;
+    const cardInset = 2 * Space.md + 2 + 4;
+    final cardText = (sheet - 2 * Space.lg - Space.sm) / 2 - cardInset;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
@@ -121,7 +123,7 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
                   : l10n.stageRange(kMinCustomHours, kMaxCustomHours),
               selected: active.isCustom || _customOpen,
               locked: !customUnlocked,
-              textWidth: sheet - 2 * Space.lg - 2 * Space.md,
+              textWidth: sheet - 2 * Space.lg - cardInset,
               onTap: () {
                 if (!customUnlocked) {
                   _pick(planFor(kCustomPlanId));
