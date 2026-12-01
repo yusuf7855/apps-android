@@ -4,9 +4,9 @@
   "type": "ios_sim",
   "app": "tesbih",
   "notes": "Yeni zikirmatik. Açılışta çökme var mı, Arapça zikir metinleri harekeli ve sağdan sola düzgün mü bak.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-11-30T20:22:33Z",
   "started_at": "2026-12-01T05:33:18Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T05:36:31Z",
+  "summary": "Tesbih iOS simülatöründe (AppFactory iPhone, iOS 26.2) debug derlendi (main 2b60566), kuruldu, açıldı; 20 sn sonra süreç çalışıyordu, çökme yok. Onboarding düzgün: 'Zikrini huzurla say', Atla / Devam et. Arapça zikir metinleri ilk ekranda yok (onboarding sonrası); bu adımlarla (dokunma yok) harekeli/sağdan sola görünüm kontrol edilemedi. Ekran: results/t023/ios.png"
 }
