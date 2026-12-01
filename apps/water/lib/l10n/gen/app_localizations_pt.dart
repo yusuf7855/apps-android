@@ -265,4 +265,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Seus próprios tamanhos de copo';
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Os lembretes precisam de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber lembretes, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber lembretes, permita as notificações em Ajustes › $app › Notificações.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'O início precisa ser antes do fim.';
+
+  @override
+  String get entryTimeFuture => 'Esse horário ainda não chegou.';
 }

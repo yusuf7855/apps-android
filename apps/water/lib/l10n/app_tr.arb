@@ -56,10 +56,10 @@
   "historyTitle": "Geçmiş",
   "lastSevenDays": "Son 7 gün",
   "average": "Günlük ortalama",
-  "goalDays": "Hedef günleri (30 g)",
+  "goalDays": "Hedefe ulaşılan gün (30 gün)",
   "streak": "Hedef serisi",
   "bestDay": "En iyi gün",
-  "trendTitle": "30 günlük trend",
+  "trendTitle": "30 günlük gidişat",
   "unlockStats": "Tüm geçmişi Premium ile aç",
   "days": "{count} gün",
   "@days": {
@@ -135,5 +135,12 @@
   "paywallF3": "Tüm geçmiş ve trendler",
   "paywallF4": "Bağımsız bir geliştiriciyi destekle",
   "quickAddHint": "Boyutunu değiştirmek için bardağa uzun bas",
-  "paywallF5": "Kendi bardak boyutların"
+  "paywallF5": "Kendi bardak boyutların",
+  "reminderBlocked": "Bu uygulamanın bildirimleri engelli",
+  "reminderNeedsPermission": "Hatırlatıcılar için bildirim izni gerekiyor. Telefon sorduğunda izin ver.",
+  "notificationsOffTitle": "Bildirimler kapalı",
+  "notificationsOffAndroid": "Telefonun artık sormayacak. Hatırlatıcılar için Ayarlar › Uygulamalar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "notificationsOffIos": "Telefonun artık sormayacak. Hatırlatıcılar için Ayarlar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "reminderWindowInvalid": "Başlangıç saati bitişten önce olmalı.",
+  "entryTimeFuture": "Bu saat henüz gelmedi."
 }

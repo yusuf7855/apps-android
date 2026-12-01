@@ -135,5 +135,12 @@
   "paywallF3": "Historial completo y tendencias",
   "paywallF4": "Apoya a un desarrollador independiente",
   "quickAddHint": "Mantén pulsado un vaso para cambiar su tamaño",
-  "paywallF5": "Tus propios tamaños de vaso"
+  "paywallF5": "Tus propios tamaños de vaso",
+  "reminderBlocked": "Las notificaciones de esta app están bloqueadas",
+  "reminderNeedsPermission": "Los recordatorios necesitan notificaciones. Permítelas cuando tu teléfono pregunte.",
+  "notificationsOffTitle": "Las notificaciones están desactivadas",
+  "notificationsOffAndroid": "Tu teléfono ya no volverá a preguntar. Para recibir recordatorios, permite las notificaciones en Ajustes › Aplicaciones › {app} › Notificaciones.",
+  "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir recordatorios, permite las notificaciones en Ajustes › {app} › Notificaciones.",
+  "reminderWindowInvalid": "El inicio debe ser antes del final.",
+  "entryTimeFuture": "Esa hora todavía no ha llegado."
 }

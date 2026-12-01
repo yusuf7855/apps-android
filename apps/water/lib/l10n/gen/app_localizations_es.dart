@@ -267,4 +267,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Tus propios tamaños de vaso';
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Los recordatorios necesitan notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir recordatorios, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir recordatorios, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'El inicio debe ser antes del final.';
+
+  @override
+  String get entryTimeFuture => 'Esa hora todavía no ha llegado.';
 }
