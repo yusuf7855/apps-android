@@ -32,6 +32,7 @@ export 'src/storage/local_db.dart';
 export 'src/theme/app_theme.dart';
 export 'src/theme/tokens.dart';
 export 'src/utils/dates.dart';
+export 'src/utils/device_zone.dart';
 export 'src/utils/haptics.dart';
 export 'src/utils/log.dart';
 export 'src/widgets/app_page.dart';
