@@ -445,27 +445,41 @@ class CityDatabase {
 
   /// The place to name a GPS fix after: the biggest one about as close as
   /// the nearest (a fix in Berlin-Mitte says "Berlin", one in a town says
-  /// the town).
+  /// the town). In Turkey the district (ilçe) itself, as on Diyanet's
+  /// list: a fix in Kadıköy says "Kadıköy", not "İstanbul".
   Place? nearest(double lat, double lng) {
-    final near = <(double, Place)>[];
-    for (final p in places) {
+    final near = <(double, int)>[];
+    for (var i = 0; i < places.length; i++) {
+      final p = places[i];
       // Cheap reject before the trigonometry.
       if ((p.lat - lat).abs() > 3) continue;
-      near.add((distanceKm(lat, lng, p.lat, p.lng), p));
+      near.add((distanceKm(lat, lng, p.lat, p.lng), i));
     }
     if (near.isEmpty) {
-      for (final p in places) {
-        near.add((distanceKm(lat, lng, p.lat, p.lng), p));
+      for (var i = 0; i < places.length; i++) {
+        final p = places[i];
+        near.add((distanceKm(lat, lng, p.lat, p.lng), i));
       }
     }
     if (near.isEmpty) return null;
     near.sort((a, b) => a.$1.compareTo(b.$1));
+    if (places[near.first.$2].country == 'TR') {
+      final district = near
+          .where(
+            (n) => switch (_kinds[n.$2]) {
+              PlaceKind.district || PlaceKind.provinceCentre => true,
+              _ => false,
+            },
+          )
+          .firstOrNull;
+      if (district != null && district.$1 < 40) return places[district.$2];
+    }
     final closest = near.first.$1;
     final reach = closest * 2 > closest + 3 ? closest * 2 : closest + 3;
-    var best = near.first.$2;
-    for (final (d, p) in near) {
+    var best = places[near.first.$2];
+    for (final (d, i) in near) {
       if (d > reach || d > 25) break;
-      if (p.population > best.population) best = p;
+      if (places[i].population > best.population) best = places[i];
     }
     return best;
   }
