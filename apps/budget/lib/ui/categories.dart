@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -211,10 +213,10 @@ class _CategorySheetState extends ConsumerState<CategorySheet> {
                 onSubmitted: (_) => _save(),
               ),
               SectionHeader(l10n.icon),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: Space.xxs,
-                runSpacing: Space.xxs,
+              EvenGrid(
+                key: const ValueKey('emoji-grid'),
+                itemSize: 44,
+                minGap: Space.xxs,
                 children: [
                   for (final e in kCategoryEmojis)
                     Pressable(
@@ -247,10 +249,10 @@ class _CategorySheetState extends ConsumerState<CategorySheet> {
                 ],
               ),
               SectionHeader(l10n.color),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: Space.xs,
-                runSpacing: Space.xs,
+              EvenGrid(
+                key: const ValueKey('color-grid'),
+                itemSize: 36,
+                minGap: Space.xs,
                 children: [
                   for (final c in kCategoryColors)
                     Pressable(
@@ -512,4 +514,45 @@ class _CategoryRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Equal-sized [children] in columns spread evenly across the width, every
+/// row starting at the left edge (a centred wrap left the last row adrift).
+/// When a slightly smaller column count fills every row, that one is used.
+class EvenGrid extends StatelessWidget {
+  const EvenGrid({
+    super.key,
+    required this.itemSize,
+    required this.minGap,
+    required this.children,
+  });
+
+  final double itemSize;
+  final double minGap;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final n = children.length;
+      final fit = math.max(
+        1,
+        ((box.maxWidth + minGap) / (itemSize + minGap)).floor(),
+      );
+      var columns = math.min(fit, n);
+      for (var k = columns; k >= (columns * 0.7).ceil(); k--) {
+        if (n % k == 0) {
+          columns = k;
+          break;
+        }
+      }
+      // Rounded down a hair so the last column never wraps early.
+      final gap = columns < 2
+          ? minGap
+          : ((box.maxWidth - columns * itemSize) / (columns - 1) * 100)
+                    .floorToDouble() /
+                100;
+      return Wrap(spacing: gap, runSpacing: minGap, children: children);
+    },
+  );
 }
