@@ -156,6 +156,12 @@ abstract class AppLocalizations {
   /// **'of {amount}'**
   String ofBudget(String amount);
 
+  /// No description provided for @ofIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount} income'**
+  String ofIncome(String amount);
+
   /// No description provided for @left.
   ///
   /// In en, this message translates to:
@@ -174,6 +180,12 @@ abstract class AppLocalizations {
   /// **'{amount} over budget'**
   String overBudget(String amount);
 
+  /// No description provided for @overIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over this month\'s income'**
+  String overIncome(String amount);
+
   /// No description provided for @overBudgetHint.
   ///
   /// In en, this message translates to:
@@ -185,6 +197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counting down from this month\'s income'**
   String get fromIncome;
+
+  /// No description provided for @budgetFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'No income logged this month: counting down from your budget'**
+  String get budgetFallback;
 
   /// No description provided for @noBudgetTitle.
   ///
@@ -204,6 +222,24 @@ abstract class AppLocalizations {
   /// **'Set budget'**
   String get setBudget;
 
+  /// No description provided for @noIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No income this month yet'**
+  String get noIncomeTitle;
+
+  /// No description provided for @noIncomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this month\'s income to see what\'s left each day.'**
+  String get noIncomeBody;
+
+  /// No description provided for @addIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add income'**
+  String get addIncome;
+
   /// No description provided for @dayOfPeriod.
   ///
   /// In en, this message translates to:
@@ -221,6 +257,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This week'**
   String get spentThisWeek;
+
+  /// No description provided for @incomeMinusSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Income − spent'**
+  String get incomeMinusSpent;
 
   /// No description provided for @incomeThisMonth.
   ///
@@ -372,6 +414,42 @@ abstract class AppLocalizations {
   /// **'New'**
   String get addCategory;
 
+  /// No description provided for @discardExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this expense?'**
+  String get discardExpenseTitle;
+
+  /// No description provided for @discardIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this income?'**
+  String get discardIncomeTitle;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered won\'t be saved.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
   /// No description provided for @statsTitle.
   ///
   /// In en, this message translates to:
@@ -467,6 +545,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your spending by category and month shows up here once you log a few expenses.'**
   String get emptyStatsBody;
+
+  /// No description provided for @statsEmptyCurrentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged this month yet'**
+  String get statsEmptyCurrentTitle;
+
+  /// No description provided for @statsEmptyCurrentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s numbers show up here as you add expenses.'**
+  String get statsEmptyCurrentBody;
+
+  /// No description provided for @statsEmptyPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged that month'**
+  String get statsEmptyPastTitle;
+
+  /// No description provided for @statsEmptyPastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the arrows to see other months.'**
+  String get statsEmptyPastBody;
 
   /// No description provided for @ofLimit.
   ///
@@ -708,6 +810,12 @@ abstract class AppLocalizations {
   /// **'What you plan to spend in a month'**
   String get monthlyBudgetSub;
 
+  /// No description provided for @monthlyBudgetFallbackSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in months without income'**
+  String get monthlyBudgetFallbackSub;
+
   /// No description provided for @budgetSheetHint.
   ///
   /// In en, this message translates to:
@@ -785,6 +893,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder time'**
   String get reminderTime;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this app'**
+  String get reminderBlocked;
+
+  /// No description provided for @reminderNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder needs notifications. Allow them when your phone asks.'**
+  String get reminderNeedsPermission;
+
+  /// No description provided for @notificationsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOffTitle;
+
+  /// No description provided for @notificationsOffAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › {app} › Notifications.'**
+  String notificationsOffAndroid(String app);
+
+  /// No description provided for @notificationsOffIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › {app} › Notifications.'**
+  String notificationsOffIos(String app);
 
   /// No description provided for @reminderTitle.
   ///

@@ -253,7 +253,7 @@ class _TodayCard extends ConsumerWidget {
       onTap: () => editDailyGoal(context, ref),
       child: Row(
         children: [
-          ProgressRing(
+          PercentRing(
             progress: today / goal,
             size: 112,
             stroke: 11,

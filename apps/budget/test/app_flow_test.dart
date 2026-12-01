@@ -176,28 +176,61 @@ void main() {
     expect(container.read(currentTotalsProvider).income, 100000);
     expect(find.text(r'+$1,000'), findsWidgets);
 
-    // Settings: "left" counts down from income.
+    // Settings: "left" counts down from income; the budget only stands
+    // in for months without any.
     await tester.tap(find.text('Settings'));
     await pumpFrames(tester, 16);
+    expect(find.text('What you plan to spend in a month'), findsOneWidget);
     await tap(tester, find.text('Count down from income'));
     expect(container.read(profileProvider).incomeBased, isTrue);
+    expect(find.text('Used in months without income'), findsOneWidget);
+    expect(find.text('What you plan to spend in a month'), findsNothing);
     await tester.tap(find.text('Home'));
     await pumpFrames(tester, 16);
     await scrollToTop(tester);
-    expect(find.text(r'of $1,000'), findsOneWidget);
+    // The number is the income, and the label says so (never "budget").
+    expect(find.text(r'of $1,000 income'), findsOneWidget);
+    expect(find.text(r'of $500'), findsNothing);
     expect(find.text("Counting down from this month's income"), findsOneWidget);
+    // The stats too: the income, not the old budget, and no budget line.
+    await tester.tap(find.text('Stats'));
+    await pumpFrames(tester, 16);
+    expect(find.text(r'of $1,000 income'), findsOneWidget);
+    expect(find.text(r'of $500'), findsNothing);
+    await reveal(tester, find.text('Last 6 months'));
+    expect(find.text('Dashed line: your monthly budget'), findsNothing);
+    await tester.tap(find.text('Home'));
+    await pumpFrames(tester, 16);
 
-    // Spend more than that: over budget, gracefully.
+    // Spend more than that: over the income, gracefully.
     await tap(tester, find.text('Add expense'), 16);
     await typeAmount(tester, '1200');
     await tap(tester, find.text('Save'), 20);
     await scrollToTop(tester);
     expect(container.read(budgetStatusProvider).over, isTrue);
-    expect(find.text(r'$200 over budget'), findsOneWidget);
+    expect(find.text(r"$200 over this month's income"), findsOneWidget);
+    expect(find.text(r'$200 over budget'), findsNothing);
     expect(
       find.text('Try to keep the rest of the month light.'),
       findsOneWidget,
     );
+
+    // Off again: back to the budget, labelled as such everywhere.
+    await tester.tap(find.text('Settings'));
+    await pumpFrames(tester, 16);
+    await tap(tester, find.text('Count down from income'));
+    expect(container.read(profileProvider).incomeBased, isFalse);
+    await tester.tap(find.text('Home'));
+    await pumpFrames(tester, 16);
+    await scrollToTop(tester);
+    expect(find.text(r'of $500'), findsOneWidget);
+    expect(find.text(r'$700 over budget'), findsOneWidget);
+    await tester.tap(find.text('Stats'));
+    await pumpFrames(tester, 16);
+    await scrollToTop(tester);
+    expect(find.text(r'of $500'), findsOneWidget);
+    await reveal(tester, find.text('Dashed line: your monthly budget'));
+    expect(find.text('Dashed line: your monthly budget'), findsOneWidget);
 
     await unmount(tester);
   });
@@ -485,7 +518,10 @@ void main() {
     await typeAmount(tester, '1234,5');
     expect(find.textContaining('1.234,5', findRichText: true), findsOneWidget);
     await scrollThrough();
+    // Closing with an amount typed asks first.
     await tap(tester, find.byTooltip('Schließen'), 16);
+    expect(find.text('Diese Ausgabe verwerfen?'), findsOneWidget);
+    await tap(tester, find.text('Verwerfen'), 16);
     // An entry being edited.
     await tap(tester, find.byType(EntryTile).first, 16);
     expect(find.text('Eintrag bearbeiten'), findsOneWidget);

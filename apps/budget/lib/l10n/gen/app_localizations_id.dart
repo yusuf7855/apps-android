@@ -36,6 +36,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'dari pemasukan $amount';
+  }
+
+  @override
   String get left => 'Sisa';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount melebihi pemasukan bulan ini';
+  }
+
+  @override
   String get overBudgetHint => 'Coba berhemat sampai akhir bulan.';
 
   @override
   String get fromIncome => 'Dihitung dari pemasukan bulan ini';
+
+  @override
+  String get budgetFallback =>
+      'Belum ada pemasukan bulan ini: dihitung dari anggaranmu';
 
   @override
   String get noBudgetTitle => 'Belum ada anggaran';
@@ -71,6 +85,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get setBudget => 'Atur anggaran';
 
   @override
+  String get noIncomeTitle => 'Belum ada pemasukan bulan ini';
+
+  @override
+  String get noIncomeBody =>
+      'Tambahkan pemasukan bulan ini untuk melihat sisa uangmu setiap hari.';
+
+  @override
+  String get addIncome => 'Tambah pemasukan';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Hari $day dari $days';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Minggu ini';
+
+  @override
+  String get incomeMinusSpent => 'Pemasukan − pengeluaran';
 
   @override
   String get incomeThisMonth => 'Pemasukan';
@@ -160,6 +187,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get addCategory => 'Baru';
 
   @override
+  String get discardExpenseTitle => 'Buang pengeluaran ini?';
+
+  @override
+  String get discardIncomeTitle => 'Buang pemasukan ini?';
+
+  @override
+  String get discardChangesTitle => 'Buang perubahan?';
+
+  @override
+  String get discardBody => 'Yang kamu isi tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
   String get statsTitle => 'Statistik';
 
   @override
@@ -211,6 +256,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Catat beberapa pengeluaran, lalu lihat kategori dan bulananmu di sini.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Belum ada catatan bulan ini';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Angka bulan ini muncul di sini saat kamu menambah pengeluaran.';
+
+  @override
+  String get statsEmptyPastTitle => 'Tidak ada catatan bulan itu';
+
+  @override
+  String get statsEmptyPastBody => 'Pakai panah untuk melihat bulan lain.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -356,6 +414,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get monthlyBudgetSub => 'Yang ingin kamu belanjakan sebulan';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Dipakai di bulan tanpa pemasukan';
+
+  @override
   String get budgetSheetHint =>
       'Semua yang ingin kamu belanjakan sebulan, termasuk sewa dan tagihan.';
 
@@ -401,6 +462,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reminderTime => 'Waktu pengingat';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
 
   @override
   String get reminderTitle => 'Ada pengeluaran hari ini? 🐷';

@@ -190,6 +190,9 @@ class _Key extends StatelessWidget {
 double keyHeightFor(BuildContext context) =>
     (MediaQuery.sizeOf(context).height * 0.07).clamp(42.0, 60.0);
 
+/// The shortest a key gets when the add screen needs the room.
+const kMinKeyHeight = 36.0;
+
 /// Asks for an amount (monthly budget, a category limit). Returns the
 /// amount in minor units, 0 for "none" ([clearLabel]), null when dismissed.
 Future<int?> showAmountSheet(

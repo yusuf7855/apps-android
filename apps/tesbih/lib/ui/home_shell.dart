@@ -22,34 +22,39 @@ class HomeShell extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) {
-          Haptics.selection();
-          shell.goBranch(i, initialLocation: i == shell.currentIndex);
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.radio_button_unchecked_rounded),
-            selectedIcon: const Icon(Icons.adjust_rounded),
-            label: l10n.navCounter,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.format_list_bulleted_rounded),
-            selectedIcon: const Icon(Icons.view_list_rounded),
-            label: l10n.navDhikr,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights_rounded),
-            label: l10n.navStats,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings_rounded),
-            label: l10n.navSettings,
-          ),
-        ],
+      // Tab labels grow with the text size only so far ("İstatistik"
+      // would break over two lines).
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.1,
+        child: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) {
+            Haptics.selection();
+            shell.goBranch(i, initialLocation: i == shell.currentIndex);
+          },
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.radio_button_unchecked_rounded),
+              selectedIcon: const Icon(Icons.adjust_rounded),
+              label: l10n.navCounter,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.format_list_bulleted_rounded),
+              selectedIcon: const Icon(Icons.view_list_rounded),
+              label: l10n.navDhikr,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.insights_outlined),
+              selectedIcon: const Icon(Icons.insights_rounded),
+              label: l10n.navStats,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings_rounded),
+              label: l10n.navSettings,
+            ),
+          ],
+        ),
       ),
     );
   }

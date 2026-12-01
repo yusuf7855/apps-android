@@ -17,6 +17,27 @@ import 'widgets.dart';
 /// How many periods the chart shows.
 const kChartPeriods = 6;
 
+/// The stats always reach back a year (empty months included) and
+/// further as long as there are entries.
+const kStatsMinHistory = 12;
+
+/// The first period the stats can go back to: the oldest entry's, or a
+/// year before [current] when that is earlier. [current] itself without
+/// any entries (nothing to browse).
+BudgetPeriod earliestStatsPeriod(
+  Iterable<Entry> entries,
+  BudgetPeriod current,
+) {
+  DateTime? oldest;
+  for (final e in entries) {
+    if (oldest == null || e.day.isBefore(oldest)) oldest = e.day;
+  }
+  if (oldest == null) return current;
+  final first = BudgetPeriod.of(oldest, current.startDay);
+  final yearBack = current.shift(-(kStatsMinHistory - 1));
+  return first.start.isBefore(yearBack.start) ? first : yearBack;
+}
+
 /// A month at a time (back through every month with entries): spent and
 /// how it compares with the month before, the average per day, where the
 /// money went by category, the last six months and the month's
@@ -50,18 +71,22 @@ class _StatsPageState extends ConsumerState<StatsPage> {
     final profile = ref.watch(profileProvider);
     final current = ref.watch(currentPeriodProvider);
 
-    // Back as far as the oldest entry goes.
-    final oldest = entries.isEmpty
-        ? current
-        : BudgetPeriod.of(entries.last.day, current.startDay);
-    var offset = math.min(_offset, 0);
-    while (offset < 0 && current.shift(offset).start.isBefore(oldest.start)) {
-      offset++;
-    }
+    // Back a year at least, further while there are entries; never past
+    // the current period.
+    final maxBack = current.periodsSince(earliestStatsPeriod(entries, current));
+    final offset = _offset.clamp(-maxBack, 0);
     final period = current.shift(offset);
-    final canGoBack = period.start.isAfter(oldest.start);
+    final canGoBack = offset > -maxBack;
+    final canGoForward = offset < 0;
+    final periodEmpty = !entries.any((e) => period.contains(e.day));
 
     final totals = ref.watch(periodTotalsProvider(period));
+    // What this period counted down from: its income or the budget.
+    final fromIncome = countsFromIncome(profile, totals.income);
+    final base = budgetBase(profile, totals.income);
+    // The dashed line is the monthly budget, so only while the period
+    // counts down from it (incomes differ from month to month).
+    final budgetLine = profile.hasBudget && !fromIncome;
     final comparison = comparePeriods(entries, period, today, known: known);
     final periods = period.lastPeriods(kChartPeriods);
     final series = spentPerPeriod(entries, periods);
@@ -97,6 +122,43 @@ class _StatsPageState extends ConsumerState<StatsPage> {
       ),
     ];
 
+    // The last six months, the shown one highlighted (also above an
+    // empty month, for context).
+    final chart = <Widget>[
+      SectionHeader(l10n.lastMonths),
+      AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AnimatedBarChart(
+              key: ValueKey('chart-${period.key}'),
+              height: 180,
+              goal: budgetLine ? money.toMajor(profile.budget) : null,
+              valueLabel: (v) => money.compact((v * money.scale).round()),
+              bars: [
+                for (final (i, p) in periods.indexed)
+                  BarDatum(
+                    label: periodShortLabel(context, p),
+                    value: money.toMajor(series[i]),
+                    highlight: p == period,
+                  ),
+              ],
+            ),
+            if (budgetLine) ...[
+              const Gap(Space.xs),
+              Text(
+                l10n.chartLegend,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ];
+
     return AppPage(
       title: l10n.statsTitle,
       slivers: [
@@ -109,7 +171,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                 const Gap(Space.xs),
                 Row(
                   children: [
-                    CircleIconButton(
+                    _PeriodArrow(
                       icon: Icons.chevron_left_rounded,
                       tooltip: l10n.previousPeriod,
                       onPressed: canGoBack ? () => _move(-1) : null,
@@ -127,10 +189,10 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                         ),
                       ),
                     ),
-                    CircleIconButton(
+                    _PeriodArrow(
                       icon: Icons.chevron_right_rounded,
                       tooltip: l10n.nextPeriod,
-                      onPressed: offset < 0 ? () => _move(1) : null,
+                      onPressed: canGoForward ? () => _move(1) : null,
                     ),
                   ],
                 ),
@@ -141,12 +203,25 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                     title: l10n.emptyStatsTitle,
                     message: l10n.emptyStatsBody,
                   )
-                else ...[
+                else if (periodEmpty) ...[
+                  EmptyState(
+                    key: ValueKey('empty-${period.key}'),
+                    emoji: '🗓️',
+                    title: period == current
+                        ? l10n.statsEmptyCurrentTitle
+                        : l10n.statsEmptyPastTitle,
+                    message: period == current
+                        ? l10n.statsEmptyCurrentBody
+                        : l10n.statsEmptyPastBody,
+                  ),
+                  ...chart,
+                ] else ...[
                   _TotalCard(
                     key: ValueKey('total-${period.key}'),
                     totals: totals,
                     comparison: comparison,
-                    budget: profile.budget,
+                    base: base,
+                    fromIncome: fromIncome,
                     money: money,
                   ),
                   const Gap(Space.sm),
@@ -159,41 +234,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                     limits: ref.watch(categoryLimitsProvider),
                     money: money,
                   ),
-                  SectionHeader(l10n.lastMonths),
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AnimatedBarChart(
-                          key: ValueKey('chart-${period.key}'),
-                          height: 180,
-                          goal: profile.hasBudget
-                              ? money.toMajor(profile.budget)
-                              : null,
-                          valueLabel: (v) =>
-                              money.compact((v * money.scale).round()),
-                          bars: [
-                            for (final (i, p) in periods.indexed)
-                              BarDatum(
-                                label: periodShortLabel(context, p),
-                                value: money.toMajor(series[i]),
-                                highlight: p == period,
-                              ),
-                          ],
-                        ),
-                        if (profile.hasBudget) ...[
-                          const Gap(Space.xs),
-                          Text(
-                            l10n.chartLegend,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                  ...chart,
                   if (items.isNotEmpty) SectionHeader(l10n.transactions),
                 ],
               ],
@@ -240,13 +281,17 @@ class _TotalCard extends StatelessWidget {
     super.key,
     required this.totals,
     required this.comparison,
-    required this.budget,
+    required this.base,
+    required this.fromIncome,
     required this.money,
   });
 
   final PeriodTotals totals;
   final PeriodComparison comparison;
-  final int budget;
+
+  /// The budget (or the period's income) it counted down from; 0 = none.
+  final int base;
+  final bool fromIncome;
   final Money money;
 
   @override
@@ -296,12 +341,14 @@ class _TotalCard extends StatelessWidget {
               fontWeight: FontWeight.w800,
             ),
           ),
-          if (budget > 0) ...[
+          if (base > 0) ...[
             const Gap(Space.xs),
-            ThinBar(value: totals.spent / budget, color: brand.gradient.first),
+            ThinBar(value: totals.spent / base, color: brand.gradient.first),
             const Gap(Space.xxs),
             Text(
-              l10n.ofBudget(money.format(budget)),
+              fromIncome
+                  ? l10n.ofIncome(money.format(base))
+                  : l10n.ofBudget(money.format(base)),
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -454,6 +501,38 @@ class _CategoryBreakdown extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// ‹ or › next to the period: faded and inert at either end (the core's
+/// round button looks the same whether it can be tapped or not).
+class _PeriodArrow extends StatelessWidget {
+  const _PeriodArrow({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: AnimatedOpacity(
+        duration: Motion.fast,
+        opacity: enabled ? 1 : 0.3,
+        child: CircleIconButton(
+          icon: icon,
+          tooltip: tooltip,
+          onPressed: onPressed,
+        ),
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/profile.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'format.dart';
 import 'sheets.dart';
@@ -23,6 +24,10 @@ class TesbihSettingsSection extends ConsumerWidget {
     final repo = ref.read(tesbihRepositoryProvider);
     final value = theme.textTheme.titleMedium;
     final time = formatMinutes(context, profile.reminderMinutes);
+    // On only with notifications allowed: turned off in the system
+    // settings, the switch shows off and says why.
+    final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
+    final reminderOn = profile.reminderOn && allowed;
 
     Future<void> save(TesbihProfile Function(TesbihProfile p) update) =>
         repo.saveProfile(update(ref.read(profileProvider)));
@@ -84,17 +89,19 @@ class TesbihSettingsSection extends ConsumerWidget {
           icon: Icons.notifications_active_rounded,
           color: const Color(0xFFF59E0B),
           title: l10n.reminder,
-          subtitle: l10n.reminderSub(time),
-          value: profile.reminderOn,
+          subtitle: profile.reminderOn && !allowed
+              ? l10n.reminderBlocked
+              : l10n.reminderSub(time),
+          value: reminderOn,
           onChanged: (v) async {
-            if (v) {
-              await ref.read(notificationServiceProvider).requestPermission();
+            if (v && !await allowNotificationsForReminder(context, ref)) {
+              return;
             }
             ref.track('reminder_toggle', {'on': v, 'source': 'settings'});
             await save((p) => p.copyWith(reminderOn: v));
           },
         ),
-        if (profile.reminderOn)
+        if (reminderOn)
           SettingsTile(
             icon: Icons.schedule_rounded,
             color: const Color(0xFF6366F1),

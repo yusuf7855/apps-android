@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,17 +27,78 @@ class HomePage extends StatelessWidget {
       const ScaffoldMessenger(child: _HomeBody());
 }
 
-class _HomeBody extends ConsumerWidget {
+/// Room the add button takes at the bottom of the list (its height, its
+/// margin and a gap): a row scrolled into view sits above it.
+const kFabClearance = 56.0 + 16 + Space.sm;
+
+class _HomeBody extends ConsumerStatefulWidget {
   const _HomeBody();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_HomeBody> createState() => _HomeBodyState();
+}
+
+class _HomeBodyState extends ConsumerState<_HomeBody> {
+  final _scroll = ScrollController();
+  final _savedKey = GlobalKey();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls the row just saved into view above the add button (or below
+  /// the top edge), once the list shows it.
+  void _revealSaved([int tries = 0]) {
+    if (!mounted) return;
+    final row = _savedKey.currentContext?.findRenderObject();
+    if (row is! RenderBox || !row.attached || !_scroll.hasClients) {
+      if (tries < 30) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _revealSaved(tries + 1),
+        );
+        WidgetsBinding.instance.scheduleFrame();
+      }
+      return;
+    }
+    final viewport = RenderAbstractViewport.of(row);
+    final position = _scroll.position;
+    // The least scroll that lifts the row clear of the button, and the
+    // most that still shows its top (with its day header).
+    final aboveButton =
+        viewport.getOffsetToReveal(row, 1).offset + kFabClearance;
+    final belowTop = viewport.getOffsetToReveal(row, 0).offset - Space.xxxl;
+    final target = position.pixels < aboveButton
+        ? aboveButton
+        : position.pixels > belowTop
+        ? belowTop
+        : null;
+    if (target == null) return;
+    position.animateTo(
+      target.clamp(position.minScrollExtent, position.maxScrollExtent),
+      duration: Motion.slow,
+      curve: Motion.standard,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<String?>(justSavedProvider, (_, id) {
+      if (id != null) _revealSaved();
+    });
+    final justSaved = ref.watch(justSavedProvider);
     final l10n = AppLocalizations.of(context);
     final money = moneyOf(context, ref);
     final today = ref.watch(todayProvider);
     final period = ref.watch(currentPeriodProvider);
     final hasEntries = ref.watch(allEntriesProvider).isNotEmpty;
     final days = ref.watch(currentDaysProvider);
+    final totals = ref.watch(currentTotalsProvider);
+    // Income logged but "left" counts down from the budget: what came in
+    // and what is left of it still deserve a look.
+    final incomeTiles =
+        totals.income > 0 && !ref.watch(profileProvider).incomeBased;
     final byId = ref.watch(categoriesByIdProvider);
 
     // Day headers and entries in one lazy list.
@@ -45,6 +107,7 @@ class _HomeBody extends ConsumerWidget {
     ];
 
     return AppPage(
+      controller: _scroll,
       overline: l10n.homeOverline,
       title: periodLabel(context, period),
       floatingActionButton: FloatingActionButton.extended(
@@ -80,6 +143,18 @@ class _HomeBody extends ConsumerWidget {
                       value: money.format(ref.watch(spentThisWeekProvider)),
                       label: l10n.spentThisWeek,
                     ),
+                    if (incomeTiles) ...[
+                      StatTile(
+                        emoji: '💰',
+                        value: money.format(totals.income),
+                        label: l10n.incomeThisMonth,
+                      ),
+                      StatTile(
+                        emoji: '⚖️',
+                        value: money.format(totals.income - totals.spent),
+                        label: l10n.incomeMinusSpent,
+                      ),
+                    ],
                   ],
                 ),
                 if (hasEntries) SectionHeader(l10n.transactions),
@@ -127,15 +202,18 @@ class _HomeBody extends ConsumerWidget {
                   );
                 }
                 final e = item as Entry;
+                final tile = EntryTile(
+                  key: ValueKey(e.id),
+                  entry: e,
+                  category: displayCategory(e, byId),
+                  money: money,
+                  onTap: () => openEntry(context, ref, entry: e),
+                );
                 return Padding(
                   padding: const EdgeInsets.only(bottom: Space.xs),
-                  child: EntryTile(
-                    key: ValueKey(e.id),
-                    entry: e,
-                    category: displayCategory(e, byId),
-                    money: money,
-                    onTap: () => openEntry(context, ref, entry: e),
-                  ),
+                  child: e.id == justSaved
+                      ? SavedFlash(key: _savedKey, child: tile)
+                      : tile,
                 ).animate().fadeIn(delay: Motion.stagger * i.clamp(0, 8));
               },
             ),
@@ -158,12 +236,10 @@ class _SummaryCard extends ConsumerWidget {
     final status = ref.watch(budgetStatusProvider);
     final period = ref.watch(currentPeriodProvider);
     final today = ref.watch(todayProvider);
-    final profile = ref.watch(profileProvider);
-    final income = ref.watch(currentTotalsProvider).income;
     final over = status.over;
     final warn = [brand.warning, Color.lerp(brand.warning, Colors.red, 0.4)!];
 
-    final ring = ProgressRing(
+    final ring = PercentRing(
       progress: status.hasBudget
           ? status.progress
           : period.daysElapsed(today) / period.days,
@@ -224,7 +300,9 @@ class _SummaryCard extends ConsumerWidget {
                     ),
                     if (status.hasBudget) ...[
                       Text(
-                        l10n.ofBudget(money.format(status.base)),
+                        status.fromIncome
+                            ? l10n.ofIncome(money.format(status.base))
+                            : l10n.ofBudget(money.format(status.base)),
                         style: theme.textTheme.bodySmall,
                       ),
                       const Gap(Space.sm),
@@ -244,40 +322,33 @@ class _SummaryCard extends ConsumerWidget {
             ],
           ),
           const Gap(Space.md),
-          _Hint(
-            status: status,
-            money: money,
-            daysLeft: status.daysLeft,
-            fromIncome: profile.incomeBased && income > 0,
-          ),
+          _Hint(status: status, money: money),
         ],
       ),
     );
   }
 }
 
-/// One line under the ring: the daily allowance, how far over budget,
-/// or a nudge to set a budget.
+/// One line under the ring: the daily allowance, how far over the budget
+/// (or income), or a nudge to set a budget (or, counting down from
+/// income, to add this month's).
 class _Hint extends ConsumerWidget {
-  const _Hint({
-    required this.status,
-    required this.money,
-    required this.daysLeft,
-    required this.fromIncome,
-  });
+  const _Hint({required this.status, required this.money});
 
   final BudgetStatus status;
   final Money money;
-  final int daysLeft;
-  final bool fromIncome;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final brand = BrandTheme.of(context);
+    final incomeBased = ref.watch(profileProvider).incomeBased;
 
     if (!status.hasBudget) {
+      final (title, body, action) = incomeBased
+          ? (l10n.noIncomeTitle, l10n.noIncomeBody, l10n.addIncome)
+          : (l10n.noBudgetTitle, l10n.noBudgetBody, l10n.setBudget);
       return Row(
         children: [
           const Text('🎯', style: TextStyle(fontSize: 22)),
@@ -286,8 +357,8 @@ class _Hint extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.noBudgetTitle, style: theme.textTheme.titleSmall),
-                Text(l10n.noBudgetBody, style: theme.textTheme.bodySmall),
+                Text(title, style: theme.textTheme.titleSmall),
+                Text(body, style: theme.textTheme.bodySmall),
               ],
             ),
           ),
@@ -298,8 +369,10 @@ class _Hint extends ConsumerWidget {
               minimumSize: const Size(0, 44),
               padding: const EdgeInsets.symmetric(horizontal: Space.md),
             ),
-            onPressed: () => editMonthlyBudget(context, ref),
-            child: Text(l10n.setBudget),
+            onPressed: incomeBased
+                ? () => openEntry(context, ref, kind: EntryKind.income)
+                : () => editMonthlyBudget(context, ref),
+            child: Text(action),
           ),
         ],
       );
@@ -308,14 +381,21 @@ class _Hint extends ConsumerWidget {
     final (emoji, title, body, color) = status.over
         ? (
             '⚠️',
-            l10n.overBudget(money.format(-status.remaining)),
+            status.fromIncome
+                ? l10n.overIncome(money.format(-status.remaining))
+                : l10n.overBudget(money.format(-status.remaining)),
             l10n.overBudgetHint,
             brand.warning,
           )
         : (
             '💡',
-            l10n.perDayHint(money.format(status.perDay), daysLeft),
-            fromIncome ? l10n.fromIncome : null,
+            l10n.perDayHint(money.format(status.perDay), status.daysLeft),
+            status.fromIncome
+                ? l10n.fromIncome
+                // Counting down from income, but none this month yet.
+                : incomeBased
+                ? l10n.budgetFallback
+                : null,
             brand.success,
           );
     return Container(

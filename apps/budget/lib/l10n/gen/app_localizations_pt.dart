@@ -36,6 +36,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'de $amount de renda';
+  }
+
+  @override
   String get left => 'Disponível';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount acima da renda do mês';
+  }
+
+  @override
   String get overBudgetHint => 'Tente pegar leve no resto do mês.';
 
   @override
   String get fromIncome => 'Contando a partir da renda deste mês';
+
+  @override
+  String get budgetFallback =>
+      'Nenhuma renda neste mês: contando a partir do seu orçamento';
 
   @override
   String get noBudgetTitle => 'Ainda sem orçamento';
@@ -71,6 +85,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get setBudget => 'Definir orçamento';
 
   @override
+  String get noIncomeTitle => 'Ainda sem renda neste mês';
+
+  @override
+  String get noIncomeBody =>
+      'Adicione a renda do mês para ver quanto sobra a cada dia.';
+
+  @override
+  String get addIncome => 'Adicionar receita';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Dia $day de $days';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Esta semana';
+
+  @override
+  String get incomeMinusSpent => 'Receita − gastos';
 
   @override
   String get incomeThisMonth => 'Renda';
@@ -160,6 +187,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get addCategory => 'Nova';
 
   @override
+  String get discardExpenseTitle => 'Descartar este gasto?';
+
+  @override
+  String get discardIncomeTitle => 'Descartar esta receita?';
+
+  @override
+  String get discardChangesTitle => 'Descartar as alterações?';
+
+  @override
+  String get discardBody => 'O que você digitou não será salvo.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Continuar editando';
+
+  @override
   String get statsTitle => 'Estatísticas';
 
   @override
@@ -211,6 +256,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Registre alguns gastos para ver aqui suas categorias e meses.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Nada registrado neste mês ainda';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Os números deste mês aparecem aqui conforme você adiciona gastos.';
+
+  @override
+  String get statsEmptyPastTitle => 'Nada registrado naquele mês';
+
+  @override
+  String get statsEmptyPastBody => 'Use as setas para ver outros meses.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -357,6 +415,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monthlyBudgetSub => 'Quanto você pretende gastar no mês';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Usado em meses sem renda';
+
+  @override
   String get budgetSheetHint =>
       'Tudo o que você pretende gastar no mês, aluguel e contas incluídos.';
 
@@ -401,6 +462,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reminderTime => 'Horário do lembrete';
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'O lembrete precisa de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › $app › Notificações.';
+  }
 
   @override
   String get reminderTitle => 'Gastou algo hoje? 🐷';

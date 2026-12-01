@@ -5,6 +5,55 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'format.dart';
+
+/// The core's [ProgressRing] with its screen-reader value in the
+/// language's percent format (`%100` in Turkish; the ring itself always
+/// says `100%`).
+class PercentRing extends StatelessWidget {
+  const PercentRing({
+    super.key,
+    required this.progress,
+    this.size = 120,
+    this.stroke = 12,
+    this.colors,
+    this.duration = Motion.slower,
+    this.child,
+  });
+
+  final double progress;
+  final double size;
+  final double stroke;
+  final List<Color>? colors;
+  final Duration duration;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    value: formatPercent(context, progress.clamp(0.0, 1.0)),
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        ExcludeSemantics(
+          child: ProgressRing(
+            progress: progress,
+            size: size,
+            stroke: stroke,
+            colors: colors,
+            duration: duration,
+          ),
+        ),
+        if (child != null)
+          SizedBox.square(
+            dimension: size,
+            child: Center(child: child),
+          ),
+      ],
+    ),
+  );
+}
+
 /// Arabic text: right to left, generous line height for the vowel marks,
 /// and never any letter spacing (it would break the joined script).
 class ArabicText extends StatelessWidget {
@@ -226,7 +275,7 @@ class _CountPadState extends State<CountPad>
                       children: [
                         ScaleTransition(
                           scale: _scale,
-                          child: ProgressRing(
+                          child: PercentRing(
                             key: ValueKey(widget.round),
                             progress: widget.position / widget.roundSize,
                             size: ring,

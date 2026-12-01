@@ -28,6 +28,8 @@
   "endlessBody": "Compte sans fin, par tours de 33.",
   "customTarget": "Autre",
   "customTargetHint": "De 1 à 9999",
+  "numberTooLow": "Au moins 1",
+  "numberTooHigh": "{max} au maximum",
 
   "guidedShort": "Après la prière",
   "guidedTitle": "Tasbihat après la prière",
@@ -59,6 +61,7 @@
   "deleteDhikrBody": "Ce que tu as compté reste dans tes statistiques.",
   "dhikrAdded": "{name} ajouté",
   "dhikrDeleted": "Dhikr supprimé",
+  "undo": "Annuler",
 
   "statsTitle": "Statistiques",
   "goalLeft": "{count, plural, =1{Plus que 1 pour ton objectif du jour} other{Plus que {count} pour ton objectif du jour}}",
@@ -103,6 +106,11 @@
   "reminder": "Rappel quotidien",
   "reminderSub": "Chaque jour à {time}",
   "reminderTime": "Heure du rappel",
+  "reminderBlocked": "Les notifications de cette app sont bloquées",
+  "reminderNeedsPermission": "Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › {app} › Notifications.",
   "reminderTitle": "Tasbih",
   "reminderBody": "Ton dhikr du jour t'attend",
 

@@ -36,6 +36,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'von $amount Einkommen';
+  }
+
+  @override
   String get left => 'Übrig';
 
   @override
@@ -55,11 +60,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount über dem Einkommen dieses Monats';
+  }
+
+  @override
   String get overBudgetHint =>
       'Versuch, den Rest des Monats sparsam zu bleiben.';
 
   @override
   String get fromIncome => 'Gerechnet vom Einkommen dieses Monats';
+
+  @override
+  String get budgetFallback =>
+      'Diesen Monat kein Einkommen erfasst: gerechnet vom Budget';
 
   @override
   String get noBudgetTitle => 'Noch kein Budget';
@@ -72,6 +86,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setBudget => 'Budget festlegen';
 
   @override
+  String get noIncomeTitle => 'Diesen Monat noch kein Einkommen';
+
+  @override
+  String get noIncomeBody =>
+      'Erfasse das Einkommen dieses Monats und sieh jeden Tag, was übrig ist.';
+
+  @override
+  String get addIncome => 'Einnahme erfassen';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Tag $day von $days';
   }
@@ -81,6 +105,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Diese Woche';
+
+  @override
+  String get incomeMinusSpent => 'Einnahmen − Ausgaben';
 
   @override
   String get incomeThisMonth => 'Einnahmen';
@@ -161,6 +188,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addCategory => 'Neu';
 
   @override
+  String get discardExpenseTitle => 'Diese Ausgabe verwerfen?';
+
+  @override
+  String get discardIncomeTitle => 'Diese Einnahme verwerfen?';
+
+  @override
+  String get discardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardBody => 'Deine Eingaben werden nicht gespeichert.';
+
+  @override
+  String get discard => 'Verwerfen';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
   String get statsTitle => 'Statistik';
 
   @override
@@ -212,6 +257,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Sobald du ein paar Ausgaben erfasst hast, siehst du hier Kategorien und Monate.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Diesen Monat noch nichts erfasst';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Die Zahlen dieses Monats erscheinen hier, sobald du Ausgaben erfasst.';
+
+  @override
+  String get statsEmptyPastTitle => 'In diesem Monat nichts erfasst';
+
+  @override
+  String get statsEmptyPastBody => 'Mit den Pfeilen siehst du andere Monate.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -358,6 +416,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get monthlyBudgetSub => 'Was du im Monat ausgeben willst';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Gilt in Monaten ohne Einkommen';
+
+  @override
   String get budgetSheetHint =>
       'Alles, was du im Monat ausgeben willst, Miete und Rechnungen inklusive.';
 
@@ -403,6 +464,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reminderTime => 'Uhrzeit';
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App blockiert';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
 
   @override
   String get reminderTitle => 'Heute etwas ausgegeben? 🐷';

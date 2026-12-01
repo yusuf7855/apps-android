@@ -34,6 +34,9 @@
   "endlessBody": "Counts on and on, in rounds of 33.",
   "customTarget": "Custom",
   "customTargetHint": "1 to 9999",
+  "numberTooLow": "Must be at least 1",
+  "numberTooHigh": "At most {max}",
+  "@numberTooHigh": {"placeholders": {"max": {"type": "String"}}},
 
   "guidedShort": "After prayer",
   "guidedTitle": "After-prayer tasbihat",
@@ -70,6 +73,7 @@
   "dhikrAdded": "{name} added",
   "@dhikrAdded": { "placeholders": { "name": { "type": "String" } } },
   "dhikrDeleted": "Dhikr deleted",
+  "undo": "Undo",
 
   "statsTitle": "Stats",
   "goalLeft": "{count, plural, =1{1 more to your daily goal} other{{count} more to your daily goal}}",
@@ -118,6 +122,13 @@
   "reminderSub": "Every day at {time}",
   "@reminderSub": { "placeholders": { "time": { "type": "String" } } },
   "reminderTime": "Reminder time",
+  "reminderBlocked": "Notifications are blocked for this app",
+  "reminderNeedsPermission": "The reminder needs notifications. Allow them when your phone asks.",
+  "notificationsOffTitle": "Notifications are off",
+  "notificationsOffAndroid": "Your phone won't ask again. To get the reminder, allow notifications in Settings › Apps › {app} › Notifications.",
+  "@notificationsOffAndroid": {"placeholders": {"app": {"type": "String"}}},
+  "notificationsOffIos": "Your phone won't ask again. To get the reminder, allow notifications in Settings › {app} › Notifications.",
+  "@notificationsOffIos": {"placeholders": {"app": {"type": "String"}}},
   "reminderTitle": "Tasbih",
   "reminderBody": "Your dhikr for today is waiting",
 

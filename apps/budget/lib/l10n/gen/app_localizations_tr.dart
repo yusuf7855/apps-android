@@ -36,6 +36,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'Gelir: $amount';
+  }
+
+  @override
   String get left => 'Kalan';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return 'Bu ayın gelirini $amount aştın';
+  }
+
+  @override
   String get overBudgetHint => 'Ayın geri kalanını hafif tutmaya çalış.';
 
   @override
   String get fromIncome => 'Bu ayın gelirinden geri sayılıyor';
+
+  @override
+  String get budgetFallback =>
+      'Bu ay gelir kaydı yok: bütçenden geri sayılıyor';
 
   @override
   String get noBudgetTitle => 'Henüz bütçe yok';
@@ -71,6 +85,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setBudget => 'Bütçe belirle';
 
   @override
+  String get noIncomeTitle => 'Bu ay henüz gelir yok';
+
+  @override
+  String get noIncomeBody =>
+      'Her gün ne kaldığını görmek için bu ayın gelirini ekle.';
+
+  @override
+  String get addIncome => 'Gelir ekle';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return '$days günün $day. günü';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Bu hafta';
+
+  @override
+  String get incomeMinusSpent => 'Gelir − harcanan';
 
   @override
   String get incomeThisMonth => 'Gelir';
@@ -159,6 +186,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get addCategory => 'Yeni';
 
   @override
+  String get discardExpenseTitle => 'Bu harcamadan vazgeçilsin mi?';
+
+  @override
+  String get discardIncomeTitle => 'Bu gelirden vazgeçilsin mi?';
+
+  @override
+  String get discardChangesTitle => 'Değişikliklerden vazgeçilsin mi?';
+
+  @override
+  String get discardBody => 'Girdiklerin kaydedilmeyecek.';
+
+  @override
+  String get discard => 'Vazgeç';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
   String get statsTitle => 'İstatistik';
 
   @override
@@ -210,6 +255,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Birkaç harcama ekleyince kategori ve aylara göre dağılım burada görünür.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Bu ay henüz kayıt yok';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Harcama ekledikçe bu ayın rakamları burada görünür.';
+
+  @override
+  String get statsEmptyPastTitle => 'O ay hiçbir şey kaydedilmemiş';
+
+  @override
+  String get statsEmptyPastBody => 'Diğer aylara oklarla geçebilirsin.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -353,6 +411,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyBudgetSub => 'Bir ayda harcamayı planladığın tutar';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Gelir olmayan aylarda kullanılır';
+
+  @override
   String get budgetSheetHint =>
       'Kira ve faturalar dahil, bir ayda harcamayı planladığın her şey.';
 
@@ -397,6 +458,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hatırlatma saati';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
 
   @override
   String get reminderTitle => 'Bugün harcama yaptın mı? 🐷';

@@ -496,10 +496,15 @@ int spentBetween(Iterable<Entry> entries, DateTime first, DateTime last) {
       .fold(0, (sum, e) => sum + e.amount);
 }
 
+/// Whether "remaining" counts down from the period's income: the user
+/// chose that and there is some (else the monthly budget stands in).
+bool countsFromIncome(BudgetProfile profile, int periodIncome) =>
+    profile.incomeBased && periodIncome > 0;
+
 /// What "remaining" counts down from: the period's income when the user
 /// chose that and there is some, else the monthly budget (0 = none).
 int budgetBase(BudgetProfile profile, int periodIncome) =>
-    profile.incomeBased && periodIncome > 0 ? periodIncome : profile.budget;
+    countsFromIncome(profile, periodIncome) ? periodIncome : profile.budget;
 
 /// Where the current period stands against its budget.
 @immutable
@@ -509,10 +514,15 @@ class BudgetStatus {
     required this.spent,
     required this.daysLeft,
     required this.perDay,
+    this.fromIncome = false,
   });
 
   /// The budget (or income) counted down from; 0 = none.
   final int base;
+
+  /// [base] is the period's income, not the monthly budget: labels say
+  /// "income", never "budget".
+  final bool fromIncome;
   final int spent;
 
   /// Days left in the period, today included.
@@ -541,6 +551,7 @@ BudgetStatus budgetStatus({
   required int spent,
   required int daysLeft,
   required int scale,
+  bool fromIncome = false,
 }) {
   final remaining = base - spent;
   var perDay = 0;
@@ -553,6 +564,7 @@ BudgetStatus budgetStatus({
     spent: spent,
     daysLeft: daysLeft,
     perDay: perDay,
+    fromIncome: fromIncome && base > 0,
   );
 }
 
