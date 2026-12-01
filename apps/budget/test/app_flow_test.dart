@@ -518,7 +518,10 @@ void main() {
     await typeAmount(tester, '1234,5');
     expect(find.textContaining('1.234,5', findRichText: true), findsOneWidget);
     await scrollThrough();
+    // Closing with an amount typed asks first.
     await tap(tester, find.byTooltip('Schließen'), 16);
+    expect(find.text('Diese Ausgabe verwerfen?'), findsOneWidget);
+    await tap(tester, find.text('Verwerfen'), 16);
     // An entry being edited.
     await tap(tester, find.byType(EntryTile).first, 16);
     expect(find.text('Eintrag bearbeiten'), findsOneWidget);
