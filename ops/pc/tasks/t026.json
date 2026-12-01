@@ -4,9 +4,9 @@
   "type": "open_android",
   "app": "prayer",
   "notes": "Sahibi şu an bilgisayarın başında, uygulamayı baştan sona kendisi deneyecek. Yayın sürümü (release APK), ilk açılış ekranından başlasın. Bu işi kuyruktaki diğer işlerden önce yap; docs/PC_CALISANI.md'deki yeni open_android tarifi için önce main'i çek.",
-  "status": "bekliyor",
+  "status": "yapiliyor",
   "created_at": "2026-12-01T06:15:27Z",
-  "started_at": null,
+  "started_at": "2026-12-01T06:18:24Z",
   "finished_at": null,
   "summary": null
 }
