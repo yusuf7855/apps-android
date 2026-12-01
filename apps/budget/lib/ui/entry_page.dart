@@ -192,7 +192,12 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   /// Closes the screen with [result], past the "discard?" check.
   void _leave(EntryResult? result) {
     setState(() => _leaving = true);
-    context.pop(result);
+    // Opened by a link (nothing under it): go home instead.
+    if (context.canPop()) {
+      context.pop(result);
+    } else {
+      context.go('/');
+    }
   }
 
   @override

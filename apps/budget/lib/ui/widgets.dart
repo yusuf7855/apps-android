@@ -538,7 +538,10 @@ class PercentRing extends StatelessWidget {
           ),
         ),
         if (child != null)
-          SizedBox.square(dimension: size, child: Center(child: child)),
+          SizedBox.square(
+            dimension: size,
+            child: Center(child: child),
+          ),
       ],
     ),
   );
