@@ -303,10 +303,14 @@ void main() {
     final services = await _services(tester);
     // Last night and the one before are logged.
     final last = _endedJustNow('a');
+    // The same clock times a day earlier (Dates.addDays keeps only the
+    // date: that made a 24-hour night the new one overlapped at night).
+    DateTime dayBefore(DateTime t) =>
+        DateTime(t.year, t.month, t.day - 1, t.hour, t.minute, t.second);
     final before = Night(
       id: 'b',
-      bedtime: Dates.addDays(last.bedtime, -1),
-      wake: Dates.addDays(last.wake!, -1),
+      bedtime: dayBefore(last.bedtime),
+      wake: dayBefore(last.wake!),
       quality: 3,
     );
     await tester.runAsync(
@@ -368,9 +372,9 @@ void main() {
       matching: find.text('Heute Nacht'),
     );
     expect(MediaQuery.textScalerOf(tester.element(label)).scale(10), 11);
+    // The page itself keeps the user's size.
     expect(
-      MediaQuery.textScalerOf(tester.element(find.text('Guten Morgen')))
-          .scale(10),
+      MediaQuery.textScalerOf(tester.element(find.byType(AppPage))).scale(10),
       13,
     );
     await _unmount(tester);
