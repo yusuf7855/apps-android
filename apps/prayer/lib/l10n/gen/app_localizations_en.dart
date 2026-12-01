@@ -22,7 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSettings => 'Settings';
 
   @override
-  String get onboarding1Title => 'Prayer times you can trust';
+  String get onboarding1Title => 'Prayer times, always with you';
 
   @override
   String get onboarding1Body =>
@@ -36,11 +36,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'A gentle notification on time, a reminder before if you like, and a verse of the Quran every day.';
 
   @override
-  String get onboarding3Title => 'Your Ramadan companion';
+  String get onboarding3Title => 'A verse every day';
 
   @override
   String get onboarding3Body =>
-      'Iftar and suhoor countdowns, the full imsakiye timetable and a verse for every day of the month.';
+      'Every morning a different verse of the Quran on your lock screen, in Arabic with its meaning — and in Ramadan, one for each day of the month.';
 
   @override
   String get paywallF1 => 'Unlimited favourite verses';
@@ -867,7 +867,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String browseTurkeyBody(int count) {
-    return '81 provinces · $count districts, as on Diyanet\'s list';
+    return '81 provinces · $count districts';
   }
 
   @override

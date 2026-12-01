@@ -1,23 +1,19 @@
 {
   "@@locale": "tr",
-
   "navToday": "Bugün",
   "navTimes": "Vakitler",
   "navVerses": "Ayetler",
   "navSettings": "Ayarlar",
-
-  "onboarding1Title": "Güvenebileceğiniz namaz vakitleri",
+  "onboarding1Title": "Namaz vakitleri her an yanınızda",
   "onboarding1Body": "Diyanet, Müslüman Dünya Birliği, Kemenag ve diğer yöntemlerle telefonunuzda hesaplanır. İnternet olmadan, dünyanın her yerinde çalışır.",
   "onboarding2Title": "Hiçbir vakti kaçırmayın",
   "onboarding2Body": "Vakit girince nazik bir bildirim, isterseniz öncesinde bir hatırlatma ve her gün Kur'an'dan bir ayet.",
-  "onboarding3Title": "Ramazan'da yanınızda",
-  "onboarding3Body": "İftar ve sahur geri sayımı, ayın tam imsakiyesi ve Ramazan'ın her günü için bir ayet.",
-
+  "onboarding3Title": "Her gün bir ayet",
+  "onboarding3Body": "Her sabah kilit ekranınıza Kur'an'dan farklı bir ayet gelsin; Arapçası ve mealiyle. Ramazan'da ise ayın her günü için ayrı bir ayet.",
   "paywallF1": "Sınırsız favori ayet",
   "paywallF2": "Günde üç ayete kadar",
   "paywallF3": "Reklamsız",
   "paywallF4": "Bağımsız bir uygulamaya destek — namaz vakitleri her zaman ücretsiz",
-
   "prayerFajr": "İmsak",
   "prayerSunrise": "Güneş",
   "prayerDhuhr": "Öğle",
@@ -26,11 +22,9 @@
   "prayerIsha": "Yatsı",
   "imsakLabel": "İmsak",
   "iftarLabel": "İftar",
-
   "hijriMonths": "Muharrem|Safer|Rebiülevvel|Rebiülahir|Cemaziyelevvel|Cemaziyelahir|Recep|Şaban|Ramazan|Şevval|Zilkade|Zilhicce",
   "hijriDate": "{day} {month} {year}",
   "compassPoints": "K|KD|D|GD|G|GB|B|KB",
-
   "nextPrayerIn": "{prayer} vaktine kalan",
   "iftarIn": "İftara kalan",
   "imsakIn": "İmsaka kalan",
@@ -51,7 +45,6 @@
   "qiblaSummary": "{degrees}° {direction} · Kâbe'ye {km} km",
   "qiblaDistance": "Kâbe'ye {km} km",
   "qiblaHowTo": "Açı, gerçek kuzeyden saat yönünde ölçülür. Bu cihazda pusula bulunamadı; kuzeyi bir pusulayla (ya da güneşle) bulup bu açıya dönün.",
-
   "notifPromptTitle": "Vakit girince haber verelim mi?",
   "notifPromptBody": "{city} için her vakit girdiğinde bir bildirim, sabahları da bir ayet. Hepsini Ayarlar'dan tek tek değiştirebilirsiniz.",
   "notifPromptAction": "Bildirimleri aç",
@@ -60,7 +53,6 @@
   "exactTitle": "Her vakit dakikası dakikasına",
   "exactBody": "Android, pil tasarrufu için bildirimleri birkaç dakika geciktirebilir. Vakit bildirimlerinin tam zamanında gelmesi için \"Alarmlar ve hatırlatıcılar\" iznini verin.",
   "exactAction": "İzin ver",
-
   "ramadanDay": "Ramazan'ın {day}. günü",
   "ramadanEve": "Ramazan yarın başlıyor — ilk sahur bu gece",
   "ramadanInDays": "{days, plural, =1{Ramazan yarın} other{Ramazan'a {days} gün}}",
@@ -81,7 +73,6 @@
   "colDay": "Gün",
   "colHijri": "Hicri",
   "colSunrise": "Güneş",
-
   "setupTitle": "Nerede namaz kılıyorsunuz?",
   "setupBody": "Vakitleri görmek için şehrinizi seçin. Hesaplama telefonunuzda yapılır — hesap yok, konum takibi yok.",
   "cityPickerTitle": "Şehrinizi seçin",
@@ -98,7 +89,6 @@
   "locationDeniedForeverBody": "Bu uygulamanın konum izni kapalı. Ayarlar'dan izin verebilir ya da şehrinizi listeden seçebilirsiniz.",
   "locationFailed": "Telefonunuz şu an konum bilgisi alamadı. Şehrinizi listeden seçmeniz yeterli, bir dakikanızı bile almaz.",
   "openSettings": "Ayarları aç",
-
   "versesTitle": "Ayetler",
   "favoritesTab": "Kaydedilenler",
   "allVersesTab": "Tümü",
@@ -133,7 +123,6 @@
   "translatorYazir": "Elmalılı Hamdi Yazır",
   "translatorPickthall": "M. M. Pickthall",
   "translatorKemenag": "Kemenag RI",
-
   "settingsTimes": "Namaz vakitleri",
   "settingsCity": "Şehir",
   "settingsCityNone": "Seçilmedi",
@@ -167,7 +156,6 @@
   "settingsNotificationsSubtitle": "Vakitler, hatırlatmalar, günün ayeti, Ramazan",
   "sourcesTitle": "Kaynaklar ve lisanslar",
   "sourcesSubtitle": "Kur'an metni, mealler, şehirler, hesaplama",
-
   "methodDiyanet": "Diyanet İşleri Başkanlığı",
   "methodMwl": "Müslüman Dünya Birliği",
   "methodIsna": "ISNA (Kuzey Amerika)",
@@ -189,7 +177,6 @@
   "methodRussia": "Rusya (DUM)",
   "methodPortugal": "Portekiz (CIL)",
   "methodTehran": "Tahran (Jeofizik)",
-
   "notifPrayerTimes": "Namaz vakitleri",
   "notifBefore": "Önce",
   "notifBeforeNone": "Hatırlatma yok",
@@ -215,7 +202,6 @@
   "notifOffBanner": "Bu uygulamanın bildirimleri kapalı, hiçbir bildirim gelmeyecek.",
   "notifUntil": "Bildirimler {date} tarihine kadar ayarlı.",
   "notifIosHint": "iPhone ileriye dönük sınırlı sayıda bildirim tutar; devam etmeleri için uygulamayı ara sıra açın.",
-
   "notifPrayerTitle": "{prayer} vakti — {city} {time}",
   "notifBodyFajr": "Sabah namazının vakti girdi.",
   "notifBodySunrise": "Güneş doğdu; sabah namazının vakti çıktı.",
@@ -237,7 +223,6 @@
   "channelRamadanDescription": "Sahur, iftar ve bayram",
   "channelVerse": "Günün ayeti",
   "channelVerseDescription": "Her gün Kur'an'dan bir ayet",
-
   "srcTanzil": "Kur'an metni — Tanzil Projesi",
   "srcTanzilBody": "Tanzil Kur'an Metni (Osmanî), © 2007–2026 Tanzil Projesi, CC BY 3.0. Olduğu gibi gösterilir, hiçbir şekilde değiştirilmez.",
   "srcMeals": "Mealler",
@@ -255,7 +240,6 @@
   "srcSound": "Bildirim çanı",
   "srcSoundBody": "Yumuşak çan sesi bu uygulama için sentezlenmiştir; başkasına ait bir kayıt değildir.",
   "srcAllLicenses": "Tüm açık kaynak lisansları",
-
   "locating": "Konumunuz bulunuyor…",
   "locatingHint": "Birkaç saniye sürebilir",
   "locationFound": "Bulundu: {place}",
@@ -264,9 +248,8 @@
   "locationBlockedTitle": "Konum izni kapalı",
   "locationNotFoundTitle": "Konum bulunamadı",
   "pickFromList": "Listeden seç",
-
   "browseTurkeyTitle": "İl ve ilçe seçin",
-  "browseTurkeyBody": "81 il · {count} ilçe, Diyanet'in listesindeki gibi",
+  "browseTurkeyBody": "81 il · {count} ilçe",
   "provincesTitle": "İl seçin",
   "provinceSearchHint": "İl adı ya da plaka kodu",
   "districtCount": "{count} ilçe",
@@ -275,7 +258,6 @@
   "cityCentre": "Şehir merkezi",
   "nearbyCities": "Bulunduğunuz bölgede",
   "noDistrictFound": "\"{query}\" ile eşleşen bir yer yok.",
-
   "qiblaLiveHowTo": "Telefonu yere paralel tutun ve Kâbe simgesi üstteki işarete gelene kadar yavaşça dönün. Kıbleye döndüğünüzde telefon hafifçe titrer.",
   "qiblaTurnRight": "{degrees}° sağa dönün",
   "qiblaTurnLeft": "{degrees}° sola dönün",
@@ -286,7 +268,6 @@
   "qiblaDisturbed": "Yakında metal ya da mıknatıs olabilir (kılıf, masa, araç). Biraz uzaklaşın.",
   "qiblaHoldFlat": "Telefonu yere paralel tutun.",
   "qiblaDeclination": "Buradaki manyetik sapma ({degrees}°) hesaba katılır.",
-
   "holyThreeMonths": "Üç ayların başlangıcı",
   "holyRegaip": "Regaip Kandili",
   "holyMirac": "Miraç Kandili",

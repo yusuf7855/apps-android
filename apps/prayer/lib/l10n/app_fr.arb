@@ -1,23 +1,19 @@
 {
   "@@locale": "fr",
-
   "navToday": "Aujourd'hui",
   "navTimes": "Horaires",
   "navVerses": "Versets",
   "navSettings": "Réglages",
-
-  "onboarding1Title": "Des horaires de prière fiables",
+  "onboarding1Title": "Les horaires de prière, toujours avec toi",
   "onboarding1Body": "Calculés sur ton téléphone selon la méthode de ta communauté — UOIF, Ligue islamique mondiale, Diyanet et d'autres. Hors ligne, partout.",
   "onboarding2Title": "Ne manque plus aucune prière",
   "onboarding2Body": "Une notification douce à l'heure, un rappel avant si tu veux, et chaque jour un verset du Coran.",
-  "onboarding3Title": "Ton compagnon du Ramadan",
-  "onboarding3Body": "Compte à rebours de l'iftar et du suhour, l'imsakiye complète et un verset pour chaque jour du mois.",
-
+  "onboarding3Title": "Un verset chaque jour",
+  "onboarding3Body": "Chaque matin, un verset différent du Coran sur ton écran verrouillé, en arabe avec sa signification — et pendant le Ramadan, un pour chaque jour du mois.",
   "paywallF1": "Versets favoris illimités",
   "paywallF2": "Jusqu'à trois versets par jour",
   "paywallF3": "Sans publicité",
   "paywallF4": "Soutiens une appli indépendante — les horaires de prière restent toujours gratuits",
-
   "prayerFajr": "Fajr",
   "prayerSunrise": "Lever du soleil",
   "prayerDhuhr": "Dhuhr",
@@ -26,11 +22,9 @@
   "prayerIsha": "Isha",
   "imsakLabel": "Imsak",
   "iftarLabel": "Iftar",
-
   "hijriMonths": "Mouharram|Safar|Rabia al-awwal|Rabia ath-thani|Joumada al-oula|Joumada ath-thania|Rajab|Chaabane|Ramadan|Chawwal|Dhou al-qi'da|Dhou al-hijja",
   "hijriDate": "{day} {month} {year}",
   "compassPoints": "N|NE|E|SE|S|SO|O|NO",
-
   "nextPrayerIn": "{prayer} dans",
   "iftarIn": "Iftar dans",
   "imsakIn": "Imsak dans",
@@ -51,7 +45,6 @@
   "qiblaSummary": "{degrees}° {direction} · {km} km jusqu'à la Kaaba",
   "qiblaDistance": "{km} km jusqu'à la Kaaba",
   "qiblaHowTo": "L'angle est mesuré dans le sens des aiguilles d'une montre depuis le nord géographique. Cet appareil n'a pas de boussole : trouve le nord avec une boussole (ou le soleil), puis tourne-toi vers cet angle.",
-
   "notifPromptTitle": "On te prévient à l'heure de la prière ?",
   "notifPromptBody": "Une notification au début de chaque prière à {city}, et un verset le matin. Tout se règle un par un dans les Réglages.",
   "notifPromptAction": "Activer les notifications",
@@ -60,7 +53,6 @@
   "exactTitle": "À la minute près, à chaque fois",
   "exactBody": "Android peut retarder les notifications de quelques minutes pour économiser la batterie. Autorise « Alarmes et rappels » pour que les horaires arrivent pile à l'heure.",
   "exactAction": "Autoriser",
-
   "ramadanDay": "{day}ᵉ jour du Ramadan",
   "ramadanEve": "Le Ramadan commence demain — premier suhour cette nuit",
   "ramadanInDays": "{days, plural, =1{Le Ramadan, c'est demain} other{Ramadan dans {days} jours}}",
@@ -81,7 +73,6 @@
   "colDay": "Jour",
   "colHijri": "Hégire",
   "colSunrise": "Lever",
-
   "setupTitle": "Où pries-tu ?",
   "setupBody": "Choisis ta ville pour voir ses horaires de prière. Ils sont calculés sur ton téléphone — sans compte, sans suivi de position.",
   "cityPickerTitle": "Choisis ta ville",
@@ -98,7 +89,6 @@
   "locationDeniedForeverBody": "L'accès à la position est désactivé pour cette appli. Tu peux l'autoriser dans les réglages ou simplement choisir ta ville dans la liste.",
   "locationFailed": "Ton téléphone n'a pas pu obtenir de position pour l'instant. Choisis ta ville dans la liste, ça ne prend qu'un instant.",
   "openSettings": "Ouvrir les réglages",
-
   "versesTitle": "Versets",
   "favoritesTab": "Enregistrés",
   "allVersesTab": "Tous",
@@ -133,7 +123,6 @@
   "translatorYazir": "Elmalılı Hamdi Yazır",
   "translatorPickthall": "M. M. Pickthall",
   "translatorKemenag": "Kemenag RI",
-
   "settingsTimes": "Horaires de prière",
   "settingsCity": "Ville",
   "settingsCityNone": "Non choisie",
@@ -167,7 +156,6 @@
   "settingsNotificationsSubtitle": "Horaires, rappels, verset du jour, Ramadan",
   "sourcesTitle": "Sources et licences",
   "sourcesSubtitle": "Texte du Coran, traductions, villes, calcul",
-
   "methodDiyanet": "Diyanet (Turquie)",
   "methodMwl": "Ligue islamique mondiale",
   "methodIsna": "ISNA (Amérique du Nord)",
@@ -189,7 +177,6 @@
   "methodRussia": "Russie (DUM)",
   "methodPortugal": "Portugal (CIL)",
   "methodTehran": "Téhéran (géophysique)",
-
   "notifPrayerTimes": "Horaires de prière",
   "notifBefore": "Avant",
   "notifBeforeNone": "Pas de rappel",
@@ -215,7 +202,6 @@
   "notifOffBanner": "Les notifications sont désactivées pour cette appli : rien n'arrivera.",
   "notifUntil": "Notifications programmées jusqu'au {date}.",
   "notifIosHint": "L'iPhone n'en garde qu'un nombre limité à l'avance ; ouvre l'appli de temps en temps pour qu'elles continuent.",
-
   "notifPrayerTitle": "{prayer} — {city} {time}",
   "notifBodyFajr": "C'est l'heure de la prière de l'aube.",
   "notifBodySunrise": "Le soleil est levé ; le temps du Fajr est passé.",
@@ -237,7 +223,6 @@
   "channelRamadanDescription": "Suhour, iftar et Aïd",
   "channelVerse": "Verset quotidien",
   "channelVerseDescription": "Un verset du Coran chaque jour",
-
   "srcTanzil": "Texte du Coran — projet Tanzil",
   "srcTanzilBody": "Texte coranique Tanzil (uthmani), © 2007–2026 projet Tanzil, CC BY 3.0. Reproduit tel quel, jamais modifié.",
   "srcMeals": "Traductions",
@@ -255,7 +240,6 @@
   "srcSound": "Son de notification",
   "srcSoundBody": "Le carillon doux est synthétisé pour cette appli ; aucun enregistrement de tiers.",
   "srcAllLicenses": "Toutes les licences open source",
-
   "locating": "Recherche de ta position…",
   "locatingHint": "Cela peut prendre quelques secondes",
   "locationFound": "Trouvé : {place}",
@@ -264,9 +248,8 @@
   "locationBlockedTitle": "Position désactivée pour cette appli",
   "locationNotFoundTitle": "Position introuvable",
   "pickFromList": "Choisir dans la liste",
-
   "browseTurkeyTitle": "Turquie par province et district",
-  "browseTurkeyBody": "81 provinces · {count} districts, comme sur la liste de la Diyanet",
+  "browseTurkeyBody": "81 provinces · {count} districts",
   "provincesTitle": "Choisis une province",
   "provinceSearchHint": "Province ou numéro de plaque",
   "districtCount": "{count, plural, =1{1 district} other{{count} districts}}",
@@ -275,7 +258,6 @@
   "cityCentre": "Centre-ville",
   "nearbyCities": "Dans ta région",
   "noDistrictFound": "Rien ne correspond à « {query} ».",
-
   "qiblaLiveHowTo": "Tiens ton téléphone à plat et tourne lentement jusqu'à ce que la Kaaba atteigne le repère du haut. Le téléphone vibre doucement quand tu fais face à la qibla.",
   "qiblaTurnRight": "Tourne de {degrees}° vers la droite",
   "qiblaTurnLeft": "Tourne de {degrees}° vers la gauche",
@@ -286,7 +268,6 @@
   "qiblaDisturbed": "Du métal ou un aimant est peut-être proche (coque, bureau, voiture). Éloigne-toi un peu.",
   "qiblaHoldFlat": "Tiens ton téléphone à plat.",
   "qiblaDeclination": "La déclinaison magnétique ici ({degrees}°) est prise en compte.",
-
   "holyThreeMonths": "Début des trois mois sacrés",
   "holyRegaip": "Nuit de Ragaïb",
   "holyMirac": "Nuit du Mi'raj",

@@ -22,7 +22,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navSettings => 'Ayarlar';
 
   @override
-  String get onboarding1Title => 'Güvenebileceğiniz namaz vakitleri';
+  String get onboarding1Title => 'Namaz vakitleri her an yanınızda';
 
   @override
   String get onboarding1Body =>
@@ -36,11 +36,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Vakit girince nazik bir bildirim, isterseniz öncesinde bir hatırlatma ve her gün Kur\'an\'dan bir ayet.';
 
   @override
-  String get onboarding3Title => 'Ramazan\'da yanınızda';
+  String get onboarding3Title => 'Her gün bir ayet';
 
   @override
   String get onboarding3Body =>
-      'İftar ve sahur geri sayımı, ayın tam imsakiyesi ve Ramazan\'ın her günü için bir ayet.';
+      'Her sabah kilit ekranınıza Kur\'an\'dan farklı bir ayet gelsin; Arapçası ve mealiyle. Ramazan\'da ise ayın her günü için ayrı bir ayet.';
 
   @override
   String get paywallF1 => 'Sınırsız favori ayet';
@@ -867,7 +867,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String browseTurkeyBody(int count) {
-    return '81 il · $count ilçe, Diyanet\'in listesindeki gibi';
+    return '81 il · $count ilçe';
   }
 
   @override

@@ -1,23 +1,19 @@
 {
   "@@locale": "en",
-
   "navToday": "Today",
   "navTimes": "Times",
   "navVerses": "Verses",
   "navSettings": "Settings",
-
-  "onboarding1Title": "Prayer times you can trust",
+  "onboarding1Title": "Prayer times, always with you",
   "onboarding1Body": "Calculated on your phone with the method your community follows — Diyanet, Muslim World League, Kemenag and more. Works offline, anywhere.",
   "onboarding2Title": "Never miss a prayer",
   "onboarding2Body": "A gentle notification on time, a reminder before if you like, and a verse of the Quran every day.",
-  "onboarding3Title": "Your Ramadan companion",
-  "onboarding3Body": "Iftar and suhoor countdowns, the full imsakiye timetable and a verse for every day of the month.",
-
+  "onboarding3Title": "A verse every day",
+  "onboarding3Body": "Every morning a different verse of the Quran on your lock screen, in Arabic with its meaning — and in Ramadan, one for each day of the month.",
   "paywallF1": "Unlimited favourite verses",
   "paywallF2": "Up to three verses a day",
   "paywallF3": "No ads",
   "paywallF4": "Support an independent app — prayer times stay free forever",
-
   "prayerFajr": "Fajr",
   "prayerSunrise": "Sunrise",
   "prayerDhuhr": "Dhuhr",
@@ -26,57 +22,137 @@
   "prayerIsha": "Isha",
   "imsakLabel": "Suhoor ends",
   "iftarLabel": "Iftar",
-
   "hijriMonths": "Muharram|Safar|Rabi al-Awwal|Rabi al-Thani|Jumada al-Ula|Jumada al-Akhirah|Rajab|Sha'ban|Ramadan|Shawwal|Dhu al-Qadah|Dhu al-Hijjah",
   "hijriDate": "{day} {month} {year}",
-  "@hijriDate": {"placeholders": {"day": {"type": "int"}, "month": {"type": "String"}, "year": {"type": "int"}}},
+  "@hijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "compassPoints": "N|NE|E|SE|S|SW|W|NW",
-
   "nextPrayerIn": "{prayer} in",
-  "@nextPrayerIn": {"placeholders": {"prayer": {"type": "String"}}},
+  "@nextPrayerIn": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "iftarIn": "Iftar in",
   "imsakIn": "Suhoor ends in",
   "atTime": "at {time}",
-  "@atTime": {"placeholders": {"time": {"type": "String"}}},
+  "@atTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "changeCity": "Change city",
   "nowBadge": "now",
   "notifyOn": "Notification on",
   "notifyOff": "Notification off",
   "notifyOnToast": "{prayer}: you'll be notified",
-  "@notifyOnToast": {"placeholders": {"prayer": {"type": "String"}}},
+  "@notifyOnToast": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "notifyOffToast": "{prayer}: no notification",
-  "@notifyOffToast": {"placeholders": {"prayer": {"type": "String"}}},
+  "@notifyOffToast": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "monthlyTimes": "Monthly times",
   "highLatitudeNote": "Fajr and Isha are estimates this season",
   "highLatitudeTitle": "Times at high latitudes",
   "highLatitudeBody": "Here, around midsummer, the sky never gets fully dark, so Fajr and Isha can't be observed from twilight. They are estimated with a high-latitude rule (Settings). If your local mosque publishes its own timetable, follow it — you can fine-tune each time by a few minutes in Settings.",
   "verseOfTheDay": "Verse of the day",
   "ramadanVerseTitle": "Verse for day {day} of Ramadan",
-  "@ramadanVerseTitle": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanVerseTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "qiblaTitle": "Qibla",
   "qiblaSummary": "{degrees}° {direction} · {km} km to the Kaaba",
-  "@qiblaSummary": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}, "km": {"type": "String"}}},
+  "@qiblaSummary": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "qiblaDistance": "{km} km to the Kaaba",
-  "@qiblaDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "qiblaHowTo": "The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.",
-
   "notifPromptTitle": "Shall we let you know at prayer time?",
   "notifPromptBody": "A notification when each time begins in {city}, and a verse in the morning. You can change each one in Settings.",
-  "@notifPromptBody": {"placeholders": {"city": {"type": "String"}}},
+  "@notifPromptBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "notifPromptAction": "Turn on notifications",
   "notifDeniedToast": "Notifications are off. You can turn them on in your phone's settings.",
   "notNow": "Not now",
   "exactTitle": "On the minute, every time",
   "exactBody": "Android may deliver notifications a few minutes late to save battery. Allow \"Alarms & reminders\" so prayer times arrive exactly on time.",
   "exactAction": "Allow",
-
   "ramadanDay": "Day {day} of Ramadan",
-  "@ramadanDay": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanEve": "Ramadan starts tomorrow — first suhoor tonight",
   "ramadanInDays": "{days, plural, =1{Ramadan is tomorrow} other{Ramadan in {days} days}}",
-  "@ramadanInDays": {"placeholders": {"days": {"type": "int"}}},
+  "@ramadanInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanStarts": "First day of fasting: {date}. Suhoor the night before.",
-  "@ramadanStarts": {"placeholders": {"date": {"type": "String"}}},
+  "@ramadanStarts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "ramadanApproximate": "Expected date — may move by a day once announced",
   "qadrTonight": "Tonight is Laylat al-Qadr",
   "qadrNight": "Laylat al-Qadr (night of power) tonight",
@@ -87,16 +163,32 @@
   "eidBody": "May Allah accept your fasting and prayers. Blessed Eid to you and your loved ones.",
   "imsakiyeTitle": "Imsakiye",
   "imsakiyeYear": "Ramadan {year}",
-  "@imsakiyeYear": {"placeholders": {"year": {"type": "int"}}},
+  "@imsakiyeYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "thisMonth": "Month",
   "imsakiyeSummary": "First fast {start} · Eid {eid}",
-  "@imsakiyeSummary": {"placeholders": {"start": {"type": "String"}, "eid": {"type": "String"}}},
+  "@imsakiyeSummary": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "eid": {
+        "type": "String"
+      }
+    }
+  },
   "imsakiyeFooter": "Stop eating at the time in the suhoor column; break your fast at iftar. Times follow your calculation method and adjustments.",
   "colDay": "Day",
   "colHijri": "Hijri",
   "colSunrise": "Sunrise",
-  "@colSunrise": {"description": "Short column title for sunrise in the monthly timetable (about 6 letters)."},
-
+  "@colSunrise": {
+    "description": "Short column title for sunrise in the monthly timetable (about 6 letters)."
+  },
   "setupTitle": "Where do you pray?",
   "setupBody": "Choose your city to see its prayer times. They are calculated on your phone — no account, no location tracking.",
   "cityPickerTitle": "Choose your city",
@@ -107,24 +199,44 @@
   "popularCities": "Largest cities",
   "searchResults": "Results",
   "noCityFound": "No place called \"{query}\". Try a nearby bigger city.",
-  "@noCityFound": {"placeholders": {"query": {"type": "String"}}},
+  "@noCityFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "locationDenied": "Try again, or pick your city from the list below.",
   "locationOffTitle": "Location services are off",
   "locationDisabledBody": "Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.",
   "locationDeniedForeverBody": "Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.",
   "locationFailed": "Your phone couldn't get a location just now. Pick your city from the list instead — it only takes a moment.",
   "openSettings": "Open settings",
-
   "versesTitle": "Verses",
   "favoritesTab": "Saved",
   "allVersesTab": "All",
   "favoritesCount": "{count} of {max} saved",
-  "@favoritesCount": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "favoritesUnlimited": "Unlimited",
   "favoritesEmptyTitle": "No saved verses yet",
   "favoritesEmptyBody": "Tap the heart on a verse to keep it here.",
   "favoritesLimit": "You can save {max} verses for free.",
-  "@favoritesLimit": {"placeholders": {"max": {"type": "int"}}},
+  "@favoritesLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "themeAll": "All",
   "themeMercy": "Mercy",
   "themeHope": "Hope",
@@ -139,7 +251,13 @@
   "themeFamily": "Family",
   "themeQuran": "The Quran",
   "relatedVerses": "More verses: {theme}",
-  "@relatedVerses": {"placeholders": {"theme": {"type": "String"}}},
+  "@relatedVerses": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "verseTitle": "Verse",
   "verseFavorite": "Save",
   "verseUnfavorite": "Remove from saved",
@@ -149,11 +267,16 @@
   "verseShare": "Share",
   "verseSourceNote": "Arabic: Tanzil Quran Text (Uthmani, tanzil.net, CC BY 3.0). Translations: Elmalılı Hamdi Yazır (Turkish), M. M. Pickthall (English), Kemenag RI (Indonesian).",
   "shareSources": "Arabic: Tanzil.net · Translation: {translator}",
-  "@shareSources": {"placeholders": {"translator": {"type": "String"}}},
+  "@shareSources": {
+    "placeholders": {
+      "translator": {
+        "type": "String"
+      }
+    }
+  },
   "translatorYazir": "Elmalılı Hamdi Yazır",
   "translatorPickthall": "M. M. Pickthall",
   "translatorKemenag": "Kemenag RI",
-
   "settingsTimes": "Prayer times",
   "settingsCity": "City",
   "settingsCityNone": "Not chosen",
@@ -177,7 +300,13 @@
   "hijriHint": "The Hijri date follows the Umm al-Qura calendar. If your country sights the moon a day earlier or later, adjust it here.",
   "hijriNoAdjustment": "Umm al-Qura",
   "hijriDays": "{days} days",
-  "@hijriDays": {"placeholders": {"days": {"type": "String"}}},
+  "@hijriDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "settingsMeal": "Translation language",
   "mealHint": "The Arabic is always shown; choose the translation underneath.",
   "mealTr": "Türkçe",
@@ -188,7 +317,6 @@
   "settingsNotificationsSubtitle": "Prayer times, reminders, daily verse, Ramadan",
   "sourcesTitle": "Sources & licences",
   "sourcesSubtitle": "Quran text, translations, cities, calculation",
-
   "methodDiyanet": "Diyanet (Türkiye)",
   "methodMwl": "Muslim World League",
   "methodIsna": "ISNA (North America)",
@@ -210,14 +338,25 @@
   "methodRussia": "Russia (DUM)",
   "methodPortugal": "Portugal (CIL)",
   "methodTehran": "Tehran (Geophysics)",
-
   "notifPrayerTimes": "Prayer times",
   "notifBefore": "Before",
   "notifBeforeNone": "No reminder",
   "minutesBefore": "{minutes} min before",
-  "@minutesBefore": {"placeholders": {"minutes": {"type": "int"}}},
+  "@minutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "minutesShort": "{minutes} min",
-  "@minutesShort": {"placeholders": {"minutes": {"type": "int"}}},
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "notifSound": "Sound",
   "notifSoundHint": "At prayer time",
   "soundSystem": "Phone's sound",
@@ -227,41 +366,121 @@
   "notifVerseDaily": "Verse of the day",
   "notifVerseHint": "Arabic and translation, tap to read",
   "notifVerseSlot": "Verse {number}",
-  "@notifVerseSlot": {"placeholders": {"number": {"type": "int"}}},
+  "@notifVerseSlot": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "notifVerseExtra": "An extra verse",
   "notifRamadan": "Ramadan",
   "notifSahur": "Suhoor alarm",
   "notifSahurHint": "{minutes} minutes before suhoor ends",
-  "@notifSahurHint": {"placeholders": {"minutes": {"type": "int"}}},
+  "@notifSahurHint": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "notifSahurBefore": "How early",
   "notifIftar": "Iftar",
   "notifIftarHint": "When it's time to break the fast",
   "notifEid": "Eid greeting",
   "notifOffBanner": "Notifications are turned off for this app, so nothing will arrive.",
   "notifUntil": "Notifications are set until {date}.",
-  "@notifUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@notifUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "notifIosHint": "iPhone keeps a limited number ahead; open the app now and then to keep them coming.",
-
   "notifPrayerTitle": "{prayer} — {city} {time}",
-  "@notifPrayerTitle": {"placeholders": {"prayer": {"type": "String"}, "city": {"type": "String"}, "time": {"type": "String"}}},
+  "@notifPrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "notifBodyFajr": "It's time for the dawn prayer.",
   "notifBodySunrise": "The sun has risen; the time for Fajr has ended.",
   "notifBodyPrayer": "It's time to pray.",
   "notifPreAlertTitle": "{prayer} in {minutes} min",
-  "@notifPreAlertTitle": {"placeholders": {"prayer": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@notifPreAlertTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "notifPreAlertBody": "{city} · {time}",
-  "@notifPreAlertBody": {"placeholders": {"city": {"type": "String"}, "time": {"type": "String"}}},
+  "@notifPreAlertBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "notifSahurTitle": "Time for suhoor",
   "notifSahurBody": "{minutes} minutes until fasting begins at {time} ({city}).",
-  "@notifSahurBody": {"placeholders": {"minutes": {"type": "int"}, "time": {"type": "String"}, "city": {"type": "String"}}},
+  "@notifSahurBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "notifIftarTitle": "Iftar — {city} {time}",
-  "@notifIftarTitle": {"placeholders": {"city": {"type": "String"}, "time": {"type": "String"}}},
+  "@notifIftarTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "notifIftarBody": "May your fast be accepted.",
   "notifVerseTitle": "Verse of the day · {reference}",
-  "@notifVerseTitle": {"placeholders": {"reference": {"type": "String"}}},
+  "@notifVerseTitle": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "notifRenewTitle": "Keep your prayer notifications",
   "notifRenewBody": "They're set until {until}. Open the app to schedule the next days.",
-  "@notifRenewBody": {"placeholders": {"until": {"type": "String"}}},
+  "@notifRenewBody": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
   "channelPrayer": "Prayer times",
   "channelPrayerDescription": "When each prayer time begins",
   "channelReminder": "Reminders before prayer",
@@ -270,7 +489,6 @@
   "channelRamadanDescription": "Suhoor, iftar and Eid",
   "channelVerse": "Daily verse",
   "channelVerseDescription": "A verse of the Quran every day",
-
   "srcTanzil": "Quran text — Tanzil Project",
   "srcTanzilBody": "Tanzil Quran Text (Uthmani), © 2007–2026 Tanzil Project, CC BY 3.0. Shown verbatim, never changed.",
   "srcMeals": "Translations",
@@ -288,46 +506,93 @@
   "srcSound": "Notification chime",
   "srcSoundBody": "The soft chime is synthesized for this app; no third-party recording.",
   "srcAllLicenses": "All open-source licences",
-
   "locating": "Finding your location…",
   "locatingHint": "This can take a few seconds",
   "locationFound": "Found: {place}",
-  "@locationFound": {"placeholders": {"place": {"type": "String"}}},
+  "@locationFound": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "locationFoundHint": "Preparing your prayer times…",
   "locationDeniedTitle": "Location wasn't allowed",
   "locationBlockedTitle": "Location is off for this app",
   "locationNotFoundTitle": "Couldn't find your location",
   "pickFromList": "Pick from the list",
-
   "browseTurkeyTitle": "Turkey by province and district",
-  "browseTurkeyBody": "81 provinces · {count} districts, as on Diyanet's list",
-  "@browseTurkeyBody": {"placeholders": {"count": {"type": "int"}}},
+  "browseTurkeyBody": "81 provinces · {count} districts",
+  "@browseTurkeyBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "provincesTitle": "Choose a province",
   "provinceSearchHint": "Province or plate number",
   "districtCount": "{count, plural, =1{1 district} other{{count} districts}}",
-  "@districtCount": {"placeholders": {"count": {"type": "int"}}},
+  "@districtCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "districtSearchHint": "Search districts",
   "provinceCentre": "Province centre",
   "cityCentre": "City centre",
   "nearbyCities": "In your region",
   "noDistrictFound": "Nothing matches \"{query}\".",
-  "@noDistrictFound": {"placeholders": {"query": {"type": "String"}}},
-
+  "@noDistrictFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "qiblaLiveHowTo": "Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.",
   "qiblaTurnRight": "Turn {degrees}° to the right",
-  "@qiblaTurnRight": {"placeholders": {"degrees": {"type": "int"}}},
+  "@qiblaTurnRight": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
   "qiblaTurnLeft": "Turn {degrees}° to the left",
-  "@qiblaTurnLeft": {"placeholders": {"degrees": {"type": "int"}}},
+  "@qiblaTurnLeft": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
   "qiblaAligned": "You're facing the Qibla",
   "qiblaWaiting": "Starting the compass…",
   "qiblaAngle": "Qibla at {degrees}° ({direction})",
-  "@qiblaAngle": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}}},
+  "@qiblaAngle": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "qiblaCalibrate": "Calibrate the compass: move your phone in a figure 8 a few times.",
   "qiblaDisturbed": "Metal or a magnet may be nearby (a case, desk or car). Step away a little.",
   "qiblaHoldFlat": "Hold your phone flat.",
   "qiblaDeclination": "Magnetic declination here ({degrees}°) is taken into account.",
-  "@qiblaDeclination": {"placeholders": {"degrees": {"type": "String"}}},
-
+  "@qiblaDeclination": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
   "holyThreeMonths": "Start of the three holy months",
   "holyRegaip": "Laylat al-Raghaib",
   "holyMirac": "Laylat al-Mi'raj",
@@ -337,13 +602,31 @@
   "holyEidFitr": "Eid al-Fitr",
   "holyEidAdha": "Eid al-Adha",
   "holyHijriNewYear": "Islamic New Year {year}",
-  "@holyHijriNewYear": {"placeholders": {"year": {"type": "int"}}},
+  "@holyHijriNewYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "holyAshura": "Day of Ashura",
   "holyMawlid": "Mawlid an-Nabi",
   "holyTonightTitle": "Tonight: {name}",
-  "@holyTonightTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@holyTonightTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "holyTomorrowTitle": "Tomorrow: {name}",
-  "@holyTomorrowTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@holyTomorrowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "holyNightBody": "May it be a blessed night, and may your prayers be accepted.",
   "holyQadrBody": "Better than a thousand months. May your prayers be accepted.",
   "holyEidBody": "Eid Mubarak in advance!",
@@ -352,22 +635,49 @@
   "holyDayBody": "May it bring you goodness.",
   "fridayTitle": "Jumu'ah Mubarak",
   "fridayBody": "Dhuhr is at {time} ({city}): a good moment to get ready for the Friday prayer.",
-  "@fridayBody": {"placeholders": {"time": {"type": "String"}, "city": {"type": "String"}}},
+  "@fridayBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "channelHolyDays": "Holy days and Friday",
   "channelHolyDaysDescription": "Holy nights, Eids and the Friday reminder",
   "holyDaysTitle": "Holy days",
   "holyDaysSubtitle": "Holy nights, Eids, Islamic New Year",
   "holyIn": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
-  "@holyIn": {"placeholders": {"days": {"type": "int"}}},
+  "@holyIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "holyTonight": "Tonight",
   "holyNightOf": "{date}, evening",
-  "@holyNightOf": {"placeholders": {"date": {"type": "String"}}},
+  "@holyNightOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "holyDaysSource": "Dates from the religious calendar of Turkey's Presidency of Religious Affairs (Diyanet). Local announcements may differ by a day.",
   "holyDaysEmpty": "That's all in the current calendar. An update will bring next year's.",
   "holyDaysNotify": "Remind me of holy nights and Eids",
   "holyDaysNotifyHint": "Before Maghrib on a holy night; the evening before an Eid or a holy day",
   "fridayNotify": "Friday reminder",
   "fridayNotifyHint": "On Fridays, {minutes} minutes before Dhuhr",
-  "@fridayNotifyHint": {"placeholders": {"minutes": {"type": "int"}}},
+  "@fridayNotifyHint": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "holyDaysAll": "All holy days"
 }

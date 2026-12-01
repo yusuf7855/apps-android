@@ -69,7 +69,7 @@ final appConfig = AppConfig(
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🌙',
+        emoji: '📖',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),

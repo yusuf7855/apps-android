@@ -78,6 +78,9 @@ class LocalNotificationService implements NotificationService {
       priority: Priority.high,
       icon: _androidIcon,
       category: AndroidNotificationCategory.reminder,
+      // Reminders, prayer times and verses: nothing private, so the full
+      // text shows on the lock screen too.
+      visibility: NotificationVisibility.public,
     ),
     iOS: const DarwinNotificationDetails(
       presentAlert: true,
@@ -100,6 +103,7 @@ class LocalNotificationService implements NotificationService {
         priority: Priority.high,
         icon: _androidIcon,
         category: AndroidNotificationCategory.reminder,
+        visibility: NotificationVisibility.public,
         playSound: !silent,
         enableVibration: !silent,
         sound: sound == null || silent

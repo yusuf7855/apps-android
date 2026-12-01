@@ -1,23 +1,19 @@
 {
   "@@locale": "pt",
-
   "navToday": "Hoje",
   "navTimes": "Horários",
   "navVerses": "Versículos",
   "navSettings": "Ajustes",
-
-  "onboarding1Title": "Horários de oração confiáveis",
+  "onboarding1Title": "Horários de oração sempre com você",
   "onboarding1Body": "Calculados no seu celular com o método da sua comunidade — Liga Mundial Muçulmana, Diyanet, Kemenag e outros. Funciona offline, em qualquer lugar.",
   "onboarding2Title": "Não perca nenhuma oração",
   "onboarding2Body": "Uma notificação suave na hora, um lembrete antes se quiser e, todo dia, um versículo do Alcorão.",
-  "onboarding3Title": "Seu companheiro no Ramadã",
-  "onboarding3Body": "Contagem regressiva para o iftar e o suhur, o imsakiye completo e um versículo para cada dia do mês.",
-
+  "onboarding3Title": "Um versículo por dia",
+  "onboarding3Body": "Toda manhã, um versículo diferente do Alcorão na tela de bloqueio, em árabe e com o significado — e no Ramadã, um para cada dia do mês.",
   "paywallF1": "Versículos favoritos ilimitados",
   "paywallF2": "Até três versículos por dia",
   "paywallF3": "Sem anúncios",
   "paywallF4": "Apoie um app independente — os horários de oração continuam grátis para sempre",
-
   "prayerFajr": "Fajr",
   "prayerSunrise": "Nascer do sol",
   "prayerDhuhr": "Dhuhr",
@@ -26,11 +22,9 @@
   "prayerIsha": "Isha",
   "imsakLabel": "Imsak",
   "iftarLabel": "Iftar",
-
   "hijriMonths": "Muharram|Safar|Rabi al-Awwal|Rabi al-Thani|Jumada al-Ula|Jumada al-Thani|Rajab|Shaban|Ramadã|Shawwal|Dhu al-Qada|Dhu al-Hijja",
   "hijriDate": "{day} de {month} de {year}",
   "compassPoints": "N|NE|L|SE|S|SO|O|NO",
-
   "nextPrayerIn": "{prayer} em",
   "iftarIn": "Iftar em",
   "imsakIn": "Imsak em",
@@ -51,7 +45,6 @@
   "qiblaSummary": "{degrees}° {direction} · {km} km até a Caaba",
   "qiblaDistance": "{km} km até a Caaba",
   "qiblaHowTo": "O ângulo é medido no sentido horário a partir do norte geográfico. Este aparelho não tem bússola: encontre o norte com uma bússola (ou pelo sol) e vire-se para esse ângulo.",
-
   "notifPromptTitle": "Quer ser avisado na hora da oração?",
   "notifPromptBody": "Uma notificação quando começa cada oração em {city} e um versículo de manhã. Dá para mudar cada uma em Ajustes.",
   "notifPromptAction": "Ativar notificações",
@@ -60,7 +53,6 @@
   "exactTitle": "Na hora exata, sempre",
   "exactBody": "O Android pode atrasar as notificações alguns minutos para economizar bateria. Permita \"Alarmes e lembretes\" para os horários chegarem pontualmente.",
   "exactAction": "Permitir",
-
   "ramadanDay": "{day}º dia do Ramadã",
   "ramadanEve": "O Ramadã começa amanhã — primeiro suhur esta noite",
   "ramadanInDays": "{days, plural, =1{O Ramadã é amanhã} other{Ramadã em {days} dias}}",
@@ -81,7 +73,6 @@
   "colDay": "Dia",
   "colHijri": "Hégira",
   "colSunrise": "Nascer",
-
   "setupTitle": "Onde você reza?",
   "setupBody": "Escolha sua cidade para ver os horários de oração. Eles são calculados no seu celular — sem conta, sem rastrear sua localização.",
   "cityPickerTitle": "Escolha sua cidade",
@@ -98,7 +89,6 @@
   "locationDeniedForeverBody": "O acesso à localização está desativado para este app. Você pode permitir nos ajustes ou simplesmente escolher sua cidade na lista.",
   "locationFailed": "Seu celular não conseguiu obter a localização agora. Escolha sua cidade na lista — leva só um instante.",
   "openSettings": "Abrir ajustes",
-
   "versesTitle": "Versículos",
   "favoritesTab": "Salvos",
   "allVersesTab": "Todos",
@@ -133,7 +123,6 @@
   "translatorYazir": "Elmalılı Hamdi Yazır",
   "translatorPickthall": "M. M. Pickthall",
   "translatorKemenag": "Kemenag RI",
-
   "settingsTimes": "Horários de oração",
   "settingsCity": "Cidade",
   "settingsCityNone": "Não escolhida",
@@ -167,7 +156,6 @@
   "settingsNotificationsSubtitle": "Horários, lembretes, versículo do dia, Ramadã",
   "sourcesTitle": "Fontes e licenças",
   "sourcesSubtitle": "Texto do Alcorão, traduções, cidades, cálculo",
-
   "methodDiyanet": "Diyanet (Turquia)",
   "methodMwl": "Liga Mundial Muçulmana",
   "methodIsna": "ISNA (América do Norte)",
@@ -189,7 +177,6 @@
   "methodRussia": "Rússia (DUM)",
   "methodPortugal": "Portugal (CIL)",
   "methodTehran": "Teerã (Geofísica)",
-
   "notifPrayerTimes": "Horários de oração",
   "notifBefore": "Antes",
   "notifBeforeNone": "Sem lembrete",
@@ -215,7 +202,6 @@
   "notifOffBanner": "As notificações deste app estão desativadas, então nada vai chegar.",
   "notifUntil": "Notificações programadas até {date}.",
   "notifIosHint": "O iPhone guarda um número limitado com antecedência; abra o app de vez em quando para elas continuarem.",
-
   "notifPrayerTitle": "{prayer} — {city} {time}",
   "notifBodyFajr": "É hora da oração da alvorada.",
   "notifBodySunrise": "O sol nasceu; o tempo do Fajr terminou.",
@@ -237,7 +223,6 @@
   "channelRamadanDescription": "Suhur, iftar e Eid",
   "channelVerse": "Versículo diário",
   "channelVerseDescription": "Um versículo do Alcorão por dia",
-
   "srcTanzil": "Texto do Alcorão — Projeto Tanzil",
   "srcTanzilBody": "Texto corânico Tanzil (uthmani), © 2007–2026 Projeto Tanzil, CC BY 3.0. Mostrado como é, nunca alterado.",
   "srcMeals": "Traduções",
@@ -255,7 +240,6 @@
   "srcSound": "Som de notificação",
   "srcSoundBody": "O sino suave foi sintetizado para este app; não é gravação de terceiros.",
   "srcAllLicenses": "Todas as licenças de código aberto",
-
   "locating": "Procurando sua localização…",
   "locatingHint": "Pode levar alguns segundos",
   "locationFound": "Encontrado: {place}",
@@ -264,9 +248,8 @@
   "locationBlockedTitle": "Localização desativada para este app",
   "locationNotFoundTitle": "Localização não encontrada",
   "pickFromList": "Escolher na lista",
-
   "browseTurkeyTitle": "Turquia por província e distrito",
-  "browseTurkeyBody": "81 províncias · {count} distritos, como na lista da Diyanet",
+  "browseTurkeyBody": "81 províncias · {count} distritos",
   "provincesTitle": "Escolha uma província",
   "provinceSearchHint": "Província ou número da placa",
   "districtCount": "{count, plural, =1{1 distrito} other{{count} distritos}}",
@@ -275,7 +258,6 @@
   "cityCentre": "Centro da cidade",
   "nearbyCities": "Na sua região",
   "noDistrictFound": "Nada corresponde a \"{query}\".",
-
   "qiblaLiveHowTo": "Segure o celular na horizontal e gire devagar até a Caaba chegar à marca de cima. O celular vibra de leve quando você estiver voltado para a qibla.",
   "qiblaTurnRight": "Vire {degrees}° para a direita",
   "qiblaTurnLeft": "Vire {degrees}° para a esquerda",
@@ -286,7 +268,6 @@
   "qiblaDisturbed": "Pode haver metal ou ímã por perto (capa, mesa ou carro). Afaste-se um pouco.",
   "qiblaHoldFlat": "Segure o celular na horizontal.",
   "qiblaDeclination": "A declinação magnética daqui ({degrees}°) é levada em conta.",
-
   "holyThreeMonths": "Início dos três meses sagrados",
   "holyRegaip": "Noite de Ragaib",
   "holyMirac": "Noite do Miraj",

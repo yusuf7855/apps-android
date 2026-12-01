@@ -22,7 +22,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get navSettings => 'Pengaturan';
 
   @override
-  String get onboarding1Title => 'Jadwal sholat yang bisa dipercaya';
+  String get onboarding1Title => 'Jadwal sholat selalu bersamamu';
 
   @override
   String get onboarding1Body =>
@@ -36,11 +36,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Notifikasi lembut tepat waktu, pengingat sebelumnya bila mau, dan setiap hari satu ayat Al-Qur\'an.';
 
   @override
-  String get onboarding3Title => 'Teman Ramadanmu';
+  String get onboarding3Title => 'Satu ayat setiap hari';
 
   @override
   String get onboarding3Body =>
-      'Hitung mundur berbuka dan sahur, jadwal imsakiyah lengkap, dan satu ayat untuk setiap hari di bulan Ramadan.';
+      'Setiap pagi, ayat Al-Qur\'an yang berbeda di layar kunci, dalam bahasa Arab beserta artinya — dan di bulan Ramadan, satu ayat untuk setiap harinya.';
 
   @override
   String get paywallF1 => 'Ayat favorit tanpa batas';
@@ -870,7 +870,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String browseTurkeyBody(int count) {
-    return '81 provinsi · $count distrik, seperti daftar Diyanet';
+    return '81 provinsi · $count distrik';
   }
 
   @override

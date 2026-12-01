@@ -135,7 +135,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding1Title.
   ///
   /// In en, this message translates to:
-  /// **'Prayer times you can trust'**
+  /// **'Prayer times, always with you'**
   String get onboarding1Title;
 
   /// No description provided for @onboarding1Body.
@@ -159,13 +159,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding3Title.
   ///
   /// In en, this message translates to:
-  /// **'Your Ramadan companion'**
+  /// **'A verse every day'**
   String get onboarding3Title;
 
   /// No description provided for @onboarding3Body.
   ///
   /// In en, this message translates to:
-  /// **'Iftar and suhoor countdowns, the full imsakiye timetable and a verse for every day of the month.'**
+  /// **'Every morning a different verse of the Quran on your lock screen, in Arabic with its meaning — and in Ramadan, one for each day of the month.'**
   String get onboarding3Body;
 
   /// No description provided for @paywallF1.
@@ -1605,7 +1605,7 @@ abstract class AppLocalizations {
   /// No description provided for @browseTurkeyBody.
   ///
   /// In en, this message translates to:
-  /// **'81 provinces · {count} districts, as on Diyanet\'s list'**
+  /// **'81 provinces · {count} districts'**
   String browseTurkeyBody(int count);
 
   /// No description provided for @provincesTitle.

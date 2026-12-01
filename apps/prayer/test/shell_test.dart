@@ -89,13 +89,13 @@ void main() {
       locale: null,
     );
     expect(container.read(languageProvider), 'tr');
-    expect(find.text('Güvenebileceğiniz namaz vakitleri'), findsOneWidget);
+    expect(find.text('Namaz vakitleri her an yanınızda'), findsOneWidget);
     expect(find.byKey(const ValueKey('language-pill')), findsOneWidget);
     expect(find.text('Türkçe'), findsOneWidget);
     // Switch to English from the pill: everything re-renders at once.
     await tap(tester, find.byKey(const ValueKey('language-pill')));
     await tap(tester, find.byKey(const ValueKey('language-en')));
-    expect(find.text('Prayer times you can trust'), findsOneWidget);
+    expect(find.text('Prayer times, always with you'), findsOneWidget);
     expect(container.read(languageProvider), 'en');
     await unmount(tester);
   });
