@@ -6,7 +6,7 @@
 > Ramazan: 1448 Ramazanı (8 Şubat – 8 Mart 2027) uygulamada tabloyla; metinlerde tarih vaadi yok (yerel hilal gözlemi bir gün kaydırabilir).
 > Bildirimler: günlük hatırlatıcı varsayılan kapalı; onboarding sonunda bildirim izni verilirse açılır. Android'de tam zamanlı alarm izni istenmez, birkaç dakika gecikebilir.
 > Gizlilik etiketi: gün toplamları, kendi zikirlerin ve ayarlar cihazda kalır; dini pratik hassas veri sayılır, analitik yalnızca içeriksiz olaylar (zikrin adı ya da metni asla).
-> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: tesbih temaları, sınırsız özel zikir, tüm geçmiş ve 30 günlük istatistik herkese açık, reklamlar yukarıdaki yerlerde duruyor. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: tesbih temaları, sınırsız özel zikir, tüm geçmiş ve 30 günlük istatistik herkese açık, reklamlar yukarıdaki yerlerde duruyor. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc). Temalar ekranı "Tesbih temaları Premium ile gelir" yazdığı için 5. ekran görüntüsü şimdilik hatırlatıcı ayarı.
 > Karakter sınırları (`python3` ile sayıldı, `dart run tools/check_listings.dart tesbih` ile denetlenir): ad 30, alt başlık 30, kısa açıklama 80, anahtar kelimeler 100.
 
 ## Türkçe (tr-TR)
@@ -65,7 +65,7 @@ Koşullar: https://api.187-77-66-202.sslip.io/terms/tesbih · Gizlilik: https://
 2. Namaz tesbihatı kendiliğinden ilerler
 3. Serini ve günlük hedefini gör
 4. Arapçası, okunuşu ve anlamıyla
-5. Zeytin ağacından geceye temalar
+5. Seçtiğin saatte nazik bir hatırlatma
 
 ---
 
@@ -125,7 +125,7 @@ Terms: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacy: https://api.1
 2. After-prayer tasbihat, step by step
 3. Your streak and daily goal
 4. Arabic, transliteration and meaning
-5. Bead themes from olive wood to night
+5. A gentle reminder, at your time
 
 ---
 
@@ -185,7 +185,7 @@ Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/tesbih · Datensch
 2. Tasbihat nach dem Gebet, Schritt für Schritt
 3. Deine Serie und dein Tagesziel
 4. Arabisch, Umschrift und Bedeutung
-5. Perlen-Designs von Olivenholz bis Nacht
+5. Eine sanfte Erinnerung zu deiner Zeit
 
 ---
 
@@ -245,7 +245,7 @@ Condiciones: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidad: http
 2. Tasbihat tras la oración, paso a paso
 3. Tu racha y tu meta diaria
 4. Árabe, transliteración y significado
-5. Temas de madera de olivo a noche
+5. Un recordatorio amable, a tu hora
 
 ---
 
@@ -305,7 +305,7 @@ Conditions : https://api.187-77-66-202.sslip.io/terms/tesbih · Confidentialité
 2. Tasbihat après la prière, pas à pas
 3. Ta série et ton objectif du jour
 4. Arabe, translittération et sens
-5. Des thèmes du bois d'olivier à la nuit
+5. Un doux rappel, à l'heure de ton choix
 
 ---
 
@@ -365,7 +365,7 @@ Termos: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidade: https://
 2. Tasbihat após a oração, passo a passo
 3. Sua sequência e sua meta diária
 4. Árabe, transliteração e significado
-5. Temas de madeira de oliveira a noite
+5. Um lembrete gentil, na hora que você quiser
 
 ---
 
@@ -425,4 +425,4 @@ Ketentuan: https://api.187-77-66-202.sslip.io/terms/tesbih · Privasi: https://a
 2. Dzikir setelah salat, langkah demi langkah
 3. Hari beruntun dan target harianmu
 4. Teks Arab, latin, dan artinya
-5. Tema dari kayu zaitun hingga malam
+5. Pengingat lembut di jam pilihanmu

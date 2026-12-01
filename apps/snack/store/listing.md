@@ -1,6 +1,6 @@
 # Hapır Hupur / Yum Drop — mağaza metinleri ve çocuk uygulaması kuralları
 
-> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, üç dünya da açık. Metinlerde "Çayır ücretsiz, diğer iki dünya tek seferlik ödemeyle açılır" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu maddeler geri eklenir (önceki metin git geçmişinde: 55614cc).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, üç dünya da açık. Metinlerde "Çayır ücretsiz, diğer iki dünya tek seferlik ödemeyle açılır" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu maddeler geri eklenir (önceki metin git geçmişinde: 55614cc). Ekran görüntüsü derlemesi (DEMO_DATA) ebeveyn sayfasında satın alma kartını gösterdiği için 5. ekran görüntüsü artık Şeker Bulutlar'dan bir bölüm.
 
 ## Türkçe (tr-TR)
 
@@ -36,7 +36,7 @@ Güneşli Çayır'da hamster, Şeker Bulutlar'da kuzu, Güneşli Kumsal'da fok s
 
 Gizlilik: https://api.187-77-66-202.sslip.io/privacy/snack · Koşullar: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Ekran görüntüsü başlıkları:** 1) Sarmaşığı kes, atıştırmalık uçsun 2) Hapır hupur! Üç yıldız 3) Üç dünya, 36 seviye 4) Balon, tahterevalli, köpük 5) Reklamsız, ebeveyn kapılı
+**Ekran görüntüsü başlıkları:** 1) Sarmaşığı kes, atıştırmalık uçsun 2) Hapır hupur! Üç yıldız 3) Üç dünya, 36 seviye 4) Balon, tahterevalli, köpük 5) Şeker Bulutlar'da balon yolculuğu
 
 ---
 
@@ -74,7 +74,7 @@ A hamster waits in the Sunny Meadow, a lamb in the Candy Clouds and a seal on th
 
 Privacy: https://api.187-77-66-202.sslip.io/privacy/snack · Terms: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Cut the vine, watch it fly 2) Yum! Three stars 3) Three worlds, 36 levels 4) Balloons, see-saws, bubbles 5) Ad-free, with a parental gate
+**Screenshot captions:** 1) Cut the vine, watch it fly 2) Yum! Three stars 3) Three worlds, 36 levels 4) Balloons, see-saws, bubbles 5) A balloon ride over Candy Clouds
 
 ---
 
@@ -112,7 +112,7 @@ Auf der Sonnenwiese wartet ein Hamster, in den Zuckerwolken ein Lämmchen und am
 
 Datenschutz: https://api.187-77-66-202.sslip.io/privacy/snack · Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Ranke durch, Snack fliegt 2) Mjam! Drei Sterne 3) Drei Welten, 36 Level 4) Ballons, Wippen, Blasen 5) Werbefrei, mit Elternsperre
+**Screenshot captions:** 1) Ranke durch, Snack fliegt 2) Mjam! Drei Sterne 3) Drei Welten, 36 Level 4) Ballons, Wippen, Blasen 5) Mit dem Ballon über die Zuckerwolken
 
 ---
 
@@ -150,7 +150,7 @@ En la Pradera Soleada espera un hámster, en las Nubes de Azúcar un corderito y
 
 Privacidad: https://api.187-77-66-202.sslip.io/privacy/snack · Términos: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Corta la liana y ¡a volar! 2) ¡Ñam! Tres estrellas 3) Tres mundos, 36 niveles 4) Globos, balancines, pompas 5) Sin anuncios y con control parental
+**Screenshot captions:** 1) Corta la liana y ¡a volar! 2) ¡Ñam! Tres estrellas 3) Tres mundos, 36 niveles 4) Globos, balancines, pompas 5) En globo por las Nubes de Azúcar
 
 ---
 
@@ -188,7 +188,7 @@ Un hamster attend dans la Prairie ensoleillée, un agneau dans les Nuages sucré
 
 Confidentialité : https://api.187-77-66-202.sslip.io/privacy/snack · Conditions : https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Coupe la liane, ça s'envole 2) Miam ! Trois étoiles 3) Trois mondes, 36 niveaux 4) Ballons, balançoires, bulles 5) Sans pub, avec contrôle parental
+**Screenshot captions:** 1) Coupe la liane, ça s'envole 2) Miam ! Trois étoiles 3) Trois mondes, 36 niveaux 4) Ballons, balançoires, bulles 5) En ballon dans les Nuages sucrés
 
 ---
 
@@ -226,7 +226,7 @@ Um hamster espera no Campo Ensolarado, um carneirinho nas Nuvens de Açúcar e u
 
 Privacidade: https://api.187-77-66-202.sslip.io/privacy/snack · Termos: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Corte o cipó e veja voar 2) Nham! Três estrelas 3) Três mundos, 36 níveis 4) Balões, gangorras, bolhas 5) Sem anúncios, com controle dos pais
+**Screenshot captions:** 1) Corte o cipó e veja voar 2) Nham! Três estrelas 3) Três mundos, 36 níveis 4) Balões, gangorras, bolhas 5) De balão pelas Nuvens de Açúcar
 
 ---
 
@@ -264,7 +264,7 @@ Seekor hamster menunggu di Padang Cerah, anak domba di Awan Permen, dan anjing l
 
 Privasi: https://api.187-77-66-202.sslip.io/privacy/snack · Ketentuan: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Potong sulur, camilan terbang 2) Nyam! Tiga bintang 3) Tiga dunia, 36 level 4) Balon, jungkat-jungkit, gelembung 5) Tanpa iklan, dengan gerbang orang tua
+**Screenshot captions:** 1) Potong sulur, camilan terbang 2) Nyam! Tiga bintang 3) Tiga dunia, 36 level 4) Balon, jungkat-jungkit, gelembung 5) Naik balon di Awan Permen
 
 ---
 

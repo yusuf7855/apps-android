@@ -1,6 +1,6 @@
 # Pofuduk / Poffy — mağaza metinleri ve çocuk uygulaması kuralları
 
-> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, her şey açık. Metinlerde tek seferlik "Tümünü Aç" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu cümleler geri eklenir (önceki metin git geçmişinde: 55614cc).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, her şey açık. Metinlerde tek seferlik "Tümünü Aç" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu cümleler geri eklenir (önceki metin git geçmişinde: 55614cc). Ekran görüntüsü derlemesi (DEMO_DATA) ebeveyn sayfasında satın alma kartını gösterdiği için o sayfa ekran görüntülerinde yok; başlıklar `tools/store_shots/shots.json` ile aynı.
 
 ## Türkçe (tr-TR)
 
@@ -26,7 +26,7 @@ Pofuduk, 2-6 yaş arası çocuklar için sevimli, renkli ve tamamen reklamsız b
 • Reklam YOK, veri toplama YOK, internet bağlantısı gerekmez
 • Ayarlar ve dış bağlantılar ebeveyn kapısının arkasında
 
-**Ekran görüntüsü başlıkları:** 1) Reklamsız, güvenli oyun bahçesi 2) Hafıza: eşleri bul 3) Renkleri öğren 4) Hayvanları besle 5) Ebeveyn kontrolü
+**Ekran görüntüsü başlıkları:** 1) Reklamsız, güvenli oyun bahçesi 2) Hafıza: eşleri bul 3) Balonları patlat, renkleri öğren 4) Eğlenerek saymayı öğren 5) Hayvanları besle
 
 ---
 
