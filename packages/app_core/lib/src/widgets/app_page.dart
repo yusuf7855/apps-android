@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../providers.dart';
 import '../theme/tokens.dart';
 import 'aurora_background.dart';
+import 'status_bar_scrim.dart';
 
 /// Standard screen: aurora background, large animated title, slivers.
 class AppPage extends StatelessWidget {
@@ -46,7 +47,11 @@ class AppPage extends StatelessWidget {
         child: CustomScrollView(
           controller: controller,
           slivers: [
+            // The status bar's height, with a background once content
+            // scrolls under it (never a title on top of the clock).
+            const SliverStatusBarScrim(),
             SliverSafeArea(
+              top: false,
               bottom: false,
               sliver: SliverToBoxAdapter(
                 child: Padding(

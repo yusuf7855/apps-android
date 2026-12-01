@@ -116,9 +116,10 @@ void showToast(BuildContext context, String message, {IconData? icon}) {
     );
 }
 
-/// Opens a bottom sheet. A toast still on screen is dismissed first: in a
-/// shell it belongs to the outer scaffold and would cover the sheet's
-/// buttons.
+/// Opens a bottom sheet over the whole screen: on the root navigator, so
+/// in a tab shell it also covers (and dims) the navigation bar. A toast
+/// still on screen is dismissed first: in a shell it belongs to the outer
+/// scaffold and would cover the sheet's buttons.
 Future<T?> showAppSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -126,6 +127,7 @@ Future<T?> showAppSheet<T>(
   ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
   return showModalBottomSheet<T>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (c) => Padding(

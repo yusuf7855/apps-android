@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:app_core/app_core.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -279,5 +280,114 @@ void main() {
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
+  });
+
+  testWidgets('a scrim behind the status bar once content scrolls under it', (
+    tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(top: 72); // 24 dp
+    addTearDown(tester.view.resetPadding);
+    final services = await _services(tester, _config());
+    final container = await _launch(tester, services);
+    container.read(routerProvider).go('/long');
+    await _pump(tester);
+    // At the top: the title below the status bar, nothing behind the bar.
+    expect(tester.getTopLeft(find.text('Long')).dy, greaterThanOrEqualTo(24));
+    expect(find.byKey(const ValueKey('status-bar-scrim')), findsNothing);
+    SystemUiOverlayStyle barStyle() => tester
+        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byType(AnnotatedRegion<SystemUiOverlayStyle>).last,
+        )
+        .value;
+    expect(barStyle().statusBarIconBrightness, Brightness.dark);
+    // Scrolled: the page's background behind the bar, the title under it.
+    await tester.drag(find.text('Row 3'), const Offset(0, -400));
+    await _pump(tester, 4);
+    expect(find.byKey(const ValueKey('status-bar-scrim')), findsOneWidget);
+    final scrim = tester.getRect(
+      find.byKey(const ValueKey('status-bar-scrim')),
+    );
+    expect((scrim.top, scrim.height), (0.0, 24.0));
+    expect(barStyle().statusBarIconBrightness, Brightness.dark);
+    await _unmount(tester);
+  });
+
+  testWidgets('sheets cover the tab bar (root navigator)', (tester) async {
+    final shellRoutes = <RouteBase>[
+      StatefulShellRoute.indexedStack(
+        builder: (c, s, shell) => Scaffold(
+          body: shell,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: shell.goBranch,
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.home), label: 'One'),
+              NavigationDestination(icon: Icon(Icons.star), label: 'Two'),
+            ],
+          ),
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (c, s) => Scaffold(
+                  body: Center(
+                    child: Builder(
+                      builder: (c) => TextButton(
+                        onPressed: () => showAppSheet<void>(
+                          c,
+                          builder: (_) => const SizedBox(
+                            height: 200,
+                            child: Center(child: Text('Sheet')),
+                          ),
+                        ),
+                        child: const Text('Open'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/two', builder: (c, s) => const Text('Page two')),
+            ],
+          ),
+        ],
+      ),
+    ];
+    final services = await _services(tester, _config());
+    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...services.overrides,
+          appRoutesProvider.overrideWithValue(shellRoutes),
+        ],
+        child: const FactoryApp(),
+      ),
+    );
+    await _pump(tester);
+    await tester.tap(find.text('Open'));
+    await _pump(tester);
+    expect(find.text('Sheet'), findsOneWidget);
+    // The sheet's route is the root navigator's, above the whole shell.
+    final sheet = tester.element(find.text('Sheet'));
+    expect(Navigator.of(sheet), same(Navigator.of(sheet, rootNavigator: true)));
+    // Its barrier dims the whole screen, the tab bar included.
+    final barrier = tester.getRect(find.byType(ModalBarrier).last);
+    final navBar = tester.getRect(find.byType(NavigationBar));
+    expect(barrier.top, 0);
+    expect(barrier.bottom, greaterThanOrEqualTo(navBar.bottom));
+    // The tab bar can't be reached under it: a tap closes the sheet.
+    await tester.tapAt(Offset(navBar.center.dx, 100));
+    await _pump(tester);
+    expect(find.text('Sheet'), findsNothing);
+    expect(find.text('Page two'), findsNothing);
+    await _unmount(tester);
   });
 }

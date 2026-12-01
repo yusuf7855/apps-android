@@ -42,4 +42,5 @@ export 'src/widgets/confetti.dart';
 export 'src/widgets/feedback.dart';
 export 'src/widgets/pressable.dart';
 export 'src/widgets/progress.dart';
+export 'src/widgets/status_bar_scrim.dart';
 export 'src/widgets/surfaces.dart';

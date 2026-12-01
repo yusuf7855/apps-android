@@ -8,6 +8,7 @@ import '../config/app_config.dart';
 import '../l10n/gen/core_localizations.dart';
 import '../providers.dart';
 import '../theme/app_theme.dart';
+import '../widgets/status_bar_scrim.dart';
 import 'router.dart';
 
 /// Root widget shared by every app: theme, localization, routing and app
@@ -151,12 +152,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
         final media = MediaQuery.of(context);
         final dark = Theme.of(context).brightness == Brightness.dark;
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
-              .copyWith(
-                statusBarColor: Colors.transparent,
-                systemNavigationBarColor: Colors.transparent,
-                systemNavigationBarContrastEnforced: false,
-              ),
+          value: statusBarStyleFor(dark ? Brightness.dark : Brightness.light),
           child: MediaQuery(
             data: media.copyWith(
               textScaler: media.textScaler.clamp(maxScaleFactor: 1.35),
