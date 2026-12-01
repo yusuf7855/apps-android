@@ -4,9 +4,9 @@
   "type": "open_android",
   "app": "prayer",
   "notes": "Sahibi yeniden kontrol edecek. Emülatör dilini değiştirme. En son bu işi yap ki uygulama sahibine açık kalsın.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-12-01T08:33:32Z",
   "started_at": "2026-12-01T10:56:58Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T10:57:17Z",
+  "summary": "Açık, deneyebilirsin. Vakit release APK, main ca8dcad; emülatörde kaldırılıp sıfırdan kuruldu, ilk açılış ekranından (Türkçe, 'Dil: Türkçe' düğmesiyle) başlatıldı ve ön planda. Emülatör dili değiştirilmedi, konum açık (location_mode=3). Emülatör ve uygulama açık bırakıldı."
 }
