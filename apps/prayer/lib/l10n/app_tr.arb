@@ -50,7 +50,7 @@
   "qiblaTitle": "Kıble",
   "qiblaSummary": "{degrees}° {direction} · Kâbe'ye {km} km",
   "qiblaDistance": "Kâbe'ye {km} km",
-  "qiblaHowTo": "Açı, gerçek kuzeyden saat yönünde ölçülür. Telefonunuzun pusula uygulamasıyla (ya da güneşle) kuzeyi bulun, sonra bu açıya dönün. Uygulama içi canlı pusula yakında.",
+  "qiblaHowTo": "Açı, gerçek kuzeyden saat yönünde ölçülür. Bu cihazda pusula bulunamadı; kuzeyi bir pusulayla (ya da güneşle) bulup bu açıya dönün.",
 
   "notifPromptTitle": "Vakit girince haber verelim mi?",
   "notifPromptBody": "{city} için her vakit girdiğinde bir bildirim, sabahları da bir ayet. Hepsini Ayarlar'dan tek tek değiştirebilirsiniz.",
@@ -274,5 +274,16 @@
   "provinceCentre": "İl merkezi",
   "cityCentre": "Şehir merkezi",
   "nearbyCities": "Bulunduğunuz bölgede",
-  "noDistrictFound": "\"{query}\" ile eşleşen bir yer yok."
+  "noDistrictFound": "\"{query}\" ile eşleşen bir yer yok.",
+
+  "qiblaLiveHowTo": "Telefonu yere paralel tutun ve Kâbe simgesi üstteki işarete gelene kadar yavaşça dönün. Kıbleye döndüğünüzde telefon hafifçe titrer.",
+  "qiblaTurnRight": "{degrees}° sağa dönün",
+  "qiblaTurnLeft": "{degrees}° sola dönün",
+  "qiblaAligned": "Kıbleye dönüksünüz",
+  "qiblaWaiting": "Pusula hazırlanıyor…",
+  "qiblaAngle": "Kıble açısı {degrees}° ({direction})",
+  "qiblaCalibrate": "Pusulayı kalibre edin: telefonu havada birkaç kez 8 çizer gibi hareket ettirin.",
+  "qiblaDisturbed": "Yakında metal ya da mıknatıs olabilir (kılıf, masa, araç). Biraz uzaklaşın.",
+  "qiblaHoldFlat": "Telefonu yere paralel tutun.",
+  "qiblaDeclination": "Buradaki manyetik sapma ({degrees}°) hesaba katılır."
 }

@@ -165,7 +165,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Açı, gerçek kuzeyden saat yönünde ölçülür. Telefonunuzun pusula uygulamasıyla (ya da güneşle) kuzeyi bulun, sonra bu açıya dönün. Uygulama içi canlı pusula yakında.';
+      'Açı, gerçek kuzeyden saat yönünde ölçülür. Bu cihazda pusula bulunamadı; kuzeyi bir pusulayla (ya da güneşle) bulup bu açıya dönün.';
 
   @override
   String get notifPromptTitle => 'Vakit girince haber verelim mi?';
@@ -896,5 +896,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return '\"$query\" ile eşleşen bir yer yok.';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Telefonu yere paralel tutun ve Kâbe simgesi üstteki işarete gelene kadar yavaşça dönün. Kıbleye döndüğünüzde telefon hafifçe titrer.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return '$degrees° sağa dönün';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return '$degrees° sola dönün';
+  }
+
+  @override
+  String get qiblaAligned => 'Kıbleye dönüksünüz';
+
+  @override
+  String get qiblaWaiting => 'Pusula hazırlanıyor…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Kıble açısı $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Pusulayı kalibre edin: telefonu havada birkaç kez 8 çizer gibi hareket ettirin.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Yakında metal ya da mıknatıs olabilir (kılıf, masa, araç). Biraz uzaklaşın.';
+
+  @override
+  String get qiblaHoldFlat => 'Telefonu yere paralel tutun.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Buradaki manyetik sapma ($degrees°) hesaba katılır.';
   }
 }

@@ -375,7 +375,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaHowTo.
   ///
   /// In en, this message translates to:
-  /// **'The angle is measured clockwise from true north. Find north with your phone\'s compass app (or the sun), then face this angle. A live compass inside the app is coming.'**
+  /// **'The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.'**
   String get qiblaHowTo;
 
   /// No description provided for @notifPromptTitle.
@@ -1655,6 +1655,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing matches \"{query}\".'**
   String noDistrictFound(String query);
+
+  /// No description provided for @qiblaLiveHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.'**
+  String get qiblaLiveHowTo;
+
+  /// No description provided for @qiblaTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° to the right'**
+  String qiblaTurnRight(int degrees);
+
+  /// No description provided for @qiblaTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° to the left'**
+  String qiblaTurnLeft(int degrees);
+
+  /// No description provided for @qiblaAligned.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re facing the Qibla'**
+  String get qiblaAligned;
+
+  /// No description provided for @qiblaWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the compass…'**
+  String get qiblaWaiting;
+
+  /// No description provided for @qiblaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla at {degrees}° ({direction})'**
+  String qiblaAngle(int degrees, String direction);
+
+  /// No description provided for @qiblaCalibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrate the compass: move your phone in a figure 8 a few times.'**
+  String get qiblaCalibrate;
+
+  /// No description provided for @qiblaDisturbed.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal or a magnet may be nearby (a case, desk or car). Step away a little.'**
+  String get qiblaDisturbed;
+
+  /// No description provided for @qiblaHoldFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your phone flat.'**
+  String get qiblaHoldFlat;
+
+  /// No description provided for @qiblaDeclination.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic declination here ({degrees}°) is taken into account.'**
+  String qiblaDeclination(String degrees);
 }
 
 class _AppLocalizationsDelegate

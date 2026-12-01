@@ -167,7 +167,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Der Winkel wird im Uhrzeigersinn von geografisch Nord gemessen. Finde Norden mit der Kompass-App deines Handys (oder an der Sonne) und richte dich nach diesem Winkel aus. Ein Live-Kompass in der App kommt bald.';
+      'Der Winkel wird im Uhrzeigersinn von geografisch Nord gemessen. Auf diesem Gerät gibt es keinen Kompass: Finde Norden mit einem Kompass (oder an der Sonne) und richte dich nach diesem Winkel aus.';
 
   @override
   String get notifPromptTitle =>
@@ -908,5 +908,46 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return 'Nichts passt zu \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Halte dein Handy waagerecht und dreh dich langsam, bis die Kaaba die Markierung oben erreicht. Das Handy vibriert sanft, wenn du zur Qibla blickst.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return '$degrees° nach rechts drehen';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return '$degrees° nach links drehen';
+  }
+
+  @override
+  String get qiblaAligned => 'Du blickst zur Qibla';
+
+  @override
+  String get qiblaWaiting => 'Kompass wird gestartet …';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla bei $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Kompass kalibrieren: Bewege dein Handy ein paar Mal in Form einer 8.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Metall oder ein Magnet ist vielleicht in der Nähe (Hülle, Tisch, Auto). Geh ein Stück weg.';
+
+  @override
+  String get qiblaHoldFlat => 'Halte dein Handy waagerecht.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Die Missweisung hier ($degrees°) wird berücksichtigt.';
   }
 }

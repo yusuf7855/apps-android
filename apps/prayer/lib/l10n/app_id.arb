@@ -50,7 +50,7 @@
   "qiblaTitle": "Kiblat",
   "qiblaSummary": "{degrees}° {direction} · {km} km ke Ka'bah",
   "qiblaDistance": "{km} km ke Ka'bah",
-  "qiblaHowTo": "Sudut diukur searah jarum jam dari utara sejati. Temukan utara dengan aplikasi kompas di ponselmu (atau matahari), lalu hadaplah sudut ini. Kompas langsung di dalam aplikasi segera hadir.",
+  "qiblaHowTo": "Sudut diukur searah jarum jam dari utara sejati. Perangkat ini tidak punya kompas: temukan utara dengan kompas (atau matahari), lalu hadaplah sudut ini.",
 
   "notifPromptTitle": "Mau diberi tahu saat waktu sholat tiba?",
   "notifPromptBody": "Notifikasi setiap kali waktu sholat masuk di {city}, dan satu ayat di pagi hari. Semuanya bisa diatur satu per satu di Pengaturan.",
@@ -274,5 +274,16 @@
   "provinceCentre": "Ibu kota provinsi",
   "cityCentre": "Pusat kota",
   "nearbyCities": "Di wilayahmu",
-  "noDistrictFound": "Tidak ada yang cocok dengan \"{query}\"."
+  "noDistrictFound": "Tidak ada yang cocok dengan \"{query}\".",
+
+  "qiblaLiveHowTo": "Pegang ponselmu mendatar dan berputarlah perlahan sampai Ka'bah mencapai penanda di atas. Ponsel bergetar lembut saat kamu menghadap kiblat.",
+  "qiblaTurnRight": "Putar {degrees}° ke kanan",
+  "qiblaTurnLeft": "Putar {degrees}° ke kiri",
+  "qiblaAligned": "Kamu menghadap kiblat",
+  "qiblaWaiting": "Menyalakan kompas…",
+  "qiblaAngle": "Kiblat {degrees}° ({direction})",
+  "qiblaCalibrate": "Kalibrasi kompas: gerakkan ponselmu membentuk angka 8 beberapa kali.",
+  "qiblaDisturbed": "Mungkin ada logam atau magnet di dekatmu (casing, meja, mobil). Menjauhlah sedikit.",
+  "qiblaHoldFlat": "Pegang ponselmu mendatar.",
+  "qiblaDeclination": "Deklinasi magnetik di sini ({degrees}°) sudah diperhitungkan."
 }

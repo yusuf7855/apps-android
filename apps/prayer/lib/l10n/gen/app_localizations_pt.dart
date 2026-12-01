@@ -165,7 +165,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'O ângulo é medido no sentido horário a partir do norte geográfico. Encontre o norte com a bússola do celular (ou pelo sol) e vire-se para esse ângulo. Uma bússola ao vivo no app está chegando.';
+      'O ângulo é medido no sentido horário a partir do norte geográfico. Este aparelho não tem bússola: encontre o norte com uma bússola (ou pelo sol) e vire-se para esse ângulo.';
 
   @override
   String get notifPromptTitle => 'Quer ser avisado na hora da oração?';
@@ -901,5 +901,46 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return 'Nada corresponde a \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Segure o celular na horizontal e gire devagar até a Caaba chegar à marca de cima. O celular vibra de leve quando você estiver voltado para a qibla.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Vire $degrees° para a direita';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Vire $degrees° para a esquerda';
+  }
+
+  @override
+  String get qiblaAligned => 'Você está voltado para a qibla';
+
+  @override
+  String get qiblaWaiting => 'Iniciando a bússola…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla a $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Calibre a bússola: movimente o celular em forma de 8 algumas vezes.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Pode haver metal ou ímã por perto (capa, mesa ou carro). Afaste-se um pouco.';
+
+  @override
+  String get qiblaHoldFlat => 'Segure o celular na horizontal.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'A declinação magnética daqui ($degrees°) é levada em conta.';
   }
 }

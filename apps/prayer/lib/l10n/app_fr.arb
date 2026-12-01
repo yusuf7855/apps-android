@@ -50,7 +50,7 @@
   "qiblaTitle": "Qibla",
   "qiblaSummary": "{degrees}° {direction} · {km} km jusqu'à la Kaaba",
   "qiblaDistance": "{km} km jusqu'à la Kaaba",
-  "qiblaHowTo": "L'angle est mesuré dans le sens des aiguilles d'une montre depuis le nord géographique. Trouve le nord avec la boussole de ton téléphone (ou le soleil), puis oriente-toi selon cet angle. Une boussole en direct dans l'appli arrive bientôt.",
+  "qiblaHowTo": "L'angle est mesuré dans le sens des aiguilles d'une montre depuis le nord géographique. Cet appareil n'a pas de boussole : trouve le nord avec une boussole (ou le soleil), puis tourne-toi vers cet angle.",
 
   "notifPromptTitle": "On te prévient à l'heure de la prière ?",
   "notifPromptBody": "Une notification au début de chaque prière à {city}, et un verset le matin. Tout se règle un par un dans les Réglages.",
@@ -274,5 +274,16 @@
   "provinceCentre": "Chef-lieu de la province",
   "cityCentre": "Centre-ville",
   "nearbyCities": "Dans ta région",
-  "noDistrictFound": "Rien ne correspond à « {query} »."
+  "noDistrictFound": "Rien ne correspond à « {query} ».",
+
+  "qiblaLiveHowTo": "Tiens ton téléphone à plat et tourne lentement jusqu'à ce que la Kaaba atteigne le repère du haut. Le téléphone vibre doucement quand tu fais face à la qibla.",
+  "qiblaTurnRight": "Tourne de {degrees}° vers la droite",
+  "qiblaTurnLeft": "Tourne de {degrees}° vers la gauche",
+  "qiblaAligned": "Tu fais face à la qibla",
+  "qiblaWaiting": "Démarrage de la boussole…",
+  "qiblaAngle": "Qibla à {degrees}° ({direction})",
+  "qiblaCalibrate": "Calibre la boussole : dessine un 8 avec ton téléphone plusieurs fois.",
+  "qiblaDisturbed": "Du métal ou un aimant est peut-être proche (coque, bureau, voiture). Éloigne-toi un peu.",
+  "qiblaHoldFlat": "Tiens ton téléphone à plat.",
+  "qiblaDeclination": "La déclinaison magnétique ici ({degrees}°) est prise en compte."
 }

@@ -50,7 +50,7 @@
   "qiblaTitle": "Qibla",
   "qiblaSummary": "{degrees}° {direction} · {km} km bis zur Kaaba",
   "qiblaDistance": "{km} km bis zur Kaaba",
-  "qiblaHowTo": "Der Winkel wird im Uhrzeigersinn von geografisch Nord gemessen. Finde Norden mit der Kompass-App deines Handys (oder an der Sonne) und richte dich nach diesem Winkel aus. Ein Live-Kompass in der App kommt bald.",
+  "qiblaHowTo": "Der Winkel wird im Uhrzeigersinn von geografisch Nord gemessen. Auf diesem Gerät gibt es keinen Kompass: Finde Norden mit einem Kompass (oder an der Sonne) und richte dich nach diesem Winkel aus.",
 
   "notifPromptTitle": "Sollen wir dir zur Gebetszeit Bescheid geben?",
   "notifPromptBody": "Eine Benachrichtigung, wenn in {city} eine Gebetszeit beginnt, und morgens ein Vers. Alles einzeln in den Einstellungen änderbar.",
@@ -274,5 +274,16 @@
   "provinceCentre": "Provinzhauptstadt",
   "cityCentre": "Stadtzentrum",
   "nearbyCities": "In deiner Region",
-  "noDistrictFound": "Nichts passt zu \"{query}\"."
+  "noDistrictFound": "Nichts passt zu \"{query}\".",
+
+  "qiblaLiveHowTo": "Halte dein Handy waagerecht und dreh dich langsam, bis die Kaaba die Markierung oben erreicht. Das Handy vibriert sanft, wenn du zur Qibla blickst.",
+  "qiblaTurnRight": "{degrees}° nach rechts drehen",
+  "qiblaTurnLeft": "{degrees}° nach links drehen",
+  "qiblaAligned": "Du blickst zur Qibla",
+  "qiblaWaiting": "Kompass wird gestartet …",
+  "qiblaAngle": "Qibla bei {degrees}° ({direction})",
+  "qiblaCalibrate": "Kompass kalibrieren: Bewege dein Handy ein paar Mal in Form einer 8.",
+  "qiblaDisturbed": "Metall oder ein Magnet ist vielleicht in der Nähe (Hülle, Tisch, Auto). Geh ein Stück weg.",
+  "qiblaHoldFlat": "Halte dein Handy waagerecht.",
+  "qiblaDeclination": "Die Missweisung hier ({degrees}°) wird berücksichtigt."
 }

@@ -58,7 +58,7 @@
   "@qiblaSummary": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}, "km": {"type": "String"}}},
   "qiblaDistance": "{km} km to the Kaaba",
   "@qiblaDistance": {"placeholders": {"km": {"type": "String"}}},
-  "qiblaHowTo": "The angle is measured clockwise from true north. Find north with your phone's compass app (or the sun), then face this angle. A live compass inside the app is coming.",
+  "qiblaHowTo": "The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.",
 
   "notifPromptTitle": "Shall we let you know at prayer time?",
   "notifPromptBody": "A notification when each time begins in {city}, and a verse in the morning. You can change each one in Settings.",
@@ -311,5 +311,20 @@
   "cityCentre": "City centre",
   "nearbyCities": "In your region",
   "noDistrictFound": "Nothing matches \"{query}\".",
-  "@noDistrictFound": {"placeholders": {"query": {"type": "String"}}}
+  "@noDistrictFound": {"placeholders": {"query": {"type": "String"}}},
+
+  "qiblaLiveHowTo": "Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.",
+  "qiblaTurnRight": "Turn {degrees}° to the right",
+  "@qiblaTurnRight": {"placeholders": {"degrees": {"type": "int"}}},
+  "qiblaTurnLeft": "Turn {degrees}° to the left",
+  "@qiblaTurnLeft": {"placeholders": {"degrees": {"type": "int"}}},
+  "qiblaAligned": "You're facing the Qibla",
+  "qiblaWaiting": "Starting the compass…",
+  "qiblaAngle": "Qibla at {degrees}° ({direction})",
+  "@qiblaAngle": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}}},
+  "qiblaCalibrate": "Calibrate the compass: move your phone in a figure 8 a few times.",
+  "qiblaDisturbed": "Metal or a magnet may be nearby (a case, desk or car). Step away a little.",
+  "qiblaHoldFlat": "Hold your phone flat.",
+  "qiblaDeclination": "Magnetic declination here ({degrees}°) is taken into account.",
+  "@qiblaDeclination": {"placeholders": {"degrees": {"type": "String"}}}
 }

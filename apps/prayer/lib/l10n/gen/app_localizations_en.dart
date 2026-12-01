@@ -165,7 +165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'The angle is measured clockwise from true north. Find north with your phone\'s compass app (or the sun), then face this angle. A live compass inside the app is coming.';
+      'The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.';
 
   @override
   String get notifPromptTitle => 'Shall we let you know at prayer time?';
@@ -902,5 +902,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return 'Nothing matches \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Turn $degrees° to the right';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Turn $degrees° to the left';
+  }
+
+  @override
+  String get qiblaAligned => 'You\'re facing the Qibla';
+
+  @override
+  String get qiblaWaiting => 'Starting the compass…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla at $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Calibrate the compass: move your phone in a figure 8 a few times.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Metal or a magnet may be nearby (a case, desk or car). Step away a little.';
+
+  @override
+  String get qiblaHoldFlat => 'Hold your phone flat.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Magnetic declination here ($degrees°) is taken into account.';
   }
 }

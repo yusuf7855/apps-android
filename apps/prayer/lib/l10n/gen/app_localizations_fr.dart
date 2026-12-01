@@ -165,7 +165,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'L\'angle est mesuré dans le sens des aiguilles d\'une montre depuis le nord géographique. Trouve le nord avec la boussole de ton téléphone (ou le soleil), puis oriente-toi selon cet angle. Une boussole en direct dans l\'appli arrive bientôt.';
+      'L\'angle est mesuré dans le sens des aiguilles d\'une montre depuis le nord géographique. Cet appareil n\'a pas de boussole : trouve le nord avec une boussole (ou le soleil), puis tourne-toi vers cet angle.';
 
   @override
   String get notifPromptTitle => 'On te prévient à l\'heure de la prière ?';
@@ -904,5 +904,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return 'Rien ne correspond à « $query ».';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Tiens ton téléphone à plat et tourne lentement jusqu\'à ce que la Kaaba atteigne le repère du haut. Le téléphone vibre doucement quand tu fais face à la qibla.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Tourne de $degrees° vers la droite';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Tourne de $degrees° vers la gauche';
+  }
+
+  @override
+  String get qiblaAligned => 'Tu fais face à la qibla';
+
+  @override
+  String get qiblaWaiting => 'Démarrage de la boussole…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla à $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Calibre la boussole : dessine un 8 avec ton téléphone plusieurs fois.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Du métal ou un aimant est peut-être proche (coque, bureau, voiture). Éloigne-toi un peu.';
+
+  @override
+  String get qiblaHoldFlat => 'Tiens ton téléphone à plat.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'La déclinaison magnétique ici ($degrees°) est prise en compte.';
   }
 }

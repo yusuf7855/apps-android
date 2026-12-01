@@ -50,7 +50,7 @@
   "qiblaTitle": "Alquibla",
   "qiblaSummary": "{degrees}° {direction} · {km} km hasta la Kaaba",
   "qiblaDistance": "{km} km hasta la Kaaba",
-  "qiblaHowTo": "El ángulo se mide en el sentido de las agujas del reloj desde el norte geográfico. Busca el norte con la brújula de tu teléfono (o el sol) y oriéntate según este ángulo. Pronto habrá una brújula en vivo dentro de la app.",
+  "qiblaHowTo": "El ángulo se mide en el sentido de las agujas del reloj desde el norte geográfico. Este dispositivo no tiene brújula: busca el norte con una brújula (o el sol) y oriéntate a este ángulo.",
 
   "notifPromptTitle": "¿Te avisamos a la hora de la oración?",
   "notifPromptBody": "Un aviso cuando empieza cada oración en {city} y una aleya por la mañana. Puedes cambiar cada uno en Ajustes.",
@@ -274,5 +274,16 @@
   "provinceCentre": "Capital de la provincia",
   "cityCentre": "Centro de la ciudad",
   "nearbyCities": "En tu región",
-  "noDistrictFound": "Nada coincide con \"{query}\"."
+  "noDistrictFound": "Nada coincide con \"{query}\".",
+
+  "qiblaLiveHowTo": "Sostén el teléfono en horizontal y gira despacio hasta que la Kaaba llegue a la marca de arriba. El teléfono vibra suavemente cuando miras hacia la alquibla.",
+  "qiblaTurnRight": "Gira {degrees}° a la derecha",
+  "qiblaTurnLeft": "Gira {degrees}° a la izquierda",
+  "qiblaAligned": "Estás mirando hacia la alquibla",
+  "qiblaWaiting": "Iniciando la brújula…",
+  "qiblaAngle": "Alquibla a {degrees}° ({direction})",
+  "qiblaCalibrate": "Calibra la brújula: mueve el teléfono dibujando un 8 varias veces.",
+  "qiblaDisturbed": "Puede haber metal o un imán cerca (funda, mesa o coche). Aléjate un poco.",
+  "qiblaHoldFlat": "Sostén el teléfono en horizontal.",
+  "qiblaDeclination": "Se tiene en cuenta la declinación magnética de aquí ({degrees}°)."
 }

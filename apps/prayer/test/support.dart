@@ -11,7 +11,9 @@ import 'package:prayer_app/data/places.dart';
 import 'package:prayer_app/data/zones.dart';
 import 'package:prayer_app/l10n/gen/app_localizations.dart';
 import 'package:prayer_app/routes.dart';
+import 'package:prayer_app/services/compass_sensors.dart';
 import 'package:prayer_app/services/location_service.dart';
+import 'package:prayer_app/state/compass.dart';
 import 'package:prayer_app/state/permissions.dart';
 import 'package:prayer_app/state/providers.dart';
 import 'package:sembast/sembast_memory.dart' as sb;
@@ -138,6 +140,7 @@ Future<ProviderContainer> launchApp(
   /// default, Turkish).
   Locale? locale = const Locale('en'),
   ({String? country, String? zone}) region = (country: null, zone: null),
+  CompassSensors? compass,
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
@@ -154,6 +157,9 @@ Future<ProviderContainer> launchApp(
         locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
         // The phone's region (city suggestions): none unless a test says.
         deviceRegionProvider.overrideWithValue(AsyncData(region)),
+        compassSensorsProvider.overrideWithValue(
+          compass ?? NoopCompassSensors(),
+        ),
       ],
       child: const FactoryApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

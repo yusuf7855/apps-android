@@ -165,7 +165,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Sudut diukur searah jarum jam dari utara sejati. Temukan utara dengan aplikasi kompas di ponselmu (atau matahari), lalu hadaplah sudut ini. Kompas langsung di dalam aplikasi segera hadir.';
+      'Sudut diukur searah jarum jam dari utara sejati. Perangkat ini tidak punya kompas: temukan utara dengan kompas (atau matahari), lalu hadaplah sudut ini.';
 
   @override
   String get notifPromptTitle => 'Mau diberi tahu saat waktu sholat tiba?';
@@ -899,5 +899,46 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String noDistrictFound(String query) {
     return 'Tidak ada yang cocok dengan \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Pegang ponselmu mendatar dan berputarlah perlahan sampai Ka\'bah mencapai penanda di atas. Ponsel bergetar lembut saat kamu menghadap kiblat.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Putar $degrees° ke kanan';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Putar $degrees° ke kiri';
+  }
+
+  @override
+  String get qiblaAligned => 'Kamu menghadap kiblat';
+
+  @override
+  String get qiblaWaiting => 'Menyalakan kompas…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Kiblat $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Kalibrasi kompas: gerakkan ponselmu membentuk angka 8 beberapa kali.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Mungkin ada logam atau magnet di dekatmu (casing, meja, mobil). Menjauhlah sedikit.';
+
+  @override
+  String get qiblaHoldFlat => 'Pegang ponselmu mendatar.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Deklinasi magnetik di sini ($degrees°) sudah diperhitungkan.';
   }
 }
