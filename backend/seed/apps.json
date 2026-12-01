@@ -275,5 +275,29 @@
         "tr": "zikir sayıların, hedeflerin ve kendi zikirlerin"
       }
     }
+  },
+  {
+    "id": "snack",
+    "name": { "en": "Yum Drop", "tr": "Hapır Hupur" },
+    "tagline": { "en": "Physics puzzles: get the snack to a hungry friend", "tr": "Fizik bulmacası: atıştırmalığı aç arkadaşa ulaştır" },
+    "iconUrl": null,
+    "iosAppId": null,
+    "androidPackage": "com.appfactory.snack",
+    "color": "#2FA866",
+    "order": 11,
+    "active": true,
+    "promote": false,
+    "config": {
+      "minBuild": { "ios": 0, "android": 0 }
+    },
+    "legal": {
+      "kids": true,
+      "backup": true,
+      "notifications": false,
+      "data": {
+        "en": "game progress and settings",
+        "tr": "oyun ilerlemesi ve ayarlar"
+      }
+    }
   }
 ]
