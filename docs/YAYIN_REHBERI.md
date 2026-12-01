@@ -54,9 +54,13 @@ flutter build ipa --release \
   ayrıca Play'in zorunlu öne çıkan görseli `<dil>/play_feature_1024x500.png` ve simgesi `play_icon_512.png`.
   Hangi ekranların, hangi başlıkla çekileceği `tools/store_shots/shots.json` içinde. Görseller demo
   verisiyle, internetsiz ve premium açık derlenir (`DEMO_DATA` + `DEMO_PREMIUM`; mağaza derlemesinde etkisizdir).
-- [ ] Android imza anahtarı (bir kez, **kaybetme**, yedekle):
-  `keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
-  → `android/key.properties` (repoya **ekleme**). Play App Signing'i aç.
+- [x] Android yükleme anahtarı: Mac'te bir kez oluşturuldu (`~/appfactory-keys/upload.jks`, PC işi
+  `keystore`; şifre hiçbir yere yazılmadı). **Klasörü yedekle.** Bütün uygulamalar aynı yükleme
+  anahtarını kullanır; Play App Signing açık kalsın (uygulama imza anahtarını Google tutar).
+- [ ] İmzalı paket: PC işi `build_aab` (`apps/<app>`) → `~/appfactory-builds/<app>-<sürüm>.aab`.
+  GitHub'ın derlediği AAB'ler hata ayıklama anahtarıyla imzalıdır, **Play'e yüklenmez**.
+- [x] Her derlemede CI'daki **Play kontrolleri** (`tools/ci/play_check.py`): hedef SDK, 16 KB sayfa
+  uyumu, hata ayıklama kapalı, kısıtlı izinler, çocuk uygulamasında reklam kimliği yok.
 - [ ] Sürüm: `pubspec.yaml` → `version: 1.0.0+1`; her yüklemede `+N` artmalı.
 - [ ] Sunucuda `minBuild` ile eski, hatalı sürümleri zorunlu güncellemeye yönlendirebilirsin.
 
@@ -79,7 +83,10 @@ flutter build ipa --release \
 | Satın almalar (RevenueCat) | Evet | Hayır | Hayır |
 | Diğer kullanıcı içeriği (şifreli yedek) | Evet (sadece kullanıcı yedek alırsa) | Hayır | Hayır |
 
-**Google Play — Data safety:** aynı bilgiler + "Veriler aktarımda şifrelenir: Evet", "Kullanıcı veri silme talebinde bulunabilir: Evet (destek e-postası)". Reklam kimliği kullanıldığı için *Advertising ID* beyanını "Evet" işaretle.
+**Google Play — Data safety ve diğer Uygulama içeriği formları:** uygulama başına hazır cevaplar
+`docs/PLAY_FORMLARI.md` dosyasında (AdMob'un resmi beyan rehberine göre). Ödeme sistemi (RevenueCat)
+kurulmadan yayınlanan sürümlerde "Satın alma geçmişi" beyan edilmez ve içerik derecelendirmede
+"dijital ürün satın alma: Hayır" seçilir.
 
 **Diğer:**
 - [ ] Play → İçerik derecelendirme anketi, hedef kitle (13+ seç; çocuklara yönelik değil → AdMob ayarlarıyla uyumlu), reklam içeriyor: **Evet**.
@@ -88,15 +95,28 @@ flutter build ipa --release \
 
 ## 6. İnceleme tuzakları (önceden önlenmiş olanlar ✅)
 
-- ✅ Paywall'da kapatma butonu, fiyat, süre, otomatik yenileme metni, Gizlilik + Şartlar bağlantıları, **Satın alımları geri yükle**
+- ✅ Ödeme sistemi kurulmadan (RevenueCat anahtarı yokken) hiçbir uygulamada premium/ödeme arayüzü görünmez, kilitli özellikler açıktır; mağaza metinlerinde de premium/abonelik geçmez (uygulamada olmayan şeyi vaat etmek ret sebebi)
+- ✅ Ödeme açılınca paywall'da kapatma butonu, fiyat, süre, otomatik yenileme metni, Gizlilik + Şartlar bağlantıları, **Satın alımları geri yükle**
 - ✅ ATT izni reklamdan önce ve kullanıcı uygulamayı tanıdıktan sonra (onboarding sonrası) soruluyor
 - ✅ Bildirim izni bağlam içinde (onboarding son sayfası / hatırlatıcı açılırken) isteniyor
 - ✅ Debug'da test reklamları; çocuklara yönelik değil
-- ✅ Android 13+ bildirim izni, kesin alarm izni **istenmiyor** (Play politikası), açılışta bildirimler geri yükleniyor
+- ✅ Android 13+ bildirim izni bağlam içinde; reddedilirse açıklama, kalıcı reddedildiyse "Ayarları aç"
+- ✅ Tam zamanlı alarm yalnızca Vakit'te ve `SCHEDULE_EXACT_ALARM` ile (kullanıcı izni; `USE_EXACT_ALARM` yok → Play beyanı gerekmez); konum ön plan hizmeti türü yok
 - ⚠️ Apple 4.3 (spam): Portföydeki uygulamalar *farklı amaçlara* hizmet etmeli; aynı uygulamanın renk değiştirilmiş kopyalarını yükleme. Her uygulamada farklı ana özellik + farklı ikon/isim.
 - ⚠️ Apple 3.1.2: Abonelik "sürekli değer" sunmalı → premium özellikleri (istatistik, sınırsız, temalar) somut tut.
 
-## 7. Yayın sonrası
+## 7. Play'e ilk yükleme (sıra)
+
+1. Play Console → **Uygulama oluştur** (ad, paket adı koddakiyle birebir: `com.appfactory.<app>`, varsayılan dil, uygulama/oyun, ücretsiz).
+2. Mac'te imzalı paket: PC işi `build_aab` → `~/appfactory-builds/<app>-<sürüm>.aab`.
+3. **Test → Dahili test** → yeni sürüm → AAB'yi yükle → kendini test kullanıcısı ekle. Play'in
+   **ön yayın raporu** (gerçek cihazlarda otomatik test) birkaç saat içinde çıkar: çökme/ANR/erişilebilirlik uyarılarını düzelt.
+4. **Mağaza girişi**: `apps/<app>/store/listing.md` (7 dil), görseller `node tools/store_shots/shoot.cjs <app>`.
+5. **Uygulama içeriği**: `docs/PLAY_FORMLARI.md`.
+6. 2023 sonrası açılmış kişisel hesapta: **Kapalı test**, en az 12 test kullanıcısı, 14 gün kesintisiz → sonra üretime erişim başvurusu.
+7. Üretim → kademeli yayın (%20 → %100).
+
+## 8. Yayın sonrası
 
 - [ ] `backend/seed/apps.json` → `iosAppId`, `androidPackage`, `iconUrl` doldur → seed → çapraz tanıtım başlar.
 - [ ] AdMob → `app-ads.txt` doğrulaması (sitende `/app-ads.txt`).
