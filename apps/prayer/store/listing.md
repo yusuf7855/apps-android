@@ -48,13 +48,13 @@ Vakit, namaz vakitlerini telefonunda hesaplar, vakit girince nazikçe haber veri
 • Manyetik sapma hesaba katılır; pusulası olmayan telefonda Kıble açısı ve Kâbe'ye mesafe
 
 🏙️ İL, İLÇE VE ŞEHİRLER
-• 81 il ve 973 ilçe: Diyanet'teki gibi önce ilini, sonra ilçeni seç
+• 81 il ve 973 ilçe: önce ilini, sonra ilçeni seç
 • Yaklaşık 35.000 şehir ve ilçe internetsiz aranır ("kadikoy" yazınca Kadıköy bulunur)
 • İstersen konumunla bir kez, yaklaşık olarak ilçeni bulur — hesap yok, konum takibi yok
 • Başka şehirdeyken bile seçtiğin şehrin saatiyle gösterir
 
 🌟 DİNİ GÜNLER VE CUMA
-• Kandiller, Ramazan, bayramlar, Hicri yılbaşı ve Aşure: Diyanet takvimine göre kaç gün kaldığını gör
+• Kandiller, Ramazan, bayramlar, Hicri yılbaşı ve Aşure: kaç gün kaldığını gör
 • "Bu gece Berat Kandili": kandil akşamı ve bayram arifesinde nazik bir hatırlatma
 • İstersen Cuma günleri öğleden önce "Hayırlı Cumalar" bildirimi
 
@@ -63,6 +63,8 @@ Vakit, namaz vakitlerini telefonunda hesaplar, vakit girince nazikçe haber veri
 • Şehrin ve konumun hiçbir analize gönderilmez
 
 Namaz vakitleri, bildirimler ve Ramazan özellikleri her zaman ücretsiz.
+
+Vakit bağımsız bir uygulamadır; Diyanet İşleri Başkanlığı veya başka bir kurumla bağlantısı yoktur. "Diyanet", uygulamadaki hesaplama yöntemlerinden birinin adıdır.
 
 Koşullar: https://api.187-77-66-202.sslip.io/terms/prayer · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/prayer
 
@@ -73,7 +75,7 @@ Koşullar: https://api.187-77-66-202.sslip.io/terms/prayer · Gizlilik: https://
 4. Her gün Kur'an'dan bir ayet
 5. Vakit girince nazikçe haber verir
 6. Canlı Kıble pusulası 🧭
-7. Kandiller ve bayramlar, Diyanet takvimiyle
+7. Kandiller ve bayramlar, hiçbirini kaçırma
 
 ---
 
@@ -97,6 +99,8 @@ Salah calculates prayer times on your phone, gently lets you know when each one 
 🔒 PRIVATE — your settings and saved verses stay on your device; your city and location never go to analytics; move to a new phone with an encrypted backup code.
 
 Prayer times, notifications and everything for Ramadan are free, always.
+
+Salah is an independent app, not affiliated with the Turkish Presidency of Religious Affairs (Diyanet) or any other authority. "Diyanet" is the name of one of its calculation methods.
 
 Terms: https://api.187-77-66-202.sslip.io/terms/prayer · Privacy: https://api.187-77-66-202.sslip.io/privacy/prayer
 
@@ -132,6 +136,8 @@ Oración calcula los horarios de oración en tu teléfono, te avisa con suavidad
 
 Los horarios, los avisos y todo lo del Ramadán son gratis, siempre.
 
+Salah es una app independiente, sin relación con la Presidencia de Asuntos Religiosos de Turquía (Diyanet) ni con otra autoridad. "Diyanet" es el nombre de uno de sus métodos de cálculo.
+
 Condiciones: https://api.187-77-66-202.sslip.io/terms/prayer · Privacidad: https://api.187-77-66-202.sslip.io/privacy/prayer
 
 **Screenshot captions:**
@@ -165,6 +171,8 @@ Oração calcula os horários de oração no seu celular, avisa com delicadeza q
 🔒 PRIVACIDADE — suas configurações e versículos salvos ficam no seu aparelho; sua cidade e localização nunca vão para as análises; leve tudo para um celular novo com um backup criptografado.
 
 Horários, avisos e tudo do Ramadã são gratuitos, sempre.
+
+Salah é um app independente, sem vínculo com a Presidência de Assuntos Religiosos da Turquia (Diyanet) ou outra autoridade. "Diyanet" é o nome de um dos seus métodos de cálculo.
 
 Termos: https://api.187-77-66-202.sslip.io/terms/prayer · Privacidade: https://api.187-77-66-202.sslip.io/privacy/prayer
 
@@ -200,6 +208,8 @@ Gebetszeit berechnet die Gebetszeiten auf deinem Handy, erinnert dich sanft, wen
 
 Gebetszeiten, Benachrichtigungen und alles für den Ramadan sind immer kostenlos.
 
+Salah ist eine unabhängige App ohne Verbindung zum türkischen Präsidium für Religionsangelegenheiten (Diyanet) oder einer anderen Behörde. „Diyanet“ ist der Name einer der Berechnungsmethoden.
+
 Bedingungen: https://api.187-77-66-202.sslip.io/terms/prayer · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/prayer
 
 **Screenshot captions:**
@@ -234,6 +244,8 @@ Prière calcule les horaires de prière sur ton téléphone, te prévient en dou
 
 Les horaires, les notifications et tout le Ramadan sont gratuits, pour toujours.
 
+Salah est une app indépendante, sans lien avec la Présidence des affaires religieuses de Turquie (Diyanet) ni aucune autre autorité. « Diyanet » est le nom de l'une de ses méthodes de calcul.
+
 Conditions : https://api.187-77-66-202.sslip.io/terms/prayer · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/prayer
 
 **Screenshot captions:**
@@ -267,6 +279,8 @@ Sholat menghitung jadwal sholat langsung di ponselmu, mengingatkan dengan lembut
 🔒 PRIVASI — pengaturan dan ayat yang kamu simpan tetap di perangkatmu; kota dan lokasimu tidak pernah dikirim ke analitik; pindah ke ponsel baru dengan cadangan terenkripsi.
 
 Jadwal sholat, notifikasi, dan semua fitur Ramadan selalu gratis.
+
+Salah adalah aplikasi independen, tidak berafiliasi dengan Kepresidenan Urusan Agama Turki (Diyanet) atau otoritas lain. "Diyanet" adalah nama salah satu metode perhitungannya.
 
 Ketentuan: https://api.187-77-66-202.sslip.io/terms/prayer · Privasi: https://api.187-77-66-202.sslip.io/privacy/prayer
 
