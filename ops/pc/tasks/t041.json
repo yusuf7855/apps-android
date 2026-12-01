@@ -1,0 +1,12 @@
+{
+  "id": "t041",
+  "title": "Vakit'in yeni sürümünü sahibinin telefonuna kur (konum düzeltmesi)",
+  "type": "install_device",
+  "app": "prayer",
+  "notes": "Sahibi Vakit'i Xiaomi telefonunda yeniden deneyecek. main'in son halini çek (konum: son bilinen konum → dengeli istek → Android LocationManager yedeği). Telefonda eski Vakit varsa önce kaldır (adb uninstall com.appfactory.prayer) ki ilk açılıştan başlasın; sonra 'flutter install --release' (ya da build apk --release + adb install). Kurduktan sonra uygulamayı aç ve sahibine 'Konumumu kullan'ı denemesini söyle; denerken 'adb logcat' ile FlutterGeolocator / LocationManager satırlarını kaydet ve sonucu (konum bulundu mu, kaç saniyede) summary'ye yaz. Telefon bağlı değilse 'hata: telefon bağlı değil' yaz.",
+  "status": "bekliyor",
+  "created_at": "2026-12-01T11:36:25Z",
+  "started_at": null,
+  "finished_at": null,
+  "summary": null
+}
