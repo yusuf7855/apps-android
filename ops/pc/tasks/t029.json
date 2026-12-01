@@ -4,9 +4,9 @@
   "type": "qa_android",
   "app": "budget",
   "notes": "Bütçe uygulaması. Özellikle: harcama/gelir ekleme, düzenleme, silme ve geri alma; para birimi değiştirme; maaş günü ayarı; kategoriler (özel kategori ekleme); istatistik sekmesi; hatırlatıcı. Uygulamayı dilini Türkçe yapıp (Ayarlar > Dil) bir tur da Türkçe dolaş. Bilinen sorunlar (zaten düzeltiliyor, raporlama): emülatör İngilizce olduğu için uygulamanın İngilizce açılması / ilk ekranda dil seçici olmaması; Premium/ödeme bağlantılarının görünmesi (ödeme sistemi henüz kurulu değil); sayfaların aşağı-yukarı fazla esneyerek kayması.",
-  "status": "bekliyor",
+  "status": "yapiliyor",
   "created_at": "2026-12-01T07:05:28Z",
-  "started_at": null,
+  "started_at": "2026-12-01T07:12:17Z",
   "finished_at": null,
   "summary": null
 }
