@@ -2,12 +2,25 @@
   "appId": "snack",
   "bundleId": "com.appfactory.snack",
   "defaultLocale": "en",
-  "displayName": { "en": "Yum Drop", "tr": "Hapır Hupur" },
-  "admob": {
-    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
-    "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+  "displayName": {
+    "en": "Yum Drop",
+    "tr": "Hapır Hupur",
+    "es": "Ñam Ñam",
+    "pt": "Nham Nham",
+    "de": "Happs Happs",
+    "fr": "Miam Miam",
+    "id": "Nyam Nyam"
   },
-  "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
-  "icon": { "glyph": "snack", "colors": ["#58C7FF", "#7DDB5A"] },
-  "splash": { "light": "#F6F7FB", "dark": "#0E1015" }
+  "ads": false,
+  "icon": {
+    "glyph": "snack",
+    "colors": [
+      "#58C7FF",
+      "#7DDB5A"
+    ]
+  },
+  "splash": {
+    "light": "#BFE8FF",
+    "dark": "#BFE8FF"
+  }
 }
