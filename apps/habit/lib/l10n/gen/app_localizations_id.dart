@@ -149,7 +149,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteConfirm =>
-      'Kebiasaan ini beserta seluruh riwayatnya akan dihapus. Tindakan ini tidak bisa dibatalkan.';
+      'Kebiasaan ini beserta seluruh riwayatnya akan dihapus.';
 
   @override
   String get archive => 'Arsipkan';
@@ -357,4 +357,48 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tplLanguage => 'Latihan bahasa';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
+
+  @override
+  String get discardHabitTitle => 'Buang kebiasaan ini?';
+
+  @override
+  String get discardChangesTitle => 'Buang perubahan?';
+
+  @override
+  String get discardBody => 'Yang kamu isi tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
+  String get habitDeleted => 'Kebiasaan dihapus';
+
+  @override
+  String get habitArchived => 'Kebiasaan diarsipkan';
+
+  @override
+  String get backToToday => 'Kembali ke hari ini';
 }

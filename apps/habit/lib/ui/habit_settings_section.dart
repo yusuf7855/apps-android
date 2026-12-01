@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../services/reminder_scheduler.dart';
 import '../state/providers.dart';
 
@@ -19,6 +20,10 @@ class HabitSettingsSection extends ConsumerWidget {
       hour: evening.minutes ~/ 60,
       minute: evening.minutes % 60,
     );
+    // On only with notifications allowed: turned off in the system
+    // settings (or never allowed), the switch shows off and says why.
+    final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
+    final eveningOn = evening.enabled && allowed;
     return SettingsGroup(
       title: l10n.habitsSection,
       children: [
@@ -26,16 +31,19 @@ class HabitSettingsSection extends ConsumerWidget {
           icon: Icons.nightlight_round,
           color: const Color(0xFFF97316),
           title: l10n.eveningReminder,
-          subtitle: l10n.eveningReminderSub,
-          value: evening.enabled,
+          subtitle: evening.enabled && !allowed
+              ? l10n.reminderBlocked
+              : l10n.eveningReminderSub,
+          value: eveningOn,
           onChanged: (v) async {
-            if (v) {
-              await ref.read(notificationServiceProvider).requestPermission();
+            if (v && !await allowNotificationsForReminder(context, ref)) {
+              return;
             }
+            ref.track('evening_reminder_toggle', {'on': v});
             await ref.read(eveningReminderProvider.notifier).setEnabled(v);
           },
         ),
-        if (evening.enabled)
+        if (eveningOn)
           SettingsTile(
             icon: Icons.schedule_rounded,
             color: const Color(0xFFF97316),

@@ -50,124 +50,128 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     ];
     final scheduled = visible.where((h) => h.isScheduledOn(selected)).toList();
     final resting = visible.where((h) => !h.isScheduledOn(selected)).toList();
+    final isToday = Dates.isSameDay(selected, today);
 
-    // Check-in toasts show in this page's own scaffold, which lifts the
-    // add button above them instead of covering it.
-    return ScaffoldMessenger(
-      child: ConfettiOverlay(
-        controller: _confetti,
-        child: AppPage(
-          overline: DateFormat.MMMMEEEEd(locale).format(today),
-          title: '${_greeting(l10n)} 👋',
-          actions: [
-            if (habits.length >= 2)
-              CircleIconButton(
-                icon: Icons.swap_vert_rounded,
-                tooltip: l10n.reorderHabits,
-                onPressed: () => showReorderHabitsSheet(context),
+    // The add button and the toasts live in the shell (see HomeShell).
+    return ConfettiOverlay(
+      controller: _confetti,
+      child: AppPage(
+        // The day being shown: another day picked in the week strip
+        // must not read as today.
+        overline: DateFormat.MMMMEEEEd(locale).format(selected),
+        title: '${_greeting(l10n)} 👋',
+        actions: [
+          if (!isToday)
+            CircleIconButton(
+              icon: Icons.today_rounded,
+              tooltip: l10n.backToToday,
+              onPressed: () =>
+                  ref.read(selectedDayProvider.notifier).select(today),
+            ),
+          if (habits.length >= 2)
+            CircleIconButton(
+              icon: Icons.swap_vert_rounded,
+              tooltip: l10n.reorderHabits,
+              onPressed: () => showReorderHabitsSheet(context),
+            ),
+        ],
+        slivers: [
+          if (loading)
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (habits.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: EmptyState(
+                emoji: '🌱',
+                title: l10n.emptyTitle,
+                message: l10n.emptyBody,
+                actionLabel: l10n.addHabit,
+                onAction: () => startAddHabit(context, ref),
               ),
-          ],
-          floatingActionButton: habits.isEmpty
-              ? null
-              : AddHabitButton(onPressed: () => startAddHabit(context, ref)),
-          slivers: [
-            if (loading)
-              const SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (habits.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: EmptyState(
-                  emoji: '🌱',
-                  title: l10n.emptyTitle,
-                  message: l10n.emptyBody,
-                  actionLabel: l10n.addHabit,
-                  onAction: () => startAddHabit(context, ref),
-                ),
-              )
-            else ...[
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Space.page,
-                    Space.md,
-                    Space.page,
-                    0,
-                  ),
-                  child: Column(
-                    children: [
-                      _ProgressHero(day: selected, today: today),
-                      const Gap(Space.md),
-                      _WeekStrip(today: today, selected: selected),
-                    ],
-                  ),
-                ),
-              ),
-              SliverPadding(
+            )
+          else ...[
+            SliverToBoxAdapter(
+              child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   Space.page,
-                  Space.lg,
+                  Space.md,
                   Space.page,
                   0,
                 ),
-                sliver: SliverList.separated(
-                  itemCount: scheduled.length,
-                  separatorBuilder: (_, _) => const Gap(Space.sm),
-                  itemBuilder: (context, i) =>
-                      HabitCard(
-                            key: ValueKey(scheduled[i].id),
-                            habit: scheduled[i],
-                            day: selected,
-                            confetti: _confetti,
-                          )
-                          .animate()
-                          .fadeIn(
-                            delay: Motion.stagger * i,
-                            duration: Motion.slow,
-                          )
-                          .slideY(begin: 0.12, curve: Motion.emphasized),
+                child: Column(
+                  children: [
+                    _ProgressHero(day: selected, today: today),
+                    const Gap(Space.md),
+                    _WeekStrip(today: today, selected: selected),
+                  ],
                 ),
               ),
-              if (scheduled.isEmpty)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Space.xl),
-                    child: Text(
-                      l10n.todayNothingScheduled,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.page,
+                Space.lg,
+                Space.page,
+                0,
+              ),
+              sliver: SliverList.separated(
+                itemCount: scheduled.length,
+                separatorBuilder: (_, _) => const Gap(Space.sm),
+                itemBuilder: (context, i) =>
+                    HabitCard(
+                          key: ValueKey(scheduled[i].id),
+                          habit: scheduled[i],
+                          day: selected,
+                          confetti: _confetti,
+                        )
+                        .animate()
+                        .fadeIn(
+                          delay: Motion.stagger * i,
+                          duration: Motion.slow,
+                        )
+                        .slideY(begin: 0.12, curve: Motion.emphasized),
+              ),
+            ),
+            if (scheduled.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.xl),
+                  child: Text(
+                    l10n.todayNothingScheduled,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              ),
+            if (resting.isNotEmpty) ...[
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
+                sliver: SliverToBoxAdapter(
+                  child: SectionHeader('😴  ${l10n.restDay}'),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
+                sliver: SliverList.separated(
+                  itemCount: resting.length,
+                  separatorBuilder: (_, _) => const Gap(Space.sm),
+                  itemBuilder: (context, i) => Opacity(
+                    opacity: 0.6,
+                    child: HabitCard(
+                      key: ValueKey('rest-${resting[i].id}'),
+                      habit: resting[i],
+                      day: selected,
+                      confetti: _confetti,
                     ),
                   ),
                 ),
-              if (resting.isNotEmpty) ...[
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
-                  sliver: SliverToBoxAdapter(
-                    child: SectionHeader('😴  ${l10n.restDay}'),
-                  ),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
-                  sliver: SliverList.separated(
-                    itemCount: resting.length,
-                    separatorBuilder: (_, _) => const Gap(Space.sm),
-                    itemBuilder: (context, i) => Opacity(
-                      opacity: 0.6,
-                      child: HabitCard(
-                        key: ValueKey('rest-${resting[i].id}'),
-                        habit: resting[i],
-                        day: selected,
-                        confetti: _confetti,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ],
           ],
-        ),
+        ],
       ),
     );
   }
@@ -186,7 +190,11 @@ class _ProgressHero extends ConsumerWidget {
     final progress = ref.watch(dayProgressProvider(day));
     final ratio = progress.total == 0 ? 0.0 : progress.done / progress.total;
     final allDone = progress.total > 0 && progress.done == progress.total;
-    final message = allDone
+    // Nothing scheduled that day: a rest day, not "0 of 0 done".
+    final rest = progress.total == 0;
+    final message = rest
+        ? l10n.todayNothingScheduled
+        : allDone
         ? l10n.todayAllDone
         : progress.done == 0
         ? l10n.todayStart
@@ -199,11 +207,16 @@ class _ProgressHero extends ConsumerWidget {
             progress: ratio,
             size: 96,
             stroke: 11,
-            child: AnimatedCount(
-              value: (ratio * 100).round(),
-              format: (v) => formatPercent(context, v / 100),
-              style: theme.textTheme.titleLarge,
-            ),
+            child: rest
+                ? const Text('😴', style: TextStyle(fontSize: 34))
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: AnimatedCount(
+                      value: (ratio * 100).round(),
+                      format: (v) => formatPercent(context, v / 100),
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  ),
           ),
           const Gap(Space.lg),
           Expanded(
@@ -211,7 +224,9 @@ class _ProgressHero extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.todayProgress(progress.done, progress.total),
+                  rest
+                      ? l10n.restDay
+                      : l10n.todayProgress(progress.done, progress.total),
                   style: theme.textTheme.titleMedium,
                 ),
                 const Gap(Space.xxs),

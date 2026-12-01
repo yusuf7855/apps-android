@@ -47,7 +47,7 @@
   "reminder": "Lembrete",
   "reminderOff": "Desligado",
   "deleteHabit": "Excluir hábito",
-  "deleteConfirm": "Isso exclui o hábito e todo o histórico dele. Não dá para desfazer.",
+  "deleteConfirm": "Isso exclui o hábito e todo o histórico dele.",
   "archive": "Arquivar",
   "unarchive": "Restaurar",
   "archived": "Hábitos arquivados",
@@ -120,5 +120,18 @@
   "tplJournal": "Escrever no diário",
   "tplNoPhone": "Sem celular antes de dormir",
   "tplVitamins": "Tomar vitaminas",
-  "tplLanguage": "Praticar um idioma"
+  "tplLanguage": "Praticar um idioma",
+  "reminderBlocked": "As notificações deste app estão bloqueadas",
+  "reminderNeedsPermission": "O lembrete precisa de notificações. Permita quando o celular perguntar.",
+  "notificationsOffTitle": "Notificações desativadas",
+  "notificationsOffAndroid": "Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › {app} › Notificações.",
+  "notificationsOffIos": "Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › {app} › Notificações.",
+  "discardHabitTitle": "Descartar este hábito?",
+  "discardChangesTitle": "Descartar as alterações?",
+  "discardBody": "O que você digitou não será salvo.",
+  "discard": "Descartar",
+  "keepEditing": "Continuar editando",
+  "habitDeleted": "Hábito excluído",
+  "habitArchived": "Hábito arquivado",
+  "backToToday": "Voltar para hoje"
 }

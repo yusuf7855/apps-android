@@ -47,7 +47,7 @@
   "reminder": "Pengingat",
   "reminderOff": "Mati",
   "deleteHabit": "Hapus kebiasaan",
-  "deleteConfirm": "Kebiasaan ini beserta seluruh riwayatnya akan dihapus. Tindakan ini tidak bisa dibatalkan.",
+  "deleteConfirm": "Kebiasaan ini beserta seluruh riwayatnya akan dihapus.",
   "archive": "Arsipkan",
   "unarchive": "Pulihkan",
   "archived": "Kebiasaan yang diarsipkan",
@@ -120,5 +120,18 @@
   "tplJournal": "Menulis jurnal",
   "tplNoPhone": "Tanpa ponsel sebelum tidur",
   "tplVitamins": "Minum vitamin",
-  "tplLanguage": "Latihan bahasa"
+  "tplLanguage": "Latihan bahasa",
+  "reminderBlocked": "Notifikasi untuk aplikasi ini diblokir",
+  "reminderNeedsPermission": "Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
+  "discardHabitTitle": "Buang kebiasaan ini?",
+  "discardChangesTitle": "Buang perubahan?",
+  "discardBody": "Yang kamu isi tidak akan disimpan.",
+  "discard": "Buang",
+  "keepEditing": "Lanjut mengisi",
+  "habitDeleted": "Kebiasaan dihapus",
+  "habitArchived": "Kebiasaan diarsipkan",
+  "backToToday": "Kembali ke hari ini"
 }

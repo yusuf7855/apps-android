@@ -47,7 +47,7 @@
   "reminder": "Recordatorio",
   "reminderOff": "Desactivado",
   "deleteHabit": "Eliminar hábito",
-  "deleteConfirm": "Se eliminarán el hábito y todo su historial. No se puede deshacer.",
+  "deleteConfirm": "Se eliminarán el hábito y todo su historial.",
   "archive": "Archivar",
   "unarchive": "Restaurar",
   "archived": "Hábitos archivados",
@@ -120,5 +120,18 @@
   "tplJournal": "Escribir un diario",
   "tplNoPhone": "Sin pantallas antes de dormir",
   "tplVitamins": "Tomar vitaminas",
-  "tplLanguage": "Practicar un idioma"
+  "tplLanguage": "Practicar un idioma",
+  "reminderBlocked": "Las notificaciones de esta app están bloqueadas",
+  "reminderNeedsPermission": "El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.",
+  "notificationsOffTitle": "Las notificaciones están desactivadas",
+  "notificationsOffAndroid": "Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › {app} › Notificaciones.",
+  "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › {app} › Notificaciones.",
+  "discardHabitTitle": "¿Descartar este hábito?",
+  "discardChangesTitle": "¿Descartar los cambios?",
+  "discardBody": "Lo que escribiste no se guardará.",
+  "discard": "Descartar",
+  "keepEditing": "Seguir editando",
+  "habitDeleted": "Hábito eliminado",
+  "habitArchived": "Hábito archivado",
+  "backToToday": "Volver a hoy"
 }
