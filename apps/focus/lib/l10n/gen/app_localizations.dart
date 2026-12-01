@@ -948,6 +948,48 @@ abstract class AppLocalizations {
   /// **'A notification when a session or break ends, even with the app closed.'**
   String get alertsSub;
 
+  /// No description provided for @alertsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for this app'**
+  String get alertsBlocked;
+
+  /// No description provided for @alertsNeedPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Session alerts need notifications. Allow them when your phone asks.'**
+  String get alertsNeedPermission;
+
+  /// No description provided for @notificationsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOffTitle;
+
+  /// No description provided for @notificationsOffAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get session alerts, allow notifications in Settings › Apps › {app} › Notifications.'**
+  String notificationsOffAndroid(String app);
+
+  /// No description provided for @notificationsOffIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get session alerts, allow notifications in Settings › {app} › Notifications.'**
+  String notificationsOffIos(String app);
+
+  /// No description provided for @silentSessionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off, so no alert when time is up.'**
+  String get silentSessionHint;
+
+  /// No description provided for @allowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allowNotifications;
+
   /// No description provided for @alertFocusDoneTitle.
   ///
   /// In en, this message translates to:

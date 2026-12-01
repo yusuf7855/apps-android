@@ -9,6 +9,9 @@ import 'state/providers.dart';
 final focusConfig = AppConfig(
   appId: 'focus',
   appName: 'Tempo',
+  // As on the home screen (factory.json displayName): Settings' footer
+  // and the share text said "Tempo" in Turkish.
+  appNames: const {'tr': 'Odak'},
   seedColor: const Color(0xFF65A30D),
   gradient: const [Color(0xFFA3E635), Color(0xFF1E293B)],
   ads: const AdConfig(),

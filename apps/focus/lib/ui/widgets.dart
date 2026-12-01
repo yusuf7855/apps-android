@@ -377,3 +377,53 @@ class SessionTile extends StatelessWidget {
     ).animate().fadeIn(duration: Motion.normal);
   }
 }
+
+/// "Deleted · Undo" in place, for sheets: a toast would show on the screen
+/// under the sheet, where nobody sees it (or can tap Undo).
+class UndoRow extends StatelessWidget {
+  const UndoRow({super.key, required this.message, required this.onUndo});
+
+  final String message;
+  final VoidCallback onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        Space.md,
+        Space.xxs,
+        Space.xxs,
+        Space.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.inverseSurface,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.delete_outline_rounded,
+            size: 20,
+            color: scheme.onInverseSurface,
+          ),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onInverseSurface,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: onUndo,
+            style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
+            child: Text(AppLocalizations.of(context).undo),
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: Motion.fast).slideY(begin: 0.15);
+  }
+}

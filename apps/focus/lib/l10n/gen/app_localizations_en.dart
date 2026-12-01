@@ -538,6 +538,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'A notification when a session or break ends, even with the app closed.';
 
   @override
+  String get alertsBlocked => 'Notifications are off for this app';
+
+  @override
+  String get alertsNeedPermission =>
+      'Session alerts need notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get session alerts, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get session alerts, allow notifications in Settings › $app › Notifications.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Notifications are off, so no alert when time is up.';
+
+  @override
+  String get allowNotifications => 'Allow';
+
+  @override
   String get alertFocusDoneTitle => 'Focus session done ✓';
 
   @override

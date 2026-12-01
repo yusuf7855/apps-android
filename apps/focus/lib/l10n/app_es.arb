@@ -150,6 +150,13 @@
   "autoStartFocusSub": "La siguiente sesión empieza al acabar la pausa, con la app abierta.",
   "alerts": "Avisos de sesión",
   "alertsSub": "Una notificación al terminar una sesión o pausa, incluso con la app cerrada.",
+  "alertsBlocked": "Las notificaciones de esta app están desactivadas",
+  "alertsNeedPermission": "Los avisos de sesión necesitan notificaciones. Permítelas cuando tu teléfono pregunte.",
+  "notificationsOffTitle": "Las notificaciones están desactivadas",
+  "notificationsOffAndroid": "Tu teléfono ya no volverá a preguntar. Para recibir los avisos de sesión, permite las notificaciones en Ajustes › Aplicaciones › {app} › Notificaciones.",
+  "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir los avisos de sesión, permite las notificaciones en Ajustes › {app} › Notificaciones.",
+  "silentSessionHint": "Notificaciones desactivadas: no habrá aviso cuando acabe el tiempo.",
+  "allowNotifications": "Permitir",
 
   "alertFocusDoneTitle": "Sesión de enfoque hecha ✓",
   "alertGoalTitle": "¡Meta diaria cumplida! 🎉",

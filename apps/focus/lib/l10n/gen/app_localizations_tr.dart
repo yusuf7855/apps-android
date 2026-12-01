@@ -510,6 +510,33 @@ class AppLocalizationsTr extends AppLocalizations {
       'Oturum ya da mola bitince bildirim, uygulama kapalıyken bile.';
 
   @override
+  String get alertsBlocked => 'Bu uygulamanın bildirimleri kapalı';
+
+  @override
+  String get alertsNeedPermission =>
+      'Oturum bildirimleri için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Bildirimler kapalı: süre bitince bildirim gelmeyecek.';
+
+  @override
+  String get allowNotifications => 'İzin ver';
+
+  @override
   String get alertFocusDoneTitle => 'Odak oturumu tamam ✓';
 
   @override

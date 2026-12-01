@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
+import 'widgets.dart';
 
 /// A pill with a label's emoji and name.
 class LabelChip extends StatelessWidget {
@@ -404,16 +405,21 @@ class _NewLabelSheetState extends State<NewLabelSheet> {
   }
 }
 
-/// Settings → labels: your own labels (delete with undo, add new) and the
-/// built-in ones.
-class ManageLabelsSheet extends ConsumerWidget {
+/// Settings → labels: your own labels (delete with undo right in the
+/// sheet, add new) and the built-in ones.
+class ManageLabelsSheet extends ConsumerStatefulWidget {
   const ManageLabelsSheet({super.key});
 
-  Future<void> _delete(
-    BuildContext context,
-    WidgetRef ref,
-    FocusLabel label,
-  ) async {
+  @override
+  ConsumerState<ManageLabelsSheet> createState() => _ManageLabelsSheetState();
+}
+
+class _ManageLabelsSheetState extends ConsumerState<ManageLabelsSheet> {
+  /// The label just deleted (and whether the timer had it), until undone
+  /// or the sheet closes.
+  ({FocusLabel label, bool onTimer})? _deleted;
+
+  Future<void> _delete(FocusLabel label) async {
     final l10n = AppLocalizations.of(context);
     final ok = await showConfirmDialog(
       context,
@@ -422,29 +428,27 @@ class ManageLabelsSheet extends ConsumerWidget {
       confirmLabel: CoreLocalizations.of(context).commonDelete,
       destructive: true,
     );
-    if (!ok || !context.mounted) return;
-    final repo = ref.read(focusRepositoryProvider);
-    await repo.removeLabel(label.id);
-    if (ref.read(timerProvider).labelId == label.id) {
-      ref.read(timerProvider.notifier).setLabel(null);
-    }
+    if (!ok || !mounted) return;
+    await ref.read(focusRepositoryProvider).removeLabel(label.id);
+    final onTimer = ref.read(timerProvider).labelId == label.id;
+    if (onTimer) ref.read(timerProvider.notifier).setLabel(null);
     ref.track('label_deleted');
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.labelDeleted),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => repo.saveLabel(label),
-          ),
-        ),
-      );
+    if (mounted) setState(() => _deleted = (label: label, onTimer: onTimer));
+  }
+
+  /// Brings the label back, on the timer too if it was there.
+  Future<void> _undo() async {
+    final deleted = _deleted;
+    if (deleted == null) return;
+    setState(() => _deleted = null);
+    await ref.read(focusRepositoryProvider).saveLabel(deleted.label);
+    if (deleted.onTimer && ref.read(timerProvider).labelId == null) {
+      ref.read(timerProvider.notifier).setLabel(deleted.label.id);
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final custom = ref.watch(customLabelsProvider);
@@ -489,7 +493,7 @@ class ManageLabelsSheet extends ConsumerWidget {
               style: theme.textTheme.titleLarge,
             ),
             SectionHeader(l10n.yourLabels),
-            if (custom.isEmpty)
+            if (custom.isEmpty && _deleted == null)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.sm),
                 child: Text(
@@ -505,7 +509,16 @@ class ManageLabelsSheet extends ConsumerWidget {
                 IconButton(
                   tooltip: CoreLocalizations.of(context).commonDelete,
                   icon: const Icon(Icons.delete_outline_rounded),
-                  onPressed: () => _delete(context, ref, label),
+                  onPressed: () => _delete(label),
+                ),
+              ),
+            if (_deleted case final deleted?)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.xs),
+                child: UndoRow(
+                  key: ValueKey(deleted.label.id),
+                  message: l10n.labelDeleted,
+                  onUndo: _undo,
                 ),
               ),
             if (!premium)

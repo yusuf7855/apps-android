@@ -150,6 +150,13 @@
   "autoStartFocusSub": "Mola bitince, uygulama açıksa yeni oturum başlar.",
   "alerts": "Oturum bildirimleri",
   "alertsSub": "Oturum ya da mola bitince bildirim, uygulama kapalıyken bile.",
+  "alertsBlocked": "Bu uygulamanın bildirimleri kapalı",
+  "alertsNeedPermission": "Oturum bildirimleri için bildirim izni gerekiyor. Telefon sorduğunda izin ver.",
+  "notificationsOffTitle": "Bildirimler kapalı",
+  "notificationsOffAndroid": "Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › Uygulamalar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "notificationsOffIos": "Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "silentSessionHint": "Bildirimler kapalı: süre bitince bildirim gelmeyecek.",
+  "allowNotifications": "İzin ver",
 
   "alertFocusDoneTitle": "Odak oturumu tamam ✓",
   "alertGoalTitle": "Günlük hedefe ulaştın! 🎉",
