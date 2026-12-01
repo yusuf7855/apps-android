@@ -72,7 +72,8 @@ Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsi
 3. Ramazan imsakiyesi cebinde
 4. Her gün Kur'an'dan bir ayet
 5. Vakit girince nazikçe haber verir
-6. Kıble yönü ve Kâbe'ye mesafe
+6. Canlı Kıble pusulası 🧭
+7. Kandiller ve bayramlar, Diyanet takvimiyle
 
 ---
 
@@ -105,7 +106,8 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 3. Your Ramadan timetable
 4. A verse of the Quran every day
 5. A gentle reminder at every prayer
-6. Qibla direction and distance
+6. A live Qibla compass 🧭
+7. Holy nights and Eids, never missed
 
 ---
 
@@ -138,7 +140,8 @@ Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24
 3. Tu calendario de Ramadán
 4. Cada día una aleya del Corán
 5. Un aviso suave en cada oración
-6. Dirección y distancia de la alquibla
+6. Brújula de alquibla en vivo 🧭
+7. Noches sagradas y Eid, siempre a tiempo
 
 ---
 
@@ -171,7 +174,8 @@ As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo
 3. Seu calendário do Ramadã
 4. Todo dia um versículo do Alcorão
 5. Um lembrete suave a cada oração
-6. Direção e distância da qibla
+6. Bússola da qibla ao vivo 🧭
+7. Noites sagradas e Eids, sem esquecer
 
 ---
 
@@ -204,7 +208,8 @@ Abonnements verlängern sich automatisch, wenn sie nicht spätestens 24 Stunden 
 3. Dein Ramadan-Kalender
 4. Jeden Tag ein Vers aus dem Koran
 5. Sanft erinnert zu jedem Gebet
-6. Qibla-Richtung und Entfernung
+6. Live-Qibla-Kompass 🧭
+7. Heilige Nächte und Feste im Blick
 
 ---
 
@@ -237,7 +242,8 @@ Les abonnements se renouvellent automatiquement sauf annulation au moins 24 heur
 3. Ton calendrier du Ramadan
 4. Chaque jour un verset du Coran
 5. Un doux rappel à chaque prière
-6. Direction et distance de la qibla
+6. Boussole de qibla en direct 🧭
+7. Nuits saintes et Aïds, rien n'est oublié
 
 ---
 
@@ -270,4 +276,5 @@ Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum 
 3. Jadwal imsakiyah di genggaman
 4. Setiap hari satu ayat Al-Qur'an
 5. Pengingat lembut di setiap sholat
-6. Arah kiblat dan jaraknya
+6. Kompas kiblat langsung 🧭
+7. Malam mulia dan hari raya, selalu ingat
