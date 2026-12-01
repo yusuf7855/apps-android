@@ -78,7 +78,14 @@ Future<bool> allowNotificationsForReminder(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(c).pop(),
-          child: Text(CoreLocalizations.of(c).commonOk),
+          child: Text(CoreLocalizations.of(c).commonCancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            Navigator.of(c).pop();
+            unawaited(notifications.openSettings());
+          },
+          child: Text(CoreLocalizations.of(c).commonOpenSettings),
         ),
       ],
     ),

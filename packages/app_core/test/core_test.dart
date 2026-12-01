@@ -386,6 +386,63 @@ void main() {
     expect(find.text('Saved'), findsNothing);
   });
 
+  testWidgets('progress ring announces percent the locale way', (tester) async {
+    Future<String?> valueIn(Locale locale) async {
+      await tester.pumpWidget(
+        Localizations(
+          locale: locale,
+          delegates: const [DefaultWidgetsLocalizations.delegate],
+          child: const Directionality(
+            textDirection: TextDirection.ltr,
+            child: ProgressRing(
+              progress: 0.25,
+              colors: [Colors.teal, Colors.indigo],
+            ),
+          ),
+        ),
+      );
+      return tester.getSemantics(find.byType(ProgressRing)).value;
+    }
+
+    expect(await valueIn(const Locale('tr')), '%25');
+    expect(await valueIn(const Locale('en')), '25%');
+  });
+
+  testWidgets('settings values never squeeze the title on small screens', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: Scaffold(
+            body: SettingsTile(
+              icon: Icons.language_rounded,
+              color: Colors.teal,
+              title: 'Dil · Language',
+              trailing: const Text(
+                'Bahasa Indonesia',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final value = tester.getSize(find.text('Bahasa Indonesia'));
+    final title = tester.getSize(find.text('Dil · Language'));
+    expect(value.width, lessThan(title.width));
+  });
+
   test('portfolio links point at the backend legal pages', () {
     const links = StoreLinks.portfolio(
       appId: 'habit',

@@ -25,6 +25,11 @@ abstract class NotificationService {
 
   Future<bool> areEnabled();
 
+  /// Opens the system's notification settings for this app — the only way
+  /// back once the user refused and the system stopped asking. Returns
+  /// whether a settings screen could be shown.
+  Future<bool> openSettings();
+
   /// Repeats every day at [hour]:[minute] local time.
   Future<void> scheduleDaily({
     required int id,
@@ -212,6 +217,9 @@ class NoopNotificationService implements NotificationService {
   Future<bool> areEnabled() async => true;
 
   @override
+  Future<bool> openSettings() async => false;
+
+  @override
   Future<void> scheduleDaily({
     required int id,
     required int hour,
@@ -284,6 +292,15 @@ class FakeNotificationService extends NoopNotificationService {
 
   /// How many times [requestPermission] was called.
   int permissionRequests = 0;
+
+  /// How many times [openSettings] was called.
+  int settingsOpened = 0;
+
+  @override
+  Future<bool> openSettings() async {
+    settingsOpened++;
+    return true;
+  }
 
   /// What [exactAlarms] reports.
   ExactAlarms exact;

@@ -80,7 +80,9 @@ void main() {
       find.textContaining('Settings › Apps › Thrift › Notifications'),
       findsOneWidget,
     );
-    await tap(tester, find.text('OK'), 12);
+    // The dialog leads straight to the app's notification settings.
+    await tap(tester, find.text('Open settings'), 12);
+    expect(notifications.settingsOpened, 1);
     expect(container.read(profileProvider).reminderOn, isFalse);
     expect(tester.widget<Switch>(_switch).value, isFalse);
     expect(await eventProps(tester, services, 'notification_refused'), [
@@ -119,7 +121,8 @@ void main() {
     await _openSettings(tester);
     await tap(tester, find.text('Evening reminder'), 12);
     expect(find.text('Notifications are off'), findsOneWidget);
-    await tap(tester, find.text('OK'), 12);
+    await tap(tester, find.text('Cancel'), 12);
+    expect(notifications.settingsOpened, 0);
     expect(container.read(profileProvider).reminderOn, isFalse);
     await unmount(tester);
   });

@@ -73,7 +73,8 @@ void main() {
       find.textContaining('Settings › Apps › Tasbih › Notifications'),
       findsOneWidget,
     );
-    await tap(tester, find.text('OK'), 12);
+    await tap(tester, find.text('Open settings'), 12);
+    expect(notifications.settingsOpened, 1);
     expect(container.read(profileProvider).reminderOn, isFalse);
 
     notifications.grantOnRequest = true;

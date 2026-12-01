@@ -82,40 +82,45 @@ class SettingsTile extends StatelessWidget {
           horizontal: Space.md,
           vertical: Space.sm,
         ),
-        child: Row(
-          children: [
-            IconBubble(icon: icon, color: color, size: 36, filled: true),
-            const Gap(Space.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final trailingMax = (constraints.maxWidth - 36 - Space.md) * 0.4;
+            return Row(
+              children: [
+                IconBubble(icon: icon, color: color, size: 36, filled: true),
+                const Gap(Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (subtitle != null)
+                        Text(subtitle!, style: theme.textTheme.bodySmall),
+                    ],
                   ),
-                  if (subtitle != null)
-                    Text(subtitle!, style: theme.textTheme.bodySmall),
-                ],
-              ),
-            ),
-            if (trailing != null)
-              // A long value ("Bahasa Indonesia" at large text sizes) must
-              // not push the row past the screen edge.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.sizeOf(context).width * 0.42,
                 ),
-                child: trailing!,
-              )
-            else if (onTap != null)
-              Icon(
-                Icons.chevron_right_rounded,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-          ],
+                if (trailing != null)
+                  // A long value ("Bahasa Indonesia" at large text sizes) must
+                  // neither push the row past the screen edge nor squeeze the
+                  // title until a word breaks: the value gets at most 40% of
+                  // the row's text width and ellipsizes beyond that.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: trailingMax),
+                    child: trailing!,
+                  )
+                else if (onTap != null)
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -11,6 +11,10 @@
   "commonDone": "Done",
   "commonOk": "OK",
   "commonRetry": "Try again",
+  "commonOpenSettings": "Open settings",
+  "@commonOpenSettings": {
+    "description": "Button that opens the system settings for this app (e.g. to allow notifications)."
+  },
   "commonCopy": "Copy",
   "commonShare": "Share",
   "commonToday": "Today",

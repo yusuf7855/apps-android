@@ -43,6 +43,9 @@ class CoreLocalizationsId extends CoreLocalizations {
   String get commonRetry => 'Coba lagi';
 
   @override
+  String get commonOpenSettings => 'Buka pengaturan';
+
+  @override
   String get commonCopy => 'Salin';
 
   @override

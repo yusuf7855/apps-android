@@ -43,6 +43,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get commonRetry => 'Try again';
 
   @override
+  String get commonOpenSettings => 'Open settings';
+
+  @override
   String get commonCopy => 'Copy';
 
   @override

@@ -149,6 +149,24 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
+  Future<bool> openSettings() async {
+    await initialize();
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        return await _androidPlugin?.openAppNotificationSettings() ?? false;
+      }
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      return await ios?.openAppNotificationSettings() ?? false;
+    } catch (e, st) {
+      Log.e('notifications', e, st);
+      return false;
+    }
+  }
+
+  @override
   Future<bool> areEnabled() async {
     await initialize();
     try {
