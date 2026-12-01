@@ -34,3 +34,16 @@ Emülatörde (t038) çalışıyordu çünkü emülatörde son bilinen konum hep 
 - **"Hiçbir vakti kaçırmayın" kısmı iyi.**
 - **"Ramazan'da yanında"** yerine **ayetlerle ilgili** bir şey yazılsın.
 - **Kilit ekranına her gün farklı bir ayet bildirimi** gelsin (günlük ayet bildirimi; her gün farklı ayet).
+
+## 3. Sahibinin ikinci geri bildirimi (yeni sürüm, main a01446e) — özellik istekleri
+
+- **Namaz vakitleri kalıcı bildirim olarak üst çubuğa / kilit ekranına sabitlenebilmeli** (ör. "Sonraki: İkindi 15:21 · 14 dk"
+  gösteren, sürekli duran bir bildirim; isteğe bağlı açılıp kapanabilir). Şu an böyle bir bildirim yok.
+- **"Kilit ekranına ayet bildirimi hiç gelmedi."** Kontrol ettim: ayet bildirimi her sabah 09:00'a zamanlanmış
+  (`dumpsys alarm`: 02 Ara 09:00, 03 Ara 09:00…); uygulama bugün 09:00'dan sonra kurulduğu için ilki yarın gelecek —
+  hata değil, ama sahibi "kurunca hemen bir ayet görmeyi" bekliyor. Öneri: ilk kurulumda (ya da bildirim açılınca) hemen
+  bir "bugünün ayeti" göstermek ve saati ayarlardan seçilebilir yapmak. Ayrıca kilit ekranında görünürlük (`visibility: public`)
+  ve kanal önemi kontrol edilmeli.
+- Namaz vakti bildirimleri doğru zamanlanmış görünüyor (Kadıköy/İstanbul: 01 Ara İkindi 15:21, Akşam 17:42, Yatsı 19:07;
+  ertesi günler İmsak/Güneş(?) 06:30, Öğle 12:56…), `SCHEDULE_EXACT_ALARM` granted. 15:21 bildirimi sahibiyle kilit ekranında test ediliyor.
+- Not: telefonun saati Wi-Fi'ye bağlanana kadar 17 Ağustos'tu (SIM yok); konum testi (t041) bu yüzden önce çevrimdışı yapıldı.
