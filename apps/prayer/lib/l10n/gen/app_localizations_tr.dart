@@ -729,7 +729,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifSahurBody(int minutes, String time, String city) {
-    return 'İmsaka $minutes dakika kaldı: $time ($city).';
+    return 'İmsaka $minutes dakika kaldı; $city için imsak saat $time. Hayırlı sahurlar!';
   }
 
   @override
@@ -750,7 +750,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifRenewBody(String until) {
-    return '$until tarihine kadar ayarlı. Sonraki günler için uygulamayı açın.';
+    return 'Bildirimler $until tarihine kadar ayarlı. Devam etmeleri için uygulamayı bir kez açmanız yeterli.';
   }
 
   @override

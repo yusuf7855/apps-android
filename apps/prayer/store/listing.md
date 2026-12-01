@@ -14,7 +14,7 @@
 **Uygulama adı (30):** Vakit: Ezan Vakti ve Ayet
 **Alt başlık – iOS (30):** Namaz vakitleri ve imsakiye
 **Kısa açıklama – Play (80):** Namaz vakitleri, vakit bildirimi, imsakiye ve her gün bir ayet. Ramazan 2027 🌙
-**Anahtar kelimeler – iOS (100):** namaz,vakitleri,imsakiye,iftar,sahur,ramazan,kıble,oruç,ezan,dua,kuran,hicri,cuma,teravih
+**Anahtar kelimeler – iOS (100):** namaz,vakitleri,imsakiye,iftar,sahur,ramazan,kıble,oruç,ezan,dua,kuran,hicri,cuma,teravih,kandil
 
 **Açıklama:**
 Vakit, namaz vakitlerini telefonunda hesaplar, vakit girince nazikçe haber verir ve her gün Kur'an'dan bir ayetle güne başlamanı sağlar. Ramazan'da iftar ve sahur geri sayımı, imsakiye ve günün ayeti hep elinin altında.
@@ -43,11 +43,20 @@ Vakit, namaz vakitlerini telefonunda hesaplar, vakit girince nazikçe haber veri
 • Arapça (Tanzil, Osmanî hat) ve meal: Elmalılı Hamdi Yazır; İngilizce ve Endonezce meal de seçilebilir
 • Sabah bildirimi, kaydet, kopyala, paylaş
 
-🧭 KIBLE VE ŞEHİRLER
-• Şehrinden Kıble açısı ve Kâbe'ye mesafe
+🧭 CANLI KIBLE PUSULASI
+• Telefonunu çevir; Kâbe işarete gelince hafifçe titrer, kıbleye döndüğünü bilirsin
+• Manyetik sapma hesaba katılır; pusulası olmayan telefonda Kıble açısı ve Kâbe'ye mesafe
+
+🏙️ İL, İLÇE VE ŞEHİRLER
+• 81 il ve 973 ilçe: Diyanet'teki gibi önce ilini, sonra ilçeni seç
 • Yaklaşık 35.000 şehir ve ilçe internetsiz aranır ("kadikoy" yazınca Kadıköy bulunur)
-• İstersen konumunla bir kez, yaklaşık olarak — hesap yok, konum takibi yok
+• İstersen konumunla bir kez, yaklaşık olarak ilçeni bulur — hesap yok, konum takibi yok
 • Başka şehirdeyken bile seçtiğin şehrin saatiyle gösterir
+
+🌟 DİNİ GÜNLER VE CUMA
+• Kandiller, Ramazan, bayramlar, Hicri yılbaşı ve Aşure: Diyanet takvimine göre kaç gün kaldığını gör
+• "Bu gece Berat Kandili": kandil akşamı ve bayram arifesinde nazik bir hatırlatma
+• İstersen Cuma günleri öğleden önce "Hayırlı Cumalar" bildirimi
 
 🔒 GİZLİLİK
 • Hesap yok; ayarların ve favorilerin cihazında kalır, şifreli yedekle yeni telefona taşınır
@@ -81,7 +90,9 @@ Salah calculates prayer times on your phone, gently lets you know when each one 
 🔔 ADHAN NOTIFICATIONS — on or off per prayer, with an optional reminder 5–45 minutes before; e.g. "Dhuhr — London 12:09"; your phone's sound, a soft chime or silent.
 🌙 RAMADAN — the iftar and suhoor countdown front and centre, "Day 12 of Ramadan"; the full timetable for your city with Laylat al-Qadr marked; a suhoor alarm and an iftar notification; a verse for every day of the month and the dua for breaking the fast; Ramadan 1448 begins on Monday, 8 February 2027.
 📖 VERSE OF THE DAY — 125 hand-picked verses on mercy, hope, patience, gratitude, prayer and good character; the Arabic (Tanzil, Uthmani script) with the Pickthall translation, or Turkish or Indonesian; a morning notification, save, copy and share.
-🧭 QIBLA & CITIES — the Qibla bearing and the distance to the Kaaba from your city; nearly 35,000 cities searchable offline; use your location once, approximately — no account, no tracking; your chosen city's own clock even when you travel.
+🧭 QIBLA & CITIES — a live Qibla compass: turn until the Kaaba reaches the marker and feel a gentle vibration when you face it (magnetic declination accounted for); the bearing and the distance to the Kaaba on phones without a compass; nearly 35,000 cities searchable offline, and all 81 provinces and 973 districts of Turkey to browse; use your location once, approximately — no account, no tracking; your chosen city's own clock even when you travel.
+
+🌟 HOLY DAYS & FRIDAY — the holy nights, Ramadan, both Eids, the Islamic New Year and Ashura with a countdown; a gentle reminder on the evening of a holy night and the eve of an Eid; an optional Jumu'ah reminder before Dhuhr on Fridays.
 🔒 PRIVATE — your settings and saved verses stay on your device; your city and location never go to analytics; move to a new phone with an encrypted backup code.
 
 Prayer times, notifications and everything for Ramadan are free, always. PREMIUM: unlimited saved verses, up to three verses a day, no ads.
@@ -112,7 +123,9 @@ Oración calcula los horarios de oración en tu teléfono, te avisa con suavidad
 🔔 AVISOS DEL ADHAN — activa o desactiva cada oración, con un recordatorio opcional de 5 a 45 minutos antes; el sonido del teléfono, una campanilla suave o en silencio.
 🌙 RAMADÁN — la cuenta atrás para el iftar y el suhur en primer plano, «Día 12 de Ramadán»; el calendario completo de tu ciudad con Laylat al-Qadr marcada; alarma de suhur y aviso de iftar; una aleya para cada día del mes y la dua para romper el ayuno.
 📖 ALEYA DEL DÍA — 125 aleyas escogidas sobre misericordia, esperanza, paciencia, gratitud, oración y buen carácter; el árabe (Tanzil, escritura uthmani) con traducción al inglés, turco o indonesio; aviso por la mañana, guardar, copiar y compartir.
-🧭 ALQUIBLA Y CIUDADES — la dirección de la alquibla y la distancia a la Kaaba desde tu ciudad; casi 35 000 ciudades que se buscan sin conexión; usa tu ubicación una sola vez y de forma aproximada, sin cuenta ni seguimiento; la hora de la ciudad elegida aunque viajes.
+🧭 ALQUIBLA Y CIUDADES — una brújula de alquibla en vivo: gira hasta que la Kaaba llegue a la marca y notarás una vibración suave al quedar orientado (con la declinación magnética); la dirección y la distancia a la Kaaba en teléfonos sin brújula; casi 35.000 ciudades buscables sin conexión y las 81 provincias y 973 distritos de Turquía; tu ubicación una sola vez y de forma aproximada, sin cuenta y sin rastreo; la hora de la ciudad elegida incluso de viaje.
+
+🌟 DÍAS SAGRADOS Y VIERNES — las noches sagradas, el Ramadán, los dos Eid, el Año Nuevo islámico y Ashura con cuenta atrás; un aviso suave la tarde de una noche sagrada y la víspera de un Eid; un recordatorio opcional del Yumu'a antes del Dhuhr los viernes.
 🔒 PRIVACIDAD — tus ajustes y aleyas guardadas se quedan en tu dispositivo; tu ciudad y tu ubicación nunca van a las analíticas; pasa a un teléfono nuevo con una copia de seguridad cifrada.
 
 Los horarios, los avisos y todo lo del Ramadán son gratis, siempre. PREMIUM: aleyas guardadas ilimitadas, hasta tres aleyas al día y sin anuncios.
@@ -143,7 +156,9 @@ Oração calcula os horários de oração no seu celular, avisa com delicadeza q
 🔔 AVISOS DO ADHAN — ligue ou desligue cada oração, com um lembrete opcional de 5 a 45 minutos antes; o som do celular, um sino suave ou silencioso.
 🌙 RAMADÃ — a contagem regressiva para o iftar e o suhur em primeiro plano, "12º dia do Ramadã"; o calendário completo da sua cidade com Laylat al-Qadr marcada; alarme de suhur e aviso de iftar; um versículo para cada dia do mês e a dua para quebrar o jejum.
 📖 VERSÍCULO DO DIA — 125 versículos escolhidos sobre misericórdia, esperança, paciência, gratidão, oração e bom caráter; o árabe (Tanzil, escrita uthmani) com tradução em inglês, turco ou indonésio; aviso pela manhã, salvar, copiar e compartilhar.
-🧭 QIBLA E CIDADES — a direção da qibla e a distância até a Caaba a partir da sua cidade; quase 35 mil cidades pesquisáveis offline; use sua localização uma única vez e de forma aproximada, sem conta e sem rastreamento; o horário da cidade escolhida mesmo em viagem.
+🧭 QIBLA E CIDADES — uma bússola da qibla ao vivo: gire até a Caaba chegar à marca e sinta uma vibração suave quando estiver voltado para ela (com a declinação magnética); a direção e a distância até a Caaba em celulares sem bússola; quase 35 mil cidades pesquisáveis offline e as 81 províncias e 973 distritos da Turquia; use sua localização uma única vez e de forma aproximada, sem conta e sem rastreamento; o horário da cidade escolhida mesmo em viagem.
+
+🌟 DIAS SAGRADOS E SEXTA — as noites sagradas, o Ramadã, os dois Eids, o Ano-Novo islâmico e Ashura com contagem regressiva; um lembrete suave na noite sagrada e na véspera de um Eid; um lembrete opcional do Jumu'ah antes do Dhuhr às sextas.
 🔒 PRIVACIDADE — suas configurações e versículos salvos ficam no seu aparelho; sua cidade e localização nunca vão para as análises; leve tudo para um celular novo com um backup criptografado.
 
 Horários, avisos e tudo do Ramadã são gratuitos, sempre. PREMIUM: versículos salvos ilimitados, até três versículos por dia e sem anúncios.
@@ -174,7 +189,9 @@ Gebetszeit berechnet die Gebetszeiten auf deinem Handy, erinnert dich sanft, wen
 🔔 EZAN-ERINNERUNGEN — für jedes Gebet ein- oder ausschaltbar, auf Wunsch 5 bis 45 Minuten vorher; Handy-Ton, sanfter Gong oder lautlos.
 🌙 RAMADAN — der Countdown bis Iftar und Sahur im Mittelpunkt, „12. Tag des Ramadan“; die komplette Imsakiye für deine Stadt mit markierter Lailat al-Qadr; Sahur-Wecker und Iftar-Benachrichtigung; ein Vers für jeden Tag des Monats und das Bittgebet zum Fastenbrechen; Ramadan 1448 beginnt am Montag, 8. Februar 2027.
 📖 VERS DES TAGES — 125 ausgewählte Verse über Barmherzigkeit, Hoffnung, Geduld, Dankbarkeit, Gebet und guten Charakter; Arabisch (Tanzil, uthmanische Schrift) mit türkischer, englischer oder indonesischer Übersetzung; Benachrichtigung am Morgen, speichern, kopieren, teilen.
-🧭 QIBLA UND STÄDTE — Qibla-Richtung und Entfernung zur Kaaba von deiner Stadt aus; fast 35.000 Städte offline durchsuchbar („munchen“ findet München); deinen Standort nur einmal und ungefähr nutzen, ohne Konto und ohne Tracking; die Uhrzeit deiner gewählten Stadt, auch auf Reisen.
+🧭 QIBLA UND STÄDTE — ein Live-Qibla-Kompass: dreh dich, bis die Kaaba die Markierung erreicht, und spür eine sanfte Vibration, wenn du zur Qibla blickst (Missweisung berücksichtigt); Qibla-Richtung und Entfernung zur Kaaba auf Handys ohne Kompass; fast 35.000 Städte offline durchsuchbar („munchen“ findet München) und alle 81 Provinzen und 973 Bezirke der Türkei zum Auswählen; deinen Standort nur einmal und ungefähr nutzen, ohne Konto und ohne Tracking; die Uhrzeit deiner gewählten Stadt, auch auf Reisen.
+
+🌟 HEILIGE TAGE UND FREITAG — die heiligen Nächte, der Ramadan, beide Feste, das islamische Neujahr und Aschura mit Countdown; eine sanfte Erinnerung am Abend einer heiligen Nacht und am Vorabend eines Festes; auf Wunsch eine Erinnerung an das Freitagsgebet vor Dhuhr.
 🔒 PRIVATSPHÄRE — Einstellungen und gespeicherte Verse bleiben auf deinem Gerät; Stadt und Standort gehen nie in die Statistik; mit einem verschlüsselten Backup auf ein neues Handy umziehen.
 
 Gebetszeiten, Benachrichtigungen und alles für den Ramadan sind immer kostenlos. PREMIUM: unbegrenzt Verse speichern, bis zu drei Verse am Tag, keine Werbung.
@@ -205,7 +222,9 @@ Prière calcule les horaires de prière sur ton téléphone, te prévient en dou
 🔔 RAPPELS DE L'ADHAN — chaque prière activable séparément, avec un rappel facultatif 5 à 45 minutes avant ; le son du téléphone, un carillon doux ou silencieux.
 🌙 RAMADAN — le compte à rebours de l'iftar et du suhour au premier plan, « 12ᵉ jour du Ramadan » ; l'imsakiye complète de ta ville avec Laylat al-Qadr signalée ; alarme du suhour et notification de l'iftar ; un verset pour chaque jour du mois et l'invocation de la rupture du jeûne.
 📖 VERSET DU JOUR — 125 versets choisis sur la miséricorde, l'espoir, la patience, la gratitude, la prière et le bon caractère ; l'arabe (Tanzil, écriture uthmanie) avec une traduction en anglais, turc ou indonésien ; notification le matin, enregistrer, copier, partager.
-🧭 QIBLA ET VILLES — la direction de la qibla et la distance jusqu'à la Kaaba depuis ta ville ; près de 35 000 villes consultables hors ligne ; ta position utilisée une seule fois, de façon approximative, sans compte ni suivi ; l'heure de la ville choisie, même en voyage.
+🧭 QIBLA ET VILLES — une boussole de qibla en direct : tourne jusqu'à ce que la Kaaba atteigne le repère et sens une douce vibration quand tu lui fais face (déclinaison magnétique prise en compte) ; la direction et la distance jusqu'à la Kaaba sur les téléphones sans boussole ; près de 35 000 villes consultables hors ligne, et les 81 provinces et 973 districts de Turquie ; ta position utilisée une seule fois, de façon approximative, sans compte ni suivi ; l'heure de la ville choisie, même en voyage.
+
+🌟 JOURS SAINTS ET VENDREDI — les nuits saintes, le Ramadan, les deux Aïds, le Nouvel An de l'Hégire et Achoura avec un compte à rebours ; un doux rappel le soir d'une nuit sainte et la veille d'un Aïd ; un rappel facultatif de la prière du vendredi avant le Dhuhr.
 🔒 CONFIDENTIALITÉ — tes réglages et versets enregistrés restent sur ton appareil ; ta ville et ta position ne partent jamais dans les statistiques ; passe à un nouveau téléphone avec une sauvegarde chiffrée.
 
 Les horaires, les notifications et tout le Ramadan sont gratuits, pour toujours. PREMIUM : versets enregistrés illimités, jusqu'à trois versets par jour, sans publicité.
@@ -236,7 +255,9 @@ Sholat menghitung jadwal sholat langsung di ponselmu, mengingatkan dengan lembut
 🔔 PENGINGAT ADZAN — atur tiap waktu sholat, dengan pengingat opsional 5–45 menit sebelumnya; suara ponsel, lonceng lembut, atau senyap.
 🌙 RAMADAN — hitung mundur berbuka dan sahur di layar utama, "Hari ke-12 Ramadan"; jadwal imsakiyah lengkap untuk kotamu dengan Lailatul Qadar ditandai; alarm sahur dan notifikasi berbuka; satu ayat untuk setiap hari dan doa berbuka puasa.
 📖 AYAT HARI INI — 125 ayat pilihan tentang rahmat, harapan, sabar, syukur, doa, dan akhlak mulia; teks Arab (Tanzil, rasm Utsmani) dengan terjemahan Kemenag RI, atau bahasa Inggris dan Turki; notifikasi pagi, simpan, salin, dan bagikan.
-🧭 KIBLAT DAN KOTA — arah kiblat dan jarak ke Ka'bah dari kotamu; hampir 35.000 kota bisa dicari tanpa internet; pakai lokasimu sekali saja dan secara perkiraan, tanpa akun dan tanpa pelacakan; jam kota pilihanmu, bahkan saat bepergian.
+🧭 KIBLAT DAN KOTA — kompas kiblat langsung: berputarlah sampai Ka'bah mencapai penanda dan rasakan getaran lembut saat kamu menghadap kiblat (deklinasi magnetik diperhitungkan); arah dan jarak ke Ka'bah di ponsel tanpa kompas; hampir 35.000 kota bisa dicari tanpa internet; pakai lokasimu sekali saja dan secara perkiraan, tanpa akun dan tanpa pelacakan; jam kota pilihanmu, bahkan saat bepergian.
+
+🌟 HARI BESAR DAN JUMAT — malam-malam mulia, Ramadan, Idulfitri dan Iduladha, Tahun Baru Islam, dan Asyura dengan hitungan mundur; pengingat lembut di malam mulia dan sehari sebelum hari raya; pengingat Jumat sebelum Dzuhur bila kamu mau.
 🔒 PRIVASI — pengaturan dan ayat yang kamu simpan tetap di perangkatmu; kota dan lokasimu tidak pernah dikirim ke analitik; pindah ke ponsel baru dengan cadangan terenkripsi.
 
 Jadwal sholat, notifikasi, dan semua fitur Ramadan selalu gratis. PREMIUM: simpan ayat tanpa batas, hingga tiga ayat sehari, tanpa iklan.
