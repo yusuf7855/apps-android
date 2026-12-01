@@ -464,6 +464,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get reminderTime => 'Waktu pengingat';
 
   @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
+
+  @override
   String get reminderTitle => 'Ada pengeluaran hari ini? 🐷';
 
   @override

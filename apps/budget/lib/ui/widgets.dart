@@ -503,6 +503,47 @@ class _ConfirmationPillState extends State<_ConfirmationPill>
   }
 }
 
+/// The core's [ProgressRing] with its screen-reader value in the
+/// language's percent format (`%63` in Turkish; the ring itself always
+/// says `63%`).
+class PercentRing extends StatelessWidget {
+  const PercentRing({
+    super.key,
+    required this.progress,
+    this.size = 120,
+    this.stroke = 12,
+    this.colors,
+    this.child,
+  });
+
+  final double progress;
+  final double size;
+  final double stroke;
+  final List<Color>? colors;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    value: formatPercent(context, progress.clamp(0.0, 1.0)),
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        ExcludeSemantics(
+          child: ProgressRing(
+            progress: progress,
+            size: size,
+            stroke: stroke,
+            colors: colors,
+          ),
+        ),
+        if (child != null)
+          SizedBox.square(dimension: size, child: Center(child: child)),
+      ],
+    ),
+  );
+}
+
 /// Briefly lights up a row that was just added, so the eye finds it.
 class SavedFlash extends StatelessWidget {
   const SavedFlash({super.key, required this.child});

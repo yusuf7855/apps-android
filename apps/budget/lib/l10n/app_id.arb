@@ -137,6 +137,11 @@
   "reminder": "Pengingat malam",
   "reminderSub": "Setiap hari pukul {time}",
   "reminderTime": "Waktu pengingat",
+  "reminderBlocked": "Notifikasi untuk aplikasi ini diblokir",
+  "reminderNeedsPermission": "Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
 
   "reminderTitle": "Ada pengeluaran hari ini? 🐷",
   "reminderBody1": "Catat pengeluaran hari ini dengan beberapa ketukan.",

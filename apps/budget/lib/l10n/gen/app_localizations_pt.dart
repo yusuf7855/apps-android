@@ -464,6 +464,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reminderTime => 'Horário do lembrete';
 
   @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'O lembrete precisa de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › $app › Notificações.';
+  }
+
+  @override
   String get reminderTitle => 'Gastou algo hoje? 🐷';
 
   @override

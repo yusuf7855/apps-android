@@ -137,6 +137,11 @@
   "reminder": "Recordatorio nocturno",
   "reminderSub": "Cada día a las {time}",
   "reminderTime": "Hora del recordatorio",
+  "reminderBlocked": "Las notificaciones de esta app están bloqueadas",
+  "reminderNeedsPermission": "El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.",
+  "notificationsOffTitle": "Las notificaciones están desactivadas",
+  "notificationsOffAndroid": "Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › {app} › Notificaciones.",
+  "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › {app} › Notificaciones.",
 
   "reminderTitle": "¿Has gastado algo hoy? 🐷",
   "reminderBody1": "Registra los gastos de hoy en unos toques.",

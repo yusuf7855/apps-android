@@ -137,6 +137,11 @@
   "reminder": "Abend-Erinnerung",
   "reminderSub": "Täglich um {time}",
   "reminderTime": "Uhrzeit",
+  "reminderBlocked": "Mitteilungen sind für diese App blockiert",
+  "reminderNeedsPermission": "Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.",
+  "notificationsOffTitle": "Mitteilungen sind aus",
+  "notificationsOffAndroid": "Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › {app} › Benachrichtigungen.",
+  "notificationsOffIos": "Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
 
   "reminderTitle": "Heute etwas ausgegeben? 🐷",
   "reminderBody1": "Erfasse die Ausgaben von heute mit ein paar Tipps.",

@@ -465,6 +465,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTime => 'Hora del recordatorio';
 
   @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
+
+  @override
   String get reminderTitle => '¿Has gastado algo hoy? 🐷';
 
   @override

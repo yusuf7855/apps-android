@@ -137,6 +137,11 @@
   "reminder": "Rappel du soir",
   "reminderSub": "Chaque jour à {time}",
   "reminderTime": "Heure du rappel",
+  "reminderBlocked": "Les notifications de cette app sont bloquées",
+  "reminderNeedsPermission": "Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › {app} › Notifications.",
 
   "reminderTitle": "Des dépenses aujourd'hui ? 🐷",
   "reminderBody1": "Note les dépenses du jour en quelques touches.",

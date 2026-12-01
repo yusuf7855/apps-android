@@ -460,6 +460,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reminderTime => 'Hatırlatma saati';
 
   @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
   String get reminderTitle => 'Bugün harcama yaptın mı? 🐷';
 
   @override

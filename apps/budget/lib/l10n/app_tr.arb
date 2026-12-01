@@ -137,6 +137,11 @@
   "reminder": "Akşam hatırlatıcısı",
   "reminderSub": "Her gün {time}",
   "reminderTime": "Hatırlatma saati",
+  "reminderBlocked": "Bu uygulamanın bildirimleri engelli",
+  "reminderNeedsPermission": "Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.",
+  "notificationsOffTitle": "Bildirimler kapalı",
+  "notificationsOffAndroid": "Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "notificationsOffIos": "Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › {app} › Bildirimler'den bildirimlere izin ver.",
 
   "reminderTitle": "Bugün harcama yaptın mı? 🐷",
   "reminderBody1": "Bugünün harcamalarını birkaç dokunuşla kaydet.",

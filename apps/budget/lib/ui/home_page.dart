@@ -239,7 +239,7 @@ class _SummaryCard extends ConsumerWidget {
     final over = status.over;
     final warn = [brand.warning, Color.lerp(brand.warning, Colors.red, 0.4)!];
 
-    final ring = ProgressRing(
+    final ring = PercentRing(
       progress: status.hasBudget
           ? status.progress
           : period.daysElapsed(today) / period.days,

@@ -137,6 +137,11 @@
   "reminder": "Lembrete da noite",
   "reminderSub": "Todos os dias às {time}",
   "reminderTime": "Horário do lembrete",
+  "reminderBlocked": "As notificações deste app estão bloqueadas",
+  "reminderNeedsPermission": "O lembrete precisa de notificações. Permita quando o celular perguntar.",
+  "notificationsOffTitle": "Notificações desativadas",
+  "notificationsOffAndroid": "Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › {app} › Notificações.",
+  "notificationsOffIos": "Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › {app} › Notificações.",
 
   "reminderTitle": "Gastou algo hoje? 🐷",
   "reminderBody1": "Registre os gastos de hoje em poucos toques.",
