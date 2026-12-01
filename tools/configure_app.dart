@@ -16,7 +16,9 @@
 //     system settings; without it the app falls back to inexact timing.
 //     Never USE_EXACT_ALARM: Play only allows it for alarm/calendar apps.
 //   * `"location": {"usageDescription": "…"}` → ACCESS_COARSE_LOCATION
-//     (approximate, one-shot: enough to find the city)
+//     (approximate, one-shot: enough to find the city); the location
+//     plugin's service keeps its declaration (the plugin binds to it) but
+//     loses its location foreground-service type
 //   * `"notificationSounds": ["chime"]` → keeps res/raw/chime.* through
 //     resource shrinking (it is only referenced by name from Dart)
 //   * scheduled-notification + boot receivers (reminders survive reboots)
@@ -238,9 +240,22 @@ plugins {''');
         );
       }
     }
-    if (cfg.locationUsage != null && !s.contains('GeolocatorLocationService')) {
-      // The location plugin declares a location foreground service we never
-      // start; Play asks apps declaring one for a justification and a video.
+    if (cfg.locationUsage != null) {
+      // The location plugin declares a location foreground service. We never
+      // start it in the foreground (and Play asks apps declaring one for a
+      // justification and a video), but the plugin binds to the service when
+      // the engine attaches and unbinds when it detaches: with the service
+      // removed from the manifest that unbind throws "Service not
+      // registered" at exit. So the service stays, minus its
+      // foregroundServiceType (and no FOREGROUND_SERVICE_* permission).
+      // Older versions of this tool removed the whole service: replaced.
+      s = s.replaceFirst(
+        RegExp(
+          r'\n *<!-- One-shot location only[\s\S]*?'
+          r'GeolocatorLocationService"[\s\S]*?/>',
+        ),
+        '',
+      );
       if (!s.contains('xmlns:tools=')) {
         s = s.replaceFirst(
           'xmlns:android="http://schemas.android.com/apk/res/android"',
@@ -249,10 +264,11 @@ plugins {''');
         );
       }
       s = s.replaceFirst('    </application>', '''
-        <!-- One-shot location only: drop the plugin's foreground service. -->
+        <!-- One-shot location only: the plugin's service stays (the plugin
+             binds to it), without its location foreground-service type. -->
         <service
             android:name="com.baseflow.geolocator.GeolocatorLocationService"
-            tools:node="remove"/>
+            tools:remove="android:foregroundServiceType"/>
     </application>''');
     }
     if (cfg.usesAds) {
