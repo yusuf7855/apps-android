@@ -146,7 +146,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                           ),
                           Text(
                             tile.$2,
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall,
                           ),

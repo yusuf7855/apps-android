@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,6 +73,10 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
     final theme = Theme.of(context);
     final active = ref.watch(activePlanProvider);
     final customUnlocked = ref.watch(planUnlockedProvider(kCustomPlanId));
+    // Text width inside a card (bottom sheets are at most 640 wide): long
+    // single words shrink to fit it rather than break.
+    final sheet = math.min(MediaQuery.sizeOf(context).width, 640.0);
+    final cardText = (sheet - 2 * Space.lg - Space.sm) / 2 - 2 * Space.md;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
@@ -95,6 +101,7 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
                         detail: planSummary(l10n, plan),
                         selected: !active.isCustom && active.id == plan.id,
                         locked: !ref.watch(planUnlockedProvider(plan.id)),
+                        textWidth: cardText,
                         onTap: () => _pick(plan),
                       )
                       .animate()
@@ -114,6 +121,7 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
                   : l10n.stageRange(kMinCustomHours, kMaxCustomHours),
               selected: active.isCustom || _customOpen,
               locked: !customUnlocked,
+              textWidth: sheet - 2 * Space.lg - 2 * Space.md,
               onTap: () {
                 if (!customUnlocked) {
                   _pick(planFor(kCustomPlanId));
@@ -172,6 +180,7 @@ class _PlanCard extends StatelessWidget {
     required this.detail,
     required this.selected,
     required this.locked,
+    required this.textWidth,
     required this.onTap,
   });
 
@@ -180,6 +189,9 @@ class _PlanCard extends StatelessWidget {
   final String detail;
   final bool selected;
   final bool locked;
+
+  /// Width of the card's text, for [WholeWordsText].
+  final double textWidth;
   final VoidCallback onTap;
 
   @override
@@ -222,10 +234,9 @@ class _PlanCard extends StatelessWidget {
                 ),
             ],
           ),
-          Text(
+          WholeWordsText(
             subtitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            maxWidth: textWidth,
             style: theme.textTheme.labelLarge?.copyWith(color: onColor),
           ),
           Text(

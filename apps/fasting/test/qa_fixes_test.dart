@@ -9,6 +9,7 @@ import 'package:fasting_app/l10n/gen/app_localizations.dart';
 import 'package:fasting_app/state/providers.dart';
 import 'package:fasting_app/ui/edit_fast_sheet.dart';
 import 'package:fasting_app/ui/plan_sheet.dart';
+import 'package:fasting_app/ui/stat_grid.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -205,6 +206,37 @@ void main() {
       await unmount(tester);
     });
   }
+
+  testWidgets('plan taglines never break a word in two', (tester) async {
+    Future<Size> layout(String text, double width) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SizedBox(
+              width: width,
+              child: WholeWordsText(
+                text,
+                maxWidth: width,
+                style: const TextStyle(fontSize: 14, height: 1),
+              ),
+            ),
+          ),
+        ),
+      );
+      return tester.getSize(find.text(text));
+    }
+
+    // One word wider than the card: it shrinks onto one line instead of
+    // breaking ("Fortgeschritt/en").
+    expect((await layout('Fortgeschritten', 100)).height, lessThan(14));
+    // Words that fit wrap between them, at full size.
+    await layout('Eine Mahlzeit am Tag', 120);
+    expect(
+      tester.widget<Text>(find.text('Eine Mahlzeit am Tag')).style!.fontSize,
+      14,
+    );
+  });
 
   test('Turkish: the start tile fits ("Başladı"), alerts read naturally', () {
     final tr = lookupAppLocalizations(const Locale('tr'));
