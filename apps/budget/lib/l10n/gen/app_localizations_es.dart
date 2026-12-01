@@ -184,6 +184,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addCategory => 'Nueva';
 
   @override
+  String get discardExpenseTitle => '¿Descartar este gasto?';
+
+  @override
+  String get discardIncomeTitle => '¿Descartar este ingreso?';
+
+  @override
+  String get discardChangesTitle => '¿Descartar los cambios?';
+
+  @override
+  String get discardBody => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
   String get statsTitle => 'Estadísticas';
 
   @override

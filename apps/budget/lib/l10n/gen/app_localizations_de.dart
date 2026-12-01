@@ -185,6 +185,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addCategory => 'Neu';
 
   @override
+  String get discardExpenseTitle => 'Diese Ausgabe verwerfen?';
+
+  @override
+  String get discardIncomeTitle => 'Diese Einnahme verwerfen?';
+
+  @override
+  String get discardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardBody => 'Deine Eingaben werden nicht gespeichert.';
+
+  @override
+  String get discard => 'Verwerfen';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
   String get statsTitle => 'Statistik';
 
   @override

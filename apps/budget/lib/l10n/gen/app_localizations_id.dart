@@ -184,6 +184,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get addCategory => 'Baru';
 
   @override
+  String get discardExpenseTitle => 'Buang pengeluaran ini?';
+
+  @override
+  String get discardIncomeTitle => 'Buang pemasukan ini?';
+
+  @override
+  String get discardChangesTitle => 'Buang perubahan?';
+
+  @override
+  String get discardBody => 'Yang kamu isi tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
   String get statsTitle => 'Statistik';
 
   @override

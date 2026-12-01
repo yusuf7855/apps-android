@@ -184,6 +184,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addCategory => 'Nouvelle';
 
   @override
+  String get discardExpenseTitle => 'Abandonner cette dépense ?';
+
+  @override
+  String get discardIncomeTitle => 'Abandonner ce revenu ?';
+
+  @override
+  String get discardChangesTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get discardBody => 'Ce que tu as saisi ne sera pas enregistré.';
+
+  @override
+  String get discard => 'Abandonner';
+
+  @override
+  String get keepEditing => 'Continuer la saisie';
+
+  @override
   String get statsTitle => 'Statistiques';
 
   @override

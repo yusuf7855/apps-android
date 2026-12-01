@@ -128,7 +128,70 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   double _keyTrim = 0;
   Object? _trimmedFor;
 
+  /// Set while the screen closes itself (saved, deleted, discarded), so
+  /// the "discard?" check doesn't stop it.
+  bool _leaving = false;
+
   bool get _isNew => widget.entryId == null;
+
+  /// Whether leaving now would lose something: an amount or a note typed
+  /// into a new entry, any change to one being edited.
+  bool get _dirty {
+    final input = _input;
+    final note = _note.text.trim();
+    final original = _original;
+    if (_isNew) return (input != null && !input.isEmpty) || note.isNotEmpty;
+    if (original == null || input == null) return false;
+    final category = resolveCategory(
+      original.categoryId,
+      ref.read(categoryIdsProvider),
+    );
+    return input.minor != original.amount ||
+        note != original.note ||
+        _day != original.day ||
+        _kind != original.kind ||
+        (_kind == EntryKind.expense && _categoryId != category);
+  }
+
+  /// Back, the close button or a swipe with something typed: asks first.
+  Future<void> _confirmLeave() async {
+    final l10n = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(
+          !_isNew
+              ? l10n.discardChangesTitle
+              : _kind == EntryKind.income
+              ? l10n.discardIncomeTitle
+              : l10n.discardExpenseTitle,
+        ),
+        content: Text(l10n.discardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(l10n.keepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(c).colorScheme.error,
+            ),
+            child: Text(l10n.discard),
+          ),
+        ],
+      ),
+    );
+    if (discard != true || !mounted) return;
+    ref.track('entry_discarded', {'new': _isNew});
+    _leave(null);
+  }
+
+  /// Closes the screen with [result], past the "discard?" check.
+  void _leave(EntryResult? result) {
+    setState(() => _leaving = true);
+    context.pop(result);
+  }
 
   @override
   void initState() {
@@ -201,7 +264,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       }
     }
     Haptics.success();
-    if (mounted) context.pop(EntrySaved(saved, isNew: original == null));
+    if (mounted) _leave(EntrySaved(saved, isNew: original == null));
   }
 
   Future<void> _delete() async {
@@ -219,7 +282,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     await ref.read(budgetRepositoryProvider).remove(original.id);
     ref.track('entry_deleted', {'kind': original.kind.name});
     Haptics.light();
-    if (mounted) context.pop(EntryDeleted(original));
+    if (mounted) _leave(EntryDeleted(original));
   }
 
   /// Shortens the keys by what the form above them overflows (it reports
@@ -250,7 +313,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       } else if (ref.watch(entriesStreamProvider).hasValue) {
         // Deleted meanwhile (or a stale link).
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) context.pop();
+          if (mounted) _leave(null);
         });
       }
     }
@@ -357,6 +420,8 @@ class _EntryPageState extends ConsumerState<EntryPage> {
               ),
               prefixIcon: const Icon(Icons.edit_note_rounded, size: 20),
             ),
+            // Rebuilds the "discard?" check as the note fills or empties.
+            onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _noteFocus.unfocus(),
           ),
         ),
@@ -433,40 +498,46 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       ),
     );
 
-    return Scaffold(
-      body: AuroraBackground(
-        intensity: 0.8,
-        child: SafeArea(
-          child: Column(
-            children: [
-              header,
-              Expanded(child: form),
-              if (showKeypad)
+    return PopScope<EntryResult>(
+      canPop: _leaving || !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: Scaffold(
+        body: AuroraBackground(
+          intensity: 0.8,
+          child: SafeArea(
+            child: Column(
+              children: [
+                header,
+                Expanded(child: form),
+                if (showKeypad)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.page - Space.xxs,
+                    ),
+                    child: AmountKeypad(
+                      money: money,
+                      keyHeight: keyHeight - _keyTrim,
+                      onKey: (k) => setState(() => _input = input.press(k)),
+                    ),
+                  ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Space.page - Space.xxs,
+                  padding: EdgeInsets.fromLTRB(
+                    Space.page,
+                    compact ? Space.xs : Space.sm,
+                    Space.page,
+                    compact ? Space.xs : Space.sm,
                   ),
-                  child: AmountKeypad(
-                    money: money,
-                    keyHeight: keyHeight - _keyTrim,
-                    onKey: (k) => setState(() => _input = input.press(k)),
+                  child: GradientButton(
+                    label: core.commonSave,
+                    icon: Icons.check_rounded,
+                    loading: _saving,
+                    onPressed: input.isValid ? _save : null,
                   ),
                 ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  Space.page,
-                  compact ? Space.xs : Space.sm,
-                  Space.page,
-                  compact ? Space.xs : Space.sm,
-                ),
-                child: GradientButton(
-                  label: core.commonSave,
-                  icon: Icons.check_rounded,
-                  loading: _saving,
-                  onPressed: input.isValid ? _save : null,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

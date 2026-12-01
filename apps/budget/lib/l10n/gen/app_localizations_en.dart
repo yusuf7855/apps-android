@@ -183,6 +183,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addCategory => 'New';
 
   @override
+  String get discardExpenseTitle => 'Discard this expense?';
+
+  @override
+  String get discardIncomeTitle => 'Discard this income?';
+
+  @override
+  String get discardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get discardBody => 'What you entered won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
   String get statsTitle => 'Stats';
 
   @override

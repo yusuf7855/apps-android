@@ -52,6 +52,12 @@
   "keypadBackspace": "Hapus angka",
   "pickDay": "Ganti hari",
   "addCategory": "Baru",
+  "discardExpenseTitle": "Buang pengeluaran ini?",
+  "discardIncomeTitle": "Buang pemasukan ini?",
+  "discardChangesTitle": "Buang perubahan?",
+  "discardBody": "Yang kamu isi tidak akan disimpan.",
+  "discard": "Buang",
+  "keepEditing": "Lanjut mengisi",
 
   "statsTitle": "Statistik",
   "previousPeriod": "Bulan sebelumnya",

@@ -59,6 +59,12 @@
   "keypadBackspace": "Delete digit",
   "pickDay": "Change day",
   "addCategory": "New",
+  "discardExpenseTitle": "Discard this expense?",
+  "discardIncomeTitle": "Discard this income?",
+  "discardChangesTitle": "Discard your changes?",
+  "discardBody": "What you entered won't be saved.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
 
   "statsTitle": "Stats",
   "previousPeriod": "Previous month",

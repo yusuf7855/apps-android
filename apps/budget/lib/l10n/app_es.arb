@@ -52,6 +52,12 @@
   "keypadBackspace": "Borrar cifra",
   "pickDay": "Cambiar día",
   "addCategory": "Nueva",
+  "discardExpenseTitle": "¿Descartar este gasto?",
+  "discardIncomeTitle": "¿Descartar este ingreso?",
+  "discardChangesTitle": "¿Descartar los cambios?",
+  "discardBody": "Lo que escribiste no se guardará.",
+  "discard": "Descartar",
+  "keepEditing": "Seguir editando",
 
   "statsTitle": "Estadísticas",
   "previousPeriod": "Mes anterior",

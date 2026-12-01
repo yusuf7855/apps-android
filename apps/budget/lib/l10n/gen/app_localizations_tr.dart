@@ -183,6 +183,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get addCategory => 'Yeni';
 
   @override
+  String get discardExpenseTitle => 'Bu harcamadan vazgeçilsin mi?';
+
+  @override
+  String get discardIncomeTitle => 'Bu gelirden vazgeçilsin mi?';
+
+  @override
+  String get discardChangesTitle => 'Değişikliklerden vazgeçilsin mi?';
+
+  @override
+  String get discardBody => 'Girdiklerin kaydedilmeyecek.';
+
+  @override
+  String get discard => 'Vazgeç';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
   String get statsTitle => 'İstatistik';
 
   @override

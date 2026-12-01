@@ -52,6 +52,12 @@
   "keypadBackspace": "Rakamı sil",
   "pickDay": "Günü değiştir",
   "addCategory": "Yeni",
+  "discardExpenseTitle": "Bu harcamadan vazgeçilsin mi?",
+  "discardIncomeTitle": "Bu gelirden vazgeçilsin mi?",
+  "discardChangesTitle": "Değişikliklerden vazgeçilsin mi?",
+  "discardBody": "Girdiklerin kaydedilmeyecek.",
+  "discard": "Vazgeç",
+  "keepEditing": "Düzenlemeye devam et",
 
   "statsTitle": "İstatistik",
   "previousPeriod": "Önceki ay",

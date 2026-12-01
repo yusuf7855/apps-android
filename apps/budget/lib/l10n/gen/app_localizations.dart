@@ -408,6 +408,42 @@ abstract class AppLocalizations {
   /// **'New'**
   String get addCategory;
 
+  /// No description provided for @discardExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this expense?'**
+  String get discardExpenseTitle;
+
+  /// No description provided for @discardIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this income?'**
+  String get discardIncomeTitle;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered won\'t be saved.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
   /// No description provided for @statsTitle.
   ///
   /// In en, this message translates to:

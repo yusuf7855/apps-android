@@ -52,6 +52,12 @@
   "keypadBackspace": "Ziffer löschen",
   "pickDay": "Tag ändern",
   "addCategory": "Neu",
+  "discardExpenseTitle": "Diese Ausgabe verwerfen?",
+  "discardIncomeTitle": "Diese Einnahme verwerfen?",
+  "discardChangesTitle": "Änderungen verwerfen?",
+  "discardBody": "Deine Eingaben werden nicht gespeichert.",
+  "discard": "Verwerfen",
+  "keepEditing": "Weiter bearbeiten",
 
   "statsTitle": "Statistik",
   "previousPeriod": "Voriger Monat",

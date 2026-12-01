@@ -52,6 +52,12 @@
   "keypadBackspace": "Apagar dígito",
   "pickDay": "Mudar dia",
   "addCategory": "Nova",
+  "discardExpenseTitle": "Descartar este gasto?",
+  "discardIncomeTitle": "Descartar esta receita?",
+  "discardChangesTitle": "Descartar as alterações?",
+  "discardBody": "O que você digitou não será salvo.",
+  "discard": "Descartar",
+  "keepEditing": "Continuar editando",
 
   "statsTitle": "Estatísticas",
   "previousPeriod": "Mês anterior",
