@@ -12,6 +12,7 @@ import 'package:water_app/demo.dart';
 import 'package:water_app/l10n/gen/app_localizations.dart';
 import 'package:water_app/state/providers.dart';
 import 'package:water_app/ui/edit_sheets.dart';
+import 'package:water_app/ui/widgets.dart';
 
 import 'support.dart';
 
@@ -181,6 +182,26 @@ void main() {
     expect(find.text("That time hasn't come yet."), findsOneWidget);
     final save = tester.widget<GradientButton>(find.byType(GradientButton));
     expect(save.onPressed, isNull);
+  });
+
+  testWidgets('closing the custom amount sheet without adding shows no ad', (
+    tester,
+  ) async {
+    final ads = RecordingAds();
+    final services = await createServices(tester, ads: ads);
+    final container = await launchApp(tester, services);
+    await tap(tester, find.text('Custom'), 8);
+    expect(find.byType(CustomAmountSheet), findsOneWidget);
+    await back(tester);
+    expect(find.byType(CustomAmountSheet), findsNothing);
+    expect(ads.actions, isEmpty);
+    expect(container.read(todayTotalProvider), 0);
+
+    await tap(tester, find.text('Custom'), 8);
+    await tap(tester, find.text('Add 300 ml'), 12);
+    expect(container.read(todayTotalProvider), 300);
+    expect(ads.actions, ['custom_add']);
+    await unmount(tester);
   });
 
   for (final lang in ['de', 'tr']) {

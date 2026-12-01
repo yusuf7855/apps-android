@@ -136,7 +136,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get trendTitle => '30 günlük gidişat';
 
   @override
-  String get unlockStats => 'Tüm geçmişi Premium ile aç';
+  String get unlockStats => 'Premium ile tüm geçmiş';
 
   @override
   String days(int count) {

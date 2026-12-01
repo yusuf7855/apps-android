@@ -14,6 +14,7 @@ import 'package:water_app/state/providers.dart';
 Future<CoreServices> createServices(
   WidgetTester tester, {
   NotificationService? notifications,
+  AdsService? ads,
   String? locale,
 }) async {
   late CoreServices services;
@@ -28,7 +29,7 @@ Future<CoreServices> createServices(
         osVersion: 'test',
         deviceModel: 'test',
       ),
-      ads: NoopAdsService(),
+      ads: ads ?? NoopAdsService(),
       notifications: notifications ?? NoopNotificationService(),
       startTimers: false,
     );
@@ -52,6 +53,14 @@ Future<void> seedWater(
       await repo.restore(i);
     }
   });
+}
+
+/// An ads service that records where interstitials were offered.
+class RecordingAds extends NoopAdsService {
+  final actions = <String>[];
+
+  @override
+  Future<void> onAction(String placement) async => actions.add(placement);
 }
 
 /// Lets real async work (database I/O) finish, then advances frames.

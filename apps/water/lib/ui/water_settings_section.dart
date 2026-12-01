@@ -101,9 +101,9 @@ class WaterSettingsSection extends ConsumerWidget {
             icon: Icons.timelapse_rounded,
             color: const Color(0xFFF97316),
             title: l10n.interval,
-            // A value and a sheet: a dropdown here ran off the row with
-            // large text or a long language.
-            trailing: _Value(l10n.everyHours(profile.intervalHours)),
+            // The value under the title and a sheet: a dropdown here ran
+            // off the row with large text or a long language.
+            subtitle: l10n.everyHours(profile.intervalHours),
             onTap: () async {
               final hours = await showAppSheet<int>(
                 context,

@@ -83,7 +83,7 @@
   "statLongest": "En uzun seri",
   "statTotal": "Tamamlanan",
   "trendTitle": "30 günlük gidişat",
-  "unlockStats": "Detaylı istatistikleri Premium ile aç",
+  "unlockStats": "Premium ile detaylı istatistik",
 
   "milestone": "🔥 {count} günlük seri! Böyle devam!",
   "@milestone": { "placeholders": { "count": { "type": "int" } } },
