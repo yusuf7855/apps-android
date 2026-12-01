@@ -5,7 +5,6 @@
   "navDhikr": "Dhikr",
   "navStats": "Statistik",
   "navSettings": "Einstellungen",
-
   "today": "Heute",
   "yesterday": "Gestern",
   "todayOfGoal": "{count} / {goal}",
@@ -30,7 +29,6 @@
   "customTargetHint": "1 bis 9999",
   "numberTooLow": "Mindestens 1",
   "numberTooHigh": "Höchstens {max}",
-
   "guidedShort": "Nach dem Gebet",
   "guidedTitle": "Tasbihat nach dem Gebet",
   "guidedSubtitle": "Je 33-mal Subhanallah, Alhamdulillah und Allahu Akbar, dann die abschließenden Worte",
@@ -38,7 +36,6 @@
   "guidedClosing": "Zur Vervollständigung der Hundert",
   "guidedAccept": "Möge Allah es annehmen",
   "guidedAgain": "Neu beginnen",
-
   "dhikrTitle": "Dhikr",
   "presetsSection": "Dhikr",
   "customSection": "Eigene",
@@ -62,7 +59,6 @@
   "dhikrAdded": "{name} hinzugefügt",
   "dhikrDeleted": "Dhikr gelöscht",
   "undo": "Rückgängig",
-
   "statsTitle": "Statistik",
   "goalLeft": "{count, plural, =1{Noch 1 bis zum Tagesziel} other{Noch {count} bis zum Tagesziel}}",
   "goalReached": "Tagesziel erreicht",
@@ -86,16 +82,15 @@
   "rangeLockedBody": "30-Tage-Statistik gibt es mit Premium.",
   "emptyStatsTitle": "Noch nichts gezählt",
   "emptyStatsBody": "Deine Tage, deine Serie und deine Summen erscheinen hier, sobald du zu zählen beginnst.",
-
   "themesTitle": "Tasbih-Designs",
-  "themesBody": "Hell und dunkel richten sich nach deinem Handy. Die Perlen-Designs gibt es mit Premium.",
+  "themesBody": "Hell und dunkel richten sich nach deinem Handy.",
+  "themesPremiumNote": "Die Perlen-Designs gibt es mit Premium.",
   "themeInUse": "Aktiv",
   "paletteClassic": "Roségold",
   "paletteOlive": "Olivenholz",
   "paletteNight": "Nacht",
   "paletteRose": "Rose",
   "paletteEmerald": "Smaragd",
-
   "tesbihSection": "Tasbih",
   "dailyGoal": "Tagesziel",
   "dailyGoalSub": "Der Ring am Zähler füllt sich bis dorthin",
@@ -113,19 +108,16 @@
   "notificationsOffIos": "Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
   "reminderTitle": "Tasbih",
   "reminderBody": "Dein Dhikr für heute wartet auf dich",
-
   "onboarding1Title": "Zähle deinen Dhikr in Ruhe",
   "onboarding1Body": "Tippe irgendwo auf die untere Hälfte: ein leichtes Vibrieren bei jeder Zählung, ein deutliches am Ende jeder Runde.",
   "onboarding2Title": "Tasbihat nach dem Gebet",
   "onboarding2Body": "33 Subhanallah, 33 Alhamdulillah, 33 Allahu Akbar: es geht von selbst weiter.",
   "onboarding3Title": "Jeden Tag ein wenig",
   "onboarding3Body": "Ein Tagesziel, deine Serie und, wenn du möchtest, eine sanfte Erinnerung.",
-
   "paywallF1": "Perlen-Designs: Olivenholz, Nacht, Rose, Smaragd",
   "paywallF2": "Unbegrenzt eigene Dhikr",
   "paywallF3": "Der ganze Verlauf und die 30-Tage-Statistik",
   "paywallF4": "Keine Werbung",
-
   "dhikrSubhanallah": "Subhanallah",
   "dhikrSubhanallahMeaning": "Gepriesen sei Allah",
   "dhikrAlhamdulillah": "Alhamdulillah",

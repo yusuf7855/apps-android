@@ -5,7 +5,6 @@
   "navDhikr": "Dhikr",
   "navStats": "Estadísticas",
   "navSettings": "Ajustes",
-
   "today": "Hoy",
   "yesterday": "Ayer",
   "todayOfGoal": "{count} / {goal}",
@@ -30,7 +29,6 @@
   "customTargetHint": "De 1 a 9999",
   "numberTooLow": "Debe ser al menos 1",
   "numberTooHigh": "Como máximo {max}",
-
   "guidedShort": "Tras la oración",
   "guidedTitle": "Tasbihat tras la oración",
   "guidedSubtitle": "Subhanallah, Alhamdulillah y Allahu Akbar, 33 veces cada uno, y después las palabras finales",
@@ -38,7 +36,6 @@
   "guidedClosing": "Para completar las cien",
   "guidedAccept": "Que Allah lo acepte",
   "guidedAgain": "Empezar de nuevo",
-
   "dhikrTitle": "Dhikr",
   "presetsSection": "Dhikr",
   "customSection": "Los tuyos",
@@ -62,7 +59,6 @@
   "dhikrAdded": "{name} añadido",
   "dhikrDeleted": "Dhikr eliminado",
   "undo": "Deshacer",
-
   "statsTitle": "Estadísticas",
   "goalLeft": "{count, plural, =1{Te falta 1 para tu meta diaria} other{Te faltan {count} para tu meta diaria}}",
   "goalReached": "Meta diaria alcanzada",
@@ -86,16 +82,15 @@
   "rangeLockedBody": "Las estadísticas de 30 días vienen con Premium.",
   "emptyStatsTitle": "Aún no has contado nada",
   "emptyStatsBody": "Tus días, tu racha y tus totales aparecerán aquí en cuanto empieces a contar.",
-
   "themesTitle": "Temas del tasbih",
-  "themesBody": "El modo claro y el oscuro siguen a tu teléfono. Los temas de cuentas vienen con Premium.",
+  "themesBody": "El modo claro y el oscuro siguen a tu teléfono.",
+  "themesPremiumNote": "Los temas de cuentas vienen con Premium.",
   "themeInUse": "En uso",
   "paletteClassic": "Oro rosa",
   "paletteOlive": "Madera de olivo",
   "paletteNight": "Noche",
   "paletteRose": "Rosa",
   "paletteEmerald": "Esmeralda",
-
   "tesbihSection": "Tasbih",
   "dailyGoal": "Meta diaria",
   "dailyGoalSub": "El anillo del contador se va llenando hacia ella",
@@ -113,19 +108,16 @@
   "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › {app} › Notificaciones.",
   "reminderTitle": "Tasbih",
   "reminderBody": "Tu dhikr de hoy te está esperando",
-
   "onboarding1Title": "Cuenta tu dhikr con calma",
   "onboarding1Body": "Toca en cualquier parte de la mitad inferior: una vibración suave con cada cuenta y una más firme al final de cada vuelta.",
   "onboarding2Title": "Tasbihat tras la oración",
   "onboarding2Body": "33 Subhanallah, 33 Alhamdulillah, 33 Allahu Akbar: avanza solo.",
   "onboarding3Title": "Un poco cada día",
   "onboarding3Body": "Una meta diaria, tu racha y, si quieres, un recordatorio amable.",
-
   "paywallF1": "Temas de cuentas: madera de olivo, noche, rosa, esmeralda",
   "paywallF2": "Dhikr propios ilimitados",
   "paywallF3": "Todo tu historial y estadísticas de 30 días",
   "paywallF4": "Sin anuncios",
-
   "dhikrSubhanallah": "Subhanallah",
   "dhikrSubhanallahMeaning": "Gloria a Allah",
   "dhikrAlhamdulillah": "Alhamdulillah",

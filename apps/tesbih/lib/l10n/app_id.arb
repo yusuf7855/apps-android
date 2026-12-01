@@ -5,7 +5,6 @@
   "navDhikr": "Dzikir",
   "navStats": "Statistik",
   "navSettings": "Pengaturan",
-
   "today": "Hari ini",
   "yesterday": "Kemarin",
   "todayOfGoal": "{count} / {goal}",
@@ -30,7 +29,6 @@
   "customTargetHint": "1 sampai 9999",
   "numberTooLow": "Minimal 1",
   "numberTooHigh": "Maksimal {max}",
-
   "guidedShort": "Setelah salat",
   "guidedTitle": "Dzikir setelah salat",
   "guidedSubtitle": "Subhanallah, Alhamdulillah, dan Allahu Akbar masing-masing 33 kali, lalu kalimat penutup",
@@ -38,7 +36,6 @@
   "guidedClosing": "Untuk menggenapkan seratus",
   "guidedAccept": "Semoga Allah menerimanya",
   "guidedAgain": "Mulai lagi",
-
   "dhikrTitle": "Dzikir",
   "presetsSection": "Dzikir",
   "customSection": "Dzikirmu sendiri",
@@ -62,7 +59,6 @@
   "dhikrAdded": "{name} ditambahkan",
   "dhikrDeleted": "Dzikir dihapus",
   "undo": "Urungkan",
-
   "statsTitle": "Statistik",
   "goalLeft": "{count, plural, other{{count} lagi menuju target harian}}",
   "goalReached": "Target harian tercapai",
@@ -86,16 +82,15 @@
   "rangeLockedBody": "Statistik 30 hari tersedia dengan Premium.",
   "emptyStatsTitle": "Belum ada hitungan",
   "emptyStatsBody": "Hari-hari, rangkaian beruntun, dan totalmu akan muncul di sini setelah kamu mulai menghitung.",
-
   "themesTitle": "Tema tasbih",
-  "themesBody": "Terang dan gelap mengikuti ponselmu. Tema tasbih tersedia dengan Premium.",
+  "themesBody": "Terang dan gelap mengikuti ponselmu.",
+  "themesPremiumNote": "Tema tasbih tersedia dengan Premium.",
   "themeInUse": "Dipakai",
   "paletteClassic": "Emas mawar",
   "paletteOlive": "Kayu zaitun",
   "paletteNight": "Malam",
   "paletteRose": "Mawar",
   "paletteEmerald": "Zamrud",
-
   "tesbihSection": "Tasbih",
   "dailyGoal": "Target harian",
   "dailyGoalSub": "Cincin di penghitung terisi menuju target",
@@ -113,19 +108,16 @@
   "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
   "reminderTitle": "Tasbih",
   "reminderBody": "Dzikirmu hari ini sedang menunggumu",
-
   "onboarding1Title": "Berdzikir dengan tenang",
   "onboarding1Body": "Ketuk di mana saja di bagian bawah layar: getaran lembut di setiap hitungan, getaran lebih tegas di akhir setiap putaran.",
   "onboarding2Title": "Dzikir setelah salat",
   "onboarding2Body": "33 Subhanallah, 33 Alhamdulillah, 33 Allahu Akbar: berlanjut dengan sendirinya.",
   "onboarding3Title": "Sedikit setiap hari",
   "onboarding3Body": "Target harian, hari beruntunmu, dan jika mau, pengingat yang lembut.",
-
   "paywallF1": "Tema tasbih: kayu zaitun, malam, mawar, zamrud",
   "paywallF2": "Dzikir sendiri tanpa batas",
   "paywallF3": "Seluruh riwayat dan statistik 30 hari",
   "paywallF4": "Tanpa iklan",
-
   "dhikrSubhanallah": "Subhanallah",
   "dhikrSubhanallahMeaning": "Maha Suci Allah",
   "dhikrAlhamdulillah": "Alhamdulillah",

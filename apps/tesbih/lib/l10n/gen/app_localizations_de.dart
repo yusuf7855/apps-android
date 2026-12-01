@@ -327,8 +327,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themesTitle => 'Tasbih-Designs';
 
   @override
-  String get themesBody =>
-      'Hell und dunkel richten sich nach deinem Handy. Die Perlen-Designs gibt es mit Premium.';
+  String get themesBody => 'Hell und dunkel richten sich nach deinem Handy.';
+
+  @override
+  String get themesPremiumNote => 'Die Perlen-Designs gibt es mit Premium.';
 
   @override
   String get themeInUse => 'Aktiv';

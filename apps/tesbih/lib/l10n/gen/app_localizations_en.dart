@@ -325,8 +325,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themesTitle => 'Tasbih themes';
 
   @override
-  String get themesBody =>
-      'Light and dark follow your phone. The bead themes come with Premium.';
+  String get themesBody => 'Light and dark follow your phone.';
+
+  @override
+  String get themesPremiumNote => 'The bead themes come with Premium.';
 
   @override
   String get themeInUse => 'In use';

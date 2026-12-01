@@ -53,7 +53,12 @@ class ThemesPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  l10n.themesBody,
+                  // "…come with Premium" only where premium can be bought
+                  // and isn't owned (no payments: every theme is open).
+                  ref.watch(premiumAvailableProvider) &&
+                          !ref.watch(premiumProvider)
+                      ? '${l10n.themesBody} ${l10n.themesPremiumNote}'
+                      : l10n.themesBody,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

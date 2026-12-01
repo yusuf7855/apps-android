@@ -321,8 +321,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themesTitle => 'Tesbih temaları';
 
   @override
-  String get themesBody =>
-      'Açık ve koyu tema telefonuna uyar. Tesbih temaları Premium ile gelir.';
+  String get themesBody => 'Açık ve koyu tema telefonuna uyar.';
+
+  @override
+  String get themesPremiumNote => 'Tesbih temaları Premium ile gelir.';
 
   @override
   String get themeInUse => 'Kullanılıyor';

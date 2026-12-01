@@ -609,8 +609,14 @@ abstract class AppLocalizations {
   /// No description provided for @themesBody.
   ///
   /// In en, this message translates to:
-  /// **'Light and dark follow your phone. The bead themes come with Premium.'**
+  /// **'Light and dark follow your phone.'**
   String get themesBody;
+
+  /// No description provided for @themesPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The bead themes come with Premium.'**
+  String get themesPremiumNote;
 
   /// No description provided for @themeInUse.
   ///

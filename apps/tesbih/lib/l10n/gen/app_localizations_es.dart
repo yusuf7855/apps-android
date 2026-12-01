@@ -326,8 +326,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themesTitle => 'Temas del tasbih';
 
   @override
-  String get themesBody =>
-      'El modo claro y el oscuro siguen a tu teléfono. Los temas de cuentas vienen con Premium.';
+  String get themesBody => 'El modo claro y el oscuro siguen a tu teléfono.';
+
+  @override
+  String get themesPremiumNote => 'Los temas de cuentas vienen con Premium.';
 
   @override
   String get themeInUse => 'En uso';

@@ -324,8 +324,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get themesTitle => 'Tema tasbih';
 
   @override
-  String get themesBody =>
-      'Terang dan gelap mengikuti ponselmu. Tema tasbih tersedia dengan Premium.';
+  String get themesBody => 'Terang dan gelap mengikuti ponselmu.';
+
+  @override
+  String get themesPremiumNote => 'Tema tasbih tersedia dengan Premium.';
 
   @override
   String get themeInUse => 'Dipakai';
