@@ -268,6 +268,61 @@ void main() {
       expect(find.byType(PaywallPage), findsOneWidget);
       await _unmount(tester);
     });
+
+    testWidgets('paywall on a 360 × 640 phone, Turkish, text × 1.3: plan '
+        'titles stay whole, only the button is pinned', (tester) async {
+      final services = await _services(tester, _config());
+      await tester.runAsync(() => services.kv.set('settings_locale', 'tr'));
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final container = await _launch(tester, services);
+      tester.view.physicalSize = const Size(1080, 1920);
+      unawaited(container.read(routerProvider).push('/paywall?source=test'));
+      await _pump(tester, 16);
+      expect(find.byType(PaywallPage), findsOneWidget);
+
+      // "Yıllık" with its "%85 tasarruf" badge: the badge moves under the
+      // title instead of breaking it (and nothing overflows).
+      final annual = find.text('Yıllık');
+      await tester.scrollUntilVisible(
+        annual,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await _pump(tester, 2);
+      final badge = find.textContaining('tasarruf');
+      expect(
+        tester.getRect(badge).top,
+        greaterThanOrEqualTo(tester.getRect(annual).bottom - 1),
+      );
+
+      // Restore, terms and the auto-renew note scroll with the plans; the
+      // footer is the purchase button alone.
+      final restore = find.text('Satın alımları geri yükle');
+      await tester.scrollUntilVisible(
+        restore,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        find.descendant(of: find.byType(ListView), matching: restore),
+        findsOneWidget,
+      );
+      final scaffold = tester.widget<Scaffold>(
+        find.descendant(
+          of: find.byType(PaywallPage),
+          matching: find.byType(Scaffold),
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byWidget(scaffold.bottomNavigationBar!),
+          matching: find.byType(TextButton),
+        ),
+        findsNothing,
+      );
+      await _unmount(tester);
+    });
   });
 
   testWidgets('Android pages scroll with clamping physics, not bouncing', (
