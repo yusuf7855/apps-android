@@ -1,0 +1,114 @@
+12-01 13:47:41.180 E/pfactory.prayer(16618): Not starting debugger since process cannot load the jdwp agent.
+12-01 13:47:41.659 E/ashmem  (16618): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 13:47:41.848 W/pfactory.prayer(16618): type=1400 audit(0.0:189): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c226,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.prayer
+12-01 13:47:44.869 E/ImeBackDispatcher(16618): Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: 44369553
+12-01 13:48:00.160 W/pfactory.prayer(16618): Failed to find entry 'classes.dex': Entry not found
+12-01 13:48:00.680 E/adservices(16618): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 13:48:01.918 W/chromium(16618): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 13:48:52.168 E/pfactory.prayer(17035): Not starting debugger since process cannot load the jdwp agent.
+12-01 13:48:52.327 E/ashmem  (17035): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 13:48:52.420 W/pfactory.prayer(17035): type=1400 audit(0.0:197): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c227,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.prayer
+12-01 13:49:00.512 W/pfactory.prayer(17035): Failed to find entry 'classes.dex': Entry not found
+12-01 13:49:00.806 E/adservices(17035): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 13:49:02.056 W/chromium(17035): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 13:49:57.591 E/pfactory.prayer(17462): Not starting debugger since process cannot load the jdwp agent.
+12-01 13:49:57.750 E/ashmem  (17462): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 13:49:57.800 W/pfactory.prayer(17462): type=1400 audit(0.0:205): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c228,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.prayer
+12-01 13:50:05.835 W/pfactory.prayer(17462): Failed to find entry 'classes.dex': Entry not found
+12-01 13:50:06.003 E/adservices(17462): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 13:50:06.949 W/chromium(17462): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 13:50:59.719 W/WindowOnBackDispatcher(17462): sendCancelIfRunning: isInProgress=false callback=t70@8fc5eb0
+12-01 13:51:24.976 E/pfactory.prayer(18060): Not starting debugger since process cannot load the jdwp agent.
+12-01 13:51:25.218 E/ashmem  (18060): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-01 13:51:25.304 W/pfactory.prayer(18060): type=1400 audit(0.0:213): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=28851 scontext=u:r:untrusted_app:s0:c229,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.appfactory.prayer
+12-01 13:51:33.204 W/pfactory.prayer(18060): Failed to find entry 'classes.dex': Entry not found
+12-01 13:51:33.500 E/adservices(18060): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-01 13:51:34.697 W/chromium(18060): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 13:52:10.793 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=t70@686e0c6
+12-01 13:52:11.208 W/InteractionJankMonitor(18060): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.appfactory.prayer
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424649, 11762296, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424678, 6188338, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424700, 1524922, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424729, 1827090, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424751, 6377632, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424780, 6077841, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424802, 6383508, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424831, 2469634, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424853, 6324635, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424882, 8775386, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424904, 9865928, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424933, 5339429, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:11.483 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6424955, 5429721, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425508, 13999895, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425537, 6965854, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425559, 6184480, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425595, 5942939, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425624, 5484898, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425653, 5982023, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425682, 7060316, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425711, 6360858, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425740, 6944984, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425769, 6196484, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425798, 12064110, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425820, 5694569, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:24.215 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6425842, 7866528, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426779, 5474276, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426808, 5529069, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426830, 5828695, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426859, 7464695, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426881, 6506404, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426910, 7559238, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426932, 9859531, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426961, 6277573, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6426983, 5394449, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427012, 5826116, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427034, 7262325, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:54.233 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427085, 15721785, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:52:58.950 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@5edc386
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427465, 5423812, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427487, 6536105, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427502, 5706022, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427524, 5114606, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427539, 5464690, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427561, 6070232, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427576, 9661900, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427598, 5673400, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427613, 3642193, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427635, 7416610, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427650, 6435361, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427672, 6611570, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:52:59.232 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6427687, 6958279, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed App frame:UNKNOWN: 3, 6428877, 20643893, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:UNKNOWN: 3, 6428877, 20643893, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6428906, 7005935, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6428928, 5239477, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6428957, 6535853, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6428979, 5803604, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429008, 9605896, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429030, 6945855, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429059, 6022481, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429081, 6476523, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429110, 5551565, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429132, 5991524, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429161, 5946692, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:14.598 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429183, 5555276, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.appfactory.prayer>
+12-01 13:53:19.340 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@5edc386
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429529, 3007138, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429551, 5368430, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429566, 5771223, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429588, 6115598, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429603, 5506641, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429625, 6821766, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429640, 7356684, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429662, 3348309, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429684, 2456185, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429699, 1696894, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429721, 5941186, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429736, 5507354, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:19.633 W/FrameTracker(18060): Missed SF frame:JANK_COMPOSER, 6429758, 10699104, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@com.appfactory.prayer>
+12-01 13:53:29.594 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=t70@686e0c6
+12-01 13:53:29.598 W/RemoteInputConnectionImpl(18060): getSurroundingText on inactive InputConnection
+12-01 13:53:29.616 W/RemoteInputConnectionImpl(18060): requestCursorUpdates on inactive InputConnection
+12-01 13:53:30.039 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@5edc386
+12-01 13:53:51.358 W/WindowOnBackDispatcher(18060): sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@f93bfe7
+12-01 13:53:51.365 E/FlutterGeolocator(18060): Geolocator position updates stopped
