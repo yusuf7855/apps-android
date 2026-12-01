@@ -253,6 +253,23 @@ class Store {
   // ----------------------------------------------------------------- stats
 
   /// Per-day DAU and new installs for the last [days] days, plus top events.
+  /// The latest `app_error` events (what the apps report for exceptions
+  /// they caught), newest first; all apps when [appId] is null.
+  Future<List<Map<String, dynamic>>> recentErrors({
+    String? appId,
+    required Duration within,
+    int limit = 40,
+  }) {
+    final since = DateTime.now().toUtc().subtract(within);
+    var q = where
+        .eq('name', 'app_error')
+        .gte('receivedAt', since)
+        .sortBy('receivedAt', descending: true)
+        .limit(limit);
+    if (appId != null) q = q.eq('appId', appId);
+    return events.find(q).toList();
+  }
+
   Future<Map<String, Object?>> stats(String appId, int days) async {
     final now = DateTime.now().toUtc();
     final since = DateTime.utc(now.year, now.month, now.day - days + 1);

@@ -26,6 +26,7 @@ class SetupView extends ConsumerWidget {
               ),
               child: SkyBackground(
                 phase: 0.2,
+                showSunAndMoon: false,
                 child: SafeArea(
                   bottom: false,
                   child: Padding(

@@ -181,6 +181,38 @@ void main() {
       expect((await send('POST', '/v1/events', tooMany)).statusCode, 400);
     });
 
+    test('recent app_error events can be listed', () async {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final res = await send('POST', '/v1/events', {
+        'appId': 'water',
+        'installId': '2b4e28ba-2fa1-11d2-883f-0016d3cca427',
+        'platform': 'android',
+        'appVersion': '1.0.0',
+        'build': 1,
+        'locale': 'tr-TR',
+        'events': [
+          {
+            'name': 'app_error',
+            'props': {'type': 'StateError', 'message': 'boom', 'fatal': false},
+            'ts': now,
+          },
+        ],
+      });
+      expect(res.statusCode, 202, reason: res.body);
+      final errors = await store.recentErrors(
+        appId: 'water',
+        within: const Duration(hours: 1),
+      );
+      expect(errors.single['props']['type'], 'StateError');
+      expect(
+        await store.recentErrors(
+          appId: 'habit',
+          within: const Duration(hours: 1),
+        ),
+        isEmpty,
+      );
+    });
+
     test('stats aggregate DAU and top events', () async {
       final res = await get(
         '/v1/admin/stats/habit?days=7',

@@ -643,7 +643,17 @@ if [ "$MODE" = "all" ]; then
   done <<<"$PM2_BAD"
 fi
 
+# Recent app_error events the apps sent (exceptions caught in release
+# builds, which are otherwise silent). Needs the API image and MongoDB.
+app_errors() {
+  [ -d "$APP_DIR" ] || return 0
+  (cd "$APP_DIR" && docker compose -p apps-android ps --status running mongo 2>/dev/null | grep -q mongo) || return 0
+  say "Uygulama hataları (son 48 saat)"
+  (cd "$APP_DIR" && docker compose -p apps-android run --rm --entrypoint /app/admin api errors all 48 2>&1 | tail -n 40) || true
+}
+
 if [ "$MODE" = "report" ]; then
+  app_errors
   say "Sadece rapor modu: hiçbir şey değiştirilmedi."
   exit 0
 fi
@@ -777,6 +787,7 @@ done
 if [ "$healthy" = 1 ]; then
   ok "API sağlıklı: http://127.0.0.1:$API_PORT/health"
   docker compose -p apps-android run --rm --entrypoint /app/admin api seed seed/apps.json 2>&1 | tail -n 3
+  app_errors
 else
   warn "API 3 dakikada ayağa kalkmadı. Son loglar:"
   docker compose -p apps-android logs --tail 30 api mongo 2>&1 | sed 's/^/      /'

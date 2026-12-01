@@ -625,11 +625,7 @@ void main() {
       await pumpFrames(tester, 6);
 
       final nav = find.byType(NavigationDestination);
-      // The shared settings screen shows the language name unconstrained
-      // ("Bahasa Indonesia" is wider than a small phone in the test font):
-      // a core limitation, so Indonesian checks the app's own tabs only.
-      final tabs = lang == 'id' ? 3 : 4;
-      for (var i = 1; i < tabs; i++) {
+      for (var i = 1; i < 4; i++) {
         await tester.tap(nav.at(i));
         await pumpFrames(tester, 12);
         await tester.drag(

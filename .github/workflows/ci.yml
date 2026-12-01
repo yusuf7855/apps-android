@@ -3,6 +3,10 @@ name: CI
 on:
   push:
     branches: [main]
+    # Docs-only pushes would only cancel a running build (see concurrency).
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
   pull_request:
   workflow_dispatch:
 
