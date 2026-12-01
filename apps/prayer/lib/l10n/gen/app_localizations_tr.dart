@@ -22,25 +22,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navSettings => 'Ayarlar';
 
   @override
-  String get onboarding1Title => 'Güvenebileceğin namaz vakitleri';
+  String get onboarding1Title => 'Güvenebileceğiniz namaz vakitleri';
 
   @override
   String get onboarding1Body =>
-      'Diyanet, Müslüman Dünya Birliği, Kemenag ve diğer yöntemlerle telefonunda hesaplanır. İnternetsiz, dünyanın her yerinde çalışır.';
+      'Diyanet, Müslüman Dünya Birliği, Kemenag ve diğer yöntemlerle telefonunuzda hesaplanır. İnternet olmadan, dünyanın her yerinde çalışır.';
 
   @override
-  String get onboarding2Title => 'Hiçbir vakti kaçırma';
+  String get onboarding2Title => 'Hiçbir vakti kaçırmayın';
 
   @override
   String get onboarding2Body =>
-      'Vakit girince nazik bir bildirim, istersen öncesinde hatırlatma ve her gün Kur\'an\'dan bir ayet.';
+      'Vakit girince nazik bir bildirim, isterseniz öncesinde bir hatırlatma ve her gün Kur\'an\'dan bir ayet.';
 
   @override
-  String get onboarding3Title => 'Ramazan\'da yanında';
+  String get onboarding3Title => 'Ramazan\'da yanınızda';
 
   @override
   String get onboarding3Body =>
-      'İftar ve sahur geri sayımı, ayın tam imsakiyesi ve her gün için bir ayet.';
+      'İftar ve sahur geri sayımı, ayın tam imsakiyesi ve Ramazan\'ın her günü için bir ayet.';
 
   @override
   String get paywallF1 => 'Sınırsız favori ayet';

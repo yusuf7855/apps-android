@@ -59,10 +59,9 @@ class _Today extends ConsumerWidget {
       const _QiblaTile(),
     ];
     return Scaffold(
+      // Platform physics (no forced bounce: on Android it let the page be
+      // dragged far off screen).
       body: CustomScrollView(
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
         slivers: [
           const SliverToBoxAdapter(child: _SkyHeader()),
           SliverPadding(
