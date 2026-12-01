@@ -347,7 +347,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statQuality => 'Ø Qualität';
 
   @override
-  String get statConsistency => 'Regelmäßigkeit';
+  String get statConsistency => 'Rhythmus';
 
   @override
   String get statDebt => 'Schlafschuld';

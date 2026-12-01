@@ -91,34 +91,39 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         mainAxisSize: MainAxisSize.min,
         children: [
           const BannerAdSlot(placement: 'home'),
-          NavigationBar(
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: (i) {
-              Haptics.selection();
-              shell.goBranch(i, initialLocation: i == shell.currentIndex);
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.timer_outlined),
-                selectedIcon: const Icon(Icons.timer_rounded),
-                label: l10n.navTimer,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.history_rounded),
-                selectedIcon: const Icon(Icons.history_toggle_off_rounded),
-                label: l10n.navHistory,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.insights_outlined),
-                selectedIcon: const Icon(Icons.insights_rounded),
-                label: l10n.navStats,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings_rounded),
-                label: l10n.navSettings,
-              ),
-            ],
+          // Tab labels grow with the text size only so far: past that
+          // "Statistik" broke over two lines and out of the bar.
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.1,
+            child: NavigationBar(
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) {
+                Haptics.selection();
+                shell.goBranch(i, initialLocation: i == shell.currentIndex);
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.timer_outlined),
+                  selectedIcon: const Icon(Icons.timer_rounded),
+                  label: l10n.navTimer,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.history_rounded),
+                  selectedIcon: const Icon(Icons.history_toggle_off_rounded),
+                  label: l10n.navHistory,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.insights_outlined),
+                  selectedIcon: const Icon(Icons.insights_rounded),
+                  label: l10n.navStats,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_rounded),
+                  label: l10n.navSettings,
+                ),
+              ],
+            ),
           ),
         ],
       ),

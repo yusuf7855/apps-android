@@ -357,6 +357,25 @@ void main() {
     await _unmount(tester);
   });
 
+  testWidgets('German at large text on a small phone: "Heute Nacht" stays '
+      'on one line in the tab bar', (tester) async {
+    final services = await _services(tester, locale: 'de');
+    await _launch(tester, services, textScale: 1.3, small: true);
+    // At 130 % it broke over two lines and out of the bar; the tab labels
+    // grow to 110 % at most (the test font is too wide to check the line).
+    final label = find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Heute Nacht'),
+    );
+    expect(MediaQuery.textScalerOf(tester.element(label)).scale(10), 11);
+    expect(
+      MediaQuery.textScalerOf(tester.element(find.text('Guten Morgen')))
+          .scale(10),
+      13,
+    );
+    await _unmount(tester);
+  });
+
   testWidgets("Settings' footer uses the Turkish name", (tester) async {
     final services = await _services(tester, locale: 'tr');
     await _launch(tester, services);
