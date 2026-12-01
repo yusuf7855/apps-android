@@ -37,7 +37,7 @@ class _DhikrBody extends ConsumerWidget {
     final theme = Theme.of(context);
     final custom = ref.watch(customDhikrProvider);
     final ramadan = ref.watch(ramadanDayProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final free = ref.watch(freeCustomDhikrProvider);
     final left = (free - custom.length).clamp(0, free);
 

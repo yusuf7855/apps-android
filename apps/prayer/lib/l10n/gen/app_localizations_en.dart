@@ -165,7 +165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'The angle is measured clockwise from true north. Find north with your phone\'s compass app (or the sun), then face this angle. A live compass inside the app is coming.';
+      'The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.';
 
   @override
   String get notifPromptTitle => 'Shall we let you know at prayer time?';
@@ -300,7 +300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentCities => 'Recent';
 
   @override
-  String get popularCities => 'Popular';
+  String get popularCities => 'Largest cities';
 
   @override
   String get searchResults => 'Results';
@@ -312,22 +312,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Location wasn\'t allowed. Pick your city from the list instead.';
+      'Try again, or pick your city from the list below.';
 
   @override
-  String get locationOffTitle => 'Location is off';
+  String get locationOffTitle => 'Location services are off';
 
   @override
   String get locationDisabledBody =>
-      'Location services are turned off on this phone. Turn them on in settings, or pick your city from the list.';
+      'Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Location access was declined for this app. You can allow it in settings, or simply pick your city from the list.';
+      'Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.';
 
   @override
   String get locationFailed =>
-      'Couldn\'t get your location. Pick your city from the list instead.';
+      'Your phone couldn\'t get a location just now. Pick your city from the list instead — it only takes a moment.';
 
   @override
   String get openSettings => 'Open settings';
@@ -835,4 +835,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'All open-source licences';
+
+  @override
+  String get locating => 'Finding your location…';
+
+  @override
+  String get locatingHint => 'This can take a few seconds';
+
+  @override
+  String locationFound(String place) {
+    return 'Found: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Preparing your prayer times…';
+
+  @override
+  String get locationDeniedTitle => 'Location wasn\'t allowed';
+
+  @override
+  String get locationBlockedTitle => 'Location is off for this app';
+
+  @override
+  String get locationNotFoundTitle => 'Couldn\'t find your location';
+
+  @override
+  String get pickFromList => 'Pick from the list';
+
+  @override
+  String get browseTurkeyTitle => 'Turkey by province and district';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provinces · $count districts, as on Diyanet\'s list';
+  }
+
+  @override
+  String get provincesTitle => 'Choose a province';
+
+  @override
+  String get provinceSearchHint => 'Province or plate number';
+
+  @override
+  String districtCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count districts',
+      one: '1 district',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get districtSearchHint => 'Search districts';
+
+  @override
+  String get provinceCentre => 'Province centre';
+
+  @override
+  String get cityCentre => 'City centre';
+
+  @override
+  String get nearbyCities => 'In your region';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Nothing matches \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Turn $degrees° to the right';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Turn $degrees° to the left';
+  }
+
+  @override
+  String get qiblaAligned => 'You\'re facing the Qibla';
+
+  @override
+  String get qiblaWaiting => 'Starting the compass…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla at $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Calibrate the compass: move your phone in a figure 8 a few times.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Metal or a magnet may be nearby (a case, desk or car). Step away a little.';
+
+  @override
+  String get qiblaHoldFlat => 'Hold your phone flat.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Magnetic declination here ($degrees°) is taken into account.';
+  }
+
+  @override
+  String get holyThreeMonths => 'Start of the three holy months';
+
+  @override
+  String get holyRegaip => 'Laylat al-Raghaib';
+
+  @override
+  String get holyMirac => 'Laylat al-Mi\'raj';
+
+  @override
+  String get holyBerat => 'Laylat al-Bara\'at';
+
+  @override
+  String get holyRamadanStart => 'First day of Ramadan';
+
+  @override
+  String get holyQadr => 'Laylat al-Qadr';
+
+  @override
+  String get holyEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get holyEidAdha => 'Eid al-Adha';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Islamic New Year $year';
+  }
+
+  @override
+  String get holyAshura => 'Day of Ashura';
+
+  @override
+  String get holyMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Tonight: $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Tomorrow: $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'May it be a blessed night, and may your prayers be accepted.';
+
+  @override
+  String get holyQadrBody =>
+      'Better than a thousand months. May your prayers be accepted.';
+
+  @override
+  String get holyEidBody => 'Eid Mubarak in advance!';
+
+  @override
+  String get holyRamadanBody => 'The first suhoor is tonight. Ramadan Mubarak!';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Rajab, Sha\'ban and Ramadan: may these months be blessed for you.';
+
+  @override
+  String get holyDayBody => 'May it bring you goodness.';
+
+  @override
+  String get fridayTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Dhuhr is at $time ($city): a good moment to get ready for the Friday prayer.';
+  }
+
+  @override
+  String get channelHolyDays => 'Holy days and Friday';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Holy nights, Eids and the Friday reminder';
+
+  @override
+  String get holyDaysTitle => 'Holy days';
+
+  @override
+  String get holyDaysSubtitle => 'Holy nights, Eids, Islamic New Year';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Tonight';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date, evening';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Dates from the religious calendar of Turkey\'s Presidency of Religious Affairs (Diyanet). Local announcements may differ by a day.';
+
+  @override
+  String get holyDaysEmpty =>
+      'That\'s all in the current calendar. An update will bring next year\'s.';
+
+  @override
+  String get holyDaysNotify => 'Remind me of holy nights and Eids';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Before Maghrib on a holy night; the evening before an Eid or a holy day';
+
+  @override
+  String get fridayNotify => 'Friday reminder';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'On Fridays, $minutes minutes before Dhuhr';
+  }
+
+  @override
+  String get holyDaysAll => 'All holy days';
 }

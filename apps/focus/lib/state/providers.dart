@@ -128,7 +128,7 @@ final profileProvider = Provider<FocusProfile>(
 
 /// Custom durations need premium; without it the classic 25/5/15 apply.
 final customDurationsProvider = Provider<bool>(
-  (ref) => ref.watch(premiumProvider),
+  (ref) => ref.watch(premiumUnlockedProvider),
 );
 
 final timerSettingsProvider = Provider<TimerSettings>(
@@ -151,7 +151,7 @@ final rangeUnlockedProvider = Provider.family<bool, StatsRange>(
   (ref, range) => isRangeUnlocked(
     range,
     freeDays: ref.watch(freeHistoryDaysProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );
 
@@ -159,7 +159,7 @@ final rangeUnlockedProvider = Provider.family<bool, StatsRange>(
 /// `focus.freeBestHours`).
 final bestHoursUnlockedProvider = Provider<bool>(
   (ref) =>
-      ref.watch(premiumProvider) ||
+      ref.watch(premiumUnlockedProvider) ||
       ref
           .watch(remoteConfigProvider)
           .value<bool>('focus.freeBestHours', kDefaultFreeBestHours),
@@ -196,7 +196,7 @@ final freeCustomLabelsProvider = Provider<int>(
 
 final canAddCustomLabelProvider = Provider<bool>(
   (ref) =>
-      ref.watch(premiumProvider) ||
+      ref.watch(premiumUnlockedProvider) ||
       ref.watch(customLabelsProvider).length <
           ref.watch(freeCustomLabelsProvider),
 );

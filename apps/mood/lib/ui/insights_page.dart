@@ -47,7 +47,7 @@ class _InsightsPageState extends ConsumerState<InsightsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = localeTag(context);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final today = ref.watch(todayProvider);
     final all = ref.watch(allEntriesProvider);
     final days = ref.watch(daysProvider);

@@ -165,7 +165,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'L\'angle est mesuré dans le sens des aiguilles d\'une montre depuis le nord géographique. Trouve le nord avec la boussole de ton téléphone (ou le soleil), puis oriente-toi selon cet angle. Une boussole en direct dans l\'appli arrive bientôt.';
+      'L\'angle est mesuré dans le sens des aiguilles d\'une montre depuis le nord géographique. Cet appareil n\'a pas de boussole : trouve le nord avec une boussole (ou le soleil), puis tourne-toi vers cet angle.';
 
   @override
   String get notifPromptTitle => 'On te prévient à l\'heure de la prière ?';
@@ -301,7 +301,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recentCities => 'Récentes';
 
   @override
-  String get popularCities => 'Populaires';
+  String get popularCities => 'Grandes villes';
 
   @override
   String get searchResults => 'Résultats';
@@ -313,22 +313,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Position non autorisée. Choisis plutôt ta ville dans la liste.';
+      'Réessaie ou choisis ta ville dans la liste ci-dessous.';
 
   @override
   String get locationOffTitle => 'La localisation est désactivée';
 
   @override
   String get locationDisabledBody =>
-      'Les services de localisation sont désactivés sur ce téléphone. Active-les dans les réglages ou choisis ta ville dans la liste.';
+      'La localisation est désactivée sur ce téléphone. Active-la dans les réglages ou choisis simplement ta ville dans la liste.';
 
   @override
   String get locationDeniedForeverBody =>
-      'L\'accès à la position a été refusé pour cette appli. Tu peux l\'autoriser dans les réglages ou simplement choisir ta ville dans la liste.';
+      'L\'accès à la position est désactivé pour cette appli. Tu peux l\'autoriser dans les réglages ou simplement choisir ta ville dans la liste.';
 
   @override
   String get locationFailed =>
-      'Impossible d\'obtenir ta position. Choisis ta ville dans la liste.';
+      'Ton téléphone n\'a pas pu obtenir de position pour l\'instant. Choisis ta ville dans la liste, ça ne prend qu\'un instant.';
 
   @override
   String get openSettings => 'Ouvrir les réglages';
@@ -837,4 +837,247 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Toutes les licences open source';
+
+  @override
+  String get locating => 'Recherche de ta position…';
+
+  @override
+  String get locatingHint => 'Cela peut prendre quelques secondes';
+
+  @override
+  String locationFound(String place) {
+    return 'Trouvé : $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Préparation de tes horaires…';
+
+  @override
+  String get locationDeniedTitle => 'Position non autorisée';
+
+  @override
+  String get locationBlockedTitle => 'Position désactivée pour cette appli';
+
+  @override
+  String get locationNotFoundTitle => 'Position introuvable';
+
+  @override
+  String get pickFromList => 'Choisir dans la liste';
+
+  @override
+  String get browseTurkeyTitle => 'Turquie par province et district';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provinces · $count districts, comme sur la liste de la Diyanet';
+  }
+
+  @override
+  String get provincesTitle => 'Choisis une province';
+
+  @override
+  String get provinceSearchHint => 'Province ou numéro de plaque';
+
+  @override
+  String districtCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count districts',
+      one: '1 district',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get districtSearchHint => 'Chercher un district';
+
+  @override
+  String get provinceCentre => 'Chef-lieu de la province';
+
+  @override
+  String get cityCentre => 'Centre-ville';
+
+  @override
+  String get nearbyCities => 'Dans ta région';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Rien ne correspond à « $query ».';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Tiens ton téléphone à plat et tourne lentement jusqu\'à ce que la Kaaba atteigne le repère du haut. Le téléphone vibre doucement quand tu fais face à la qibla.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Tourne de $degrees° vers la droite';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Tourne de $degrees° vers la gauche';
+  }
+
+  @override
+  String get qiblaAligned => 'Tu fais face à la qibla';
+
+  @override
+  String get qiblaWaiting => 'Démarrage de la boussole…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Qibla à $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Calibre la boussole : dessine un 8 avec ton téléphone plusieurs fois.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Du métal ou un aimant est peut-être proche (coque, bureau, voiture). Éloigne-toi un peu.';
+
+  @override
+  String get qiblaHoldFlat => 'Tiens ton téléphone à plat.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'La déclinaison magnétique ici ($degrees°) est prise en compte.';
+  }
+
+  @override
+  String get holyThreeMonths => 'Début des trois mois sacrés';
+
+  @override
+  String get holyRegaip => 'Nuit de Ragaïb';
+
+  @override
+  String get holyMirac => 'Nuit du Mi\'raj';
+
+  @override
+  String get holyBerat => 'Nuit de la Bara\'a';
+
+  @override
+  String get holyRamadanStart => 'Premier jour du Ramadan';
+
+  @override
+  String get holyQadr => 'Nuit du Destin';
+
+  @override
+  String get holyEidFitr => 'Aïd al-Fitr';
+
+  @override
+  String get holyEidAdha => 'Aïd al-Adha';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Nouvel An de l\'Hégire $year';
+  }
+
+  @override
+  String get holyAshura => 'Jour d\'Achoura';
+
+  @override
+  String get holyMawlid => 'Nuit du Mawlid';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Cette nuit : $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Demain : $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Que cette nuit soit bénie et tes prières exaucées.';
+
+  @override
+  String get holyQadrBody =>
+      'Meilleure que mille mois. Que tes prières soient exaucées.';
+
+  @override
+  String get holyEidBody => 'Aïd Moubarak par avance !';
+
+  @override
+  String get holyRamadanBody =>
+      'Le premier shour est cette nuit. Ramadan Moubarak !';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Rajab, Chaabane et Ramadan : que ces mois soient bénis.';
+
+  @override
+  String get holyDayBody => 'Qu\'il t\'apporte le bien.';
+
+  @override
+  String get fridayTitle => 'Joumou\'a Moubarak';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Le Dhuhr est à $time ($city) : un bon moment pour se préparer à la prière du vendredi.';
+  }
+
+  @override
+  String get channelHolyDays => 'Jours saints et vendredi';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Nuits saintes, Aïds et rappel du vendredi';
+
+  @override
+  String get holyDaysTitle => 'Jours saints';
+
+  @override
+  String get holyDaysSubtitle => 'Nuits saintes, Aïds, Nouvel An de l\'Hégire';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dans $days jours',
+      one: 'Demain',
+      zero: 'Aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Cette nuit';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date, le soir';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Dates selon le calendrier religieux de la Présidence des affaires religieuses de Turquie (Diyanet). Les annonces locales peuvent différer d\'un jour.';
+
+  @override
+  String get holyDaysEmpty =>
+      'C\'est tout pour le calendrier actuel. Une mise à jour apportera l\'année suivante.';
+
+  @override
+  String get holyDaysNotify => 'Me rappeler les nuits saintes et les Aïds';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Avant le Maghrib d\'une nuit sainte ; la veille d\'un Aïd ou d\'un jour saint';
+
+  @override
+  String get fridayNotify => 'Rappel du vendredi';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Le vendredi, $minutes minutes avant le Dhuhr';
+  }
+
+  @override
+  String get holyDaysAll => 'Tous les jours saints';
 }

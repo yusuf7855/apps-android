@@ -400,7 +400,7 @@ final canAddCustomDhikrProvider = Provider<bool>(
   (ref) => canAddCustomDhikr(
     customCount: ref.watch(customDhikrProvider).length,
     free: ref.watch(freeCustomDhikrProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );
 
@@ -468,7 +468,7 @@ final rangeUnlockedProvider = Provider.family<bool, StatsRange>(
   (ref, range) => isRangeUnlocked(
     range,
     freeDays: ref.watch(freeHistoryDaysProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );
 
@@ -487,7 +487,7 @@ final profileProvider = Provider<TesbihProfile>(
 final paletteProvider = Provider<TesbihPalette>(
   (ref) => effectivePalette(
     ref.watch(profileProvider).palette,
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );
 

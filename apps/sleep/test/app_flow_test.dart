@@ -543,7 +543,9 @@ void main() {
     await _tap(tester, find.byType(NightTile).first, 12);
     expect(find.text('Nacht bearbeiten'), findsOneWidget);
     await scrollThrough();
-    await tester.tapAt(const Offset(180, 20)); // outside: close
+    // A sheet taller than this small screen leaves no barrier to tap:
+    // close it the way the back gesture does.
+    await tester.binding.handlePopRoute();
     await _pump(tester, 12);
     await scrollBack();
 

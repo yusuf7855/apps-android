@@ -8,6 +8,7 @@ flutter run                                      # normal
 flutter run --dart-define=DEMO_DATA=true         # örnek verilerle (dile göre şehir, favoriler, kartlar kapalı)
 flutter run --dart-define=DEMO_DATA=true --dart-define=DEMO_NOW=2027-02-20T16:40   # Ramazan günü, iftara 1 saat (şehrin yerel saati)
 flutter run --dart-define=DEMO_DATA=true --dart-define=DEMO_PREMIUM=true
+flutter run --dart-define=DEMO_DATA=true --dart-define=DEMO_FRESH=true    # ilk açılış: karşılama, dil, şehir
 flutter build web --no-web-resources-cdn --dart-define=DEMO_DATA=true
 flutter test
 node ../../tools/store_shots/shoot.cjs prayer --locales tr,en,id   # kökten de çalışır
@@ -40,15 +41,30 @@ node ../../tools/store_shots/shoot.cjs prayer --locales tr,en,id   # kökten de 
 - Hicri tarih `hijri` 3.0.1 (Ümmü'l-Kurâ) + kullanıcı ayarı −2…+2. Ramazan başlangıçları açık bir tabloda
   (`lib/data/hijri.dart`, `kRamadans`): 1448 (8 Şubat – 8 Mart 2027, bayram 9 Mart Salı, Kadir Gecesi 5 Mart akşamı)
   Diyanet takvimiyle doğrulandı; 1449/1450 Ümmü'l-Kurâ'dan, "yaklaşık" işaretli — ilan edilince güncelle.
-- Kıble: büyük daire açısı ve Kâbe'ye mesafe; canlı pusula yok (statik pusula çizimi, kuzeye göre açı).
+- Kıble: büyük daire açısı ve Kâbe'ye mesafe; **canlı pusula** (`lib/data/compass.dart`, `lib/state/compass.dart`):
+  `sensors_plus` 7.1.1 (sabit, `CompassSensors` arayüzünün arkasında; web/test: Noop) ivmeölçer + manyetometre,
+  Android'in rotation-matrix yöntemiyle eğim telafili yön, alçak geçiren filtre, Dünya Manyetik Modeli 2025 ile
+  gerçek kuzeye düzeltme (`lib/data/geomag.dart`, NOAA test değerleriyle ±0,01°), iOS'un ham manyetometresi için
+  hard-iron kalibrasyonu; hizalanınca titreşim, kalibrasyon/metal/eğim ipuçları. Pusula yoksa statik kadran.
+  iOS'ta `NSMotionUsageDescription` gerekir (`factory.json` → `motion`).
 
 ## Veri
 
-- Şehirler: `assets/data/cities.tsv` (GeoNames `cities15000` + Türkiye ilçeleri, ~34 800 yer, 7 dilde adlar), çevrimdışı,
-  aksan/büyük-küçük harf duyarsız arama (`fold.dart`: "kadikoy" → Kadıköy, "munchen" → München). Yeniden üretmek:
-  `python3 -I tool/build_cities.py <indirme klasörü>`.
-- "Konumumu kullan" `geolocator` ile bir kez, yaklaşık (coarse) konum alır, 0,01°'ye yuvarlar ve en yakın büyük şehri
-  seçer; konum saklanmaz. Web'de ve testlerde `LocationService` Noop/Fake (koşullu import).
+- Şehirler: `assets/data/cities.tsv` (GeoNames `cities15000` + Türkiye'nin **973 ilçesinin tamamı** ilçe merkezinde,
+  Diyanet listesindeki adlarıyla; 81 il resmî adıyla; ~34 900 yer, 7 dilde adlar, `kind` sütunu: il merkezi/
+  büyükşehir/ilçe/semt), çevrimdışı, aksan/büyük-küçük harf duyarsız arama (`fold.dart`: "kadikoy" → Kadıköy).
+  Yeniden üretmek: `python3 -I tool/build_cities.py <indirme klasörü>`.
+- Şehir seçici: Türkçe arayüzde Türkiye'nin en kalabalık illeri, değilse telefonun bölgesi (dil-ülke kodu, sonra
+  saat dilimi, sonra arayüz dili) — ülke başına bir şehir/metropol (`lib/data/suggest.dart`); saat dilimi başka
+  ülkedeyse "Bulunduğunuz bölgede" listesi. Türkiye için **İl → İlçe** (plaka koduyla da aranır).
+- "Konumumu kullan" `geolocator` ile bir kez, yaklaşık (coarse) konum alır (10 sn'de konum gelmezse son bilinen
+  konum), 0,01°'ye yuvarlar; Türkiye'de en yakın ilçeyi, başka yerde en yakın büyük şehri seçer; konum saklanmaz.
+  Akış widget'ta değil `locateProvider`'da (`lib/state/locate.dart`): izin diyaloğu uygulamayı duraklatıp
+  devam ettirse de sonuç kaybolmaz; kartta her sonuç görünür (aranıyor, bulundu, izin yok + tekrar dene, kalıcı
+  ret/konum kapalı + "Ayarları aç" diyaloğu, bulunamadı diyaloğu). Web'de `LocationService` Noop (demo derlemede
+  demo şehri), testlerde Fake.
+- Dil: varsayılan Türkçe (`AppConfig.defaultLocale`), karşılamadaki dil düğmesinden ya da Ayarlar → Dil · Language'dan
+  değişir.
 - Ayetler: `assets/data/verses.json` — 125 günlük + 30 Ramazan ayeti (her güne bir), temalarıyla; Arapça Tanzil (Osmanî,
   olduğu gibi), mealler Elmalılı (tr), Pickthall (en), Kemenag (id). Meal dili ayarlardan seçilir (varsayılan: uygulama
   dili, yoksa İngilizce). Yeniden üretmek: `python3 -I tool/build_verses.py`. Yazı tipi Amiri Quran (OFL).
@@ -60,11 +76,15 @@ node ../../tools/store_shots/shoot.cjs prayer --locales tr,en,id   # kökten de 
 
 - Planlayıcı saf bir fonksiyon (saat, profil, premium, metinler → bildirim listesi) ve ayrıntılı test edildi. Kimlikler
   `7000000 + gün×100 + yuva` (gün: 2026-01-01'den); yuvalar vakit 0–5, ön hatırlatma 10–15, sahur 20, iftar 21, ayet
-  30–32, bayram 40, "uygulamayı aç" 90.
+  30–32, bayram 40, dini günler 50–60, Cuma 70, "uygulamayı aç" 90.
 - Ufuk 14 gün. iOS en fazla 64 bekleyen bildirim tutar: bütçe 59 + yenileme hatırlatması (son bildirimden 20 saat önce
   "bildirimlerin devam etmesi için uygulamayı açın"). Önce vakitler (Ramazan'da sahur/iftar) gün gün dolar; ön
   hatırlatmalar ve günün ayeti yalnızca ilk 3 günde (Android'de 7). Android bütçesi 200.
 - Ramazan'da akşam bildirimi iftar bildirimi olur; sahur alarmı imsaktan 15–90 dk önce. Bayram sabahı tebrik.
+- Dini günler (`lib/data/holy_days.dart`, Diyanet'in 2026/2027 listeleri, kaynaklar dosyada): kandil gecesi akşamdan
+  1 saat önce "Bu gece Berat Kandili", bayram/özel gün öncesi akşam 20:00'de "Yarın Kurban Bayramı" (varsayılan açık,
+  `holy_days` kanalı, yuvalar 50–60). İsteğe bağlı Cuma hatırlatması öğleden 30–120 dk önce (varsayılan kapalı,
+  yuva 70). 2028 listesi yayımlanınca tabloya eklenmeli.
 - Eşitleme profil/premium/dil/yedekten dönüş/gün değişimi/uygulamaya dönüşte çalışır ve yalnızca değişen bildirimleri
   iptal eder/planlar (parmak izi farkı).
 - Çekirdekteki `NotificationService` genişletildi: kanal (ses, sessiz), büyük metin, alt başlık, payload, dokunma akışı,
@@ -78,7 +98,8 @@ node ../../tools/store_shots/shoot.cjs prayer --locales tr,en,id   # kökten de 
 
 - Namaz vakitleri, bildirimler, imsakiye ve Ramazan özellikleri her zaman ücretsiz.
 - Premium: sınırsız favori ayet (ücretsiz `prayer.freeFavorites`, 10 → dolunca `/paywall?source=favorites`), günde 3 ayet,
-  reklamsız.
+  reklamsız. RevenueCat anahtarı olmadan derlenen sürümde premium satılmaz: hiçbir premium/paywall girişi görünmez ve bu
+  özellikler herkese açıktır (`premiumAvailableProvider`, `premiumUnlockedProvider`).
 - Reklam: yalnızca ikincil sayfaların altında banner (`verses`, `verse`, `times`/`imsakiye`, `notifications`,
   `adjustments`, `qibla`, `sources`); ana ekranda reklam yok. Geçiş ve açılış reklamı yok (`ads.interstitial: false`,
   `ads.appOpen: false`), açılış paywall'ı yok (`paywall.launchEveryNSessions: 0`, karşılama sonrası paywall kapalı).

@@ -33,6 +33,8 @@ class AppConfig {
     this.askNotificationsInOnboarding = true,
     this.kidsMode = false,
     this.fontFamily,
+    this.defaultLocale,
+    this.appNames = const {},
   });
 
   /// Stable id used for the local database, backend and analytics,
@@ -41,6 +43,13 @@ class AppConfig {
 
   /// Fallback display name (the localized store name lives in the stores).
   final String appName;
+
+  /// The app's name per language, as on the home screen (factory.json's
+  /// displayName): "Vakit" in Turkish, "Salah" in English.
+  final Map<String, String> appNames;
+
+  /// The app's name in [languageCode], else [appName].
+  String nameFor(String languageCode) => appNames[languageCode] ?? appName;
 
   final Color seedColor;
   final List<Color> gradient;
@@ -76,6 +85,11 @@ class AppConfig {
   /// Font family declared in the app's own pubspec (default: the core's
   /// Plus Jakarta Sans).
   final String? fontFamily;
+
+  /// The UI language until the user picks one (in settings or with the
+  /// onboarding language pill), e.g. `Locale('tr')` for an app made for
+  /// Turkey. `null` (the default) follows the device language.
+  final Locale? defaultLocale;
 }
 
 @immutable

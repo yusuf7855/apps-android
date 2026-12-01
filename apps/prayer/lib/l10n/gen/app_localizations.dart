@@ -375,7 +375,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaHowTo.
   ///
   /// In en, this message translates to:
-  /// **'The angle is measured clockwise from true north. Find north with your phone\'s compass app (or the sun), then face this angle. A live compass inside the app is coming.'**
+  /// **'The angle is measured clockwise from true north. No compass was found on this device: find north with a compass (or the sun), then face this angle.'**
   String get qiblaHowTo;
 
   /// No description provided for @notifPromptTitle.
@@ -591,7 +591,7 @@ abstract class AppLocalizations {
   /// No description provided for @popularCities.
   ///
   /// In en, this message translates to:
-  /// **'Popular'**
+  /// **'Largest cities'**
   String get popularCities;
 
   /// No description provided for @searchResults.
@@ -609,31 +609,31 @@ abstract class AppLocalizations {
   /// No description provided for @locationDenied.
   ///
   /// In en, this message translates to:
-  /// **'Location wasn\'t allowed. Pick your city from the list instead.'**
+  /// **'Try again, or pick your city from the list below.'**
   String get locationDenied;
 
   /// No description provided for @locationOffTitle.
   ///
   /// In en, this message translates to:
-  /// **'Location is off'**
+  /// **'Location services are off'**
   String get locationOffTitle;
 
   /// No description provided for @locationDisabledBody.
   ///
   /// In en, this message translates to:
-  /// **'Location services are turned off on this phone. Turn them on in settings, or pick your city from the list.'**
+  /// **'Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.'**
   String get locationDisabledBody;
 
   /// No description provided for @locationDeniedForeverBody.
   ///
   /// In en, this message translates to:
-  /// **'Location access was declined for this app. You can allow it in settings, or simply pick your city from the list.'**
+  /// **'Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.'**
   String get locationDeniedForeverBody;
 
   /// No description provided for @locationFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t get your location. Pick your city from the list instead.'**
+  /// **'Your phone couldn\'t get a location just now. Pick your city from the list instead — it only takes a moment.'**
   String get locationFailed;
 
   /// No description provided for @openSettings.
@@ -1547,6 +1547,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All open-source licences'**
   String get srcAllLicenses;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locating;
+
+  /// No description provided for @locatingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a few seconds'**
+  String get locatingHint;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: {place}'**
+  String locationFound(String place);
+
+  /// No description provided for @locationFoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your prayer times…'**
+  String get locationFoundHint;
+
+  /// No description provided for @locationDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location wasn\'t allowed'**
+  String get locationDeniedTitle;
+
+  /// No description provided for @locationBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for this app'**
+  String get locationBlockedTitle;
+
+  /// No description provided for @locationNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find your location'**
+  String get locationNotFoundTitle;
+
+  /// No description provided for @pickFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from the list'**
+  String get pickFromList;
+
+  /// No description provided for @browseTurkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey by province and district'**
+  String get browseTurkeyTitle;
+
+  /// No description provided for @browseTurkeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'81 provinces · {count} districts, as on Diyanet\'s list'**
+  String browseTurkeyBody(int count);
+
+  /// No description provided for @provincesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a province'**
+  String get provincesTitle;
+
+  /// No description provided for @provinceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Province or plate number'**
+  String get provinceSearchHint;
+
+  /// No description provided for @districtCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 district} other{{count} districts}}'**
+  String districtCount(int count);
+
+  /// No description provided for @districtSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search districts'**
+  String get districtSearchHint;
+
+  /// No description provided for @provinceCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Province centre'**
+  String get provinceCentre;
+
+  /// No description provided for @cityCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'City centre'**
+  String get cityCentre;
+
+  /// No description provided for @nearbyCities.
+  ///
+  /// In en, this message translates to:
+  /// **'In your region'**
+  String get nearbyCities;
+
+  /// No description provided for @noDistrictFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches \"{query}\".'**
+  String noDistrictFound(String query);
+
+  /// No description provided for @qiblaLiveHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your phone flat and turn slowly until the Kaaba reaches the marker at the top. The phone vibrates gently when you face the Qibla.'**
+  String get qiblaLiveHowTo;
+
+  /// No description provided for @qiblaTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° to the right'**
+  String qiblaTurnRight(int degrees);
+
+  /// No description provided for @qiblaTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° to the left'**
+  String qiblaTurnLeft(int degrees);
+
+  /// No description provided for @qiblaAligned.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re facing the Qibla'**
+  String get qiblaAligned;
+
+  /// No description provided for @qiblaWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the compass…'**
+  String get qiblaWaiting;
+
+  /// No description provided for @qiblaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla at {degrees}° ({direction})'**
+  String qiblaAngle(int degrees, String direction);
+
+  /// No description provided for @qiblaCalibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrate the compass: move your phone in a figure 8 a few times.'**
+  String get qiblaCalibrate;
+
+  /// No description provided for @qiblaDisturbed.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal or a magnet may be nearby (a case, desk or car). Step away a little.'**
+  String get qiblaDisturbed;
+
+  /// No description provided for @qiblaHoldFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your phone flat.'**
+  String get qiblaHoldFlat;
+
+  /// No description provided for @qiblaDeclination.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic declination here ({degrees}°) is taken into account.'**
+  String qiblaDeclination(String degrees);
+
+  /// No description provided for @holyThreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of the three holy months'**
+  String get holyThreeMonths;
+
+  /// No description provided for @holyRegaip.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Raghaib'**
+  String get holyRegaip;
+
+  /// No description provided for @holyMirac.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Mi\'raj'**
+  String get holyMirac;
+
+  /// No description provided for @holyBerat.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Bara\'at'**
+  String get holyBerat;
+
+  /// No description provided for @holyRamadanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of Ramadan'**
+  String get holyRamadanStart;
+
+  /// No description provided for @holyQadr.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Qadr'**
+  String get holyQadr;
+
+  /// No description provided for @holyEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get holyEidFitr;
+
+  /// No description provided for @holyEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get holyEidAdha;
+
+  /// No description provided for @holyHijriNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year {year}'**
+  String holyHijriNewYear(int year);
+
+  /// No description provided for @holyAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Ashura'**
+  String get holyAshura;
+
+  /// No description provided for @holyMawlid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mawlid an-Nabi'**
+  String get holyMawlid;
+
+  /// No description provided for @holyTonightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight: {name}'**
+  String holyTonightTitle(String name);
+
+  /// No description provided for @holyTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {name}'**
+  String holyTomorrowTitle(String name);
+
+  /// No description provided for @holyNightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May it be a blessed night, and may your prayers be accepted.'**
+  String get holyNightBody;
+
+  /// No description provided for @holyQadrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Better than a thousand months. May your prayers be accepted.'**
+  String get holyQadrBody;
+
+  /// No description provided for @holyEidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Mubarak in advance!'**
+  String get holyEidBody;
+
+  /// No description provided for @holyRamadanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The first suhoor is tonight. Ramadan Mubarak!'**
+  String get holyRamadanBody;
+
+  /// No description provided for @holyThreeMonthsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab, Sha\'ban and Ramadan: may these months be blessed for you.'**
+  String get holyThreeMonthsBody;
+
+  /// No description provided for @holyDayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May it bring you goodness.'**
+  String get holyDayBody;
+
+  /// No description provided for @fridayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah Mubarak'**
+  String get fridayTitle;
+
+  /// No description provided for @fridayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr is at {time} ({city}): a good moment to get ready for the Friday prayer.'**
+  String fridayBody(String time, String city);
+
+  /// No description provided for @channelHolyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy days and Friday'**
+  String get channelHolyDays;
+
+  /// No description provided for @channelHolyDaysDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy nights, Eids and the Friday reminder'**
+  String get channelHolyDaysDescription;
+
+  /// No description provided for @holyDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy days'**
+  String get holyDaysTitle;
+
+  /// No description provided for @holyDaysSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy nights, Eids, Islamic New Year'**
+  String get holyDaysSubtitle;
+
+  /// No description provided for @holyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String holyIn(int days);
+
+  /// No description provided for @holyTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get holyTonight;
+
+  /// No description provided for @holyNightOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, evening'**
+  String holyNightOf(String date);
+
+  /// No description provided for @holyDaysSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates from the religious calendar of Turkey\'s Presidency of Religious Affairs (Diyanet). Local announcements may differ by a day.'**
+  String get holyDaysSource;
+
+  /// No description provided for @holyDaysEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all in the current calendar. An update will bring next year\'s.'**
+  String get holyDaysEmpty;
+
+  /// No description provided for @holyDaysNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me of holy nights and Eids'**
+  String get holyDaysNotify;
+
+  /// No description provided for @holyDaysNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Maghrib on a holy night; the evening before an Eid or a holy day'**
+  String get holyDaysNotifyHint;
+
+  /// No description provided for @fridayNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday reminder'**
+  String get fridayNotify;
+
+  /// No description provided for @fridayNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Fridays, {minutes} minutes before Dhuhr'**
+  String fridayNotifyHint(int minutes);
+
+  /// No description provided for @holyDaysAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All holy days'**
+  String get holyDaysAll;
 }
 
 class _AppLocalizationsDelegate

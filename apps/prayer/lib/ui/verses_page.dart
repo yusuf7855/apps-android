@@ -58,7 +58,7 @@ class _VersesPageState extends ConsumerState<VersesPage> {
     final theme = Theme.of(context);
     final book = ref.watch(verseBookProvider).value;
     final favorites = ref.watch(favoritesProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final free = ref.watch(freeFavoritesProvider);
     final List<Verse> verses;
     if (book == null) {
@@ -274,9 +274,7 @@ class VersePage extends ConsumerWidget {
                 VerseCard(verse: verse, title: l10n.verseTitle, arabicSize: 30),
                 if (verse.themes.isNotEmpty) ...[
                   SectionHeader(
-                    l10n.relatedVerses(
-                      themeName(l10n, verse.themes.first),
-                    ),
+                    l10n.relatedVerses(themeName(l10n, verse.themes.first)),
                   ),
                   for (final other in _related(book, verse))
                     Padding(

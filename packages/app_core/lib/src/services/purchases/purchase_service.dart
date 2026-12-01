@@ -42,7 +42,15 @@ class StoreProductInfo {
 /// In-app purchase abstraction (premium entitlement only: every portfolio
 /// app sells the same thing: "remove ads + unlock everything").
 abstract class PurchaseService {
-  /// False when the store/SDK is not configured (e.g. missing keys).
+  /// Whether this build sells premium at all: false when the store SDK has
+  /// no key for this platform (e.g. a release built without
+  /// `RC_GOOGLE_KEY`/`RC_APPLE_KEY`). The UI then shows no premium entry
+  /// point anywhere and unlocks premium features
+  /// (`premiumAvailableProvider`, `premiumUnlockedProvider`).
+  bool get isConfigured;
+
+  /// False while the store/SDK can't be used right now (not configured, or
+  /// it failed to start).
   bool get isAvailable;
 
   bool get isPremium;
@@ -110,14 +118,21 @@ abstract class BasePurchaseService implements PurchaseService {
 /// RevenueCat keys. Never grants premium in store builds (only debug builds
 /// and `--dart-define=DEMO_DATA=true` demo/screenshot builds).
 class FakePurchaseService extends BasePurchaseService {
-  FakePurchaseService(super.kv, {this.simulateDelay = true});
+  /// [configured] overrides whether the simulator "sells" premium (tests of
+  /// a build without store keys); by default only debug and demo builds do.
+  FakePurchaseService(super.kv, {this.simulateDelay = true, bool? configured})
+    : _configured = configured ?? (kDebugMode || _demo);
 
   final bool simulateDelay;
+  final bool _configured;
 
   static const _demo = bool.fromEnvironment('DEMO_DATA');
 
   @override
-  bool get isAvailable => kDebugMode || _demo;
+  bool get isConfigured => _configured;
+
+  @override
+  bool get isAvailable => _configured;
 
   @override
   Future<void> initialize() async {}

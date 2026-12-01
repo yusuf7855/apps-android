@@ -43,6 +43,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     ref.track('notification_open', {'kind': payload.split(':').first});
     if (payload.startsWith('verse:')) {
       unawaited(context.push('/verse/${payload.substring(6)}'));
+    } else if (payload.startsWith('holy:')) {
+      unawaited(context.push('/holy-days'));
     } else {
       widget.shell.goBranch(0);
     }

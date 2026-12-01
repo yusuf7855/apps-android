@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -60,6 +61,14 @@ final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
   SettingsNotifier.new,
 );
 
+/// The UI language: the one the user picked, else the app's
+/// [AppConfig.defaultLocale]; `null` follows the device.
+final preferredLocaleProvider = Provider<Locale?>(
+  (ref) =>
+      ref.watch(settingsProvider).locale ??
+      ref.watch(appConfigProvider).defaultLocale,
+);
+
 /// Current remote config; rebuilds dependents when the backend sends a new
 /// version.
 final remoteConfigProvider =
@@ -92,6 +101,21 @@ class PremiumNotifier extends Notifier<bool> {
     return svc.isPremium;
   }
 }
+
+/// Whether premium is sold in this build ([PurchaseService.isConfigured]):
+/// false while the store keys are missing. Then no paywall, upsell,
+/// "Premium" tile or restore button is shown anywhere, and every premium
+/// feature simply works ([premiumUnlockedProvider]).
+final premiumAvailableProvider = Provider<bool>(
+  (ref) => ref.watch(purchaseServiceProvider).isConfigured,
+);
+
+/// Whether premium features are usable: the user owns premium, or premium
+/// isn't sold in this build. Feature locks watch this one; ad slots keep
+/// watching [premiumProvider] (ads go away only with a real purchase).
+final premiumUnlockedProvider = Provider<bool>(
+  (ref) => ref.watch(premiumProvider) || !ref.watch(premiumAvailableProvider),
+);
 
 /// Increments after a successful backup restore so apps can react (e.g.
 /// reschedule reminders for the restored data).

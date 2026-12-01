@@ -32,6 +32,9 @@ dependencies:
   timezone: 0.11.2
   # One-shot coarse location behind LocationService (mobile only).
   geolocator: 14.1.2
+  # Live Qibla compass (magnetometer + accelerometer) behind
+  # CompassSensors (mobile only). Pinned.
+  sensors_plus: 7.1.1
   share_plus: ^13.3.1
   url_launcher: ^6.3.3
   path_provider: ^2.1.6

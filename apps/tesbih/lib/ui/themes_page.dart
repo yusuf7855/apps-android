@@ -19,7 +19,7 @@ class ThemesPage extends ConsumerWidget {
     WidgetRef ref,
     TesbihPalette p,
   ) async {
-    if (!p.free && !ref.read(premiumProvider)) {
+    if (!p.free && !ref.read(premiumUnlockedProvider)) {
       ref.track('theme_locked', {'theme': p.name});
       await context.push('/paywall?source=themes');
       return;
@@ -35,7 +35,7 @@ class ThemesPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final current = ref.watch(paletteProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     return AppPage(
       title: l10n.themesTitle,
       leading: CircleIconButton(
@@ -176,7 +176,7 @@ class _PaletteCard extends StatelessWidget {
             ),
             if (selected)
               Text(l10n.themeInUse, style: theme.textTheme.bodySmall)
-            else if (!palette.free)
+            else if (locked)
               const Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: PremiumBadge(),

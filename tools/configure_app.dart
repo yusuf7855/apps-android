@@ -16,7 +16,9 @@
 //     system settings; without it the app falls back to inexact timing.
 //     Never USE_EXACT_ALARM: Play only allows it for alarm/calendar apps.
 //   * `"location": {"usageDescription": "…"}` → ACCESS_COARSE_LOCATION
-//     (approximate, one-shot: enough to find the city)
+//     (approximate, one-shot: enough to find the city); the location
+//     plugin's service keeps its declaration (the plugin binds to it) but
+//     loses its location foreground-service type
 //   * `"notificationSounds": ["chime"]` → keeps res/raw/chime.* through
 //     resource shrinking (it is only referenced by name from Dart)
 //   * scheduled-notification + boot receivers (reminders survive reboots)
@@ -30,6 +32,9 @@
 //     key with the same text: the location plugin's binary references that
 //     API and App Store processing flags a build without the key (the app
 //     never asks for "always")
+//   * `"motion": {"usageDescription": "…"}` → NSMotionUsageDescription
+//     (sensors_plus: the compass reads the magnetometer and accelerometer;
+//     the plugin crashes on iOS without the key)
 //   * ITSAppUsesNonExemptEncryption=false (skips the export prompt)
 //   * portrait-only on iPhone
 //   * notification center delegate in AppDelegate (foreground banners)
@@ -93,6 +98,15 @@ class AppFactoryConfig {
     if (location is! Map) return null;
     return location['usageDescription'] as String? ??
         'Your location is used to find your city.';
+  }
+
+  /// `"motion": {"usageDescription": "…"}`: the iOS purpose string for
+  /// motion sensors (a compass). `null` = the app reads no motion sensors.
+  String? get motionUsage {
+    final motion = json['motion'];
+    if (motion is! Map) return null;
+    return motion['usageDescription'] as String? ??
+        'Motion sensors are used for the compass.';
   }
 
   /// Raw resources played as notification sounds (`res/raw/<name>.*`).
@@ -238,9 +252,22 @@ plugins {''');
         );
       }
     }
-    if (cfg.locationUsage != null && !s.contains('GeolocatorLocationService')) {
-      // The location plugin declares a location foreground service we never
-      // start; Play asks apps declaring one for a justification and a video.
+    if (cfg.locationUsage != null) {
+      // The location plugin declares a location foreground service. We never
+      // start it in the foreground (and Play asks apps declaring one for a
+      // justification and a video), but the plugin binds to the service when
+      // the engine attaches and unbinds when it detaches: with the service
+      // removed from the manifest that unbind throws "Service not
+      // registered" at exit. So the service stays, minus its
+      // foregroundServiceType (and no FOREGROUND_SERVICE_* permission).
+      // Older versions of this tool removed the whole service: replaced.
+      s = s.replaceFirst(
+        RegExp(
+          r'\n *<!-- One-shot location only[\s\S]*?'
+          r'GeolocatorLocationService"[\s\S]*?/>',
+        ),
+        '',
+      );
       if (!s.contains('xmlns:tools=')) {
         s = s.replaceFirst(
           'xmlns:android="http://schemas.android.com/apk/res/android"',
@@ -249,10 +276,11 @@ plugins {''');
         );
       }
       s = s.replaceFirst('    </application>', '''
-        <!-- One-shot location only: drop the plugin's foreground service. -->
+        <!-- One-shot location only: the plugin's service stays (the plugin
+             binds to it), without its location foreground-service type. -->
         <service
             android:name="com.baseflow.geolocator.GeolocatorLocationService"
-            tools:node="remove"/>
+            tools:remove="android:foregroundServiceType"/>
     </application>''');
     }
     if (cfg.usesAds) {
@@ -440,6 +468,9 @@ class IosPatcher extends Patcher {
     if (cfg.locationUsage case final usage?) {
       s = _setString(s, 'NSLocationWhenInUseUsageDescription', usage);
       s = _setString(s, 'NSLocationAlwaysAndWhenInUseUsageDescription', usage);
+    }
+    if (cfg.motionUsage case final usage?) {
+      s = _setString(s, 'NSMotionUsageDescription', usage);
     }
     s = _setBlock(s, 'ITSAppUsesNonExemptEncryption', '<false/>');
     final locales = cfg.displayName.keys

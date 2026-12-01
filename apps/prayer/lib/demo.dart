@@ -100,6 +100,9 @@ class DemoSetup {
     return DemoSetup._(key, place, startFor(place, now));
   }
 
+  /// `--dart-define=DEMO_FRESH=true`: no seeding, as on a first launch.
+  static const fresh = bool.fromEnvironment('DEMO_FRESH');
+
   final String lang;
   final Place place;
 
@@ -164,6 +167,11 @@ class DemoSetup {
       await repo.addRecent(p, start.subtract(Duration(days: i)));
     }
     await services.kv.set('settings_onboarding_done', true);
+    // Screenshots in the browser's language (the app itself starts in
+    // Turkish until a language is picked).
+    if (services.kv.getString('settings_locale') == null) {
+      await services.kv.set('settings_locale', lang);
+    }
     // Clean screenshots: no permission cards.
     await services.kv.set(Dismissed.notifications, true);
     await services.kv.set(Dismissed.exact, true);

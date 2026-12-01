@@ -11,7 +11,9 @@ import 'package:prayer_app/data/places.dart';
 import 'package:prayer_app/data/zones.dart';
 import 'package:prayer_app/l10n/gen/app_localizations.dart';
 import 'package:prayer_app/routes.dart';
+import 'package:prayer_app/services/compass_sensors.dart';
 import 'package:prayer_app/services/location_service.dart';
+import 'package:prayer_app/state/compass.dart';
 import 'package:prayer_app/state/permissions.dart';
 import 'package:prayer_app/state/providers.dart';
 import 'package:sembast/sembast_memory.dart' as sb;
@@ -51,7 +53,7 @@ class FakeClock {
 }
 
 /// Location that answers what the test says.
-class FakeLocation implements LocationService {
+class FakeLocation extends LocationService {
   FakeLocation([
     this.result = const LocationResult(LocationOutcome.unavailable),
   ]);
@@ -77,6 +79,7 @@ Future<CoreServices> createServices(
   PrayerProfile? profile,
   bool cardsDismissed = true,
   String platform = 'android',
+  bool sellsPremium = true,
 }) async {
   ensureTimeZones();
   late CoreServices services;
@@ -93,6 +96,16 @@ Future<CoreServices> createServices(
       ),
       ads: NoopAdsService(),
       notifications: notifications ?? FakeNotificationService(),
+      // Without store keys a release build sells nothing.
+      purchases: sellsPremium
+          ? null
+          : FakePurchaseService(
+              await KvStore.open(
+                (await sb.newDatabaseFactoryMemory().openDatabase('p.db')),
+              ),
+              simulateDelay: false,
+              configured: false,
+            ),
       startTimers: false,
     );
     if (onboarded) await services.kv.set('settings_onboarding_done', true);
@@ -123,13 +136,18 @@ Future<ProviderContainer> launchApp(
   CoreServices services, {
   required FakeClock clock,
   LocationService? location,
-  Locale locale = const Locale('en'),
+
+  /// The language picked in settings; null = none picked (Vakit's
+  /// default, Turkish).
+  Locale? locale = const Locale('en'),
+  ({String? country, String? zone}) region = (country: null, zone: null),
+  CompassSensors? compass,
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.runAsync(
-    () => services.kv.set('settings_locale', locale.languageCode),
+    () => services.kv.set('settings_locale', locale?.languageCode),
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -138,6 +156,11 @@ Future<ProviderContainer> launchApp(
         appRoutesProvider.overrideWithValue(appRoutes),
         clockProvider.overrideWithValue(clock.call),
         locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
+        // The phone's region (city suggestions): none unless a test says.
+        deviceRegionProvider.overrideWithValue(AsyncData(region)),
+        compassSensorsProvider.overrideWithValue(
+          compass ?? NoopCompassSensors(),
+        ),
       ],
       child: const FactoryApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

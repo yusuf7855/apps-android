@@ -472,7 +472,9 @@ void main() {
     await tap(tester, find.byType(SessionTile).first, 12);
     expect(find.text('Sitzung bearbeiten'), findsOneWidget);
     await scrollThrough();
-    await tester.tapAt(const Offset(180, 20));
+    // A sheet taller than this small screen leaves no barrier to tap:
+    // close it the way the back gesture does.
+    await tester.binding.handlePopRoute();
     await pumpFrames(tester, 12);
 
     // Premium stats over 90 days, and the durations sheet.

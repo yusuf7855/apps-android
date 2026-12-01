@@ -72,5 +72,8 @@ class ProgressNotifier extends Notifier<KidsProgress> {
   }
 }
 
-/// Everything unlocked (one-time purchase = core "premium" entitlement).
-final unlockedProvider = Provider<bool>((ref) => ref.watch(premiumProvider));
+/// Everything unlocked (one-time purchase = core "premium" entitlement;
+/// everything is open in a build that sells nothing).
+final unlockedProvider = Provider<bool>(
+  (ref) => ref.watch(premiumUnlockedProvider),
+);

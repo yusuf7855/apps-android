@@ -121,11 +121,122 @@ class Place {
   String toString() => 'Place($name, $country)';
 }
 
+/// What a place is, for browsing and suggestions (`kind` column of
+/// cities.tsv).
+enum PlaceKind {
+  other,
+
+  /// A city section (GeoNames PPLX): never suggested on its own.
+  section,
+
+  /// A Turkish province's centre that is also a district (merkez ilçe).
+  provinceCentre,
+
+  /// The city of a metropolitan province (İstanbul, Ankara…), not itself
+  /// a district.
+  metroCentre,
+
+  /// Any other Turkish district (ilçe).
+  district;
+
+  static PlaceKind parse(String cell) => switch (cell) {
+    'x' => section,
+    'p' => provinceCentre,
+    'c' => metroCentre,
+    'd' => district,
+    _ => other,
+  };
+
+  bool get isCentre => this == provinceCentre || this == metroCentre;
+}
+
+/// The 81 provinces of Turkey in licence-plate order (01 Adana … 81
+/// Düzce), named as tool/build_cities.py names them.
+const kTurkishProvinces = [
+  'Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Amasya', 'Ankara', //
+  'Antalya', 'Artvin', 'Aydın', 'Balıkesir', 'Bilecik', 'Bingöl', 'Bitlis',
+  'Bolu', 'Burdur', 'Bursa', 'Çanakkale', 'Çankırı', 'Çorum', 'Denizli',
+  'Diyarbakır', 'Edirne', 'Elazığ', 'Erzincan', 'Erzurum', 'Eskişehir',
+  'Gaziantep', 'Giresun', 'Gümüşhane', 'Hakkâri', 'Hatay', 'Isparta',
+  'Mersin', 'İstanbul', 'İzmir', 'Kars', 'Kastamonu', 'Kayseri',
+  'Kırklareli', 'Kırşehir', 'Kocaeli', 'Konya', 'Kütahya', 'Malatya',
+  'Manisa', 'Kahramanmaraş', 'Mardin', 'Muğla', 'Muş', 'Nevşehir', 'Niğde',
+  'Ordu', 'Rize', 'Sakarya', 'Samsun', 'Siirt', 'Sinop', 'Sivas', 'Tekirdağ',
+  'Tokat', 'Trabzon', 'Tunceli', 'Şanlıurfa', 'Uşak', 'Van', 'Yozgat',
+  'Zonguldak', 'Aksaray', 'Bayburt', 'Karaman', 'Kırıkkale', 'Batman',
+  'Şırnak', 'Bartın', 'Ardahan', 'Iğdır', 'Yalova', 'Karabük', 'Kilis',
+  'Osmaniye', 'Düzce',
+];
+
+/// Sorts the way a Turkish reader expects (Ç after C, Ğ after G, I before
+/// İ, Ö after O, Ş after S, Ü after U); â, î, û as a, i, u.
+String turkishSortKey(String s) {
+  const alphabet = 'abcçdefgğhıijklmnoöprsştuüvwxyz';
+  final out = StringBuffer();
+  for (final ch in s.split('')) {
+    var c = switch (ch) {
+      'I' => 'ı',
+      'İ' => 'i',
+      'Â' || 'â' => 'a',
+      'Î' || 'î' => 'i',
+      'Û' || 'û' => 'u',
+      _ => ch.toLowerCase(),
+    };
+    final i = alphabet.indexOf(c);
+    if (i >= 0) c = String.fromCharCode(0x41 + i);
+    out.write(c);
+  }
+  return out.toString();
+}
+
+int compareTurkish(String a, String b) =>
+    turkishSortKey(a).compareTo(turkishSortKey(b));
+
+/// A Turkish province (il), for browsing its districts.
+@immutable
+class Province {
+  const Province({
+    required this.region,
+    required this.name,
+    required this.plate,
+    required this.districtCount,
+    required this.population,
+  });
+
+  /// Index into the database's admin1 table.
+  final int region;
+  final String name;
+
+  /// Licence-plate code (1–81), 0 if unknown.
+  final int plate;
+  final int districtCount;
+
+  /// Sum over its districts (ranks the suggestions).
+  final int population;
+
+  @override
+  bool operator ==(Object other) => other is Province && other.region == region;
+
+  @override
+  int get hashCode => region.hashCode;
+
+  @override
+  String toString() => 'Province($plate $name)';
+}
+
 /// The offline city database (assets/data/cities.tsv, built from GeoNames
 /// by tool/build_cities.py): search by name in any of the app's languages
-/// without diacritics, and the nearest city to a GPS position.
+/// without diacritics, the nearest city to a GPS position, Turkey's
+/// provinces and districts, and the biggest cities of a country.
 class CityDatabase {
-  CityDatabase._(this.places, this._keys, this.highLatitudeCountries);
+  CityDatabase._(
+    this.places,
+    this._keys,
+    this.highLatitudeCountries,
+    this._regionOf,
+    this._kinds,
+    this._regionNames,
+  );
 
   final List<Place> places;
 
@@ -136,12 +247,21 @@ class CityDatabase {
   /// DiyanetCalculator).
   final Set<String> highLatitudeCountries;
 
+  /// Per place: its admin1 index (-1 = none) and its kind.
+  final List<int> _regionOf;
+  final List<PlaceKind> _kinds;
+
+  /// Admin1 names by index.
+  final List<String> _regionNames;
+
   static CityDatabase parse(String tsv) {
     var zones = const <String>[];
     var regions = const <(String, Map<String, String>)>[];
     var highLat = <String>{};
     final places = <Place>[];
     final keys = <String>[];
+    final regionOf = <int>[];
+    final kinds = <PlaceKind>[];
     Map<String, String> pairs(String cell) {
       if (cell.isEmpty) return const {};
       final out = <String, String>{};
@@ -192,9 +312,107 @@ class CityDatabase {
           population: int.parse(f[7]),
         ),
       );
+      regionOf.add(a1 ?? -1);
+      kinds.add(PlaceKind.parse(f.length > 8 ? f[8] : ''));
       keys.add({fold(f[0]), for (final n in names.values) fold(n)}.join('|'));
     }
-    return CityDatabase._(places, keys, highLat);
+    return CityDatabase._(places, keys, highLat, regionOf, kinds, [
+      for (final r in regions) r.$1,
+    ]);
+  }
+
+  /// Turkey's 81 provinces, in Turkish alphabetical order.
+  late final List<Province> turkishProvinces = () {
+    final count = <int, int>{};
+    final population = <int, int>{};
+    for (var i = 0; i < places.length; i++) {
+      final region = _regionOf[i];
+      if (places[i].country != 'TR' || region < 0) continue;
+      switch (_kinds[i]) {
+        case PlaceKind.district || PlaceKind.provinceCentre:
+          count.update(region, (n) => n + 1, ifAbsent: () => 1);
+          population.update(
+            region,
+            (n) => n + places[i].population,
+            ifAbsent: () => places[i].population,
+          );
+        case PlaceKind.metroCentre:
+          count.putIfAbsent(region, () => 0);
+        case PlaceKind.other || PlaceKind.section:
+          break;
+      }
+    }
+    return [
+      for (final e in count.entries)
+        Province(
+          region: e.key,
+          name: _regionNames[e.key],
+          plate: kTurkishProvinces.indexOf(_regionNames[e.key]) + 1,
+          districtCount: e.value,
+          population: population[e.key] ?? 0,
+        ),
+    ]..sort((a, b) => compareTurkish(a.name, b.name));
+  }();
+
+  /// A province's places: its centre first, then every district (ilçe) in
+  /// Turkish alphabetical order.
+  List<Place> districtsOf(Province province) {
+    final centre = <Place>[];
+    final districts = <Place>[];
+    for (var i = 0; i < places.length; i++) {
+      if (_regionOf[i] != province.region) continue;
+      switch (_kinds[i]) {
+        case PlaceKind.provinceCentre || PlaceKind.metroCentre:
+          centre.add(places[i]);
+        case PlaceKind.district:
+          districts.add(places[i]);
+        case PlaceKind.other || PlaceKind.section:
+          break;
+      }
+    }
+    districts.sort((a, b) => compareTurkish(a.name, b.name));
+    return [...centre, ...districts];
+  }
+
+  /// The kind of [place] (one of [places]).
+  PlaceKind kindOf(Place place) {
+    final i = places.indexOf(place);
+    return i < 0 ? PlaceKind.other : _kinds[i];
+  }
+
+  /// The biggest cities of [country] (ISO code), suggested before anything
+  /// is typed. Turkey: the province centres, biggest province first.
+  /// Elsewhere: by population, one per metropolitan area (nothing within
+  /// 30 km of a bigger one; never a city section).
+  List<Place> topCities(String country, {int limit = 8}) {
+    if (country == 'TR') {
+      final provinces = [...turkishProvinces]
+        ..sort((a, b) => b.population.compareTo(a.population));
+      return [for (final p in provinces.take(limit)) districtsOf(p).first];
+    }
+    final picked = <Place>[];
+    for (var i = 0; i < places.length && picked.length < limit; i++) {
+      final p = places[i];
+      if (p.country != country || _kinds[i] == PlaceKind.section) continue;
+      if (picked.any((q) => distanceKm(p.lat, p.lng, q.lat, q.lng) < 30)) {
+        continue;
+      }
+      picked.add(p);
+    }
+    return picked;
+  }
+
+  /// The country most of a time zone's places are in ("Europe/Istanbul"
+  /// → TR), or null for an unknown zone.
+  String? countryOfZone(String zone) {
+    final count = <String, int>{};
+    for (final p in places) {
+      if (p.zone == zone) {
+        count.update(p.country, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    if (count.isEmpty) return null;
+    return count.entries.reduce((a, b) => b.value > a.value ? b : a).key;
   }
 
   /// Places whose name (in any language) starts with [query], or has a
@@ -227,27 +445,41 @@ class CityDatabase {
 
   /// The place to name a GPS fix after: the biggest one about as close as
   /// the nearest (a fix in Berlin-Mitte says "Berlin", one in a town says
-  /// the town).
+  /// the town). In Turkey the district (ilçe) itself, as on Diyanet's
+  /// list: a fix in Kadıköy says "Kadıköy", not "İstanbul".
   Place? nearest(double lat, double lng) {
-    final near = <(double, Place)>[];
-    for (final p in places) {
+    final near = <(double, int)>[];
+    for (var i = 0; i < places.length; i++) {
+      final p = places[i];
       // Cheap reject before the trigonometry.
       if ((p.lat - lat).abs() > 3) continue;
-      near.add((distanceKm(lat, lng, p.lat, p.lng), p));
+      near.add((distanceKm(lat, lng, p.lat, p.lng), i));
     }
     if (near.isEmpty) {
-      for (final p in places) {
-        near.add((distanceKm(lat, lng, p.lat, p.lng), p));
+      for (var i = 0; i < places.length; i++) {
+        final p = places[i];
+        near.add((distanceKm(lat, lng, p.lat, p.lng), i));
       }
     }
     if (near.isEmpty) return null;
     near.sort((a, b) => a.$1.compareTo(b.$1));
+    if (places[near.first.$2].country == 'TR') {
+      final district = near
+          .where(
+            (n) => switch (_kinds[n.$2]) {
+              PlaceKind.district || PlaceKind.provinceCentre => true,
+              _ => false,
+            },
+          )
+          .firstOrNull;
+      if (district != null && district.$1 < 40) return places[district.$2];
+    }
     final closest = near.first.$1;
     final reach = closest * 2 > closest + 3 ? closest * 2 : closest + 3;
-    var best = near.first.$2;
-    for (final (d, p) in near) {
+    var best = places[near.first.$2];
+    for (final (d, i) in near) {
       if (d > reach || d > 25) break;
-      if (p.population > best.population) best = p;
+      if (places[i].population > best.population) best = places[i];
     }
     return best;
   }

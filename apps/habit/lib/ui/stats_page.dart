@@ -22,7 +22,7 @@ class StatsPage extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final habits = ref.watch(activeHabitsProvider);
     final today = ref.watch(todayProvider);
-    final isPremium = ref.watch(premiumProvider);
+    final isPremium = ref.watch(premiumUnlockedProvider);
 
     if (habits.isEmpty) {
       return AppPage(
