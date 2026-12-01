@@ -258,6 +258,12 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get spentThisWeek;
 
+  /// No description provided for @incomeMinusSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Income − spent'**
+  String get incomeMinusSpent;
+
   /// No description provided for @incomeThisMonth.
   ///
   /// In en, this message translates to:

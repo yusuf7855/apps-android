@@ -32,6 +32,7 @@
   "@dayOfPeriod": { "placeholders": { "day": { "type": "int" }, "days": { "type": "int" } } },
   "spentToday": "Spent today",
   "spentThisWeek": "This week",
+  "incomeMinusSpent": "Income − spent",
   "incomeThisMonth": "Income",
   "averagePerDay": "Average per day",
   "transactions": "Transactions",

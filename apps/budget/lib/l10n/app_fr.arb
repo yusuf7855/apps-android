@@ -26,6 +26,7 @@
   "dayOfPeriod": "Jour {day} sur {days}",
   "spentToday": "Dépensé aujourd'hui",
   "spentThisWeek": "Cette semaine",
+  "incomeMinusSpent": "Revenus − dépenses",
   "incomeThisMonth": "Revenus",
   "averagePerDay": "Moyenne par jour",
   "transactions": "Opérations",

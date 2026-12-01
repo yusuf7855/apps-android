@@ -1,3 +1,4 @@
+import 'package:app_core/app_core.dart';
 import 'package:budget_app/data/models.dart';
 import 'package:budget_app/l10n/gen/app_localizations.dart';
 import 'package:budget_app/state/providers.dart';
@@ -78,6 +79,47 @@ void main() {
     expect(container.read(budgetStatusProvider).fromIncome, isTrue);
     await scrollToTop(tester);
     expect(find.text(r'of $2,000 income'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('income logged, counting down from the budget: Home shows '
+      'the income and what is left of it', (tester) async {
+    final services = await createServices(tester);
+    final today = Dates.today();
+    await saveProfile(
+      tester,
+      services,
+      const BudgetProfile(currency: 'USD', budget: 50000),
+    );
+    await seedEntries(tester, services, [
+      Entry(
+        id: 'pay',
+        amount: 200000,
+        day: today,
+        createdAt: today,
+        kind: EntryKind.income,
+      ),
+      Entry(
+        id: 'rent',
+        amount: 120000,
+        day: today,
+        createdAt: today,
+        categoryId: 'home',
+      ),
+    ]);
+    final container = await launchApp(tester, services);
+    expect(find.text('Income − spent'), findsOneWidget);
+    expect(find.text(r'$800'), findsOneWidget);
+    expect(find.text(r'$2,000'), findsOneWidget);
+    // Counting down from income, the card says all that already.
+    await saveProfile(
+      tester,
+      services,
+      const BudgetProfile(currency: 'USD', budget: 50000, incomeBased: true),
+    );
+    await pumpFrames(tester, 6);
+    expect(container.read(budgetStatusProvider).fromIncome, isTrue);
+    expect(find.text('Income − spent'), findsNothing);
     await unmount(tester);
   });
 }

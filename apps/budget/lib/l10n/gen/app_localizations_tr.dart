@@ -106,6 +106,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get spentThisWeek => 'Bu hafta';
 
   @override
+  String get incomeMinusSpent => 'Gelir − harcanan';
+
+  @override
   String get incomeThisMonth => 'Gelir';
 
   @override

@@ -94,6 +94,11 @@ class _HomeBodyState extends ConsumerState<_HomeBody> {
     final period = ref.watch(currentPeriodProvider);
     final hasEntries = ref.watch(allEntriesProvider).isNotEmpty;
     final days = ref.watch(currentDaysProvider);
+    final totals = ref.watch(currentTotalsProvider);
+    // Income logged but "left" counts down from the budget: what came in
+    // and what is left of it still deserve a look.
+    final incomeTiles =
+        totals.income > 0 && !ref.watch(profileProvider).incomeBased;
     final byId = ref.watch(categoriesByIdProvider);
 
     // Day headers and entries in one lazy list.
@@ -138,6 +143,18 @@ class _HomeBodyState extends ConsumerState<_HomeBody> {
                       value: money.format(ref.watch(spentThisWeekProvider)),
                       label: l10n.spentThisWeek,
                     ),
+                    if (incomeTiles) ...[
+                      StatTile(
+                        emoji: '💰',
+                        value: money.format(totals.income),
+                        label: l10n.incomeThisMonth,
+                      ),
+                      StatTile(
+                        emoji: '⚖️',
+                        value: money.format(totals.income - totals.spent),
+                        label: l10n.incomeMinusSpent,
+                      ),
+                    ],
                   ],
                 ),
                 if (hasEntries) SectionHeader(l10n.transactions),

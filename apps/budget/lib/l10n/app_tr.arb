@@ -26,6 +26,7 @@
   "dayOfPeriod": "{days} günün {day}. günü",
   "spentToday": "Bugün harcanan",
   "spentThisWeek": "Bu hafta",
+  "incomeMinusSpent": "Gelir − harcanan",
   "incomeThisMonth": "Gelir",
   "averagePerDay": "Günlük ortalama",
   "transactions": "Hareketler",

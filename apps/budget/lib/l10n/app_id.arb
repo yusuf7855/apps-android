@@ -26,6 +26,7 @@
   "dayOfPeriod": "Hari {day} dari {days}",
   "spentToday": "Terpakai hari ini",
   "spentThisWeek": "Minggu ini",
+  "incomeMinusSpent": "Pemasukan − pengeluaran",
   "incomeThisMonth": "Pemasukan",
   "averagePerDay": "Rata-rata per hari",
   "transactions": "Transaksi",

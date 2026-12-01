@@ -106,6 +106,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get spentThisWeek => 'Esta semana';
 
   @override
+  String get incomeMinusSpent => 'Receita − gastos';
+
+  @override
   String get incomeThisMonth => 'Renda';
 
   @override

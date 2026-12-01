@@ -26,6 +26,7 @@
   "dayOfPeriod": "Día {day} de {days}",
   "spentToday": "Gastado hoy",
   "spentThisWeek": "Esta semana",
+  "incomeMinusSpent": "Ingresos − gastos",
   "incomeThisMonth": "Ingresos",
   "averagePerDay": "Media diaria",
   "transactions": "Movimientos",
