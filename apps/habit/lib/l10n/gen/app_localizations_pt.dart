@@ -148,8 +148,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deleteHabit => 'Excluir hábito';
 
   @override
-  String get deleteConfirm =>
-      'Isso exclui o hábito e todo o histórico dele. Não dá para desfazer.';
+  String get deleteConfirm => 'Isso exclui o hábito e todo o histórico dele.';
 
   @override
   String get archive => 'Arquivar';
@@ -359,4 +358,48 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tplLanguage => 'Praticar um idioma';
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'O lembrete precisa de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › $app › Notificações.';
+  }
+
+  @override
+  String get discardHabitTitle => 'Descartar este hábito?';
+
+  @override
+  String get discardChangesTitle => 'Descartar as alterações?';
+
+  @override
+  String get discardBody => 'O que você digitou não será salvo.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Continuar editando';
+
+  @override
+  String get habitDeleted => 'Hábito excluído';
+
+  @override
+  String get habitArchived => 'Hábito arquivado';
+
+  @override
+  String get backToToday => 'Voltar para hoje';
 }

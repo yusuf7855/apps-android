@@ -124,7 +124,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get average => 'Günlük ortalama';
 
   @override
-  String get goalDays => 'Hedef günleri (30 g)';
+  String get goalDays => 'Hedefe ulaşılan gün (30 gün)';
 
   @override
   String get streak => 'Hedef serisi';
@@ -133,10 +133,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bestDay => 'En iyi gün';
 
   @override
-  String get trendTitle => '30 günlük trend';
+  String get trendTitle => '30 günlük gidişat';
 
   @override
-  String get unlockStats => 'Tüm geçmişi Premium ile aç';
+  String get unlockStats => 'Premium ile tüm geçmiş';
 
   @override
   String days(int count) {
@@ -259,4 +259,30 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Kendi bardak boyutların';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcılar için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcılar için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcılar için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'Başlangıç saati bitişten önce olmalı.';
+
+  @override
+  String get entryTimeFuture => 'Bu saat henüz gelmedi.';
 }

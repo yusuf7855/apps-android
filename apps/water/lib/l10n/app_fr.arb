@@ -135,5 +135,12 @@
   "paywallF3": "Historique complet et tendances",
   "paywallF4": "Soutiens un développeur indépendant",
   "quickAddHint": "Appuie longuement sur un verre pour changer sa taille",
-  "paywallF5": "Tes propres tailles de verre"
+  "paywallF5": "Tes propres tailles de verre",
+  "reminderBlocked": "Les notifications de cette app sont bloquées",
+  "reminderNeedsPermission": "Les rappels ont besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir les rappels, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir les rappels, autorise les notifications dans Réglages › {app} › Notifications.",
+  "reminderWindowInvalid": "Le début doit être avant la fin.",
+  "entryTimeFuture": "Cette heure n'est pas encore arrivée."
 }

@@ -60,7 +60,9 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       context,
       builder: (_) => CustomAmountSheet(unit: profile.unit),
     );
-    if (ml != null && ml > 0) await _add(ml);
+    // Closing the sheet without adding is no break for an ad.
+    if (ml == null || ml <= 0) return;
+    await _add(ml);
     await ref.read(adsServiceProvider).onAction('custom_add');
   }
 

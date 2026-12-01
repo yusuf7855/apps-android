@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -11,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'habit_actions.dart';
+import 'stat_grid.dart';
 
 class StatsPage extends ConsumerWidget {
   const StatsPage({super.key});
@@ -34,6 +34,9 @@ class StatsPage extends ConsumerWidget {
               emoji: '📊',
               title: l10n.emptyTitle,
               message: l10n.emptyBody,
+              // Not a dead end: the first habit can start right here.
+              actionLabel: l10n.addHabit,
+              onAction: () => startAddHabit(context, ref),
             ),
           ),
         ],
@@ -45,7 +48,13 @@ class StatsPage extends ConsumerWidget {
       for (final d in week) ref.watch(dayProgressProvider(d)),
     ];
     final todayP = weekProgress.last;
-    final weekDone = weekProgress.fold<int>(0, (a, p) => a + p.done);
+    // "This week": the calendar week so far, not the last seven days
+    // (that is the chart below).
+    final weekStart = Dates.startOfWeek(today);
+    var weekDone = 0;
+    for (final (i, d) in week.indexed) {
+      if (!d.isBefore(weekStart)) weekDone += weekProgress[i].done;
+    }
     final stats = {
       for (final h in habits) h.id: ref.watch(habitStatsProvider(h.id)),
     };
@@ -81,13 +90,7 @@ class StatsPage extends ConsumerWidget {
           sliver: SliverList.list(
             children: [
               const Gap(Space.md),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.sm,
-                crossAxisSpacing: Space.sm,
-                childAspectRatio: 1.6,
+              StatGrid(
                 children: [
                   for (var i = 0; i < tiles.length; i++)
                     AppCard(
@@ -99,12 +102,17 @@ class StatsPage extends ConsumerWidget {
                             tiles[i].$1,
                             style: const TextStyle(fontSize: 20),
                           ),
-                          AnimatedCount(
-                            value: tiles[i].$3,
-                            format: tiles[i].$4
-                                ? (v) => formatPercent(context, v / 100)
-                                : null,
-                            style: theme.textTheme.headlineSmall,
+                          const Gap(Space.xs),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: AnimatedCount(
+                              value: tiles[i].$3,
+                              format: tiles[i].$4
+                                  ? (v) => formatPercent(context, v / 100)
+                                  : (v) => formatCount(context, v),
+                              style: theme.textTheme.headlineSmall,
+                            ),
                           ),
                           Text(tiles[i].$2, style: theme.textTheme.bodySmall),
                         ],
@@ -131,9 +139,10 @@ class StatsPage extends ConsumerWidget {
                 ),
               ),
               SectionHeader(l10n.trendTitle),
-              _PremiumLock(
+              PremiumLock(
                 locked: !isPremium,
                 label: l10n.unlockStats,
+                onUnlock: () => context.push('/paywall?source=stats_trend'),
                 child: AppCard(
                   child: AnimatedBarChart(
                     height: 140,
@@ -204,14 +213,17 @@ class StatsPage extends ConsumerWidget {
                               ),
                               const Gap(Space.sm),
                               SizedBox(
-                                width: 48,
-                                child: Text(
-                                  formatPercent(
-                                    context,
-                                    stats[ranked[i].id]!.rate30,
+                                width: 52,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerRight,
+                                  child: Text(
+                                    formatPercent(
+                                      context,
+                                      stats[ranked[i].id]!.rate30,
+                                    ),
+                                    style: theme.textTheme.labelLarge,
                                   ),
-                                  textAlign: TextAlign.end,
-                                  style: theme.textTheme.labelLarge,
                                 ),
                               ),
                             ],
@@ -225,69 +237,6 @@ class StatsPage extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Blurs premium content and overlays an unlock button.
-class _PremiumLock extends StatelessWidget {
-  const _PremiumLock({
-    required this.locked,
-    required this.label,
-    required this.child,
-  });
-
-  final bool locked;
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!locked) return child;
-    final theme = Theme.of(context);
-    return ClipRRect(
-      borderRadius: Radii.lgAll,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-            child: IgnorePointer(child: child),
-          ),
-          Pressable(
-            onTap: () => context.push('/paywall?source=stats_trend'),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: BrandTheme.of(context).linearGradient,
-                borderRadius: BorderRadius.circular(Radii.pill),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Space.lg,
-                  vertical: Space.sm,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.lock_rounded,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                    const Gap(Space.xs),
-                    Text(
-                      label,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

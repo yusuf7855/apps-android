@@ -164,6 +164,8 @@ class _EditIntakeSheetState extends State<EditIntakeSheet> {
     final core = CoreLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
+    // A drink logged later than now would count before it happened.
+    final future = _at.isAfter(DateTime.now());
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.lg),
@@ -200,7 +202,9 @@ class _EditIntakeSheetState extends State<EditIntakeSheet> {
                   ),
                   Text(
                     DateFormat.Hm(locale).format(_at),
-                    style: theme.textTheme.titleMedium,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: future ? theme.colorScheme.error : null,
+                    ),
                   ),
                   const Gap(Space.xxs),
                   Icon(
@@ -210,13 +214,26 @@ class _EditIntakeSheetState extends State<EditIntakeSheet> {
                 ],
               ),
             ),
+            if (future)
+              Padding(
+                padding: const EdgeInsets.only(top: Space.xs),
+                child: Text(
+                  l10n.entryTimeFuture,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                ),
+              ),
             const Gap(Space.lg),
             GradientButton(
               label: core.commonSave,
               icon: Icons.check_rounded,
-              onPressed: () =>
-                  Navigator.of(context)
-                      .pop(widget.intake.copyWith(ml: _ml, at: _at)),
+              onPressed: future
+                  ? null
+                  : () =>
+                        Navigator.of(context)
+                            .pop(widget.intake.copyWith(ml: _ml, at: _at)),
             ),
           ],
         ),

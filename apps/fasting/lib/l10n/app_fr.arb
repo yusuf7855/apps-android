@@ -282,5 +282,11 @@
   "paywallF1": "Tous les plans : 18:6, 20:4 et OMAD",
   "paywallF2": "Durées de jeûne personnalisées",
   "paywallF3": "Historique et statistiques complets",
-  "paywallF4": "Sans publicité"
+  "paywallF4": "Sans publicité",
+  "reminderBlocked": "Les notifications de cette app sont bloquées",
+  "reminderNeedsPermission": "Les alertes de jeûne ont besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir les alertes de jeûne, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir les alertes de jeûne, autorise les notifications dans Réglages › {app} › Notifications.",
+  "fastStartedNoAlerts": "Jeûne commencé. Les notifications sont désactivées : pas d'alerte à {time}."
 }

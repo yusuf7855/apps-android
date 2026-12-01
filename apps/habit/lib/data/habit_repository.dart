@@ -66,6 +66,21 @@ class HabitRepository {
     );
   });
 
+  /// Puts a deleted habit back with its check-ins ([counts]: day key →
+  /// count), as they were (undo).
+  Future<void> restore(Habit habit, Map<String, int> counts) =>
+      _db.database.transaction((txn) async {
+        await habits.store.record(habit.id).put(txn, habit.toMap());
+        for (final MapEntry(key: day, value: count) in counts.entries) {
+          if (count <= 0) continue;
+          await _logs.record(_logKey(habit.id, day)).put(txn, {
+            'h': habit.id,
+            'd': day,
+            'c': count,
+          });
+        }
+      });
+
   Future<void> setCount(String habitId, DateTime day, int count) async {
     final dayKey = Dates.dayKey(day);
     final record = _logs.record(_logKey(habitId, dayKey));

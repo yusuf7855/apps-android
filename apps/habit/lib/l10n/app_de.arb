@@ -47,7 +47,7 @@
   "reminder": "Erinnerung",
   "reminderOff": "Aus",
   "deleteHabit": "Gewohnheit löschen",
-  "deleteConfirm": "Die Gewohnheit und ihr gesamter Verlauf werden gelöscht. Das lässt sich nicht rückgängig machen.",
+  "deleteConfirm": "Die Gewohnheit und ihr gesamter Verlauf werden gelöscht.",
   "archive": "Archivieren",
   "unarchive": "Wiederherstellen",
   "archived": "Archivierte Gewohnheiten",
@@ -120,5 +120,18 @@
   "tplJournal": "Tagebuch schreiben",
   "tplNoPhone": "Kein Handy vor dem Schlafen",
   "tplVitamins": "Vitamine nehmen",
-  "tplLanguage": "Eine Sprache üben"
+  "tplLanguage": "Eine Sprache üben",
+  "reminderBlocked": "Mitteilungen sind für diese App blockiert",
+  "reminderNeedsPermission": "Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.",
+  "notificationsOffTitle": "Mitteilungen sind aus",
+  "notificationsOffAndroid": "Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › {app} › Benachrichtigungen.",
+  "notificationsOffIos": "Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
+  "discardHabitTitle": "Diese Gewohnheit verwerfen?",
+  "discardChangesTitle": "Änderungen verwerfen?",
+  "discardBody": "Deine Eingaben werden nicht gespeichert.",
+  "discard": "Verwerfen",
+  "keepEditing": "Weiter bearbeiten",
+  "habitDeleted": "Gewohnheit gelöscht",
+  "habitArchived": "Gewohnheit archiviert",
+  "backToToday": "Zurück zu heute"
 }

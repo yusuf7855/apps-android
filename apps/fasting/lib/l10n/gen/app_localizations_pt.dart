@@ -429,4 +429,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Sem anúncios';
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Os avisos de jejum precisam de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber os avisos de jejum, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber os avisos de jejum, permita as notificações em Ajustes › $app › Notificações.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Jejum iniciado. As notificações estão desativadas, então não haverá aviso às $time.';
+  }
 }

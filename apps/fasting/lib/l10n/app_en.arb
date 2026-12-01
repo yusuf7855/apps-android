@@ -166,5 +166,14 @@
   "paywallF1": "All plans: 18:6, 20:4 and OMAD",
   "paywallF2": "Custom fasting hours",
   "paywallF3": "Full history and stats",
-  "paywallF4": "No ads"
+  "paywallF4": "No ads",
+  "reminderBlocked": "Notifications are blocked for this app",
+  "reminderNeedsPermission": "Fasting alerts need notifications. Allow them when your phone asks.",
+  "notificationsOffTitle": "Notifications are off",
+  "notificationsOffAndroid": "Your phone won't ask again. To get fasting alerts, allow notifications in Settings › Apps › {app} › Notifications.",
+  "@notificationsOffAndroid": {"placeholders": {"app": {"type": "String"}}},
+  "notificationsOffIos": "Your phone won't ask again. To get fasting alerts, allow notifications in Settings › {app} › Notifications.",
+  "@notificationsOffIos": {"placeholders": {"app": {"type": "String"}}},
+  "fastStartedNoAlerts": "Fast started. Notifications are off, so no alert at {time}.",
+  "@fastStartedNoAlerts": {"placeholders": {"time": {"type": "String"}}}
 }

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/habit.dart';
 import '../data/habit_repository.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'habit_actions.dart';
 
@@ -54,7 +55,27 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
   bool _saving = false;
   bool _showErrors = false;
 
+  /// What the form held when it opened; leaving with anything else asks
+  /// first.
+  late final Object _initial;
+
+  /// Set while the screen closes itself (saved, deleted, discarded), so
+  /// the "discard?" check doesn't stop it.
+  bool _leaving = false;
+
   bool get _isNew => widget.habitId == null;
+
+  Object get _snapshot => (
+    _name.text.trim(),
+    _emoji,
+    _color,
+    _everyDay,
+    _everyDay ? '' : (_weekdays.toList()..sort()).join(','),
+    _goal,
+    _reminder,
+  );
+
+  bool get _dirty => _snapshot != _initial;
 
   @override
   void initState() {
@@ -75,7 +96,48 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
         _reminder = habit.reminderMinutes;
       }
     }
+    _initial = _snapshot;
     _name.addListener(() => setState(() {}));
+  }
+
+  /// Back, the close button or a swipe with something typed or changed:
+  /// asks first.
+  Future<void> _confirmLeave() async {
+    final l10n = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(_isNew ? l10n.discardHabitTitle : l10n.discardChangesTitle),
+        content: Text(l10n.discardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(l10n.keepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(c).colorScheme.error,
+            ),
+            child: Text(l10n.discard),
+          ),
+        ],
+      ),
+    );
+    if (discard != true || !mounted) return;
+    ref.track('habit_discarded', {'new': _isNew});
+    _leave();
+  }
+
+  /// Closes the editor, past the "discard?" check. Opened by a link
+  /// (nothing under it), it goes home instead.
+  void _leave() {
+    setState(() => _leaving = true);
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/');
+    }
   }
 
   @override
@@ -106,20 +168,15 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
     }
   }
 
+  /// On only once notifications are allowed: a refusal keeps it off and
+  /// says why (see [allowNotificationsForReminder]).
   Future<void> _toggleReminder(bool on) async {
     if (!on) {
       setState(() => _reminder = null);
       return;
     }
-    final notifications = ref.read(notificationServiceProvider);
-    final granted = await notifications.requestPermission();
+    if (!await allowNotificationsForReminder(context, ref)) return;
     if (!mounted) return;
-    if (!granted) {
-      showToast(
-        context,
-        CoreLocalizations.of(context).notificationsPermissionDenied,
-      );
-    }
     setState(() => _reminder = _reminder ?? 9 * 60);
   }
 
@@ -163,7 +220,7 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
     });
     if (!mounted) return;
     Haptics.success();
-    context.pop();
+    _leave();
     // Natural break after finishing a flow: allowed interstitial slot.
     await ref.read(adsServiceProvider).onAction('habit_saved');
   }
@@ -178,8 +235,13 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final nameMissing = _showErrors && _name.text.trim().isEmpty;
     final daysMissing = _showErrors && !_everyDay && _weekdays.isEmpty;
+    // A reminder only rings with notifications allowed: blocked, the
+    // switch shows off and says why (the time is kept for when they are
+    // allowed again).
+    final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
+    final reminderOn = _reminder != null && allowed;
 
-    return Scaffold(
+    final scaffold = Scaffold(
       body: AuroraBackground(
         intensity: 0.8,
         child: SafeArea(
@@ -197,7 +259,7 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
                     CircleIconButton(
                       icon: Icons.close_rounded,
                       tooltip: core.commonClose,
-                      onPressed: () => context.pop(),
+                      onPressed: () => Navigator.of(context).maybePop(),
                     ),
                     Expanded(
                       child: Text(
@@ -430,27 +492,30 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
                           const Gap(Space.sm),
                           Expanded(
                             child: Pressable(
-                              onTap: _reminder == null ? null : _pickReminder,
+                              onTap: reminderOn ? _pickReminder : null,
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: Space.sm,
                                 ),
                                 child: Text(
-                                  _reminder == null
+                                  _reminder != null && !allowed
+                                      ? l10n.reminderBlocked
+                                      : !reminderOn
                                       ? l10n.reminderOff
                                       : TimeOfDay(
                                           hour: _reminder! ~/ 60,
                                           minute: _reminder! % 60,
                                         ).format(context),
-                                  style: theme.textTheme.titleSmall,
+                                  style: _reminder != null && !allowed
+                                      ? theme.textTheme.bodySmall?.copyWith(
+                                          color: theme.colorScheme.error,
+                                        )
+                                      : theme.textTheme.titleSmall,
                                 ),
                               ),
                             ),
                           ),
-                          Switch(
-                            value: _reminder != null,
-                            onChanged: _toggleReminder,
-                          ),
+                          Switch(value: reminderOn, onChanged: _toggleReminder),
                         ],
                       ),
                     ),
@@ -463,7 +528,9 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
                             ref,
                             _original!,
                           );
-                          if (deleted && context.mounted) context.go('/');
+                          if (!deleted || !context.mounted) return;
+                          setState(() => _leaving = true);
+                          context.go('/');
                         },
                         style: TextButton.styleFrom(
                           foregroundColor: theme.colorScheme.error,
@@ -497,6 +564,14 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
           ),
         ),
       ),
+    );
+
+    return PopScope<Object?>(
+      canPop: _leaving || !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: scaffold,
     );
   }
 }

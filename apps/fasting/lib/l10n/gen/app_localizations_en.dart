@@ -429,4 +429,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallF4 => 'No ads';
+
+  @override
+  String get reminderBlocked => 'Notifications are blocked for this app';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Fasting alerts need notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get fasting alerts, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get fasting alerts, allow notifications in Settings › $app › Notifications.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Fast started. Notifications are off, so no alert at $time.';
+  }
 }

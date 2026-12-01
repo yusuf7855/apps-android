@@ -30,7 +30,7 @@
     }
   },
   "goalReached": "Hedefe ulaştın! 🎉",
-  "started": "Başlangıç",
+  "started": "Başladı",
   "goal": "Hedef",
   "left": "Kalan",
   "extra": "Fazladan",
@@ -127,7 +127,7 @@
   "planCustomDesc": "Kendi saatlerin",
   "customPlanTitle": "Özel plan",
   "usePlan": "Bu planı kullan",
-  "planChangedToast": "Plan {plan} olarak değişti",
+  "planChangedToast": "Plan {plan} olarak değiştirildi",
   "@planChangedToast": {
     "placeholders": {
       "plan": {
@@ -237,7 +237,7 @@
     }
   },
   "fastingSection": "Oruç",
-  "notifyComplete": "Oruç tamamlandı bildirimi",
+  "notifyComplete": "Hedef bildirimi",
   "notifyCompleteSub": "Hedefine ulaştığında",
   "notifyHalfway": "Yarı yol hatırlatması",
   "notifyHalfwaySub": "Orucun ortasında küçük bir motivasyon",
@@ -282,5 +282,11 @@
   "paywallF1": "Tüm planlar: 18:6, 20:4 ve tek öğün",
   "paywallF2": "Özel oruç süreleri",
   "paywallF3": "Tüm geçmiş ve istatistikler",
-  "paywallF4": "Reklamsız"
+  "paywallF4": "Reklamsız",
+  "reminderBlocked": "Bu uygulamanın bildirimleri engelli",
+  "reminderNeedsPermission": "Oruç bildirimleri için bildirim izni gerekiyor. Telefon sorduğunda izin ver.",
+  "notificationsOffTitle": "Bildirimler kapalı",
+  "notificationsOffAndroid": "Telefonun artık sormayacak. Oruç bildirimleri için Ayarlar › Uygulamalar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "notificationsOffIos": "Telefonun artık sormayacak. Oruç bildirimleri için Ayarlar › {app} › Bildirimler'den bildirimlere izin ver.",
+  "fastStartedNoAlerts": "Oruç başladı. Bildirimler kapalı, hedef saatinde ({time}) uyarı gelmeyecek."
 }

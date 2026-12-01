@@ -135,5 +135,12 @@
   "paywallF3": "Histórico completo e tendências",
   "paywallF4": "Apoie um desenvolvedor independente",
   "quickAddHint": "Toque e segure um copo para mudar o tamanho",
-  "paywallF5": "Seus próprios tamanhos de copo"
+  "paywallF5": "Seus próprios tamanhos de copo",
+  "reminderBlocked": "As notificações deste app estão bloqueadas",
+  "reminderNeedsPermission": "Os lembretes precisam de notificações. Permita quando o celular perguntar.",
+  "notificationsOffTitle": "Notificações desativadas",
+  "notificationsOffAndroid": "Seu celular não vai perguntar de novo. Para receber lembretes, permita as notificações em Configurações › Apps › {app} › Notificações.",
+  "notificationsOffIos": "Seu celular não vai perguntar de novo. Para receber lembretes, permita as notificações em Ajustes › {app} › Notificações.",
+  "reminderWindowInvalid": "O início precisa ser antes do fim.",
+  "entryTimeFuture": "Esse horário ainda não chegou."
 }

@@ -47,7 +47,7 @@
   "reminder": "Rappel",
   "reminderOff": "Désactivé",
   "deleteHabit": "Supprimer l'habitude",
-  "deleteConfirm": "L'habitude et tout son historique seront supprimés. Cette action est irréversible.",
+  "deleteConfirm": "L'habitude et tout son historique seront supprimés.",
   "archive": "Archiver",
   "unarchive": "Restaurer",
   "archived": "Habitudes archivées",
@@ -120,5 +120,18 @@
   "tplJournal": "Écrire son journal",
   "tplNoPhone": "Pas d'écran avant de dormir",
   "tplVitamins": "Prendre ses vitamines",
-  "tplLanguage": "Pratiquer une langue"
+  "tplLanguage": "Pratiquer une langue",
+  "reminderBlocked": "Les notifications de cette app sont bloquées",
+  "reminderNeedsPermission": "Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.",
+  "notificationsOffTitle": "Notifications désactivées",
+  "notificationsOffAndroid": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › {app} › Notifications.",
+  "notificationsOffIos": "Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › {app} › Notifications.",
+  "discardHabitTitle": "Abandonner cette habitude ?",
+  "discardChangesTitle": "Abandonner les modifications ?",
+  "discardBody": "Ce que tu as saisi ne sera pas enregistré.",
+  "discard": "Abandonner",
+  "keepEditing": "Continuer la saisie",
+  "habitDeleted": "Habitude supprimée",
+  "habitArchived": "Habitude archivée",
+  "backToToday": "Revenir à aujourd'hui"
 }

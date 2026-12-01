@@ -223,6 +223,39 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           ),
                         ),
                     ],
+                    // Restore, terms, privacy and the auto-renew note
+                    // scroll with the plans: pinned under the button they
+                    // took half of a small phone's screen at large text.
+                    const Gap(Space.sm),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      children: [
+                        if (!isPremium)
+                          TextButton(
+                            onPressed: _busy ? null : () => _restore(l10n),
+                            child: Text(l10n.paywallRestore),
+                          ),
+                        TextButton(
+                          onPressed: () =>
+                              launchUrl(Uri.parse(config.links.termsUrl)),
+                          child: Text(l10n.paywallTerms),
+                        ),
+                        TextButton(
+                          onPressed: () => launchUrl(
+                            Uri.parse(config.links.privacyPolicyUrl),
+                          ),
+                          child: Text(l10n.paywallPrivacy),
+                        ),
+                      ],
+                    ),
+                    if (!isPremium)
+                      Text(
+                        l10n.paywallDisclaimer,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 10.5,
+                        ),
+                      ),
                   ],
                 ),
                 Positioned(
@@ -259,33 +292,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       : l10n.paywallCta,
                   loading: _busy,
                   onPressed: _selected == null ? null : () => _buy(l10n),
-                ),
-              const Gap(Space.xs),
-              Wrap(
-                alignment: WrapAlignment.center,
-                children: [
-                  if (!isPremium)
-                    TextButton(
-                      onPressed: _busy ? null : () => _restore(l10n),
-                      child: Text(l10n.paywallRestore),
-                    ),
-                  TextButton(
-                    onPressed: () =>
-                        launchUrl(Uri.parse(config.links.termsUrl)),
-                    child: Text(l10n.paywallTerms),
-                  ),
-                  TextButton(
-                    onPressed: () =>
-                        launchUrl(Uri.parse(config.links.privacyPolicyUrl)),
-                    child: Text(l10n.paywallPrivacy),
-                  ),
-                ],
-              ),
-              if (!isPremium)
-                Text(
-                  l10n.paywallDisclaimer,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 10.5),
                 ),
             ],
           ),
@@ -504,13 +510,16 @@ class _ProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  // The badge wraps under the title when the row is short
+                  // (large text, long languages) instead of breaking the
+                  // title mid-word.
+                  Wrap(
+                    spacing: Space.xs,
+                    runSpacing: 2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Flexible(
-                        child: Text(title, style: theme.textTheme.titleMedium),
-                      ),
+                      Text(title, style: theme.textTheme.titleMedium),
                       if (badge != null) ...[
-                        const Gap(Space.xs),
                         DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: brand.linearGradient,
