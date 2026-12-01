@@ -4,9 +4,9 @@
   "type": "keystore",
   "app": "",
   "notes": "Vakit'i Play'e yüklemek için imzalı AAB gerekecek. docs/PC_CALISANI.md'deki keystore tarifini uygula (main'i çek). t027'den sonra yap.",
-  "status": "bekliyor",
+  "status": "yapiliyor",
   "created_at": "2026-12-01T06:34:32Z",
-  "started_at": null,
+  "started_at": "2026-12-01T06:45:49Z",
   "finished_at": null,
   "summary": null
 }
