@@ -5,6 +5,7 @@
 > Metinlerde verimlilik/sağlık iddiası yok ("dikkat eksikliğini giderir" vb. denmez).
 > Bildirimler: Android'de tam zamanlı alarm izni istenmez; bildirim birkaç dakika gecikebilir. Metinlerde "saniyesi saniyesine alarm" vaadi yok.
 > Gizlilik etiketi: oturumlar, etiketler ve ayarlar cihazda kalır; analitik yalnızca içeriksiz olay sayıları (etiket adları asla).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: özel odak ve mola süreleri, sınırsız özel etiket, 30 ve 90 günlük istatistik ve en verimli saatler herkese açık, reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
 > Karakter sınırları (`python3` ile sayıldı): ad 30, alt başlık 30, kısa açıklama 80, anahtar kelimeler 100.
 
 ## Türkçe (tr-TR)
@@ -19,7 +20,7 @@ Büyük işler küçük adımlarla biter. Odak ile 25 dakika tam odaklan, 5 daki
 
 ⏱️ ODAKLANMA SAYACI
 • Büyük, animasyonlu kadranda kalan süre; başlat, duraklat, atla, bitir
-• 25 dk odak, 5 dk kısa mola, her 4 oturumda bir 15 dk uzun mola
+• 25 dk odak, 5 dk kısa mola, her 4 oturumda bir 15 dk uzun mola; istersen kendi sürelerini seç (odak 5–90 dk, mola 1–30 dk)
 • İstersen mola kendiliğinden başlar, mola bitince yeni oturum da
 • Uygulamayı kapatsan da süre doğru kalır; dönünce sen yokken neyin bittiğini görürsün
 • Oturum ya da mola bitince bildirim
@@ -39,6 +40,7 @@ Büyük işler küçük adımlarla biter. Odak ile 25 dakika tam odaklan, 5 daki
 • Hedef çizgili günlük oturum grafiği
 • Etikete göre odak: zamanın en çok nereye gidiyor?
 • Günün en verimli saatlerin
+• Son 7, 30 veya 90 güne göz at
 
 🔒 GİZLİLİK ÖNCELİKLİ
 • Hesap yok; oturumların ve etiketlerin cihazında kalır
@@ -49,9 +51,7 @@ Büyük işler küçük adımlarla biter. Odak ile 25 dakika tam odaklan, 5 daki
 • Açık ve koyu tema, animasyonlu tasarım
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: kendi odak ve mola sürelerin (odak 5–90 dk, mola 1–30 dk), sınırsız özel etiket, 30 ve 90 günlük istatistik, en verimli saatlerin, reklamsız kullanım.
-
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/focus · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/focus
+Koşullar: https://api.187-77-66-202.sslip.io/terms/focus · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Ekran görüntüsü başlıkları:**
 1. Kısa sprintlerle derin odak ⏱️
@@ -72,16 +72,14 @@ Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsi
 **Description:**
 Big things get done in small, focused steps. Tempo gives you 25 minutes of deep focus, then a short break, and a longer one after every four sessions. See where your time goes and hit your daily goal.
 
-⏱️ FOCUS TIMER — a big animated dial with the time left; start, pause, skip and stop; 25-minute focus, 5-minute short break, a 15-minute long break after every 4 sessions; breaks (and, if you like, the next session) start by themselves; the time stays right when you close the app, and when you come back you see what finished while you were away; an alert when a session or a break ends.
+⏱️ FOCUS TIMER — a big animated dial with the time left; start, pause, skip and stop; 25-minute focus, 5-minute short break, a 15-minute long break after every 4 sessions, or set your own lengths (focus 5–90 min, breaks 1–30 min); breaks (and, if you like, the next session) start by themselves; the time stays right when you close the app, and when you come back you see what finished while you were away; an alert when a session or a break ends.
 🏷️ TAG WHAT YOU WORK ON — work, study, reading, writing, code, creative… with emoji; add your own labels (e.g. "Thesis", "Spanish"); focused away from your phone? add the session by hand; edit or delete any session, with undo.
 🎯 DAILY GOAL & STREAK — pick how many sessions a day you want (4 by default); today's progress right on the timer, a small celebration when you get there; a streak of days in a row on goal.
-📈 STATS — today's focus time and sessions, total and daily average; sessions per day against your goal; focus by label: where does your time go?; your best hours of the day.
+📈 STATS — today's focus time and sessions; total and daily average over the last 7, 30 or 90 days; sessions per day against your goal; focus by label: where does your time go?; your best hours of the day.
 🔒 PRIVATE BY DESIGN — no account, your sessions and labels stay on your device; label names are never sent to analytics; move everything to a new phone with an encrypted backup code.
 ✨ CLEAN AND SIMPLE — light and dark mode, animated design; 7 languages: English, Turkish, Spanish, Portuguese, German, French and Indonesian.
 
-PREMIUM: your own focus and break lengths (focus 5–90 min, breaks 1–30 min), unlimited custom labels, 30- and 90-day stats, your best hours, no ads.
-
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/focus · Privacy: https://api.187-77-66-202.sslip.io/privacy/focus
+Terms: https://api.187-77-66-202.sslip.io/terms/focus · Privacy: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Deep focus in short sprints ⏱️
@@ -104,7 +102,7 @@ Las grandes metas se logran con pasos pequeños y concentrados. Tempo te da 25 m
 
 ⏱️ TEMPORIZADOR DE ENFOQUE
 • Un gran dial animado con el tiempo restante; empieza, pausa, salta o detén
-• 25 minutos de enfoque, 5 de pausa corta y 15 de pausa larga cada 4 sesiones
+• 25 minutos de enfoque, 5 de pausa corta y 15 de pausa larga cada 4 sesiones, o las duraciones que tú elijas (enfoque de 5 a 90 min, pausas de 1 a 30 min)
 • Si quieres, las pausas empiezan solas y, con la app abierta, también la siguiente sesión
 • El tiempo sigue siendo exacto aunque cierres la app; al volver, ves lo que terminó mientras no estabas
 • Una notificación cuando termina una sesión o una pausa
@@ -124,6 +122,7 @@ Las grandes metas se logran con pasos pequeños y concentrados. Tempo te da 25 m
 • Sesiones por día frente a tu meta
 • Enfoque por etiqueta: ¿en qué se va tu tiempo?
 • Tus mejores horas del día
+• Consulta los últimos 7, 30 o 90 días
 
 🔒 TU PRIVACIDAD, PRIMERO
 • Sin cuenta: tus sesiones y etiquetas se quedan en tu dispositivo
@@ -136,9 +135,7 @@ Las grandes metas se logran con pasos pequeños y concentrados. Tempo te da 25 m
 
 Preparar un examen, avanzar con tus tareas o con tu proyecto personal: Tempo divide tu tiempo en bloques de concentración y pausas. Una app de productividad sencilla, con un temporizador Pomodoro para tus rutinas de estudio y trabajo.
 
-PREMIUM: tus propias duraciones de enfoque y pausa (enfoque de 5 a 90 min, pausas de 1 a 30 min), etiquetas personalizadas ilimitadas, estadísticas de 30 y 90 días, tus mejores horas, sin anuncios.
-
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidad: https://api.187-77-66-202.sslip.io/privacy/focus
+Términos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidad: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Concentración total en tramos cortos ⏱️
@@ -161,7 +158,7 @@ Grandes conquistas acontecem em passos pequenos e focados. O Tempo dá a você 2
 
 ⏱️ TIMER DE FOCO
 • Um mostrador grande e animado com o tempo restante; inicie, pause, pule ou encerre
-• 25 minutos de foco, 5 de pausa curta e 15 de pausa longa a cada 4 sessões
+• 25 minutos de foco, 5 de pausa curta e 15 de pausa longa a cada 4 sessões, ou as durações que você quiser (foco de 5 a 90 min, pausas de 1 a 30 min)
 • Se quiser, as pausas começam sozinhas e, com o app aberto, a próxima sessão também
 • O tempo continua certo mesmo se você fechar o app; ao voltar, você vê o que terminou enquanto estava fora
 • Uma notificação quando uma sessão ou pausa termina
@@ -181,6 +178,7 @@ Grandes conquistas acontecem em passos pequenos e focados. O Tempo dá a você 2
 • Sessões por dia em relação à sua meta
 • Foco por etiqueta: para onde vai o seu tempo?
 • Seus melhores horários do dia
+• Veja os últimos 7, 30 ou 90 dias
 
 🔒 PRIVACIDADE EM PRIMEIRO LUGAR
 • Sem conta: suas sessões e etiquetas ficam no seu aparelho
@@ -193,9 +191,7 @@ Grandes conquistas acontecem em passos pequenos e focados. O Tempo dá a você 2
 
 Estudar para a prova, dar conta das tarefas do trabalho ou tocar um projeto pessoal: o Tempo divide seu tempo em blocos de concentração e pausas. Um app de produtividade simples, com um timer Pomodoro para seus hábitos de estudo e trabalho.
 
-PREMIUM: durações de foco e pausa do seu jeito (foco de 5 a 90 min, pausas de 1 a 30 min), etiquetas personalizadas ilimitadas, estatísticas de 30 e 90 dias, seus melhores horários, sem anúncios.
-
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidade: https://api.187-77-66-202.sslip.io/privacy/focus
+Termos: https://api.187-77-66-202.sslip.io/terms/focus · Privacidade: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Foco total em blocos curtos ⏱️
@@ -218,7 +214,7 @@ Große Dinge entstehen in kleinen, fokussierten Schritten. Tempo schenkt dir 25 
 
 ⏱️ FOKUS-TIMER
 • Großes, animiertes Zifferblatt mit der verbleibenden Zeit; starten, pausieren, überspringen, beenden
-• 25 Minuten Fokus, 5 Minuten kurze Pause, nach jeweils 4 Sitzungen 15 Minuten lange Pause
+• 25 Minuten Fokus, 5 Minuten kurze Pause, nach jeweils 4 Sitzungen 15 Minuten lange Pause – oder eigene Längen (Fokus 5–90 Min., Pausen 1–30 Min.)
 • Auf Wunsch starten Pausen automatisch und bei geöffneter App auch die nächste Sitzung
 • Die Zeit stimmt auch dann, wenn du die App schließt; zurück in der App siehst du, was in der Zwischenzeit fertig wurde
 • Eine Benachrichtigung, wenn eine Sitzung oder Pause endet
@@ -238,6 +234,7 @@ Große Dinge entstehen in kleinen, fokussierten Schritten. Tempo schenkt dir 25 
 • Sitzungen pro Tag im Vergleich zu deinem Ziel
 • Fokus nach Label: Wohin fließt deine Zeit?
 • Deine besten Stunden am Tag
+• Rückblick auf die letzten 7, 30 oder 90 Tage
 
 🔒 PRIVATSPHÄRE ZUERST
 • Kein Konto: Sitzungen und Labels bleiben auf deinem Gerät
@@ -250,9 +247,7 @@ Große Dinge entstehen in kleinen, fokussierten Schritten. Tempo schenkt dir 25 
 
 Lernen für die Prüfung, Aufgaben im Job oder das eigene Projekt: Tempo teilt deine Zeit in klare Fokus-Blöcke und Pausen. Eine schlichte Produktivitäts-App mit Pomodoro-Timer für deine tägliche Lern- und Arbeitsgewohnheit.
 
-PREMIUM: Eigene Fokus- und Pausenlängen (Fokus 5–90 Min., Pausen 1–30 Min.), unbegrenzt eigene Labels, Statistik über 30 und 90 Tage, deine besten Stunden, keine Werbung.
-
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/focus · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/focus
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/focus · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Tiefer Fokus in kurzen Sprints ⏱️
@@ -275,7 +270,7 @@ Les grandes choses se font par petites étapes, en pleine concentration. Tempo t
 
 ⏱️ MINUTEUR DE CONCENTRATION
 • Un grand cadran animé avec le temps restant ; lance, mets en pause, passe ou arrête
-• 25 minutes de focus, 5 minutes de pause courte, 15 minutes de pause longue toutes les 4 séances
+• 25 minutes de focus, 5 minutes de pause courte, 15 minutes de pause longue toutes les 4 séances, ou tes propres durées (focus de 5 à 90 min, pauses de 1 à 30 min)
 • Si tu veux, les pauses se lancent toutes seules et, appli ouverte, la séance suivante aussi
 • Le chrono reste juste même si tu fermes l’appli ; à ton retour, tu vois ce qui s’est terminé pendant ton absence
 • Une notification quand une séance ou une pause se termine
@@ -295,6 +290,7 @@ Les grandes choses se font par petites étapes, en pleine concentration. Tempo t
 • Séances par jour face à ton objectif
 • Concentration par étiquette : où passe ton temps ?
 • Tes meilleures heures de la journée
+• Un coup d’œil sur les 7, 30 ou 90 derniers jours
 
 🔒 TA VIE PRIVÉE D’ABORD
 • Pas de compte : tes séances et étiquettes restent sur ton appareil
@@ -307,9 +303,7 @@ Les grandes choses se font par petites étapes, en pleine concentration. Tempo t
 
 Révisions du bac ou d’un examen, tâches du boulot ou projet perso : Tempo découpe ton temps en blocs de concentration et en pauses. Une appli de productivité toute simple, avec un minuteur Pomodoro pour tes habitudes de travail et d’études.
 
-PREMIUM : tes propres durées de focus et de pause (focus de 5 à 90 min, pauses de 1 à 30 min), étiquettes personnalisées illimitées, stats sur 30 et 90 jours, tes meilleures heures, aucune pub.
-
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/focus · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/focus
+Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/focus · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Concentration intense, par sprints ⏱️
@@ -332,7 +326,7 @@ Hal besar selesai lewat langkah kecil yang fokus. Tempo memberimu 25 menit fokus
 
 ⏱️ TIMER FOKUS
 • Dial besar beranimasi dengan sisa waktu; mulai, jeda, lewati, atau hentikan
-• Fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setiap 4 sesi
+• Fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setiap 4 sesi, atau atur durasimu sendiri (fokus 5–90 menit, istirahat 1–30 menit)
 • Kalau mau, istirahat dimulai otomatis, dan selama aplikasi terbuka, sesi berikutnya juga
 • Waktu tetap akurat meski aplikasi ditutup; saat kembali, kamu bisa lihat apa yang selesai selama kamu pergi
 • Notifikasi saat sesi atau istirahat berakhir
@@ -352,6 +346,7 @@ Hal besar selesai lewat langkah kecil yang fokus. Tempo memberimu 25 menit fokus
 • Sesi per hari dibandingkan targetmu
 • Fokus per label: ke mana waktumu paling banyak pergi?
 • Jam terbaikmu dalam sehari
+• Lihat 7, 30, atau 90 hari terakhir
 
 🔒 PRIVASI NOMOR SATU
 • Tanpa akun, sesi dan labelmu tetap di perangkatmu
@@ -364,9 +359,7 @@ Hal besar selesai lewat langkah kecil yang fokus. Tempo memberimu 25 menit fokus
 
 Belajar untuk ujian, mengerjakan tugas kantor, atau menggarap proyek pribadi: Tempo membagi waktumu menjadi blok fokus dan istirahat. Aplikasi produktivitas yang simpel, dengan timer Pomodoro untuk kebiasaan belajar dan kerjamu.
 
-PREMIUM: durasi fokus dan istirahat sesukamu (fokus 5–90 menit, istirahat 1–30 menit), label kustom tanpa batas, statistik 30 dan 90 hari, jam terbaikmu, tanpa iklan.
-
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/focus · Privasi: https://api.187-77-66-202.sslip.io/privacy/focus
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/focus · Privasi: https://api.187-77-66-202.sslip.io/privacy/focus
 
 **Screenshot captions:**
 1. Fokus penuh dalam sprint singkat ⏱️

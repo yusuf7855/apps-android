@@ -6,6 +6,7 @@
 > Ramazan: 1448 Ramazanı (8 Şubat – 8 Mart 2027) uygulamada tabloyla; metinlerde tarih vaadi yok (yerel hilal gözlemi bir gün kaydırabilir).
 > Bildirimler: günlük hatırlatıcı varsayılan kapalı; onboarding sonunda bildirim izni verilirse açılır. Android'de tam zamanlı alarm izni istenmez, birkaç dakika gecikebilir.
 > Gizlilik etiketi: gün toplamları, kendi zikirlerin ve ayarlar cihazda kalır; dini pratik hassas veri sayılır, analitik yalnızca içeriksiz olaylar (zikrin adı ya da metni asla).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: tesbih temaları, sınırsız özel zikir, tüm geçmiş ve 30 günlük istatistik herkese açık, reklamlar yukarıdaki yerlerde duruyor. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
 > Karakter sınırları (`python3` ile sayıldı, `dart run tools/check_listings.dart tesbih` ile denetlenir): ad 30, alt başlık 30, kısa açıklama 80, anahtar kelimeler 100.
 
 ## Türkçe (tr-TR)
@@ -41,7 +42,7 @@ Tesbih, zikrini sade ve huzurlu bir şekilde saymanın en kolay yolu. Ekranın a
 📊 GÜNLÜK HEDEF VE SERİ
 • Günlük hedefin (varsayılan 100) ve bugünkü toplamın
 • Üst üste zikir yaptığın günlerin serisi
-• Son 7 günün grafiği, zikre göre toplamlar, gün gün geçmiş
+• Son 7 ya da 30 günün grafiği, zikre göre toplamlar, gün gün tüm geçmişin
 
 🔔 NAZİK BİR HATIRLATICI
 • İstersen her gün seçtiğin saatte "Bugünkü zikrin seni bekliyor" bildirimi; varsayılan kapalı
@@ -53,12 +54,11 @@ Tesbih, zikrini sade ve huzurlu bir şekilde saymanın en kolay yolu. Ekranın a
 
 ✨ SAKİN VE ŞIK
 • Sayaçta ve tesbihatta hiç reklam yok, tam ekran reklam hiç yok
+• Tesbih temaları: zeytin ağacı, gece, gül ve zümrüt
 • Açık ve koyu tema
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: tesbih temaları (zeytin ağacı, gece, gül, zümrüt), sınırsız kendi zikrin, tüm geçmiş ve 30 günlük istatistik, reklamsız kullanım.
-
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/tesbih · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Koşullar: https://api.187-77-66-202.sslip.io/terms/tesbih · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Ekran görüntüsü başlıkları:**
 1. Zikrini huzurla say 📿
@@ -102,7 +102,7 @@ Tasbih is a calm, simple way to count your dhikr. Tap anywhere on the lower half
 📊 DAILY GOAL AND STREAK
 • Your daily goal (100 by default) and today's total
 • Your streak of days with dhikr
-• A chart of the last 7 days, totals per dhikr and your history day by day
+• A chart of the last 7 or 30 days, totals per dhikr and your whole history day by day
 
 🔔 A GENTLE REMINDER
 • If you like, "Your dhikr for today is waiting" every day at a time you choose; off by default
@@ -114,12 +114,11 @@ Tasbih is a calm, simple way to count your dhikr. Tap anywhere on the lower half
 
 ✨ CALM AND ELEGANT
 • No ads on the counter or the tasbihat, and never a full-screen ad
+• Bead themes: olive wood, night, rose and emerald
 • Light and dark themes
 • 7 languages: English, Turkish, Spanish, Portuguese, German, French and Indonesian
 
-PREMIUM: bead themes (olive wood, night, rose, emerald), unlimited dhikr of your own, your full history and 30-day stats, no ads.
-
-Subscriptions renew automatically; cancel at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacy: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Terms: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacy: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Screenshot captions:**
 1. Count your dhikr in peace 📿
@@ -163,7 +162,7 @@ Tasbih ist eine ruhige, einfache Art, deinen Dhikr zu zählen. Tippe irgendwo au
 📊 TAGESZIEL UND SERIE
 • Dein Tagesziel (standardmäßig 100) und deine Summe von heute
 • Deine Serie von Tagen mit Dhikr
-• Diagramm der letzten 7 Tage, Summen nach Dhikr und dein Verlauf Tag für Tag
+• Diagramm der letzten 7 oder 30 Tage, Summen nach Dhikr und dein ganzer Verlauf Tag für Tag
 
 🔔 EINE SANFTE ERINNERUNG
 • Auf Wunsch jeden Tag zu deiner Uhrzeit „Dein Dhikr für heute wartet auf dich“; standardmäßig aus
@@ -175,12 +174,11 @@ Tasbih ist eine ruhige, einfache Art, deinen Dhikr zu zählen. Tippe irgendwo au
 
 ✨ RUHIG UND ELEGANT
 • Keine Werbung am Zähler oder bei den Tasbihat, nie Vollbildwerbung
+• Perlen-Designs: Olivenholz, Nacht, Rose und Smaragd
 • Helles und dunkles Design
 • 7 Sprachen: Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch, Französisch und Indonesisch
 
-PREMIUM: Perlen-Designs (Olivenholz, Nacht, Rose, Smaragd), unbegrenzt eigene Dhikr, der ganze Verlauf und die 30-Tage-Statistik, keine Werbung.
-
-Abos verlängern sich automatisch; kündige spätestens 24 Stunden vor Ende des Zeitraums. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/tesbih · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/tesbih · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Screenshot-Texte:**
 1. Zähle deinen Dhikr in Ruhe 📿
@@ -224,7 +222,7 @@ Tasbih es una forma serena y sencilla de contar tu dhikr. Toca en cualquier part
 📊 META DIARIA Y RACHA
 • Tu meta diaria (100 por defecto) y tu total de hoy
 • Tu racha de días con dhikr
-• Gráfico de los últimos 7 días, totales por dhikr e historial día a día
+• Gráfico de los últimos 7 o 30 días, totales por dhikr y todo tu historial día a día
 
 🔔 UN RECORDATORIO AMABLE
 • Si quieres, «Tu dhikr de hoy te está esperando» cada día a la hora que elijas; desactivado por defecto
@@ -236,12 +234,11 @@ Tasbih es una forma serena y sencilla de contar tu dhikr. Toca en cualquier part
 
 ✨ SERENA Y ELEGANTE
 • Sin anuncios en el contador ni en el tasbihat, y nunca anuncios a pantalla completa
+• Temas de cuentas: madera de olivo, noche, rosa y esmeralda
 • Tema claro y oscuro
 • 7 idiomas: español, inglés, turco, portugués, alemán, francés e indonesio
 
-PREMIUM: temas de cuentas (madera de olivo, noche, rosa, esmeralda), dhikr propios ilimitados, todo tu historial y estadísticas de 30 días, sin anuncios.
-
-Las suscripciones se renuevan automáticamente; cancela al menos 24 horas antes del final del periodo. Condiciones: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidad: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Condiciones: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidad: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Textos de las capturas:**
 1. Cuenta tu dhikr con calma 📿
@@ -285,7 +282,7 @@ Tasbih est une façon simple et apaisante de compter ton dhikr. Touche n'importe
 📊 OBJECTIF ET SÉRIE
 • Ton objectif du jour (100 par défaut) et ton total d'aujourd'hui
 • Ta série de jours avec du dhikr
-• Graphique des 7 derniers jours, totaux par dhikr et historique jour par jour
+• Graphique des 7 ou 30 derniers jours, totaux par dhikr et tout ton historique jour par jour
 
 🔔 UN DOUX RAPPEL
 • Si tu veux, « Ton dhikr du jour t'attend » chaque jour à l'heure de ton choix ; désactivé par défaut
@@ -297,12 +294,11 @@ Tasbih est une façon simple et apaisante de compter ton dhikr. Touche n'importe
 
 ✨ APAISANTE ET ÉLÉGANTE
 • Aucune publicité sur le compteur ni pendant les tasbihat, et jamais de publicité plein écran
+• Thèmes de perles : bois d'olivier, nuit, rose et émeraude
 • Thème clair et sombre
 • 7 langues : français, anglais, turc, espagnol, portugais, allemand et indonésien
 
-PREMIUM : thèmes de perles (bois d'olivier, nuit, rose, émeraude), dhikr personnels illimités, tout ton historique et les statistiques sur 30 jours, sans publicité.
-
-Les abonnements se renouvellent automatiquement ; résilie au moins 24 heures avant la fin de la période. Conditions : https://api.187-77-66-202.sslip.io/terms/tesbih · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/tesbih
+Conditions : https://api.187-77-66-202.sslip.io/terms/tesbih · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Textes des captures :**
 1. Compte ton dhikr en paix 📿
@@ -346,7 +342,7 @@ Tasbih é um jeito simples e tranquilo de contar o seu dhikr. Toque em qualquer 
 📊 META DIÁRIA E SEQUÊNCIA
 • Sua meta diária (100 por padrão) e seu total de hoje
 • Sua sequência de dias com dhikr
-• Gráfico dos últimos 7 dias, totais por dhikr e histórico dia a dia
+• Gráfico dos últimos 7 ou 30 dias, totais por dhikr e todo o histórico dia a dia
 
 🔔 UM LEMBRETE GENTIL
 • Se quiser, "Seu dhikr de hoje está esperando por você" todos os dias no horário que escolher; desligado por padrão
@@ -358,12 +354,11 @@ Tasbih é um jeito simples e tranquilo de contar o seu dhikr. Toque em qualquer 
 
 ✨ TRANQUILO E ELEGANTE
 • Sem anúncios no contador nem no tasbihat, e nunca anúncios em tela cheia
+• Temas de contas: madeira de oliveira, noite, rosa e esmeralda
 • Tema claro e escuro
 • 7 idiomas: português, inglês, turco, espanhol, alemão, francês e indonésio
 
-PREMIUM: temas de contas (madeira de oliveira, noite, rosa, esmeralda), dhikr próprios ilimitados, todo o histórico e estatísticas de 30 dias, sem anúncios.
-
-As assinaturas são renovadas automaticamente; cancele até 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidade: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Termos: https://api.187-77-66-202.sslip.io/terms/tesbih · Privacidade: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Textos das capturas:**
 1. Conte seu dhikr com calma 📿
@@ -407,7 +402,7 @@ Tasbih adalah cara yang tenang dan sederhana untuk menghitung dzikirmu. Ketuk di
 📊 TARGET HARIAN DAN HARI BERUNTUN
 • Target harianmu (bawaan 100) dan total hari ini
 • Rangkaian hari beruntun kamu berdzikir
-• Grafik 7 hari terakhir, total per dzikir, dan riwayat hari demi hari
+• Grafik 7 atau 30 hari terakhir, total per dzikir, dan seluruh riwayat hari demi hari
 
 🔔 PENGINGAT YANG LEMBUT
 • Jika mau, "Dzikirmu hari ini sedang menunggumu" setiap hari pada jam pilihanmu; mati secara bawaan
@@ -419,12 +414,11 @@ Tasbih adalah cara yang tenang dan sederhana untuk menghitung dzikirmu. Ketuk di
 
 ✨ TENANG DAN ELEGAN
 • Tanpa iklan di penghitung maupun saat dzikir setelah salat, dan tidak pernah iklan layar penuh
+• Tema tasbih: kayu zaitun, malam, mawar, dan zamrud
 • Tema terang dan gelap
 • 7 bahasa: Indonesia, Inggris, Turki, Spanyol, Portugis, Jerman, dan Prancis
 
-PREMIUM: tema tasbih (kayu zaitun, malam, mawar, zamrud), dzikir sendiri tanpa batas, seluruh riwayat dan statistik 30 hari, tanpa iklan.
-
-Langganan diperpanjang otomatis; batalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/tesbih · Privasi: https://api.187-77-66-202.sslip.io/privacy/tesbih
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/tesbih · Privasi: https://api.187-77-66-202.sslip.io/privacy/tesbih
 
 **Teks tangkapan layar:**
 1. Berdzikir dengan tenang 📿

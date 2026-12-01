@@ -5,6 +5,7 @@
 > Para birimi değişince tutarlar çevrilmez, aynı rakamla yeniden etiketlenir (kur dönüştürme vaadi yok).
 > Bildirimler: akşam hatırlatıcısı varsayılan kapalı; onboarding sonunda bildirim izni verilirse açılır. Android'de tam zamanlı alarm izni istenmez, birkaç dakika gecikebilir.
 > Gizlilik etiketi: harcamalar, notlar, kategoriler ve bütçe cihazda kalır; analitik yalnızca içeriksiz olaylar (tutar, not ve kategori adı asla).
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: sınırsız özel kategori ve kategori başına aylık limit herkese açık, reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
 > Karakter sınırları (`python3` ile sayıldı): ad 30, alt başlık 30, kısa açıklama 80, anahtar kelimeler 100.
 
 ## Türkçe (tr-TR)
@@ -42,6 +43,7 @@ Paran nereye gidiyor? Kumbara ile her harcamayı saniyeler içinde kaydet, ayın
 🏷️ KATEGORİLER
 • 10 hazır kategori: dışarıda yemek, market, ulaşım, ev ve kira, faturalar, alışveriş, sağlık, eğlence, kahve, diğer
 • Kendi kategorilerini oluştur: emoji, ad ve renk
+• Dilediğin kategoriye aylık limit koy, aşınca hemen gör
 
 🔔 NAZİK BİR HATIRLATICI
 • İstersen her akşam "bugün harcama yaptın mı?" bildirimi; o gün kayıt girdiysen gelmez
@@ -56,9 +58,7 @@ Paran nereye gidiyor? Kumbara ile her harcamayı saniyeler içinde kaydet, ayın
 • Tüm para birimleri; rupi ve yen gibi kuruşsuz birimler de
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: sınırsız özel kategori, kategori başına aylık limit, reklamsız kullanım.
-
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/budget · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/budget
+Koşullar: https://api.187-77-66-202.sslip.io/terms/budget · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Ekran görüntüsü başlıkları:**
 1. Ayını tek bakışta gör 🐷
@@ -84,14 +84,12 @@ Where does your money go? Thrift lets you log every spend in seconds and see you
 🐷 YOUR MONTH AT A GLANCE — a ring of spent against your budget and what's left; "$71 a day for the next 15 days"; what you spent today and this week, every entry by day; go over budget and you see by how much.
 📅 MONTHS THAT FOLLOW YOUR PAYDAY — pick the day your month starts (paid on the 15th? 15 Nov – 14 Dec); count "left" down from this month's income if you prefer.
 📈 STATS — spending by category with shares; the last six months with your budget line; compared with the same days last month ("11% less"); average per day, biggest category, browse past months.
-🏷️ CATEGORIES — ten ready-made ones: eating out, groceries, transport, home & rent, bills, shopping, health, fun, coffee, other; make your own with emoji, name and color.
+🏷️ CATEGORIES — ten ready-made ones: eating out, groceries, transport, home & rent, bills, shopping, health, fun, coffee, other; make your own with emoji, name and color; set a monthly limit for any category and see right away when you go over it.
 🔔 A GENTLE REMINDER — an optional evening "anything spent today?" that stays quiet once you've logged the day.
 🔒 PRIVATE BY DESIGN — no account, no bank link, everything stays on your device; amounts, notes and category names are never sent to analytics; move everything to a new phone with an encrypted backup code.
 ✨ CLEAN AND SIMPLE — light and dark mode, animated design; every currency, including ones without cents like rupiah and yen; 7 languages: English, Turkish, Spanish, Portuguese, German, French and Indonesian.
 
-PREMIUM: unlimited custom categories, monthly limits per category, no ads.
-
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/budget · Privacy: https://api.187-77-66-202.sslip.io/privacy/budget
+Terms: https://api.187-77-66-202.sslip.io/terms/budget · Privacy: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Your month at a glance 🐷
@@ -138,6 +136,7 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 🏷️ CATEGORÍAS
 • 10 categorías listas: comer fuera, supermercado, transporte, casa y alquiler, facturas, compras, salud, ocio, café y otros
 • Crea las tuyas con emoji, nombre y color
+• Ponle un límite mensual a cualquier categoría y ve al momento cuándo lo superas
 
 🔔 UN RECORDATORIO AMABLE
 • Si quieres, cada noche un «¿Has gastado algo hoy?» que no aparece si ya anotaste el día
@@ -154,9 +153,7 @@ Subscriptions renew automatically unless cancelled at least 24 hours before the 
 
 Tanto si quieres ahorrar como si solo buscas tener tus cuentas, tus facturas y tus finanzas bajo control, Thrift te muestra en qué se va tu dinero cada mes.
 
-PREMIUM: categorías personalizadas ilimitadas, límites mensuales por categoría, sin anuncios.
-
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/budget · Privacidad: https://api.187-77-66-202.sslip.io/privacy/budget
+Términos: https://api.187-77-66-202.sslip.io/terms/budget · Privacidad: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Tu mes de un vistazo 🐷
@@ -203,6 +200,7 @@ Para onde vai o seu dinheiro? Com o Thrift, você registra cada gasto em segundo
 🏷️ CATEGORIAS
 • 10 categorias prontas: comer fora, mercado, transporte, casa e aluguel, contas, compras, saúde, lazer, café e outros
 • Crie as suas com emoji, nome e cor
+• Defina um limite mensal para qualquer categoria e veja na hora quando passar dele
 
 🔔 UM LEMBRETE GENTIL
 • Se quiser, toda noite um "Gastou algo hoje?", que fica quieto se você já registrou o dia
@@ -219,9 +217,7 @@ Para onde vai o seu dinheiro? Com o Thrift, você registra cada gasto em segundo
 
 Seja para fazer economia, acompanhar as contas do mês ou saber quanto do salário ainda sobra, o Thrift deixa suas finanças claras e organizadas.
 
-PREMIUM: categorias personalizadas ilimitadas, limites mensais por categoria, sem anúncios.
-
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/budget · Privacidade: https://api.187-77-66-202.sslip.io/privacy/budget
+Termos: https://api.187-77-66-202.sslip.io/terms/budget · Privacidade: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Seu mês num relance 🐷
@@ -268,6 +264,7 @@ Wohin geht eigentlich dein Geld? Mit Thrift erfasst du jede Ausgabe in Sekunden 
 🏷️ KATEGORIEN
 • 10 fertige Kategorien: Essen gehen, Lebensmittel, Unterwegs, Wohnen & Miete, Rechnungen, Shopping, Gesundheit, Freizeit, Kaffee, Sonstiges
 • Eigene Kategorien mit Emoji, Name und Farbe
+• Monatslimit für jede Kategorie festlegen und sofort sehen, wenn du es überschreitest
 
 🔔 EINE SANFTE ERINNERUNG
 • Auf Wunsch abends „Heute etwas ausgegeben?“ – bleibt still, wenn du den Tag schon erfasst hast
@@ -284,9 +281,7 @@ Wohin geht eigentlich dein Geld? Mit Thrift erfasst du jede Ausgabe in Sekunden 
 
 Ob du sparen willst, laufende Kosten und Rechnungen im Blick behalten oder einfach wissen möchtest, was vom Gehalt noch übrig ist: Thrift macht deine Finanzen übersichtlich.
 
-PREMIUM: Unbegrenzt eigene Kategorien, Monatslimits pro Kategorie, keine Werbung.
-
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/budget · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/budget
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/budget · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Dein Monat auf einen Blick 🐷
@@ -333,6 +328,7 @@ Où part ton argent ? Avec Thrift, note chaque dépense en quelques secondes et 
 🏷️ CATÉGORIES
 • 10 catégories prêtes à l'emploi : restos, courses, transports, logement, factures, shopping, santé, loisirs, café, autres
 • Crée les tiennes avec un emoji, un nom et une couleur
+• Fixe une limite mensuelle pour n'importe quelle catégorie et vois tout de suite quand tu la dépasses
 
 🔔 UN RAPPEL EN DOUCEUR
 • En option, chaque soir un « Des dépenses aujourd'hui ? » qui reste silencieux si ta journée est déjà notée
@@ -349,9 +345,7 @@ Où part ton argent ? Avec Thrift, note chaque dépense en quelques secondes et 
 
 Que tu veuilles faire de l'épargne, garder un œil sur tes factures ou savoir ce qu'il reste de ton salaire, Thrift rend tes finances claires et simples.
 
-PREMIUM : catégories personnalisées illimitées, limites mensuelles par catégorie, aucune pub.
-
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/budget · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/budget
+Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/budget · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Ton mois en un coup d'œil 🐷
@@ -398,6 +392,7 @@ Uangmu habis ke mana saja? Dengan Thrift, kamu bisa mencatat setiap pengeluaran 
 🏷️ KATEGORI
 • 10 kategori siap pakai: makan di luar, belanja dapur, transportasi, rumah & sewa, tagihan, belanja, kesehatan, hiburan, kopi, lainnya
 • Buat kategorimu sendiri dengan emoji, nama, dan warna
+• Pasang batas bulanan untuk kategori mana pun dan langsung tahu saat terlampaui
 
 🔔 PENGINGAT LEMBUT
 • Opsional: setiap malam "Ada pengeluaran hari ini?", tidak muncul kalau kamu sudah mencatat hari itu
@@ -414,9 +409,7 @@ Uangmu habis ke mana saja? Dengan Thrift, kamu bisa mencatat setiap pengeluaran 
 
 Mau lebih hemat, menambah tabungan, atau sekadar tahu sisa gaji sampai akhir bulan? Thrift bikin keuanganmu lebih jelas dan teratur.
 
-PREMIUM: kategori kustom tanpa batas, batas bulanan per kategori, tanpa iklan.
-
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/budget · Privasi: https://api.187-77-66-202.sslip.io/privacy/budget
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/budget · Privasi: https://api.187-77-66-202.sslip.io/privacy/budget
 
 **Screenshot captions:**
 1. Bulanmu dalam sekilas 🐷
