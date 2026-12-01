@@ -4,6 +4,7 @@
 > Metinlerde tıbbi iddia yok (uykusuzluk, apne vb. teşhis/tedavi vaat edilmez; "uykunu iyileştirir" denmez). Uygulama otomatik uyku ölçmez, kullanıcı kendisi kaydeder; bu açıkça yazılı.
 > Uygulama içindeki ve açıklamadaki "tıbbi bir cihaz değildir" notu mağaza incelemesi için kalmalı.
 > Gizlilik etiketi: uyku günlüğü (saatler, kalite, etiketler, notlar) cihazda kalır; analitik yalnızca içeriksiz olay sayıları.
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: "uykunu ne etkiliyor" analizi ve 30/90 günlük analizler herkese açık, reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
 
 ## Türkçe (tr-TR)
 
@@ -29,6 +30,7 @@
 
 📈 ÖRÜNTÜLERİNİ GÖR
 • Hedef çizgili haftalık grafik, yatış ve kalkış saatlerin
+• İstersen son 30 ya da 90 güne de bak
 • Ortalama uyku, ortalama kalite, yatış düzeni (± dakika), uyku borcu, seri
 • Uykunu ne etkiliyor? Her etiket varken ve yokken ortalama kalite ve süre
 
@@ -45,11 +47,9 @@
 • Gece temalı, animasyonlu tasarım; açık ve koyu tema
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: "uykunu ne etkiliyor" analizi, 30 ve 90 günlük analizler, aylar boyunca yatış eğilimleri, reklamsız kullanım.
-
 Uyku bir uyku günlüğüdür; uykunu otomatik ölçmez, tıbbi bir cihaz değildir, teşhis veya tedavi sunmaz. Uykun seni endişelendiriyorsa lütfen bir doktora danış.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/sleep · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/sleep
+Koşullar: https://api.187-77-66-202.sslip.io/terms/sleep · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 **Ekran görüntüsü başlıkları:**
 1. Uykunu iki dokunuşla kaydet 🌙
@@ -72,16 +72,14 @@ A good night is the start of a good day. Drift lets you log your sleep in two ta
 
 🌙 TWO-TAP LOGGING — "Going to bed" when you turn in, "Woke up" in the morning, and the duration is worked out for you; forgot? add the night later with time wheels that start at your usual times; rate each night on a five-moon scale (thin crescent to full moon); tags like late caffeine, screen in bed, exercise, alcohol, stress, daytime nap and noise, plus a short note; a night past midnight counts for the day you woke up, and durations stay right when the clocks change.
 🎯 GOAL & SCHEDULE — set a sleep goal (e.g. 8 hours) and target bed and wake-up times; see how many minutes over or under your goal each night was; small celebrations for nights in a row on goal.
-📈 SEE YOUR PATTERNS — weekly chart with your goal line, bedtime and wake-up windows; average sleep and quality, bedtime consistency (± minutes), sleep debt, streak; what affects your sleep: your average quality and duration with and without each tag.
+📈 SEE YOUR PATTERNS — weekly chart with your goal line, bedtime and wake-up windows; look back over 30 or 90 days too; average sleep and quality, bedtime consistency (± minutes), sleep debt, streak; what affects your sleep: your average quality and duration with and without each tag.
 🔔 GENTLE REMINDERS — a wind-down reminder 15–90 minutes before bedtime (skipped once you're in bed); an optional morning nudge if last night isn't logged.
 🔒 PRIVATE BY DESIGN — no account, your sleep diary stays on your device; your times, ratings, tags and notes are never sent to analytics; move everything to a new phone with an encrypted backup code.
 ✨ CALM AND SIMPLE — night-themed, animated design; light and dark mode; 7 languages: English, Turkish, Spanish, Portuguese, German, French and Indonesian.
 
-PREMIUM: what affects your sleep, 30- and 90-day insights, bedtime trends over months, no ads.
-
 Drift is a sleep diary: it doesn't measure your sleep automatically, it isn't a medical device and doesn't diagnose or treat anything. If you're worried about your sleep, please talk to a doctor.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/sleep · Privacy: https://api.187-77-66-202.sslip.io/privacy/sleep
+Terms: https://api.187-77-66-202.sslip.io/terms/sleep · Privacy: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 **Screenshot captions:**
 1. Track your sleep in two taps 🌙
@@ -116,6 +114,7 @@ Una buena noche es el comienzo de un buen día. Con Drift registras tu sueño co
 
 📈 DESCUBRE TUS PATRONES
 • Gráfico semanal con la línea de tu objetivo y tus horas de acostarte y levantarte
+• Mira también los últimos 30 o 90 días
 • Sueño medio, calidad media, regularidad al acostarte (± minutos), deuda de sueño y racha
 • Qué afecta a tu sueño: tu calidad y tu duración medias con y sin cada etiqueta
 
@@ -134,11 +133,9 @@ Una buena noche es el comienzo de un buen día. Con Drift registras tu sueño co
 
 ¿Café a última hora, una siesta larga o un día de estrés? Márcalo con una etiqueta y observa, con el tiempo, cómo son tus noches con y sin esos hábitos. Una forma sencilla de conocer tu rutina de descanso.
 
-PREMIUM: «Qué afecta a tu sueño», análisis de 30 y 90 días, tendencias de tus horarios a lo largo de los meses, sin anuncios.
-
 Drift es un diario de sueño: no mide tu sueño automáticamente, no es un dispositivo médico y no diagnostica ni trata nada. Si te preocupa tu sueño, consulta con un médico.
 
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/sleep · Privacidad: https://api.187-77-66-202.sslip.io/privacy/sleep
+Términos: https://api.187-77-66-202.sslip.io/terms/sleep · Privacidad: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 ---
 
@@ -166,6 +163,7 @@ Uma boa noite é o começo de um bom dia. Com o Drift, você registra seu sono c
 
 📈 DESCUBRA SEUS PADRÕES
 • Gráfico semanal com a linha da sua meta e seus horários de deitar e acordar
+• Veja também os últimos 30 ou 90 dias
 • Média de sono, qualidade média, regularidade ao deitar (± minutos), dívida de sono e sequência
 • O que afeta seu sono: qualidade e duração médias com e sem cada etiqueta
 
@@ -184,11 +182,9 @@ Uma boa noite é o começo de um bom dia. Com o Drift, você registra seu sono c
 
 Tirou um cochilo à tarde, tomou café tarde ou teve um dia estressante? Marque a etiqueta e veja, com o tempo, como ficam suas noites com e sem esse hábito. Um jeito simples de conhecer sua rotina de descanso.
 
-PREMIUM: "O que afeta seu sono", análises de 30 e 90 dias, tendências dos seus horários ao longo dos meses, sem anúncios.
-
 O Drift é um diário de sono: ele não mede seu sono automaticamente, não é um dispositivo médico e não diagnostica nem trata nada. Se o seu sono preocupa você, converse com um médico.
 
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/sleep · Privacidade: https://api.187-77-66-202.sslip.io/privacy/sleep
+Termos: https://api.187-77-66-202.sslip.io/terms/sleep · Privacidade: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 ---
 
@@ -216,6 +212,7 @@ Eine gute Nacht ist der Anfang eines guten Tages. Mit Drift trägst du deinen Sc
 
 📈 ERKENNE DEINE MUSTER
 • Wochendiagramm mit Ziellinie, dazu deine Zubettgeh- und Aufstehzeiten
+• Auf Wunsch auch die letzten 30 oder 90 Tage im Rückblick
 • Durchschnittlicher Schlaf, durchschnittliche Qualität, Regelmäßigkeit (± Minuten), Schlafschuld und Serie
 • Was deinen Schlaf beeinflusst: wie lange und wie gut du im Schnitt schläfst – mit und ohne spätes Koffein, Stress & Co.
 
@@ -234,11 +231,9 @@ Eine gute Nacht ist der Anfang eines guten Tages. Mit Drift trägst du deinen Sc
 
 Spätes Koffein, ein Nickerchen am Nachmittag oder Stress im Job? Tagge es und sieh mit der Zeit, wie deine Nächte mit und ohne aussehen. So lernst du deine Schlafgewohnheiten und deine Abendroutine besser kennen.
 
-PREMIUM: „Was deinen Schlaf beeinflusst“, Einblicke über 30 und 90 Tage, Schlafenszeiten über Monate, keine Werbung.
-
 Drift ist ein Schlaftagebuch: Es misst deinen Schlaf nicht automatisch, ist kein Medizinprodukt und diagnostiziert oder behandelt nichts. Wenn du dir Sorgen um deinen Schlaf machst, sprich bitte mit einer Ärztin oder einem Arzt.
 
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/sleep · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/sleep
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/sleep · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/sleep
 
 ---
 
@@ -266,6 +261,7 @@ Une bonne nuit, c’est le début d’une bonne journée. Avec Drift, note ton s
 
 📈 REPÈRE TES TENDANCES
 • Graphique de la semaine avec la ligne de ton objectif, plus tes heures de coucher et de lever
+• Regarde aussi les 30 ou 90 derniers jours
 • Sommeil moyen, qualité moyenne, régularité du coucher (± minutes), dette de sommeil et série
 • Ce qui influence ton sommeil : ta qualité et ta durée moyennes avec et sans chaque étiquette
 
@@ -284,11 +280,9 @@ Une bonne nuit, c’est le début d’une bonne journée. Avec Drift, note ton s
 
 Café tardif, sieste de l’après-midi ou journée stressante ? Ajoute l’étiquette et observe, au fil des semaines, à quoi ressemblent tes nuits avec et sans. Une analyse simple pour mieux connaître tes habitudes et ta routine du soir.
 
-PREMIUM : « Ce qui influence ton sommeil », analyses sur 30 et 90 jours, tes horaires sur plusieurs mois, aucune pub.
-
 Drift est un journal de sommeil : il ne mesure pas ton sommeil automatiquement, ce n’est pas un dispositif médical et il ne diagnostique ni ne soigne rien. Si ton sommeil t’inquiète, parles-en à un médecin.
 
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/sleep · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/sleep
+Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/sleep · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/sleep
 
 ---
 
@@ -316,6 +310,7 @@ Malam yang baik adalah awal dari hari yang baik. Dengan Drift, kamu bisa mencata
 
 📈 LIHAT POLAMU
 • Grafik mingguan dengan garis target, plus jam tidur dan jam bangunmu
+• Lihat juga 30 atau 90 hari terakhir
 • Rata-rata tidur, rata-rata kualitas, konsistensi jam tidur (± menit), utang tidur, dan runtunan
 • Apa yang memengaruhi tidurmu: rata-rata kualitas dan durasi dengan dan tanpa setiap tag
 
@@ -334,8 +329,6 @@ Malam yang baik adalah awal dari hari yang baik. Dengan Drift, kamu bisa mencata
 
 Sering begadang? Lihat jam tidurmu di grafik mingguan. Minum kopi kesorean atau lagi stres? Tandai dengan tag, lalu lihat seiring waktu seperti apa malam-malammu dengan dan tanpa kebiasaan itu. Cara sederhana untuk mengenali rutinitas dan jadwal istirahatmu.
 
-PREMIUM: "Apa yang memengaruhi tidurmu", wawasan 30 dan 90 hari, tren jam tidur selama berbulan-bulan, tanpa iklan.
-
 Drift adalah jurnal tidur: aplikasi ini tidak mengukur tidurmu secara otomatis, bukan perangkat medis, dan tidak mendiagnosis atau mengobati apa pun. Jika kamu khawatir dengan tidurmu, silakan konsultasikan dengan dokter.
 
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/sleep · Privasi: https://api.187-77-66-202.sslip.io/privacy/sleep
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/sleep · Privasi: https://api.187-77-66-202.sslip.io/privacy/sleep

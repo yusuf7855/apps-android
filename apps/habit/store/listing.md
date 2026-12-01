@@ -1,5 +1,7 @@
 # Seri / Streak — mağaza metinleri
 
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: sınırsız alışkanlık, 30 günlük trend ve tüm renkler herkese açık, reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
+
 ## Türkçe (tr-TR)
 
 **Uygulama adı (30):** Seri: Alışkanlık Takibi
@@ -21,7 +23,7 @@ Küçük adımlar, büyük değişimler. Seri ile her gün yapmak istediğin şe
 
 📈 İLERLEMENİ GÖR
 • Takvim ısı haritası, en iyi serin, 30 günlük başarı oranı
-• Haftanın en güçlü günlerin, son 7 gün grafiği
+• Haftanın en güçlü günlerin, son 7 gün grafiği ve 30 günlük trend
 
 🔒 GİZLİLİK ÖNCELİKLİ
 • Hesap yok, verilerin cihazında
@@ -29,11 +31,10 @@ Küçük adımlar, büyük değişimler. Seri ile her gün yapmak istediğin şe
 
 ✨ ŞIK VE HIZLI
 • Animasyonlu, modern tasarım; açık ve koyu tema
+• İstediğin kadar alışkanlık, her biri kendi simgesi ve rengiyle
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: Sınırsız alışkanlık, reklamsız kullanım, 30 günlük trendler ve tüm renkler.
-
-Abonelikler, dönem bitiminden 24 saat önce iptal edilmedikçe otomatik yenilenir. Kullanım koşulları: https://api.187-77-66-202.sslip.io/terms/habit · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/habit
+Kullanım koşulları: https://api.187-77-66-202.sslip.io/terms/habit · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/habit
 
 **Ekran görüntüsü başlıkları:**
 1. Serini her gün büyüt 🔥
@@ -58,6 +59,7 @@ Small steps, big changes. Streak makes it effortless to check off the things you
 • One-tap check-ins with a daily progress ring
 • Multi-step goals (e.g. 8 glasses of water)
 • Habits for specific weekdays — rest days never break your streak
+• As many habits as you like, each with its own icon and color
 
 ⏰ SMART REMINDERS
 • A reminder time per habit
@@ -65,15 +67,13 @@ Small steps, big changes. Streak makes it effortless to check off the things you
 
 📈 SEE YOUR PROGRESS
 • Heatmap, best streak, 30-day success rate
-• Your strongest weekdays and a 7-day chart
+• Your strongest weekdays, a 7-day chart and a 30-day trend
 
 🔒 PRIVATE BY DESIGN
 • No account, your data stays on your device
 • Move everything to a new phone with an encrypted backup code
 
-PREMIUM: Unlimited habits, no ads, 30-day trends and all colors.
-
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/habit · Privacy: https://api.187-77-66-202.sslip.io/privacy/habit
+Terms: https://api.187-77-66-202.sslip.io/terms/habit · Privacy: https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 
@@ -100,7 +100,7 @@ Pequeños pasos, grandes cambios. Con Racha marcas tus hábitos diarios en segun
 
 📈 MIRA TU PROGRESO
 • Mapa de calor de tu calendario, tu mejor racha y tu porcentaje de éxito en 30 días
-• Tus días más fuertes de la semana y un gráfico de los últimos 7 días
+• Tus días más fuertes de la semana, un gráfico de los últimos 7 días y la tendencia de 30 días
 
 🔒 TU PRIVACIDAD, PRIMERO
 • Sin cuenta: tus datos se quedan en tu dispositivo
@@ -108,14 +108,13 @@ Pequeños pasos, grandes cambios. Con Racha marcas tus hábitos diarios en segun
 
 ✨ BONITA Y RÁPIDA
 • Diseño moderno y animado, con tema claro y oscuro
+• Todos los hábitos que quieras, cada uno con su icono y su color
 • Ordena tus hábitos arrastrándolos y archiva los que ya no sigues
 • 7 idiomas: español, inglés, turco, portugués, alemán, francés e indonesio
 
 Leer, moverte más, beber agua, madrugar o dedicarte un rato de autocuidado: Racha es el planificador de hábitos que te ayuda a cumplir tus objetivos y a ser más productivo, un día a la vez.
 
-PREMIUM: hábitos ilimitados, sin anuncios, tendencias de 30 días y todos los colores.
-
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/habit · Privacidad: https://api.187-77-66-202.sslip.io/privacy/habit
+Términos: https://api.187-77-66-202.sslip.io/terms/habit · Privacidad: https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 
@@ -142,7 +141,7 @@ Pequenos passos, grandes mudanças. Com o Streak, você marca seus hábitos diá
 
 📈 VEJA SEU PROGRESSO
 • Mapa de calor do seu calendário, melhor sequência e taxa de sucesso em 30 dias
-• Seus dias mais fortes da semana e um gráfico dos últimos 7 dias
+• Seus dias mais fortes da semana, um gráfico dos últimos 7 dias e a tendência de 30 dias
 
 🔒 PRIVACIDADE EM PRIMEIRO LUGAR
 • Sem conta e sem cadastro: seus dados ficam no seu aparelho
@@ -150,14 +149,13 @@ Pequenos passos, grandes mudanças. Com o Streak, você marca seus hábitos diá
 
 ✨ BONITO E RÁPIDO
 • Design moderno e animado, com tema claro e escuro
+• Quantos hábitos você quiser, cada um com seu ícone e sua cor
 • Reorganize seus hábitos arrastando e arquive os que você não acompanha mais
 • 7 idiomas: português, inglês, turco, espanhol, alemão, francês e indonésio
 
 Ler, treinar, beber água, acordar cedo ou tirar um tempo para o autocuidado: o Streak é o seu parceiro para alcançar objetivos e ganhar produtividade, um dia de cada vez.
 
-PREMIUM: hábitos ilimitados, sem anúncios, tendências de 30 dias e todas as cores.
-
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/habit · Privacidade: https://api.187-77-66-202.sslip.io/privacy/habit
+Termos: https://api.187-77-66-202.sslip.io/terms/habit · Privacidade: https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 
@@ -184,7 +182,7 @@ Kleine Schritte, große Veränderungen. Mit Streak hakst du deine täglichen Gew
 
 📈 SIEH DEINEN FORTSCHRITT
 • Kalender-Heatmap, beste Serie und Erfolgsquote der letzten 30 Tage
-• Deine stärksten Wochentage und ein Diagramm der letzten 7 Tage
+• Deine stärksten Wochentage, ein Diagramm der letzten 7 Tage und der 30-Tage-Trend
 
 🔒 PRIVATSPHÄRE ZUERST
 • Kein Konto nötig, deine Daten bleiben auf deinem Gerät
@@ -192,14 +190,13 @@ Kleine Schritte, große Veränderungen. Mit Streak hakst du deine täglichen Gew
 
 ✨ SCHÖN UND SCHNELL
 • Modernes, animiertes Design mit hellem und dunklem Modus
+• Beliebig viele Gewohnheiten, jede mit eigenem Symbol und eigener Farbe
 • Gewohnheiten per Drag & Drop sortieren, nicht mehr benötigte archivieren
 • 7 Sprachen: Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch, Französisch und Indonesisch
 
 Ob Lesen, Sport, Wasser trinken oder früher aufstehen: Streak ist dein Gewohnheitstracker und Tagesplaner für mehr Produktivität – Tag für Tag, Haken für Haken.
 
-PREMIUM: Unbegrenzt viele Gewohnheiten, keine Werbung, 30-Tage-Trends und alle Farben.
-
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/habit · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/habit
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/habit · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 
@@ -226,7 +223,7 @@ Petits pas, grands changements. Avec Streak, coche tes habitudes du quotidien en
 
 📈 VOIS TES PROGRÈS
 • Carte de chaleur de ton calendrier, meilleure série et taux de réussite sur 30 jours
-• Tes jours les plus solides de la semaine et un graphique des 7 derniers jours
+• Tes jours les plus solides de la semaine, un graphique des 7 derniers jours et la tendance sur 30 jours
 
 🔒 TA VIE PRIVÉE D'ABORD
 • Pas de compte : tes données restent sur ton appareil
@@ -234,14 +231,13 @@ Petits pas, grands changements. Avec Streak, coche tes habitudes du quotidien en
 
 ✨ BELLE ET RAPIDE
 • Design moderne et animé, thème clair et sombre
+• Autant d'habitudes que tu veux, chacune avec son icône et sa couleur
 • Réorganise tes habitudes par glisser-déposer et archive celles que tu ne suis plus
 • 7 langues : français, anglais, turc, espagnol, portugais, allemand et indonésien
 
 Lecture, sport, hydratation, lever matinal ou petits moments de bien-être : Streak est ton planificateur d'habitudes pour gagner en productivité, un jour après l'autre.
 
-PREMIUM : habitudes illimitées, aucune pub, tendances sur 30 jours et toutes les couleurs.
-
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/habit · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/habit
+Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/habit · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/habit
 
 ---
 
@@ -268,7 +264,7 @@ Langkah kecil, perubahan besar. Dengan Streak, kamu bisa mencentang kebiasaan ha
 
 📈 LIHAT PROGRESMU
 • Heatmap kalender, runtunan terbaik, dan tingkat keberhasilan 30 hari
-• Hari-hari terkuatmu dalam seminggu dan grafik 7 hari terakhir
+• Hari-hari terkuatmu dalam seminggu, grafik 7 hari terakhir, dan tren 30 hari
 
 🔒 PRIVASI NOMOR SATU
 • Tanpa akun, datamu tetap di perangkatmu
@@ -276,11 +272,10 @@ Langkah kecil, perubahan besar. Dengan Streak, kamu bisa mencentang kebiasaan ha
 
 ✨ CANTIK DAN CEPAT
 • Desain modern penuh animasi, dengan tema terang dan gelap
+• Kebiasaan sebanyak yang kamu mau, masing-masing dengan ikon dan warnanya sendiri
 • Atur urutan kebiasaan dengan seret dan lepas, arsipkan yang sudah tidak kamu jalani
 • 7 bahasa: Indonesia, Inggris, Turki, Spanyol, Portugis, Jerman, dan Prancis
 
 Membaca, olahraga, minum air, atau bangun pagi: Streak adalah planner sekaligus jadwal kebiasaanmu untuk mencapai tujuan dan jadi lebih produktif, hari demi hari.
 
-PREMIUM: kebiasaan tanpa batas, tanpa iklan, tren 30 hari, dan semua warna.
-
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/habit · Privasi: https://api.187-77-66-202.sslip.io/privacy/habit
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/habit · Privasi: https://api.187-77-66-202.sslip.io/privacy/habit

@@ -1,5 +1,7 @@
 # Hapır Hupur / Yum Drop — mağaza metinleri ve çocuk uygulaması kuralları
 
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, üç dünya da açık. Metinlerde "Çayır ücretsiz, diğer iki dünya tek seferlik ödemeyle açılır" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu maddeler geri eklenir (önceki metin git geçmişinde: 55614cc). Ekran görüntüsü derlemesi (DEMO_DATA) ebeveyn sayfasında satın alma kartını gösterdiği için 5. ekran görüntüsü artık Şeker Bulutlar'dan bir bölüm.
+
 ## Türkçe (tr-TR)
 
 **Uygulama adı (30):** Hapır Hupur: Fizik Bulmacası
@@ -28,13 +30,13 @@ Güneşli Çayır'da hamster, Şeker Bulutlar'da kuzu, Güneşli Kumsal'da fok s
 
 🔒 EBEVEYNLER İÇİN
 • Reklam YOK, takip YOK, hesap YOK; internetsiz oynanır
-• Satın alma, ayarlar ve dış bağlantılar ebeveyn kapısının arkasında
-• Çayır dünyası ücretsiz; diğer iki dünya tek seferlik ödemeyle açılır, abonelik yok
+• Ayarlar ve dış bağlantılar ebeveyn kapısının arkasında
+• Üç dünya da oyuna dahil
 • İlerleme cihazda kalır; istersen şifreli yedekle yeni telefona taşırsın
 
 Gizlilik: https://api.187-77-66-202.sslip.io/privacy/snack · Koşullar: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Ekran görüntüsü başlıkları:** 1) Sarmaşığı kes, atıştırmalık uçsun 2) Hapır hupur! Üç yıldız 3) Üç dünya, 36 seviye 4) Balon, tahterevalli, köpük 5) Reklamsız, ebeveyn kapılı
+**Ekran görüntüsü başlıkları:** 1) Sarmaşığı kes, atıştırmalık uçsun 2) Hapır hupur! Üç yıldız 3) Üç dünya, 36 seviye 4) Balon, tahterevalli, köpük 5) Şeker Bulutlar'da balon yolculuğu
 
 ---
 
@@ -66,13 +68,13 @@ A hamster waits in the Sunny Meadow, a lamb in the Candy Clouds and a seal on th
 
 🔒 FOR PARENTS
 • NO ads, NO tracking, NO accounts; plays offline
-• Purchases, settings and outside links sit behind a parental gate
-• The Meadow is free; the other two worlds unlock with a one-time purchase, no subscription
+• Settings and outside links sit behind a parental gate
+• All three worlds are included
 • Progress stays on the device; an optional encrypted backup moves it to a new phone
 
 Privacy: https://api.187-77-66-202.sslip.io/privacy/snack · Terms: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Cut the vine, watch it fly 2) Yum! Three stars 3) Three worlds, 36 levels 4) Balloons, see-saws, bubbles 5) Ad-free, with a parental gate
+**Screenshot captions:** 1) Cut the vine, watch it fly 2) Yum! Three stars 3) Three worlds, 36 levels 4) Balloons, see-saws, bubbles 5) A balloon ride over Candy Clouds
 
 ---
 
@@ -104,13 +106,13 @@ Auf der Sonnenwiese wartet ein Hamster, in den Zuckerwolken ein Lämmchen und am
 
 🔒 FÜR ELTERN
 • KEINE Werbung, KEIN Tracking, KEINE Konten; spielbar ohne Internet
-• Käufe, Einstellungen und Links nach draußen liegen hinter einer Elternsperre
-• Die Wiese ist kostenlos; die beiden anderen Welten werden mit einem einmaligen Kauf freigeschaltet, kein Abo
+• Einstellungen und Links nach draußen liegen hinter einer Elternsperre
+• Alle drei Welten sind dabei
 • Der Fortschritt bleibt auf dem Gerät; ein optionales verschlüsseltes Backup bringt ihn aufs neue Telefon
 
 Datenschutz: https://api.187-77-66-202.sslip.io/privacy/snack · Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Ranke durch, Snack fliegt 2) Mjam! Drei Sterne 3) Drei Welten, 36 Level 4) Ballons, Wippen, Blasen 5) Werbefrei, mit Elternsperre
+**Screenshot captions:** 1) Ranke durch, Snack fliegt 2) Mjam! Drei Sterne 3) Drei Welten, 36 Level 4) Ballons, Wippen, Blasen 5) Mit dem Ballon über die Zuckerwolken
 
 ---
 
@@ -142,13 +144,13 @@ En la Pradera Soleada espera un hámster, en las Nubes de Azúcar un corderito y
 
 🔒 PARA PADRES
 • SIN anuncios, SIN rastreo, SIN cuentas; se juega sin conexión
-• Compras, ajustes y enlaces externos protegidos por un control parental
-• La Pradera es gratis; los otros dos mundos se desbloquean con un pago único, sin suscripción
+• Ajustes y enlaces externos protegidos por un control parental
+• Los tres mundos están incluidos
 • El progreso se queda en el dispositivo; una copia cifrada opcional lo pasa a un teléfono nuevo
 
 Privacidad: https://api.187-77-66-202.sslip.io/privacy/snack · Términos: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Corta la liana y ¡a volar! 2) ¡Ñam! Tres estrellas 3) Tres mundos, 36 niveles 4) Globos, balancines, pompas 5) Sin anuncios y con control parental
+**Screenshot captions:** 1) Corta la liana y ¡a volar! 2) ¡Ñam! Tres estrellas 3) Tres mundos, 36 niveles 4) Globos, balancines, pompas 5) En globo por las Nubes de Azúcar
 
 ---
 
@@ -180,13 +182,13 @@ Un hamster attend dans la Prairie ensoleillée, un agneau dans les Nuages sucré
 
 🔒 POUR LES PARENTS
 • PAS de pub, PAS de pistage, PAS de compte ; fonctionne hors ligne
-• Achats, réglages et liens externes protégés par un contrôle parental
-• La Prairie est gratuite ; les deux autres mondes se débloquent par un achat unique, sans abonnement
+• Réglages et liens externes protégés par un contrôle parental
+• Les trois mondes sont inclus
 • La progression reste sur l'appareil ; une sauvegarde chiffrée facultative la transfère sur un nouveau téléphone
 
 Confidentialité : https://api.187-77-66-202.sslip.io/privacy/snack · Conditions : https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Coupe la liane, ça s'envole 2) Miam ! Trois étoiles 3) Trois mondes, 36 niveaux 4) Ballons, balançoires, bulles 5) Sans pub, avec contrôle parental
+**Screenshot captions:** 1) Coupe la liane, ça s'envole 2) Miam ! Trois étoiles 3) Trois mondes, 36 niveaux 4) Ballons, balançoires, bulles 5) En ballon dans les Nuages sucrés
 
 ---
 
@@ -218,13 +220,13 @@ Um hamster espera no Campo Ensolarado, um carneirinho nas Nuvens de Açúcar e u
 
 🔒 PARA OS PAIS
 • SEM anúncios, SEM rastreamento, SEM contas; funciona offline
-• Compras, ajustes e links externos protegidos por um controle dos pais
-• O Campo é grátis; os outros dois mundos são liberados com uma compra única, sem assinatura
+• Ajustes e links externos protegidos por um controle dos pais
+• Os três mundos estão incluídos
 • O progresso fica no aparelho; um backup criptografado opcional leva tudo para um telefone novo
 
 Privacidade: https://api.187-77-66-202.sslip.io/privacy/snack · Termos: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Corte o cipó e veja voar 2) Nham! Três estrelas 3) Três mundos, 36 níveis 4) Balões, gangorras, bolhas 5) Sem anúncios, com controle dos pais
+**Screenshot captions:** 1) Corte o cipó e veja voar 2) Nham! Três estrelas 3) Três mundos, 36 níveis 4) Balões, gangorras, bolhas 5) De balão pelas Nuvens de Açúcar
 
 ---
 
@@ -256,13 +258,13 @@ Seekor hamster menunggu di Padang Cerah, anak domba di Awan Permen, dan anjing l
 
 🔒 UNTUK ORANG TUA
 • TANPA iklan, TANPA pelacakan, TANPA akun; bisa dimainkan offline
-• Pembelian, pengaturan, dan tautan luar ada di balik gerbang orang tua
-• Padang gratis; dua dunia lainnya dibuka dengan sekali bayar, tanpa langganan
+• Pengaturan dan tautan luar ada di balik gerbang orang tua
+• Ketiga dunia sudah termasuk
 • Kemajuan tetap di perangkat; cadangan terenkripsi opsional memindahkannya ke ponsel baru
 
 Privasi: https://api.187-77-66-202.sslip.io/privacy/snack · Ketentuan: https://api.187-77-66-202.sslip.io/terms/snack
 
-**Screenshot captions:** 1) Potong sulur, camilan terbang 2) Nyam! Tiga bintang 3) Tiga dunia, 36 level 4) Balon, jungkat-jungkit, gelembung 5) Tanpa iklan, dengan gerbang orang tua
+**Screenshot captions:** 1) Potong sulur, camilan terbang 2) Nyam! Tiga bintang 3) Tiga dunia, 36 level 4) Balon, jungkat-jungkit, gelembung 5) Naik balon di Awan Permen
 
 ---
 
