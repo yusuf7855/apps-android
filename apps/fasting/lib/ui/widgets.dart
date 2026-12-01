@@ -31,9 +31,15 @@ class HeroRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Short screens (or large text) keep the start/end button in view on
+    // first launch: the ring gives up some height before anything else.
+    final screen = MediaQuery.sizeOf(context).height;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final size = math.min(constraints.maxWidth * 0.8, 290.0);
+        final size = math.max(
+          180.0,
+          math.min(math.min(constraints.maxWidth * 0.8, 290.0), screen * 0.32),
+        );
         Widget glow = Container(
           width: size * 0.92,
           height: size * 0.92,
@@ -72,7 +78,14 @@ class HeroRing extends StatelessWidget {
                   colors: colors,
                   child: Padding(
                     padding: const EdgeInsets.all(Space.xl),
-                    child: child,
+                    // Large text: the centre shrinks to fit inside the
+                    // ring (lines still wrap at the ring's width).
+                    child: LayoutBuilder(
+                      builder: (context, inner) => FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: SizedBox(width: inner.maxWidth, child: child),
+                      ),
+                    ),
                   ),
                 ),
               ],

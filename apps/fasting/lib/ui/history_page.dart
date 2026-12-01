@@ -10,6 +10,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'edit_fast_sheet.dart';
 import 'format.dart';
+import 'stat_grid.dart';
 import 'widgets.dart';
 
 class HistoryPage extends ConsumerStatefulWidget {
@@ -116,13 +117,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                 ),
               ),
               const Gap(Space.md),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.sm,
-                crossAxisSpacing: Space.sm,
-                childAspectRatio: 1.45,
+              StatGrid(
                 children: [
                   for (final (i, tile) in tiles.indexed)
                     AppCard(
@@ -140,6 +135,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                             tile.$1,
                             style: const TextStyle(fontSize: 20, height: 1.2),
                           ),
+                          const Gap(Space.xs),
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,

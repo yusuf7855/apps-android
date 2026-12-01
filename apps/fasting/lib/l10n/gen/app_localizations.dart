@@ -833,6 +833,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No ads'**
   String get paywallF4;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this app'**
+  String get reminderBlocked;
+
+  /// No description provided for @reminderNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting alerts need notifications. Allow them when your phone asks.'**
+  String get reminderNeedsPermission;
+
+  /// No description provided for @notificationsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOffTitle;
+
+  /// No description provided for @notificationsOffAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get fasting alerts, allow notifications in Settings › Apps › {app} › Notifications.'**
+  String notificationsOffAndroid(String app);
+
+  /// No description provided for @notificationsOffIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get fasting alerts, allow notifications in Settings › {app} › Notifications.'**
+  String notificationsOffIos(String app);
+
+  /// No description provided for @fastStartedNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast started. Notifications are off, so no alert at {time}.'**
+  String fastStartedNoAlerts(String time);
 }
 
 class _AppLocalizationsDelegate

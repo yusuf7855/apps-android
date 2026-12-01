@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'edit_fast_sheet.dart';
 import 'format.dart';
@@ -91,16 +92,21 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     final fast = await repo.start(plan);
     _armedFor = fast.id;
     Haptics.medium();
+    // The goal alert needs notifications: ask now, and if they stay off,
+    // say so instead of promising an alert that cannot come.
+    var alerts = true;
     if (profile.notifyComplete || profile.notifyHalfway) {
-      unawaited(notifications.requestPermission());
+      alerts =
+          await notifications.areEnabled() ||
+          await notifications.requestPermission();
+      unawaited(ref.read(notificationsAllowedProvider.notifier).refresh());
     }
     if (!mounted) return;
     setState(() => _busy = false);
+    final goal = formatWhen(context, fast.targetEnd, DateTime.now());
     showToast(
       context,
-      l10n.fastStartedToast(
-        formatWhen(context, fast.targetEnd, DateTime.now()),
-      ),
+      alerts ? l10n.fastStartedToast(goal) : l10n.fastStartedNoAlerts(goal),
     );
   }
 

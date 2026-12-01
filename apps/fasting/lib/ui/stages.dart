@@ -137,20 +137,27 @@ class _StageRow extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Flexible(
-                          child: Text(
-                            stageTitle(l10n, stage),
-                            style: theme.textTheme.titleSmall,
+                        // Title and hours share the row's whole width (a
+                        // Spacer beside them took half and broke "Derin
+                        // oruç" over two lines with room to spare).
+                        Expanded(
+                          child: Wrap(
+                            spacing: Space.xs,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                stageTitle(l10n, stage),
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              Text(
+                                stageRange(l10n, stage),
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const Gap(Space.xs),
-                        Text(
-                          stageRange(l10n, stage),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const Spacer(),
                         if (active)
                           DecoratedBox(
                             decoration: BoxDecoration(

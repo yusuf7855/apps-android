@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
+import 'stat_grid.dart';
 
 /// What the plan sheet returns: a plan to use, or a locked plan was tapped.
 typedef PlanChoice = ({FastingPlan? plan, bool locked});
@@ -83,13 +84,9 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
               style: theme.textTheme.titleLarge,
             ),
             const Gap(Space.md),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: Space.sm,
-              crossAxisSpacing: Space.sm,
-              childAspectRatio: 1.75,
+            // Rows as tall as their tallest card: a fixed-ratio grid cut
+            // the plan details off at large text sizes.
+            StatGrid(
               children: [
                 for (final (i, plan) in kPresetPlans.indexed)
                   _PlanCard(
@@ -227,13 +224,13 @@ class _PlanCard extends StatelessWidget {
           ),
           Text(
             subtitle,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelLarge?.copyWith(color: onColor),
           ),
           Text(
             detail,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(color: subColor),
           ),
