@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:app_core/app_core.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -120,6 +122,12 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   late DateTime _day = ref.read(todayProvider);
   bool _saving = false;
 
+  /// Taken off each key's height so the form above the keypad fits
+  /// without scrolling (short phones, large text), down to [kMinKeyHeight].
+  /// Worked out again whenever the screen, text size or kind changes.
+  double _keyTrim = 0;
+  Object? _trimmedFor;
+
   bool get _isNew => widget.entryId == null;
 
   @override
@@ -214,6 +222,18 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     if (mounted) context.pop(EntryDeleted(original));
   }
 
+  /// Shortens the keys by what the form above them overflows (it reports
+  /// its scroll extent after each layout), so it fits without scrolling.
+  bool _fitForm(ScrollMetricsNotification n, double keyHeight) {
+    if (n.depth != 0) return false; // the category strip, sideways
+    final over = n.metrics.maxScrollExtent;
+    final room = keyHeight - kMinKeyHeight - _keyTrim;
+    if (over > 0.5 && room > 0.5) {
+      setState(() => _keyTrim += math.min(room, (over / 4).ceilToDouble()));
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -238,132 +258,189 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     final income = _kind == EntryKind.income;
     final showKeypad = !_noteFocus.hasFocus;
 
+    final size = MediaQuery.sizeOf(context);
+    // Short phones (360 × 640 and the like) get tighter gaps and a
+    // smaller amount so the categories keep room above the keypad.
+    final compact = size.height < 700;
+    final gap = compact ? Space.xs : Space.md;
+    final edge = compact ? Space.xxs : Space.sm;
+    final textFactor = MediaQuery.textScalerOf(context).scale(100) / 100;
+    final keyHeight = keyHeightFor(context);
+    final trimKey = (size, textFactor, income);
+    if (trimKey != _trimmedFor) {
+      _trimmedFor = trimKey;
+      _keyTrim = 0;
+    }
+
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(Space.sm, Space.xs, Space.sm, 0),
+      child: Row(
+        children: [
+          CircleIconButton(
+            icon: Icons.close_rounded,
+            tooltip: core.commonClose,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          Expanded(
+            child: Text(
+              !_isNew
+                  ? l10n.editEntry
+                  : income
+                  ? l10n.newIncome
+                  : l10n.newExpense,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleLarge,
+            ),
+          ),
+          if (_isNew)
+            const SizedBox(width: 44)
+          else
+            CircleIconButton(
+              icon: Icons.delete_outline_rounded,
+              tooltip: l10n.deleteEntry,
+              onPressed: _delete,
+            ),
+        ],
+      ),
+    );
+
+    final toggle = SegmentedButton<EntryKind>(
+      showSelectedIcon: false,
+      style: compact
+          ? const ButtonStyle(visualDensity: VisualDensity.compact)
+          : null,
+      segments: [
+        ButtonSegment(
+          value: EntryKind.expense,
+          label: Text(l10n.expense),
+          icon: const Icon(Icons.south_west_rounded),
+        ),
+        ButtonSegment(
+          value: EntryKind.income,
+          label: Text(l10n.income),
+          icon: const Icon(Icons.north_east_rounded),
+        ),
+      ],
+      selected: {_kind},
+      onSelectionChanged: (s) {
+        Haptics.selection();
+        setState(() => _kind = s.first);
+      },
+    );
+
+    final dayAndNote = Row(
+      children: [
+        ActionChip(
+          avatar: const Icon(Icons.calendar_today_rounded, size: 18),
+          label: Text(dayLabel(context, _day, today)),
+          tooltip: l10n.pickDay,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          onPressed: _pickDay,
+        ),
+        const Gap(Space.sm),
+        Expanded(
+          child: TextField(
+            controller: _note,
+            focusNode: _noteFocus,
+            maxLength: kMaxNoteLength,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
+            decoration: InputDecoration(
+              hintText: l10n.noteHint,
+              counterText: '',
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: Space.md,
+                vertical: Space.sm,
+              ),
+              prefixIcon: const Icon(Icons.edit_note_rounded, size: 20),
+            ),
+            onSubmitted: (_) => _noteFocus.unfocus(),
+          ),
+        ),
+      ],
+    );
+
+    // Everything above the keypad: the toggle on top, the amount in the
+    // middle, day, note and categories just above the keys. When it
+    // doesn't fit, the keys get shorter (see [_fitForm]); past that it
+    // scrolls as a whole, fading out under the title, never over it.
+    final form = LayoutBuilder(
+      builder: (context, box) => NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => _fitForm(n, keyHeight),
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (rect) => LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: const [
+              Colors.transparent,
+              Colors.black,
+              Colors.black,
+              Colors.transparent,
+            ],
+            stops: [0, edge / rect.height, 1 - edge / rect.height, 1],
+          ).createShader(rect),
+          child: SingleChildScrollView(
+            key: const ValueKey('entry-form'),
+            padding: EdgeInsets.symmetric(vertical: edge),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: math.max(0, box.maxHeight - 2 * edge),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Center(child: toggle),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Space.page,
+                      vertical: gap,
+                    ),
+                    child: AmountDisplay(
+                      input: input,
+                      money: money,
+                      color: income ? brand.success : null,
+                      size: compact ? 44 : 52,
+                    ).animate().fadeIn(duration: Motion.normal),
+                  ),
+                  Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Space.page,
+                        ),
+                        child: dayAndNote,
+                      ),
+                      if (!income) ...[
+                        Gap(gap),
+                        _CategoryPicker(
+                          // Three rows of chips on tall phones, two otherwise.
+                          rows: size.height >= 760 * textFactor ? 3 : 2,
+                          selected: _categoryId,
+                          onSelect: (id) => setState(() => _categoryId = id),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
     return Scaffold(
       body: AuroraBackground(
         intensity: 0.8,
         child: SafeArea(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Space.sm,
-                  Space.xs,
-                  Space.sm,
-                  0,
-                ),
-                child: Row(
-                  children: [
-                    CircleIconButton(
-                      icon: Icons.close_rounded,
-                      tooltip: core.commonClose,
-                      onPressed: () => context.pop(),
-                    ),
-                    Expanded(
-                      child: Text(
-                        !_isNew
-                            ? l10n.editEntry
-                            : income
-                            ? l10n.newIncome
-                            : l10n.newExpense,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleLarge,
-                      ),
-                    ),
-                    if (_isNew)
-                      const SizedBox(width: 44)
-                    else
-                      CircleIconButton(
-                        icon: Icons.delete_outline_rounded,
-                        tooltip: l10n.deleteEntry,
-                        onPressed: _delete,
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    Space.page,
-                    Space.sm,
-                    Space.page,
-                    Space.sm,
-                  ),
-                  children: [
-                    Center(
-                      child: SegmentedButton<EntryKind>(
-                        showSelectedIcon: false,
-                        segments: [
-                          ButtonSegment(
-                            value: EntryKind.expense,
-                            label: Text(l10n.expense),
-                            icon: const Icon(Icons.south_west_rounded),
-                          ),
-                          ButtonSegment(
-                            value: EntryKind.income,
-                            label: Text(l10n.income),
-                            icon: const Icon(Icons.north_east_rounded),
-                          ),
-                        ],
-                        selected: {_kind},
-                        onSelectionChanged: (s) {
-                          Haptics.selection();
-                          setState(() => _kind = s.first);
-                        },
-                      ),
-                    ),
-                    const Gap(Space.md),
-                    AmountDisplay(
-                      input: input,
-                      money: money,
-                      color: income ? brand.success : null,
-                      size: 50,
-                    ).animate().fadeIn(duration: Motion.normal),
-                    const Gap(Space.md),
-                    Row(
-                      children: [
-                        ActionChip(
-                          avatar: const Icon(
-                            Icons.calendar_today_rounded,
-                            size: 18,
-                          ),
-                          label: Text(dayLabel(context, _day, today)),
-                          tooltip: l10n.pickDay,
-                          onPressed: _pickDay,
-                        ),
-                        const Gap(Space.sm),
-                        Expanded(
-                          child: TextField(
-                            controller: _note,
-                            focusNode: _noteFocus,
-                            maxLength: kMaxNoteLength,
-                            textCapitalization: TextCapitalization.sentences,
-                            textInputAction: TextInputAction.done,
-                            decoration: InputDecoration(
-                              hintText: l10n.noteHint,
-                              counterText: '',
-                              isDense: true,
-                              prefixIcon: const Icon(
-                                Icons.edit_note_rounded,
-                                size: 20,
-                              ),
-                            ),
-                            onSubmitted: (_) => _noteFocus.unfocus(),
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (!income) ...[
-                      const Gap(Space.md),
-                      _CategoryPicker(
-                        selected: _categoryId,
-                        onSelect: (id) => setState(() => _categoryId = id),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+              header,
+              Expanded(child: form),
               if (showKeypad)
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -371,16 +448,16 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                   ),
                   child: AmountKeypad(
                     money: money,
-                    keyHeight: keyHeightFor(context),
+                    keyHeight: keyHeight - _keyTrim,
                     onKey: (k) => setState(() => _input = input.press(k)),
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
                   Space.page,
-                  Space.sm,
+                  compact ? Space.xs : Space.sm,
                   Space.page,
-                  Space.sm,
+                  compact ? Space.xs : Space.sm,
                 ),
                 child: GradientButton(
                   label: core.commonSave,
@@ -397,46 +474,143 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   }
 }
 
-/// Every category as a chip (most used first) and "New".
-class _CategoryPicker extends ConsumerWidget {
-  const _CategoryPicker({required this.selected, required this.onSelect});
+/// Every category as a chip (most used first) and "New", in [rows]
+/// rows that scroll sideways together: all of them stay reachable
+/// however many there are, and none hides under the keypad. The picked
+/// one is scrolled into view.
+class _CategoryPicker extends ConsumerStatefulWidget {
+  const _CategoryPicker({
+    required this.rows,
+    required this.selected,
+    required this.onSelect,
+  });
 
+  final int rows;
   final String selected;
   final ValueChanged<String> onSelect;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CategoryPicker> createState() => _CategoryPickerState();
+}
+
+class _CategoryPickerState extends ConsumerState<_CategoryPicker> {
+  final _scroll = ScrollController();
+  final _selectedKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+  }
+
+  @override
+  void didUpdateWidget(_CategoryPicker old) {
+    super.didUpdateWidget(old);
+    if (old.selected != widget.selected) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _reveal(animate: true),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls sideways (only) until the picked chip is fully visible.
+  void _reveal({bool animate = false}) {
+    if (!mounted || !_scroll.hasClients) return;
+    final chip = _selectedKey.currentContext?.findRenderObject();
+    if (chip is! RenderBox || !chip.attached) return;
+    final viewport = RenderAbstractViewport.maybeOf(chip);
+    if (viewport == null) return;
+    final position = _scroll.position;
+    // Offsets that put the chip at the leading and at the trailing edge.
+    final leading = viewport.getOffsetToReveal(chip, 0).offset;
+    final trailing = viewport.getOffsetToReveal(chip, 1).offset;
+    if (position.pixels >= trailing && position.pixels <= leading) return;
+    final target = viewport
+        .getOffsetToReveal(chip, 0.5)
+        .offset
+        .clamp(position.minScrollExtent, position.maxScrollExtent);
+    if (animate) {
+      _scroll.animateTo(
+        target,
+        duration: Motion.normal,
+        curve: Motion.standard,
+      );
+    } else {
+      _scroll.jumpTo(target);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final categories = ref.watch(categoriesByUseProvider);
-    return Wrap(
-      spacing: Space.xs,
-      runSpacing: Space.xs,
-      children: [
-        for (final (i, c) in categories.indexed)
-          CategoryChip(
-            key: ValueKey(c.id),
-            emoji: c.emoji,
-            label: categoryName(l10n, c),
-            color: Color(c.color),
-            selected: selected == c.id,
-            onTap: () {
-              Haptics.selection();
-              onSelect(c.id);
-            },
-          ).animate().fadeIn(delay: (10 * i.clamp(0, 20)).ms),
+    final chips = <Widget>[
+      for (final (i, c) in categories.indexed)
         CategoryChip(
-          key: const ValueKey('add'),
-          emoji: '',
-          icon: Icons.add_rounded,
-          label: l10n.addCategory,
-          color: Theme.of(context).colorScheme.primary,
-          selected: false,
-          onTap: () async {
-            final id = await createCustomCategory(context, ref);
-            if (id != null) onSelect(id);
+          key: c.id == widget.selected ? _selectedKey : ValueKey(c.id),
+          emoji: c.emoji,
+          label: categoryName(l10n, c),
+          color: Color(c.color),
+          selected: widget.selected == c.id,
+          onTap: () {
+            Haptics.selection();
+            widget.onSelect(c.id);
           },
-        ),
-      ],
+        ).animate().fadeIn(delay: (10 * i.clamp(0, 20)).ms),
+      CategoryChip(
+        key: const ValueKey('add'),
+        emoji: '',
+        icon: Icons.add_rounded,
+        label: l10n.addCategory,
+        color: Theme.of(context).colorScheme.primary,
+        selected: false,
+        onTap: () async {
+          final id = await createCustomCategory(context, ref);
+          if (id != null) widget.onSelect(id);
+        },
+      ),
+    ];
+    // Column by column, so the most used fill the first screenful.
+    final rows = widget.rows.clamp(1, chips.length);
+    final lines = [
+      for (var r = 0; r < rows; r++)
+        [for (var i = r; i < chips.length; i += rows) chips[i]],
+    ];
+    return SingleChildScrollView(
+      key: const ValueKey('category-strip'),
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: Space.page),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (r, line) in lines.indexed)
+            Padding(
+              padding: EdgeInsets.only(top: r == 0 ? 0 : Space.xs),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final (i, chip) in line.indexed) ...[
+                    if (i > 0) const Gap(Space.xs),
+                    // A bound for the chip's ellipsis (the strip itself
+                    // is as wide as its chips).
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 220),
+                      child: chip,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
