@@ -1,5 +1,7 @@
 # Pofuduk / Poffy — mağaza metinleri ve çocuk uygulaması kuralları
 
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada satın alma yok, her şey açık. Metinlerde tek seferlik "Tümünü Aç" ve satın almanın ebeveyn kapısı geçmez (kapı ayarları ve dış bağlantıları korur); ödeme açılınca bu cümleler geri eklenir (önceki metin git geçmişinde: 55614cc).
+
 ## Türkçe (tr-TR)
 
 **Uygulama adı (30):** Pofuduk: Çocuk Oyunları 2-6
@@ -22,8 +24,7 @@ Pofuduk, 2-6 yaş arası çocuklar için sevimli, renkli ve tamamen reklamsız b
 
 🔒 EBEVEYNLER İÇİN GÜVENLİ
 • Reklam YOK, veri toplama YOK, internet bağlantısı gerekmez
-• Satın alma ve ayarlar ebeveyn kapısının arkasında
-• Tek seferlik "Tümünü Aç": abonelik yok
+• Ayarlar ve dış bağlantılar ebeveyn kapısının arkasında
 
 **Ekran görüntüsü başlıkları:** 1) Reklamsız, güvenli oyun bahçesi 2) Hafıza: eşleri bul 3) Renkleri öğren 4) Hayvanları besle 5) Ebeveyn kontrolü
 
@@ -42,7 +43,7 @@ Poffy is a cute, colorful and completely ad-free playground for kids aged 2-6! �
 🎈 BALLOON POP — "Pop the red balloons!" Learn colors with spoken prompts.
 🔢 LET'S COUNT — tap the apples, stars and chicks to count along, then pick the right number.
 🥕 FEED THE ANIMALS — carrots for the bunny, a banana for the monkey: drag the right food.
-Big buttons, no penalties, spoken words in 7 languages. No ads, no data collection, works offline. Purchases and settings are behind a parental gate. One-time unlock, no subscription.
+Big buttons, no penalties, spoken words in 7 languages. No ads, no data collection, works offline. Settings and outside links are behind a parental gate.
 
 ---
 
@@ -59,7 +60,7 @@ Poffy ist ein süßer, bunter und komplett werbefreier Spielplatz für Kinder vo
 🎈 BALLONPLATZEN – „Lass die roten Ballons platzen!“ Farben lernen mit gesprochenen Aufgaben.
 🔢 ZÄHLEN – Äpfel, Sterne und Küken antippen, mitzählen und die richtige Zahl finden.
 🥕 TIERE FÜTTERN – die Karotte für den Hasen, die Banane für den Affen.
-Große Knöpfe, keine Strafen, Sprachausgabe in 7 Sprachen. Keine Werbung, keine Datenerfassung, funktioniert offline. Käufe und Einstellungen sind durch eine Elternsperre geschützt. Einmal freischalten, kein Abo.
+Große Knöpfe, keine Strafen, Sprachausgabe in 7 Sprachen. Keine Werbung, keine Datenerfassung, funktioniert offline. Einstellungen und externe Links sind durch eine Elternsperre geschützt.
 
 ---
 
@@ -76,7 +77,7 @@ Große Knöpfe, keine Strafen, Sprachausgabe in 7 Sprachen. Keine Werbung, keine
 🎈 EXPLOTA GLOBOS: «¡Revienta los globos rojos!» Aprende los colores con instrucciones habladas.
 🔢 A CONTAR: toca las manzanas, estrellas y pollitos, cuenta en voz alta y elige el número correcto.
 🥕 ALIMENTA A LOS ANIMALES: zanahoria para el conejo, plátano para el mono.
-Botones grandes, sin castigos, voz en 7 idiomas. Sin anuncios, sin recopilación de datos, funciona sin conexión. Las compras y los ajustes están protegidos por un control parental. Pago único, sin suscripción.
+Botones grandes, sin castigos, voz en 7 idiomas. Sin anuncios, sin recopilación de datos, funciona sin conexión. Los ajustes y los enlaces externos están protegidos por un control parental.
 
 ---
 
@@ -93,7 +94,7 @@ Poffy est un terrain de jeu mignon, coloré et totalement sans pub pour les enfa
 🎈 ÉCLATE-BALLONS – « Éclate les ballons rouges ! » Apprends les couleurs avec des consignes parlées.
 🔢 ON COMPTE – touche les pommes, les étoiles et les poussins, compte à voix haute et trouve le bon nombre.
 🥕 NOURRIS LES ANIMAUX – la carotte pour le lapin, la banane pour le singe.
-Gros boutons, aucune punition, voix en 7 langues. Pas de pub, aucune collecte de données, fonctionne hors ligne. Les achats et réglages sont protégés par un contrôle parental. Achat unique, sans abonnement.
+Gros boutons, aucune punition, voix en 7 langues. Pas de pub, aucune collecte de données, fonctionne hors ligne. Les réglages et les liens externes sont protégés par un contrôle parental.
 
 ---
 
@@ -110,7 +111,7 @@ Poffy é um parquinho fofo, colorido e totalmente sem anúncios para crianças d
 🎈 ESTOURA BALÕES – "Estoure os balões vermelhos!" Aprenda as cores com comandos falados.
 🔢 VAMOS CONTAR – toque nas maçãs, estrelas e pintinhos, conte junto e escolha o número certo.
 🥕 ALIMENTE OS ANIMAIS – cenoura para o coelho, banana para o macaco.
-Botões grandes, sem punições, narração em 7 idiomas. Sem anúncios, sem coleta de dados, funciona offline. Compras e configurações ficam atrás de um controle parental. Compra única, sem assinatura.
+Botões grandes, sem punições, narração em 7 idiomas. Sem anúncios, sem coleta de dados, funciona offline. Configurações e links externos ficam atrás de um controle parental.
 
 ---
 
@@ -127,7 +128,7 @@ Poffy adalah taman bermain yang lucu, penuh warna, dan sepenuhnya tanpa iklan un
 🎈 PECAHKAN BALON – "Pecahkan balon merah!" Belajar warna dengan petunjuk suara.
 🔢 AYO BERHITUNG – ketuk apel, bintang, dan anak ayam, hitung bersama, lalu pilih angka yang benar.
 🥕 BERI MAKAN HEWAN – wortel untuk kelinci, pisang untuk monyet.
-Tombol besar, tanpa hukuman, suara dalam 7 bahasa. Tanpa iklan, tanpa pengumpulan data, bisa offline. Pembelian dan pengaturan dilindungi gerbang orang tua. Sekali bayar, tanpa langganan.
+Tombol besar, tanpa hukuman, suara dalam 7 bahasa. Tanpa iklan, tanpa pengumpulan data, bisa offline. Pengaturan dan tautan luar dilindungi gerbang orang tua.
 
 ---
 
