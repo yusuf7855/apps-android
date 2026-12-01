@@ -154,6 +154,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deleteEntry => 'Kaydı sil';
 
   @override
+  String get discardEntryTitle => 'Bu kayıttan vazgeçilsin mi?';
+
+  @override
+  String get discardChangesTitle => 'Değişikliklerden vazgeçilsin mi?';
+
+  @override
+  String get discardBody => 'Girdiklerin kaydedilmeyecek.';
+
+  @override
+  String get discard => 'Vazgeç';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
   String get tagSleep => 'İyi uyku';
 
   @override
@@ -400,6 +415,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hatırlatma saati';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri kapalı';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
 
   @override
   String get notMedicalTitle => 'Tıbbi bir araç değildir';

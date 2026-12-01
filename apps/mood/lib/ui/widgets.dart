@@ -118,9 +118,11 @@ class StatTile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(value, style: theme.textTheme.headlineSmall),
           ),
+          // Room to wrap: "Ortalama ruh hâli" was cut short on small
+          // phones.
           Text(
             label,
-            maxLines: 1,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall,
           ),
@@ -299,4 +301,101 @@ class WeekStrip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "Deleted · Undo" in place, for sheets: a toast would show on the screen
+/// under the sheet, where nobody sees it (or can tap Undo).
+class UndoRow extends StatelessWidget {
+  const UndoRow({super.key, required this.message, required this.onUndo});
+
+  final String message;
+  final VoidCallback onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        Space.md,
+        Space.xxs,
+        Space.xxs,
+        Space.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.inverseSurface,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.delete_outline_rounded,
+            size: 20,
+            color: scheme.onInverseSurface,
+          ),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onInverseSurface,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: onUndo,
+            style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
+            child: Text(AppLocalizations.of(context).undo),
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: Motion.fast).slideY(begin: 0.15);
+  }
+}
+
+/// A bottom sheet for editing something: like [showAppSheet], but it can't
+/// be dragged away (a swipe would throw away what was typed without the
+/// "discard?" question the sheet asks on back and on a tap outside).
+Future<T?> showEditorSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+}) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  return showModalBottomSheet<T>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    enableDrag: false,
+    builder: (c) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),
+      child: builder(c),
+    ),
+  );
+}
+
+/// Asks before a sheet with unsaved input closes; true to throw it away.
+Future<bool> confirmDiscard(BuildContext context, {required bool isNew}) async {
+  final l10n = AppLocalizations.of(context);
+  final discard = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(isNew ? l10n.discardEntryTitle : l10n.discardChangesTitle),
+      content: Text(l10n.discardBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(false),
+          child: Text(l10n.keepEditing),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(true),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(c).colorScheme.error,
+          ),
+          child: Text(l10n.discard),
+        ),
+      ],
+    ),
+  );
+  return discard ?? false;
 }

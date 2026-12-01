@@ -9,6 +9,9 @@ import 'state/providers.dart';
 final moodConfig = AppConfig(
   appId: 'mood',
   appName: 'Hue',
+  // As on the home screen (factory.json displayName): Settings' footer
+  // and the share text said "Hue" in Turkish.
+  appNames: const {'tr': 'Hal'},
   seedColor: const Color(0xFF0D9488),
   gradient: const [Color(0xFF10B981), Color(0xFF0E7490)],
   ads: const AdConfig(),
