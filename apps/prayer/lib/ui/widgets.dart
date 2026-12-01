@@ -446,3 +446,75 @@ class SecondaryPage extends StatelessWidget {
     );
   }
 }
+
+/// A page that starts with a full-bleed dark header (the sky) under the
+/// status bar: light status-bar icons over the header, and once the
+/// header has scrolled away, the status bar gets the page's background
+/// (core [StatusBarScrim]) so cards never slide under the clock.
+class HeaderScrollView extends StatefulWidget {
+  const HeaderScrollView({
+    super.key,
+    required this.header,
+    required this.slivers,
+  });
+
+  final Widget header;
+  final List<Widget> slivers;
+
+  @override
+  State<HeaderScrollView> createState() => _HeaderScrollViewState();
+}
+
+class _HeaderScrollViewState extends State<HeaderScrollView> {
+  final _scroll = ScrollController();
+  final _header = GlobalKey();
+  final _covered = ValueNotifier(false);
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_update);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _covered.dispose();
+    super.dispose();
+  }
+
+  void _update() {
+    final header = _header.currentContext?.size?.height ?? 0;
+    final top = MediaQuery.paddingOf(context).top;
+    _covered.value = _scroll.hasClients && _scroll.offset > header - top;
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      // Platform physics (no forced bounce: on Android it let the page be
+      // dragged far off screen).
+      CustomScrollView(
+        controller: _scroll,
+        slivers: [
+          SliverToBoxAdapter(
+            child: KeyedSubtree(key: _header, child: widget.header),
+          ),
+          ...widget.slivers,
+        ],
+      ),
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _covered,
+          builder: (context, covered, _) => StatusBarScrim(
+            covered: covered,
+            idleStyle: statusBarStyleFor(Brightness.dark),
+          ),
+        ),
+      ),
+    ],
+  );
+}

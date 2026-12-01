@@ -100,6 +100,9 @@ class DemoSetup {
     return DemoSetup._(key, place, startFor(place, now));
   }
 
+  /// `--dart-define=DEMO_FRESH=true`: no seeding, as on a first launch.
+  static const fresh = bool.fromEnvironment('DEMO_FRESH');
+
   final String lang;
   final Place place;
 

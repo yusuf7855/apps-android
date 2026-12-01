@@ -214,12 +214,18 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
         _PlaceTile(
           place: p,
           lang: lang,
+          showCountry: query.isNotEmpty,
           onTap: () => _pick(p, query.isEmpty ? 'suggested' : 'search'),
         ),
       if (nearby.isNotEmpty) ...[
         _Header('${flagOf(suggestions!.nearbyCountry!)}  ${l10n.nearbyCities}'),
         for (final p in nearby)
-          _PlaceTile(place: p, lang: lang, onTap: () => _pick(p, 'nearby')),
+          _PlaceTile(
+            place: p,
+            lang: lang,
+            showCountry: false,
+            onTap: () => _pick(p, 'nearby'),
+          ),
       ],
     ];
     if (widget.shrinkWrap) {
@@ -471,12 +477,16 @@ class _PlaceTile extends StatelessWidget {
     required this.lang,
     required this.onTap,
     this.icon = Icons.location_city_rounded,
+    this.showCountry = true,
   });
 
   final Place place;
   final String lang;
   final VoidCallback onTap;
   final IconData icon;
+
+  /// Off in a list of one country's cities (its flag is in the header).
+  final bool showCountry;
 
   @override
   Widget build(BuildContext context) {
@@ -485,12 +495,12 @@ class _PlaceTile extends StatelessWidget {
     final name = place.nameIn(lang);
     final detail = [
       if (region != null && region != name) region,
-      place.country,
+      if (showCountry) place.country,
     ].join(', ');
     return Pressable(
       onTap: onTap,
       scale: 0.985,
-      semanticLabel: '$name, $detail',
+      semanticLabel: detail.isEmpty ? name : '$name, $detail',
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: Space.xs,
@@ -510,11 +520,18 @@ class _PlaceTile extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(detail, style: theme.textTheme.bodySmall),
+                  if (detail.isNotEmpty)
+                    Text(detail, style: theme.textTheme.bodySmall),
                 ],
               ),
             ),
-            Text(flagOf(place.country), style: const TextStyle(fontSize: 20)),
+            if (showCountry)
+              Text(flagOf(place.country), style: const TextStyle(fontSize: 20))
+            else
+              Icon(
+                Icons.chevron_right_rounded,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
           ],
         ),
       ),

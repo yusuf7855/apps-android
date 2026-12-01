@@ -99,4 +99,24 @@ void main() {
     expect(container.read(languageProvider), 'en');
     await unmount(tester);
   });
+
+  testWidgets('home: light icons over the sky, a scrim once it scrolls away', (
+    tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(top: 72); // 24 dp
+    addTearDown(tester.view.resetPadding);
+    final services = await createServices(tester, profile: istanbulProfile());
+    final clock = FakeClock.istanbul(DateTime(2026, 11, 30), 10, 0);
+    await launchApp(tester, services, clock: clock);
+    StatusBarScrim scrim() => tester.widget(find.byType(StatusBarScrim));
+    expect(scrim().covered, isFalse);
+    expect(scrim().idleStyle!.statusBarIconBrightness, Brightness.light);
+    await tester.drag(pageScrollable, const Offset(0, -900));
+    await pumpFrames(tester, 4);
+    expect(scrim().covered, isTrue);
+    expect(find.byKey(const ValueKey('status-bar-scrim')), findsOneWidget);
+    await scrollToTop(tester);
+    expect(scrim().covered, isFalse);
+    await unmount(tester);
+  });
 }
