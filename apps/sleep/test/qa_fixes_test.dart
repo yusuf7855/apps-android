@@ -333,6 +333,30 @@ void main() {
     await _unmount(tester);
   });
 
+  testWidgets('"Night updated" shows at the top, off the list', (tester) async {
+    final services = await _services(tester);
+    final night = _endedJustNow('a');
+    await tester.runAsync(
+      () => SleepRepository(services.db).nights.put(night.id, night),
+    );
+    await _launch(tester, services);
+    await _tap(tester, find.byType(NightTile), 12);
+    await _tap(
+      tester,
+      find.descendant(
+        of: find.byType(NightSheet),
+        matching: find.text('Great'),
+      ),
+    );
+    await _tap(tester, find.text('Save'), 12);
+    expect(find.text('Night updated'), findsOneWidget);
+    // A toast at the bottom sat on the nights and the big button.
+    expect(find.byType(SnackBar), findsNothing);
+    final note = tester.getRect(find.byKey(const ValueKey('confirmation')));
+    expect(note.bottom, lessThan(tester.getRect(find.byType(NightTile)).top));
+    await _unmount(tester);
+  });
+
   testWidgets("Settings' footer uses the Turkish name", (tester) async {
     final services = await _services(tester, locale: 'tr');
     await _launch(tester, services);

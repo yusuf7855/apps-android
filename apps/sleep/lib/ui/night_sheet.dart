@@ -46,7 +46,7 @@ Future<void> editNight(BuildContext context, WidgetRef ref, Night night) async {
       ref.track('night_edited', nightProps(edited));
       await ref.read(sleepRepositoryProvider).save(edited);
       if (context.mounted) {
-        showToast(context, AppLocalizations.of(context).nightUpdated);
+        showConfirmation(context, AppLocalizations.of(context).nightUpdated);
       }
     case NightDeleted():
       await deleteNightWithUndo(context, ref, night);
@@ -70,7 +70,7 @@ Future<Night?> logNight(
   ref.track('night_logged', {...nightProps(night), 'manual': true});
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).nightSaved);
+    showConfirmation(context, AppLocalizations.of(context).nightSaved);
   }
   return night;
 }

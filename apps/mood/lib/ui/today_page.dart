@@ -107,10 +107,10 @@ class _TodayPageState extends ConsumerState<TodayPage> {
     if (entry.mood >= Mood.okay.value) {
       _confetti.burst();
       Haptics.success();
-      showToast(context, l10n.milestoneToast(days));
+      showConfirmation(context, l10n.milestoneToast(days));
     } else {
       // No party on a hard day; still acknowledge showing up.
-      showToast(context, l10n.milestoneGentle(days));
+      showConfirmation(context, l10n.milestoneGentle(days));
     }
   }
 

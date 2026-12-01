@@ -439,6 +439,29 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('"Check-in updated" shows at the top, off the list', (
+    tester,
+  ) async {
+    final services = await _services(tester);
+    await _seed(tester, services, [_today('a', 4)]);
+    await _launch(tester, services);
+    await _tap(tester, find.byType(EntryTile), 12);
+    await _tap(
+      tester,
+      find.descendant(
+        of: find.byType(EntrySheet),
+        matching: find.text('Great'),
+      ),
+    );
+    await _tap(tester, find.text('Save'), 12);
+    expect(find.text('Check-in updated'), findsOneWidget);
+    // A toast at the bottom sat on today's check-ins.
+    expect(find.byType(SnackBar), findsNothing);
+    final note = tester.getRect(find.byKey(const ValueKey('confirmation')));
+    expect(note.bottom, lessThan(tester.getRect(find.byType(EntryTile)).top));
+    await _unmount(tester);
+  });
+
   testWidgets("Settings' footer uses the Turkish name", (tester) async {
     final services = await _services(tester, locale: 'tr');
     await _launch(tester, services);

@@ -155,7 +155,7 @@ Future<void> editEntry(
         'tag_count': edited.tags.length,
       });
       await repo.save(edited);
-      if (context.mounted) showToast(context, l10n.entryUpdated);
+      if (context.mounted) showConfirmation(context, l10n.entryUpdated);
     case EntryDeleted() when onDeleted != null:
       await _remove(ref, entry);
       onDeleted(entry);
@@ -213,7 +213,7 @@ Future<void> addEntryOn(
   });
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).entrySaved);
+    showConfirmation(context, AppLocalizations.of(context).entrySaved);
   }
 }
 

@@ -89,7 +89,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
     if (!mounted) return;
     _clock.value = DateTime.now();
     setState(() => _busy = false);
-    showToast(context, l10n.sleepWellToast);
+    showConfirmation(context, l10n.sleepWellToast);
   }
 
   Future<void> _wakeUp(Night open) async {
@@ -137,7 +137,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
         await _repo.save(night);
         ref.track('night_logged', {...nightProps(night), 'manual': true});
         Haptics.success();
-        if (mounted) showToast(context, l10n.nightSaved);
+        if (mounted) showConfirmation(context, l10n.nightSaved);
       case NightDeleted():
         await deleteNightWithUndo(context, ref, open);
     }
@@ -173,7 +173,7 @@ class _TonightPageState extends ConsumerState<TonightPage> {
     ref.track('goal_streak', {'nights': nights});
     _confetti.burst();
     Haptics.success();
-    showToast(context, l10n.goalStreakToast(nights));
+    showConfirmation(context, l10n.goalStreakToast(nights));
   }
 
   void _update(Night night) {

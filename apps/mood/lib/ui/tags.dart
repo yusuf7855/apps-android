@@ -168,7 +168,7 @@ Future<String?> createCustomTag(BuildContext context, WidgetRef ref) async {
   ref.track('tag_created');
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).tagCreated(tag.name!));
+    showConfirmation(context, AppLocalizations.of(context).tagCreated(tag.name!));
   }
   return tag.id;
 }
