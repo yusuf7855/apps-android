@@ -63,10 +63,20 @@ List<Color> skyColors(double phase) {
 /// The sky behind the countdown: gradient, the sun (or moon) on its arc,
 /// a few stars at night.
 class SkyBackground extends StatelessWidget {
-  const SkyBackground({super.key, required this.phase, required this.child});
+  const SkyBackground({
+    super.key,
+    required this.phase,
+    required this.child,
+    this.showSunAndMoon = true,
+  });
 
   final double phase;
   final Widget child;
+
+  /// The sun/moon arc is laid out beside the home countdown; headers with
+  /// a full-width paragraph (the setup screen) turn it off so it never sits
+  /// on the text.
+  final bool showSunAndMoon;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +96,10 @@ class SkyBackground extends StatelessWidget {
             ],
           ),
         ),
-        child: CustomPaint(painter: _SkyPainter(p), child: child),
+        child: CustomPaint(
+          painter: _SkyPainter(p, showSunAndMoon: showSunAndMoon),
+          child: child,
+        ),
       ),
       child: child,
     );
@@ -94,9 +107,10 @@ class SkyBackground extends StatelessWidget {
 }
 
 class _SkyPainter extends CustomPainter {
-  _SkyPainter(this.phase);
+  _SkyPainter(this.phase, {this.showSunAndMoon = true});
 
   final double phase;
+  final bool showSunAndMoon;
 
   static final _stars = [
     for (var i = 0; i < 26; i++)
@@ -125,6 +139,7 @@ class _SkyPainter extends CustomPainter {
         );
       }
     }
+    if (!showSunAndMoon) return;
     // The sun rises at 0.2 and sets at 0.8 along an arc; the moon is up
     // the other way round.
     final isDay = phase >= 0.2 && phase <= 0.8;
@@ -168,5 +183,6 @@ class _SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SkyPainter old) => old.phase != phase;
+  bool shouldRepaint(_SkyPainter old) =>
+      old.phase != phase || old.showSunAndMoon != showSunAndMoon;
 }
