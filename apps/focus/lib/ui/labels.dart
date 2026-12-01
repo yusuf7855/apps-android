@@ -295,7 +295,7 @@ Future<String?> createCustomLabel(BuildContext context, WidgetRef ref) async {
   ref.track('label_created');
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).labelCreated(label.name!));
+    showConfirmation(context, AppLocalizations.of(context).labelCreated(label.name!));
   }
   return label.id;
 }

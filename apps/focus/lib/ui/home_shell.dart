@@ -9,9 +9,11 @@ import '../data/timer.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/focus_alerts.dart';
 import '../state/providers.dart';
+import 'widgets.dart';
 
 /// Tabs, the banner, and the reactions to the timer wherever you are:
-/// a toast when a phase ends, confetti when the daily goal is reached, an
+/// a note at the top when a phase ends (a toast at the bottom covered the
+/// timer's buttons), confetti when the daily goal is reached, an
 /// interstitial (if the ad policy allows) when a break begins.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.shell});
@@ -38,7 +40,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     if (update.goalReached) {
       _confetti.burst();
       Haptics.success();
-      showToast(context, l10n.goalReachedToast);
+      showConfirmation(context, l10n.goalReachedToast);
       // The happy moment: the only place that asks for a store rating.
       if (live) {
         final review = ref.read(reviewServiceProvider);
@@ -53,7 +55,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       final state = update.state;
       if (last.completed && last.phase == Phase.focus) {
         Haptics.success();
-        showToast(
+        showConfirmation(
           context,
           state.isRunning && state.phase.isBreak
               ? l10n.focusDoneBreakToast(state.planned.inMinutes)
@@ -61,7 +63,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         );
       } else if (last.completed) {
         Haptics.medium();
-        showToast(
+        showConfirmation(
           context,
           state.isRunning ? l10n.backToFocusToast : l10n.breakOverToast,
         );

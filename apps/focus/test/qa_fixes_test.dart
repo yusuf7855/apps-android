@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:app_core/app_core.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/state/providers.dart';
 import 'package:focus_app/ui/labels.dart';
@@ -156,6 +157,31 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets("a phase ending says so at the top, leaving the timer's "
+      'buttons free', (tester) async {
+    final clock = FakeClock.noon();
+    final services = await createServices(tester);
+    final container = await launchApp(tester, services, clock: clock);
+    await tap(tester, find.text('Start focus'), 12);
+    clock.advance(const Duration(minutes: 25, seconds: 1));
+    await pumpFrames(tester, 14);
+    expect(container.read(timerProvider).phase.isBreak, isTrue);
+    expect(
+      find.text('Session done ✓ Your 5-minute break has started.'),
+      findsOneWidget,
+    );
+    // Not a toast over Pause / Stop at the bottom.
+    expect(find.byType(SnackBar), findsNothing);
+    final note = tester.getRect(find.byKey(const ValueKey('confirmation')));
+    await scrollToTop(tester);
+    final pause = tester.getRect(find.text('Pause'));
+    expect(note.bottom, lessThan(pause.top));
+    // And taps go through at once.
+    await tap(tester, find.text('Pause'), 8);
+    expect(container.read(timerProvider).isPaused, isTrue);
+    await unmount(tester);
+  });
+
   testWidgets("Settings' footer uses the Turkish name", (tester) async {
     final services = await createServices(tester);
     await tester.runAsync(() => services.kv.set('settings_locale', 'tr'));
@@ -164,6 +190,35 @@ void main() {
     await pumpFrames(tester, 16);
     await reveal(tester, find.textContaining('Sürüm'));
     expect(find.textContaining('Odak · Sürüm'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('Turkish counts read naturally on the timer', (tester) async {
+    final services = await createServices(tester);
+    await tester.runAsync(() => services.kv.set('settings_locale', 'tr'));
+    await launchApp(tester, services);
+    // Were "4 oturumdan 1." and "4 oturumdan 0".
+    expect(find.text('Oturum 1/4'), findsOneWidget);
+    await reveal(tester, find.text('0/4 oturum'));
+    expect(find.text('0/4 oturum'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('German at large text on a small phone: the phase names fit', (
+    tester,
+  ) async {
+    final services = await createServices(tester);
+    await tester.runAsync(() => services.kv.set('settings_locale', 'de'));
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await launchApp(tester, services);
+    tester.view.physicalSize = const Size(1080, 1920); // 360 × 640
+    await pumpFrames(tester, 4);
+    // Was "Kurze Pa…" / "Lange Pa…".
+    for (final name in ['Fokus', 'Kurze Pause', 'Lange Pause']) {
+      final p = tester.renderObject<RenderParagraph>(find.text(name).first);
+      expect(p.didExceedMaxLines, isFalse, reason: name);
+    }
     await unmount(tester);
   });
 }

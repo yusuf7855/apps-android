@@ -113,7 +113,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     _tick();
     final logged = update.logged.where((x) => !x.completed).firstOrNull;
     if (logged != null) {
-      showToast(
+      showConfirmation(
         context,
         l10n.savedPartial(formatDuration(l10n, logged.duration)),
       );
@@ -299,19 +299,22 @@ class _PhaseSwitcher extends StatelessWidget {
                           : null,
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      phaseName(l10n, p),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: p == phase
-                            ? scheme.onSurface
-                            : scheme.onSurfaceVariant.withValues(
-                                alpha: enabled ? 1 : 0.6,
-                              ),
-                        fontWeight: p == phase
-                            ? FontWeight.w800
-                            : FontWeight.w600,
+                    // Shrinks rather than "Kurze Pa…" (German, large text).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        phaseName(l10n, p),
+                        maxLines: 1,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: p == phase
+                              ? scheme.onSurface
+                              : scheme.onSurfaceVariant.withValues(
+                                  alpha: enabled ? 1 : 0.6,
+                                ),
+                          fontWeight: p == phase
+                              ? FontWeight.w800
+                              : FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),

@@ -10,6 +10,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
 import 'labels.dart';
+import 'widgets.dart';
 
 /// Result of [SessionSheet].
 sealed class SessionEdit {
@@ -48,7 +49,7 @@ Future<void> editSession(
       ref.track('session_edited', sessionProps(edited));
       await ref.read(focusRepositoryProvider).save(edited);
       if (context.mounted) {
-        showToast(context, AppLocalizations.of(context).sessionUpdated);
+        showConfirmation(context, AppLocalizations.of(context).sessionUpdated);
       }
     case SessionDeleted():
       await deleteSessionWithUndo(context, ref, session);
@@ -67,7 +68,7 @@ Future<FocusSession?> addSession(BuildContext context, WidgetRef ref) async {
   ref.track('session_logged', {...sessionProps(session), 'manual': true});
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).sessionAdded);
+    showConfirmation(context, AppLocalizations.of(context).sessionAdded);
   }
   return session;
 }

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:app_core/app_core.dart';
+import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -425,5 +427,125 @@ class UndoRow extends StatelessWidget {
         ],
       ),
     ).animate().fadeIn(duration: Motion.fast).slideY(begin: 0.15);
+  }
+}
+
+OverlayEntry? _confirmation;
+
+/// How long a confirmation stays (fading in and out included).
+const kConfirmationDuration = Duration(milliseconds: 2600);
+
+/// "Session done ✓ Time for a break.": a short note at the top of the
+/// screen that lets taps through and goes away by itself. (A toast at the
+/// bottom sat on Start / Pause right when a phase ended, and took the tap.)
+/// Screen readers hear it too.
+void showConfirmation(BuildContext context, String message) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  final previous = _confirmation;
+  if (previous != null && previous.mounted) previous.remove();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => _ConfirmationPill(
+      message: message,
+      onDone: () {
+        if (entry.mounted) entry.remove();
+        if (_confirmation == entry) _confirmation = null;
+      },
+    ),
+  );
+  _confirmation = entry;
+  Overlay.of(context, rootOverlay: true).insert(entry);
+  unawaited(
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      message,
+      Directionality.of(context),
+    ),
+  );
+}
+
+class _ConfirmationPill extends StatefulWidget {
+  const _ConfirmationPill({required this.message, required this.onDone});
+
+  final String message;
+  final VoidCallback onDone;
+
+  @override
+  State<_ConfirmationPill> createState() => _ConfirmationPillState();
+}
+
+class _ConfirmationPillState extends State<_ConfirmationPill>
+    with SingleTickerProviderStateMixin {
+  late final _controller =
+      AnimationController(vsync: this, duration: kConfirmationDuration)
+        ..forward().whenComplete(() {
+          if (mounted) widget.onDone();
+        });
+
+  // In over the first 8%, out over the last 12%.
+  late final _opacity = TweenSequence<double>([
+    TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 8),
+    TweenSequenceItem(tween: ConstantTween(1), weight: 80),
+    TweenSequenceItem(tween: Tween(begin: 1, end: 0), weight: 12),
+  ]).animate(_controller);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    return Positioned(
+      top: MediaQuery.paddingOf(context).top + Space.xs,
+      left: Space.page,
+      right: Space.page,
+      child: IgnorePointer(
+        child: ExcludeSemantics(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: FadeTransition(
+              opacity: _opacity,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, -0.4), end: Offset.zero)
+                    .animate(
+                      CurvedAnimation(
+                        parent: _controller,
+                        curve: const Interval(0, 0.1, curve: Motion.standard),
+                      ),
+                    ),
+                child: Material(
+                  key: const ValueKey('confirmation'),
+                  color: dark
+                      ? const Color(0xFF2A2E38)
+                      : const Color(0xFF1B1E26),
+                  elevation: 6,
+                  shape: const StadiumBorder(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.md,
+                      vertical: Space.sm,
+                    ),
+                    child: Text(
+                      widget.message,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
