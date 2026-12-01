@@ -4,9 +4,9 @@
   "type": "qa_android",
   "app": "kids",
   "notes": "2-6 yaş çocuk oyunu (reklamsız). Özellikle: dört oyunun her biri (hafıza, balon patlatma, sayma, hayvanları besleme), sesli anlatım ve sesler (ses düzeyi), ebeveyn kapısı (ayarlar/satın alma önünde), tam ekran uyarısı, çocuğun yanlışlıkla çıkabileceği yerler. Uygulamayı Türkçe yapıp (Ayarlar > Dil) bir tur da Türkçe dolaş. Bilinen sorun yok: dil, premium, kaydırma, durum çubuğu, alt pencere ve bildirim izni sorunları ana dalda düzeltildi; bunlardan biri hâlâ görünüyorsa önemli bulgu olarak raporla. main'in son halini çek.",
-  "status": "bekliyor",
+  "status": "ertelendi",
   "created_at": "2026-12-01T07:43:31Z",
   "started_at": null,
   "finished_at": null,
-  "summary": null
+  "summary": "Sahibi emülatörde Vakit'i deniyor; o bitince \"bekliyor\" yapılacak (emülatörü meşgul etmemek için)."
 }

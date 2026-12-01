@@ -4,9 +4,9 @@
   "type": "qa_android",
   "app": "fasting",
   "notes": "Aralıklı oruç. Özellikle: oruç başlatma/bitirme, plan seçimi (16:8 vb.), devam eden orucu uygulama kapalıyken sürdürme, geçmiş ve düzenleme, bildirimler (izin reddi dahil). Uygulamayı Türkçe yapıp (Ayarlar > Dil) bir tur da Türkçe dolaş. Bilinen sorun yok: dil, premium, kaydırma, durum çubuğu, alt pencere ve bildirim izni sorunları ana dalda düzeltildi; bunlardan biri hâlâ görünüyorsa önemli bulgu olarak raporla. main'in son halini çek.",
-  "status": "bekliyor",
+  "status": "ertelendi",
   "created_at": "2026-12-01T07:43:31Z",
   "started_at": null,
   "finished_at": null,
-  "summary": null
+  "summary": "Sahibi emülatörde Vakit'i deniyor; o bitince \"bekliyor\" yapılacak (emülatörü meşgul etmemek için)."
 }

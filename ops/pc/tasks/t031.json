@@ -4,9 +4,9 @@
   "type": "qa_android",
   "app": "habit",
   "notes": "Alışkanlık takibi. Özellikle: alışkanlık ekleme (şablonlar, haftanın günleri, günde birden çok adım), işaretleme ve geri alma, gün değiştirme şeridi, hatırlatıcı (bildirim izni reddedilince ne oluyor?), sıralama/arşiv, istatistik ısı haritası. Uygulamayı Türkçe yapıp (Ayarlar > Dil) bir tur da Türkçe dolaş. Bilinen sorun yok: dil, premium, kaydırma, durum çubuğu, alt pencere ve bildirim izni sorunları ana dalda düzeltildi; bunlardan biri hâlâ görünüyorsa önemli bulgu olarak raporla. main'in son halini çek.",
-  "status": "bekliyor",
+  "status": "ertelendi",
   "created_at": "2026-12-01T07:43:31Z",
   "started_at": null,
   "finished_at": null,
-  "summary": null
+  "summary": "Sahibi emülatörde Vakit'i deniyor; o bitince \"bekliyor\" yapılacak (emülatörü meşgul etmemek için)."
 }
