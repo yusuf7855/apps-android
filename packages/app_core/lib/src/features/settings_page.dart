@@ -84,7 +84,7 @@ class SettingsTile extends StatelessWidget {
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final trailingMax = (constraints.maxWidth - 36 - Space.md) * 0.4;
+            final trailingMax = (constraints.maxWidth - 36 - Space.md) * 0.45;
             return Row(
               children: [
                 IconBubble(icon: icon, color: color, size: 36, filled: true),
@@ -93,7 +93,7 @@ class SettingsTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      _WholeWordsText(
                         title,
                         style: theme.textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -104,11 +104,16 @@ class SettingsTile extends StatelessWidget {
                     ],
                   ),
                 ),
+                // A title that fills its line ("Hedef yatış saati" at large
+                // text) must not run into the value ("saati23:00").
+                if (trailing != null) const Gap(Space.sm),
                 if (trailing != null)
                   // A long value ("Bahasa Indonesia" at large text sizes) must
                   // neither push the row past the screen edge nor squeeze the
-                  // title until a word breaks: the value gets at most 40% of
-                  // the row's text width and ellipsizes beyond that.
+                  // title: the value gets at most 45% of the row's text width
+                  // and ellipsizes beyond that (at 40% even "Sistem" was cut
+                  // to "Siste…" on a 360 dp phone at large text; a title word
+                  // that no longer fits shrinks, see _WholeWordsText).
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: trailingMax),
                     child: trailing!,
@@ -125,6 +130,60 @@ class SettingsTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Text whose longest word always fits on a line: a word wider than the
+/// room (German "Datenschutzerklärung" at large text on a small phone)
+/// makes the whole text a little smaller instead of breaking mid-word.
+///
+/// A [LayoutBuilder] inside: not for intrinsic layouts (IntrinsicHeight).
+class _WholeWordsText extends StatelessWidget {
+  const _WholeWordsText(this.text, {this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  Text _text({TextScaler? scaler}) =>
+      Text(text, style: style, textScaler: scaler);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final room = constraints.maxWidth;
+      if (!room.isFinite) return _text();
+      final resolved = DefaultTextStyle.of(context).style.merge(style);
+      final direction = Directionality.of(context);
+      double widthOf(String word, TextScaler scaler) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: resolved),
+          textDirection: direction,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        final width = painter.width;
+        painter.dispose();
+        return width;
+      }
+
+      final scaler = MediaQuery.textScalerOf(context);
+      var widest = '';
+      var width = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        final w = word.isEmpty ? 0.0 : widthOf(word, scaler);
+        if (w > width) (widest, width) = (word, w);
+      }
+      if (width <= room) return _text();
+      // Letter spacing doesn't scale with the text, so close in on the
+      // size that fits in a few steps.
+      final size = resolved.fontSize ?? 14;
+      var factor = scaler.scale(size) / size;
+      for (var i = 0; i < 4 && width > room; i++) {
+        factor *= room / width * 0.99;
+        width = widthOf(widest, TextScaler.linear(factor));
+      }
+      return _text(scaler: TextScaler.linear(factor));
+    },
+  );
 }
 
 class SettingsSwitchTile extends StatelessWidget {
