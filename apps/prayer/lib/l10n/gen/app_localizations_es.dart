@@ -312,22 +312,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'No se permitió la ubicación. Elige tu ciudad en la lista.';
+      'Vuelve a intentarlo o elige tu ciudad en la lista de abajo.';
 
   @override
   String get locationOffTitle => 'La ubicación está desactivada';
 
   @override
   String get locationDisabledBody =>
-      'Los servicios de ubicación están desactivados en este teléfono. Actívalos en ajustes o elige tu ciudad en la lista.';
+      'La ubicación está desactivada en este teléfono. Actívala en ajustes o simplemente elige tu ciudad en la lista.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Se denegó el acceso a la ubicación para esta app. Puedes permitirlo en ajustes o simplemente elegir tu ciudad en la lista.';
+      'El acceso a la ubicación está desactivado para esta app. Puedes permitirlo en ajustes o simplemente elegir tu ciudad en la lista.';
 
   @override
   String get locationFailed =>
-      'No se pudo obtener tu ubicación. Elige tu ciudad en la lista.';
+      'Tu teléfono no pudo obtener la ubicación ahora. Elige tu ciudad en la lista: solo toma un momento.';
 
   @override
   String get openSettings => 'Abrir ajustes';
@@ -837,4 +837,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Todas las licencias de código abierto';
+
+  @override
+  String get locating => 'Buscando tu ubicación…';
+
+  @override
+  String get locatingHint => 'Puede tardar unos segundos';
+
+  @override
+  String locationFound(String place) {
+    return 'Encontrado: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Preparando tus horarios…';
+
+  @override
+  String get locationDeniedTitle => 'No se permitió la ubicación';
+
+  @override
+  String get locationBlockedTitle => 'Ubicación desactivada para esta app';
+
+  @override
+  String get locationNotFoundTitle => 'No se encontró tu ubicación';
+
+  @override
+  String get pickFromList => 'Elegir de la lista';
 }

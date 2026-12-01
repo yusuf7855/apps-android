@@ -92,11 +92,11 @@
   "popularCities": "Populaires",
   "searchResults": "Résultats",
   "noCityFound": "Aucun lieu nommé « {query} ». Essaie une grande ville proche.",
-  "locationDenied": "Position non autorisée. Choisis plutôt ta ville dans la liste.",
+  "locationDenied": "Réessaie ou choisis ta ville dans la liste ci-dessous.",
   "locationOffTitle": "La localisation est désactivée",
-  "locationDisabledBody": "Les services de localisation sont désactivés sur ce téléphone. Active-les dans les réglages ou choisis ta ville dans la liste.",
-  "locationDeniedForeverBody": "L'accès à la position a été refusé pour cette appli. Tu peux l'autoriser dans les réglages ou simplement choisir ta ville dans la liste.",
-  "locationFailed": "Impossible d'obtenir ta position. Choisis ta ville dans la liste.",
+  "locationDisabledBody": "La localisation est désactivée sur ce téléphone. Active-la dans les réglages ou choisis simplement ta ville dans la liste.",
+  "locationDeniedForeverBody": "L'accès à la position est désactivé pour cette appli. Tu peux l'autoriser dans les réglages ou simplement choisir ta ville dans la liste.",
+  "locationFailed": "Ton téléphone n'a pas pu obtenir de position pour l'instant. Choisis ta ville dans la liste, ça ne prend qu'un instant.",
   "openSettings": "Ouvrir les réglages",
 
   "versesTitle": "Versets",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Son de notification",
   "srcSoundBody": "Le carillon doux est synthétisé pour cette appli ; aucun enregistrement de tiers.",
-  "srcAllLicenses": "Toutes les licences open source"
+  "srcAllLicenses": "Toutes les licences open source",
+
+  "locating": "Recherche de ta position…",
+  "locatingHint": "Cela peut prendre quelques secondes",
+  "locationFound": "Trouvé : {place}",
+  "locationFoundHint": "Préparation de tes horaires…",
+  "locationDeniedTitle": "Position non autorisée",
+  "locationBlockedTitle": "Position désactivée pour cette appli",
+  "locationNotFoundTitle": "Position introuvable",
+  "pickFromList": "Choisir dans la liste"
 }

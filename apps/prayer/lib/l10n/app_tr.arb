@@ -92,11 +92,11 @@
   "popularCities": "Popüler",
   "searchResults": "Sonuçlar",
   "noCityFound": "\"{query}\" adında bir yer yok. Yakındaki büyük bir şehri deneyin.",
-  "locationDenied": "Konum izni verilmedi. Şehrinizi listeden seçebilirsiniz.",
-  "locationOffTitle": "Konum kapalı",
-  "locationDisabledBody": "Bu telefonda konum servisleri kapalı. Ayarlardan açabilir ya da şehrinizi listeden seçebilirsiniz.",
-  "locationDeniedForeverBody": "Bu uygulamanın konum izni reddedilmiş. Ayarlardan izin verebilir ya da şehrinizi listeden seçebilirsiniz.",
-  "locationFailed": "Konumunuz alınamadı. Şehrinizi listeden seçebilirsiniz.",
+  "locationDenied": "Tekrar deneyebilir ya da şehrinizi aşağıdaki listeden seçebilirsiniz.",
+  "locationOffTitle": "Konum servisi kapalı",
+  "locationDisabledBody": "Telefonunuzun konum servisi kapalı. Ayarlar'dan açabilir ya da şehrinizi listeden seçebilirsiniz.",
+  "locationDeniedForeverBody": "Bu uygulamanın konum izni kapalı. Ayarlar'dan izin verebilir ya da şehrinizi listeden seçebilirsiniz.",
+  "locationFailed": "Telefonunuz şu an konum bilgisi alamadı. Şehrinizi listeden seçmeniz yeterli, bir dakikanızı bile almaz.",
   "openSettings": "Ayarları aç",
 
   "versesTitle": "Ayetler",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Bildirim çanı",
   "srcSoundBody": "Yumuşak çan sesi bu uygulama için sentezlenmiştir; başkasına ait bir kayıt değildir.",
-  "srcAllLicenses": "Tüm açık kaynak lisansları"
+  "srcAllLicenses": "Tüm açık kaynak lisansları",
+
+  "locating": "Konumunuz bulunuyor…",
+  "locatingHint": "Birkaç saniye sürebilir",
+  "locationFound": "Bulundu: {place}",
+  "locationFoundHint": "Vakitleriniz hazırlanıyor…",
+  "locationDeniedTitle": "Konum izni verilmedi",
+  "locationBlockedTitle": "Konum izni kapalı",
+  "locationNotFoundTitle": "Konum bulunamadı",
+  "pickFromList": "Listeden seç"
 }

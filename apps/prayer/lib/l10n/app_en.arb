@@ -108,11 +108,11 @@
   "searchResults": "Results",
   "noCityFound": "No place called \"{query}\". Try a nearby bigger city.",
   "@noCityFound": {"placeholders": {"query": {"type": "String"}}},
-  "locationDenied": "Location wasn't allowed. Pick your city from the list instead.",
-  "locationOffTitle": "Location is off",
-  "locationDisabledBody": "Location services are turned off on this phone. Turn them on in settings, or pick your city from the list.",
-  "locationDeniedForeverBody": "Location access was declined for this app. You can allow it in settings, or simply pick your city from the list.",
-  "locationFailed": "Couldn't get your location. Pick your city from the list instead.",
+  "locationDenied": "Try again, or pick your city from the list below.",
+  "locationOffTitle": "Location services are off",
+  "locationDisabledBody": "Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.",
+  "locationDeniedForeverBody": "Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.",
+  "locationFailed": "Your phone couldn't get a location just now. Pick your city from the list instead — it only takes a moment.",
   "openSettings": "Open settings",
 
   "versesTitle": "Verses",
@@ -287,5 +287,15 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Notification chime",
   "srcSoundBody": "The soft chime is synthesized for this app; no third-party recording.",
-  "srcAllLicenses": "All open-source licences"
+  "srcAllLicenses": "All open-source licences",
+
+  "locating": "Finding your location…",
+  "locatingHint": "This can take a few seconds",
+  "locationFound": "Found: {place}",
+  "@locationFound": {"placeholders": {"place": {"type": "String"}}},
+  "locationFoundHint": "Preparing your prayer times…",
+  "locationDeniedTitle": "Location wasn't allowed",
+  "locationBlockedTitle": "Location is off for this app",
+  "locationNotFoundTitle": "Couldn't find your location",
+  "pickFromList": "Pick from the list"
 }

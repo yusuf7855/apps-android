@@ -312,22 +312,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Lokasi tidak diizinkan. Pilih kotamu dari daftar saja.';
+      'Coba lagi, atau pilih kotamu dari daftar di bawah.';
 
   @override
-  String get locationOffTitle => 'Lokasi mati';
+  String get locationOffTitle => 'Layanan lokasi mati';
 
   @override
   String get locationDisabledBody =>
-      'Layanan lokasi di ponsel ini mati. Aktifkan di pengaturan atau pilih kotamu dari daftar.';
+      'Layanan lokasi di ponsel ini mati. Nyalakan di pengaturan, atau cukup pilih kotamu dari daftar.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Akses lokasi untuk aplikasi ini ditolak. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.';
+      'Akses lokasi dimatikan untuk aplikasi ini. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.';
 
   @override
   String get locationFailed =>
-      'Lokasimu tidak bisa didapat. Pilih kotamu dari daftar.';
+      'Ponselmu belum bisa mendapatkan lokasi. Pilih kotamu dari daftar saja, cuma sebentar.';
 
   @override
   String get openSettings => 'Buka pengaturan';
@@ -838,4 +838,30 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Semua lisensi sumber terbuka';
+
+  @override
+  String get locating => 'Mencari lokasimu…';
+
+  @override
+  String get locatingHint => 'Bisa butuh beberapa detik';
+
+  @override
+  String locationFound(String place) {
+    return 'Ditemukan: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Menyiapkan jadwal sholatmu…';
+
+  @override
+  String get locationDeniedTitle => 'Lokasi tidak diizinkan';
+
+  @override
+  String get locationBlockedTitle => 'Lokasi dimatikan untuk aplikasi ini';
+
+  @override
+  String get locationNotFoundTitle => 'Lokasi tidak ditemukan';
+
+  @override
+  String get pickFromList => 'Pilih dari daftar';
 }

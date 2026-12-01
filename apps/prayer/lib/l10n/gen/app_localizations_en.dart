@@ -312,22 +312,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Location wasn\'t allowed. Pick your city from the list instead.';
+      'Try again, or pick your city from the list below.';
 
   @override
-  String get locationOffTitle => 'Location is off';
+  String get locationOffTitle => 'Location services are off';
 
   @override
   String get locationDisabledBody =>
-      'Location services are turned off on this phone. Turn them on in settings, or pick your city from the list.';
+      'Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Location access was declined for this app. You can allow it in settings, or simply pick your city from the list.';
+      'Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.';
 
   @override
   String get locationFailed =>
-      'Couldn\'t get your location. Pick your city from the list instead.';
+      'Your phone couldn\'t get a location just now. Pick your city from the list instead — it only takes a moment.';
 
   @override
   String get openSettings => 'Open settings';
@@ -835,4 +835,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'All open-source licences';
+
+  @override
+  String get locating => 'Finding your location…';
+
+  @override
+  String get locatingHint => 'This can take a few seconds';
+
+  @override
+  String locationFound(String place) {
+    return 'Found: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Preparing your prayer times…';
+
+  @override
+  String get locationDeniedTitle => 'Location wasn\'t allowed';
+
+  @override
+  String get locationBlockedTitle => 'Location is off for this app';
+
+  @override
+  String get locationNotFoundTitle => 'Couldn\'t find your location';
+
+  @override
+  String get pickFromList => 'Pick from the list';
 }

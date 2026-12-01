@@ -92,11 +92,11 @@
   "popularCities": "Populares",
   "searchResults": "Resultados",
   "noCityFound": "No hay ningún lugar llamado «{query}». Prueba con una ciudad grande cercana.",
-  "locationDenied": "No se permitió la ubicación. Elige tu ciudad en la lista.",
+  "locationDenied": "Vuelve a intentarlo o elige tu ciudad en la lista de abajo.",
   "locationOffTitle": "La ubicación está desactivada",
-  "locationDisabledBody": "Los servicios de ubicación están desactivados en este teléfono. Actívalos en ajustes o elige tu ciudad en la lista.",
-  "locationDeniedForeverBody": "Se denegó el acceso a la ubicación para esta app. Puedes permitirlo en ajustes o simplemente elegir tu ciudad en la lista.",
-  "locationFailed": "No se pudo obtener tu ubicación. Elige tu ciudad en la lista.",
+  "locationDisabledBody": "La ubicación está desactivada en este teléfono. Actívala en ajustes o simplemente elige tu ciudad en la lista.",
+  "locationDeniedForeverBody": "El acceso a la ubicación está desactivado para esta app. Puedes permitirlo en ajustes o simplemente elegir tu ciudad en la lista.",
+  "locationFailed": "Tu teléfono no pudo obtener la ubicación ahora. Elige tu ciudad en la lista: solo toma un momento.",
   "openSettings": "Abrir ajustes",
 
   "versesTitle": "Aleyas",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Sonido de aviso",
   "srcSoundBody": "La campanilla suave se sintetizó para esta app; no es una grabación de terceros.",
-  "srcAllLicenses": "Todas las licencias de código abierto"
+  "srcAllLicenses": "Todas las licencias de código abierto",
+
+  "locating": "Buscando tu ubicación…",
+  "locatingHint": "Puede tardar unos segundos",
+  "locationFound": "Encontrado: {place}",
+  "locationFoundHint": "Preparando tus horarios…",
+  "locationDeniedTitle": "No se permitió la ubicación",
+  "locationBlockedTitle": "Ubicación desactivada para esta app",
+  "locationNotFoundTitle": "No se encontró tu ubicación",
+  "pickFromList": "Elegir de la lista"
 }

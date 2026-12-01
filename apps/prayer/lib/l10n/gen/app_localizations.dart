@@ -609,31 +609,31 @@ abstract class AppLocalizations {
   /// No description provided for @locationDenied.
   ///
   /// In en, this message translates to:
-  /// **'Location wasn\'t allowed. Pick your city from the list instead.'**
+  /// **'Try again, or pick your city from the list below.'**
   String get locationDenied;
 
   /// No description provided for @locationOffTitle.
   ///
   /// In en, this message translates to:
-  /// **'Location is off'**
+  /// **'Location services are off'**
   String get locationOffTitle;
 
   /// No description provided for @locationDisabledBody.
   ///
   /// In en, this message translates to:
-  /// **'Location services are turned off on this phone. Turn them on in settings, or pick your city from the list.'**
+  /// **'Location services are off on this phone. Turn them on in Settings, or simply pick your city from the list.'**
   String get locationDisabledBody;
 
   /// No description provided for @locationDeniedForeverBody.
   ///
   /// In en, this message translates to:
-  /// **'Location access was declined for this app. You can allow it in settings, or simply pick your city from the list.'**
+  /// **'Location access is turned off for this app. You can allow it in Settings, or simply pick your city from the list.'**
   String get locationDeniedForeverBody;
 
   /// No description provided for @locationFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t get your location. Pick your city from the list instead.'**
+  /// **'Your phone couldn\'t get a location just now. Pick your city from the list instead — it only takes a moment.'**
   String get locationFailed;
 
   /// No description provided for @openSettings.
@@ -1547,6 +1547,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All open-source licences'**
   String get srcAllLicenses;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locating;
+
+  /// No description provided for @locatingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a few seconds'**
+  String get locatingHint;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: {place}'**
+  String locationFound(String place);
+
+  /// No description provided for @locationFoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your prayer times…'**
+  String get locationFoundHint;
+
+  /// No description provided for @locationDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location wasn\'t allowed'**
+  String get locationDeniedTitle;
+
+  /// No description provided for @locationBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for this app'**
+  String get locationBlockedTitle;
+
+  /// No description provided for @locationNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find your location'**
+  String get locationNotFoundTitle;
+
+  /// No description provided for @pickFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from the list'**
+  String get pickFromList;
 }
 
 class _AppLocalizationsDelegate

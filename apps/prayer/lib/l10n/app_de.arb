@@ -92,11 +92,11 @@
   "popularCities": "Beliebt",
   "searchResults": "Ergebnisse",
   "noCityFound": "Kein Ort namens „{query}“. Versuch es mit einer größeren Stadt in der Nähe.",
-  "locationDenied": "Standort nicht erlaubt. Wähle deine Stadt einfach aus der Liste.",
-  "locationOffTitle": "Standort ist aus",
-  "locationDisabledBody": "Die Ortungsdienste sind auf diesem Handy ausgeschaltet. Schalte sie in den Einstellungen ein oder wähle deine Stadt aus der Liste.",
-  "locationDeniedForeverBody": "Der Standortzugriff wurde für diese App abgelehnt. Du kannst ihn in den Einstellungen erlauben oder deine Stadt aus der Liste wählen.",
-  "locationFailed": "Standort konnte nicht ermittelt werden. Wähle deine Stadt aus der Liste.",
+  "locationDenied": "Versuch es noch einmal oder wähle deine Stadt aus der Liste unten.",
+  "locationOffTitle": "Ortungsdienste sind aus",
+  "locationDisabledBody": "Die Ortungsdienste sind auf diesem Handy aus. Schalte sie in den Einstellungen ein oder wähle deine Stadt einfach aus der Liste.",
+  "locationDeniedForeverBody": "Der Standortzugriff ist für diese App ausgeschaltet. Du kannst ihn in den Einstellungen erlauben oder deine Stadt einfach aus der Liste wählen.",
+  "locationFailed": "Dein Handy konnte gerade keinen Standort ermitteln. Wähle deine Stadt einfach aus der Liste — das geht ganz schnell.",
   "openSettings": "Einstellungen öffnen",
 
   "versesTitle": "Verse",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Benachrichtigungston",
   "srcSoundBody": "Der sanfte Gong wurde für diese App synthetisiert; keine fremde Aufnahme.",
-  "srcAllLicenses": "Alle Open-Source-Lizenzen"
+  "srcAllLicenses": "Alle Open-Source-Lizenzen",
+
+  "locating": "Standort wird ermittelt …",
+  "locatingHint": "Das kann ein paar Sekunden dauern",
+  "locationFound": "Gefunden: {place}",
+  "locationFoundHint": "Deine Gebetszeiten werden vorbereitet …",
+  "locationDeniedTitle": "Standort nicht erlaubt",
+  "locationBlockedTitle": "Standort für diese App aus",
+  "locationNotFoundTitle": "Standort nicht gefunden",
+  "pickFromList": "Aus der Liste wählen"
 }

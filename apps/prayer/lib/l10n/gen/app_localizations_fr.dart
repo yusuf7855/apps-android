@@ -313,22 +313,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Position non autorisée. Choisis plutôt ta ville dans la liste.';
+      'Réessaie ou choisis ta ville dans la liste ci-dessous.';
 
   @override
   String get locationOffTitle => 'La localisation est désactivée';
 
   @override
   String get locationDisabledBody =>
-      'Les services de localisation sont désactivés sur ce téléphone. Active-les dans les réglages ou choisis ta ville dans la liste.';
+      'La localisation est désactivée sur ce téléphone. Active-la dans les réglages ou choisis simplement ta ville dans la liste.';
 
   @override
   String get locationDeniedForeverBody =>
-      'L\'accès à la position a été refusé pour cette appli. Tu peux l\'autoriser dans les réglages ou simplement choisir ta ville dans la liste.';
+      'L\'accès à la position est désactivé pour cette appli. Tu peux l\'autoriser dans les réglages ou simplement choisir ta ville dans la liste.';
 
   @override
   String get locationFailed =>
-      'Impossible d\'obtenir ta position. Choisis ta ville dans la liste.';
+      'Ton téléphone n\'a pas pu obtenir de position pour l\'instant. Choisis ta ville dans la liste, ça ne prend qu\'un instant.';
 
   @override
   String get openSettings => 'Ouvrir les réglages';
@@ -837,4 +837,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Toutes les licences open source';
+
+  @override
+  String get locating => 'Recherche de ta position…';
+
+  @override
+  String get locatingHint => 'Cela peut prendre quelques secondes';
+
+  @override
+  String locationFound(String place) {
+    return 'Trouvé : $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Préparation de tes horaires…';
+
+  @override
+  String get locationDeniedTitle => 'Position non autorisée';
+
+  @override
+  String get locationBlockedTitle => 'Position désactivée pour cette appli';
+
+  @override
+  String get locationNotFoundTitle => 'Position introuvable';
+
+  @override
+  String get pickFromList => 'Choisir dans la liste';
 }

@@ -51,7 +51,7 @@ class FakeClock {
 }
 
 /// Location that answers what the test says.
-class FakeLocation implements LocationService {
+class FakeLocation extends LocationService {
   FakeLocation([
     this.result = const LocationResult(LocationOutcome.unavailable),
   ]);

@@ -312,22 +312,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'A localização não foi permitida. Escolha sua cidade na lista.';
+      'Tente de novo ou escolha sua cidade na lista abaixo.';
 
   @override
-  String get locationOffTitle => 'A localização está desativada';
+  String get locationOffTitle => 'A localização está desligada';
 
   @override
   String get locationDisabledBody =>
-      'Os serviços de localização estão desativados neste celular. Ative-os nos ajustes ou escolha sua cidade na lista.';
+      'A localização está desligada neste celular. Ative nos ajustes ou simplesmente escolha sua cidade na lista.';
 
   @override
   String get locationDeniedForeverBody =>
-      'O acesso à localização foi negado para este app. Você pode permitir nos ajustes ou simplesmente escolher sua cidade na lista.';
+      'O acesso à localização está desativado para este app. Você pode permitir nos ajustes ou simplesmente escolher sua cidade na lista.';
 
   @override
   String get locationFailed =>
-      'Não foi possível obter sua localização. Escolha sua cidade na lista.';
+      'Seu celular não conseguiu obter a localização agora. Escolha sua cidade na lista — leva só um instante.';
 
   @override
   String get openSettings => 'Abrir ajustes';
@@ -834,4 +834,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Todas as licenças de código aberto';
+
+  @override
+  String get locating => 'Procurando sua localização…';
+
+  @override
+  String get locatingHint => 'Pode levar alguns segundos';
+
+  @override
+  String locationFound(String place) {
+    return 'Encontrado: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Preparando seus horários…';
+
+  @override
+  String get locationDeniedTitle => 'A localização não foi permitida';
+
+  @override
+  String get locationBlockedTitle => 'Localização desativada para este app';
+
+  @override
+  String get locationNotFoundTitle => 'Localização não encontrada';
+
+  @override
+  String get pickFromList => 'Escolher na lista';
 }

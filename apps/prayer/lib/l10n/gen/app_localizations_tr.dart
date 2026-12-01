@@ -312,22 +312,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Konum izni verilmedi. Şehrinizi listeden seçebilirsiniz.';
+      'Tekrar deneyebilir ya da şehrinizi aşağıdaki listeden seçebilirsiniz.';
 
   @override
-  String get locationOffTitle => 'Konum kapalı';
+  String get locationOffTitle => 'Konum servisi kapalı';
 
   @override
   String get locationDisabledBody =>
-      'Bu telefonda konum servisleri kapalı. Ayarlardan açabilir ya da şehrinizi listeden seçebilirsiniz.';
+      'Telefonunuzun konum servisi kapalı. Ayarlar\'dan açabilir ya da şehrinizi listeden seçebilirsiniz.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Bu uygulamanın konum izni reddedilmiş. Ayarlardan izin verebilir ya da şehrinizi listeden seçebilirsiniz.';
+      'Bu uygulamanın konum izni kapalı. Ayarlar\'dan izin verebilir ya da şehrinizi listeden seçebilirsiniz.';
 
   @override
   String get locationFailed =>
-      'Konumunuz alınamadı. Şehrinizi listeden seçebilirsiniz.';
+      'Telefonunuz şu an konum bilgisi alamadı. Şehrinizi listeden seçmeniz yeterli, bir dakikanızı bile almaz.';
 
   @override
   String get openSettings => 'Ayarları aç';
@@ -835,4 +835,30 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Tüm açık kaynak lisansları';
+
+  @override
+  String get locating => 'Konumunuz bulunuyor…';
+
+  @override
+  String get locatingHint => 'Birkaç saniye sürebilir';
+
+  @override
+  String locationFound(String place) {
+    return 'Bulundu: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Vakitleriniz hazırlanıyor…';
+
+  @override
+  String get locationDeniedTitle => 'Konum izni verilmedi';
+
+  @override
+  String get locationBlockedTitle => 'Konum izni kapalı';
+
+  @override
+  String get locationNotFoundTitle => 'Konum bulunamadı';
+
+  @override
+  String get pickFromList => 'Listeden seç';
 }

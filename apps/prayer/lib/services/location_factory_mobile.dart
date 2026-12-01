@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
@@ -12,7 +14,11 @@ LocationService createPlatformLocationService() =>
 
 /// Coarse, one-shot position through package:geolocator. A city needs
 /// nothing finer (prayer times move by a minute every ~15 km).
-class GeolocatorLocationService implements LocationService {
+class GeolocatorLocationService extends LocationService {
+  /// How long to wait for a fresh fix before falling back to the last
+  /// known position.
+  static const fixTimeout = Duration(seconds: 10);
+
   @override
   Future<LocationResult> current() async {
     try {
@@ -39,24 +45,32 @@ class GeolocatorLocationService implements LocationService {
         position = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(
             accuracy: LocationAccuracy.low,
-            timeLimit: Duration(seconds: 15),
+            timeLimit: fixTimeout,
           ),
-        );
-      } catch (e) {
-        Log.d('location', 'current position failed: $e');
+        ).timeout(fixTimeout + const Duration(seconds: 2));
+      } catch (e, st) {
+        // No fix in time (indoors, emulator, airplane mode): the last
+        // known position is good enough to name a city.
+        Log.e('location', e, st);
         position = await Geolocator.getLastKnownPosition();
       }
       if (position == null) {
-        return const LocationResult(LocationOutcome.unavailable);
+        return const LocationResult(LocationOutcome.notFound);
       }
       return LocationResult(
         LocationOutcome.found,
         lat: position.latitude,
         lng: position.longitude,
       );
+    } on PermissionDeniedException catch (e, st) {
+      Log.e('location', e, st);
+      return const LocationResult(LocationOutcome.denied);
+    } on LocationServiceDisabledException catch (e, st) {
+      Log.e('location', e, st);
+      return const LocationResult(LocationOutcome.disabled);
     } catch (e, st) {
       Log.e('location', e, st);
-      return const LocationResult(LocationOutcome.unavailable);
+      return const LocationResult(LocationOutcome.notFound);
     }
   }
 
@@ -68,6 +82,8 @@ class GeolocatorLocationService implements LocationService {
       } else {
         await Geolocator.openAppSettings();
       }
-    } catch (_) {}
+    } catch (e, st) {
+      Log.e('location', e, st);
+    }
   }
 }

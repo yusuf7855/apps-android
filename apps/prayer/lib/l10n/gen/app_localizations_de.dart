@@ -316,22 +316,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Standort nicht erlaubt. Wähle deine Stadt einfach aus der Liste.';
+      'Versuch es noch einmal oder wähle deine Stadt aus der Liste unten.';
 
   @override
-  String get locationOffTitle => 'Standort ist aus';
+  String get locationOffTitle => 'Ortungsdienste sind aus';
 
   @override
   String get locationDisabledBody =>
-      'Die Ortungsdienste sind auf diesem Handy ausgeschaltet. Schalte sie in den Einstellungen ein oder wähle deine Stadt aus der Liste.';
+      'Die Ortungsdienste sind auf diesem Handy aus. Schalte sie in den Einstellungen ein oder wähle deine Stadt einfach aus der Liste.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Der Standortzugriff wurde für diese App abgelehnt. Du kannst ihn in den Einstellungen erlauben oder deine Stadt aus der Liste wählen.';
+      'Der Standortzugriff ist für diese App ausgeschaltet. Du kannst ihn in den Einstellungen erlauben oder deine Stadt einfach aus der Liste wählen.';
 
   @override
   String get locationFailed =>
-      'Standort konnte nicht ermittelt werden. Wähle deine Stadt aus der Liste.';
+      'Dein Handy konnte gerade keinen Standort ermitteln. Wähle deine Stadt einfach aus der Liste — das geht ganz schnell.';
 
   @override
   String get openSettings => 'Einstellungen öffnen';
@@ -841,4 +841,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Alle Open-Source-Lizenzen';
+
+  @override
+  String get locating => 'Standort wird ermittelt …';
+
+  @override
+  String get locatingHint => 'Das kann ein paar Sekunden dauern';
+
+  @override
+  String locationFound(String place) {
+    return 'Gefunden: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Deine Gebetszeiten werden vorbereitet …';
+
+  @override
+  String get locationDeniedTitle => 'Standort nicht erlaubt';
+
+  @override
+  String get locationBlockedTitle => 'Standort für diese App aus';
+
+  @override
+  String get locationNotFoundTitle => 'Standort nicht gefunden';
+
+  @override
+  String get pickFromList => 'Aus der Liste wählen';
 }

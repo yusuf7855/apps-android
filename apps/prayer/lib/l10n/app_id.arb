@@ -92,11 +92,11 @@
   "popularCities": "Populer",
   "searchResults": "Hasil",
   "noCityFound": "Tidak ada tempat bernama \"{query}\". Coba kota besar terdekat.",
-  "locationDenied": "Lokasi tidak diizinkan. Pilih kotamu dari daftar saja.",
-  "locationOffTitle": "Lokasi mati",
-  "locationDisabledBody": "Layanan lokasi di ponsel ini mati. Aktifkan di pengaturan atau pilih kotamu dari daftar.",
-  "locationDeniedForeverBody": "Akses lokasi untuk aplikasi ini ditolak. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.",
-  "locationFailed": "Lokasimu tidak bisa didapat. Pilih kotamu dari daftar.",
+  "locationDenied": "Coba lagi, atau pilih kotamu dari daftar di bawah.",
+  "locationOffTitle": "Layanan lokasi mati",
+  "locationDisabledBody": "Layanan lokasi di ponsel ini mati. Nyalakan di pengaturan, atau cukup pilih kotamu dari daftar.",
+  "locationDeniedForeverBody": "Akses lokasi dimatikan untuk aplikasi ini. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.",
+  "locationFailed": "Ponselmu belum bisa mendapatkan lokasi. Pilih kotamu dari daftar saja, cuma sebentar.",
   "openSettings": "Buka pengaturan",
 
   "versesTitle": "Ayat",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Suara notifikasi",
   "srcSoundBody": "Lonceng lembut disintesis khusus untuk aplikasi ini; bukan rekaman pihak lain.",
-  "srcAllLicenses": "Semua lisensi sumber terbuka"
+  "srcAllLicenses": "Semua lisensi sumber terbuka",
+
+  "locating": "Mencari lokasimu…",
+  "locatingHint": "Bisa butuh beberapa detik",
+  "locationFound": "Ditemukan: {place}",
+  "locationFoundHint": "Menyiapkan jadwal sholatmu…",
+  "locationDeniedTitle": "Lokasi tidak diizinkan",
+  "locationBlockedTitle": "Lokasi dimatikan untuk aplikasi ini",
+  "locationNotFoundTitle": "Lokasi tidak ditemukan",
+  "pickFromList": "Pilih dari daftar"
 }

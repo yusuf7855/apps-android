@@ -92,11 +92,11 @@
   "popularCities": "Populares",
   "searchResults": "Resultados",
   "noCityFound": "Nenhum lugar chamado \"{query}\". Tente uma cidade grande próxima.",
-  "locationDenied": "A localização não foi permitida. Escolha sua cidade na lista.",
-  "locationOffTitle": "A localização está desativada",
-  "locationDisabledBody": "Os serviços de localização estão desativados neste celular. Ative-os nos ajustes ou escolha sua cidade na lista.",
-  "locationDeniedForeverBody": "O acesso à localização foi negado para este app. Você pode permitir nos ajustes ou simplesmente escolher sua cidade na lista.",
-  "locationFailed": "Não foi possível obter sua localização. Escolha sua cidade na lista.",
+  "locationDenied": "Tente de novo ou escolha sua cidade na lista abaixo.",
+  "locationOffTitle": "A localização está desligada",
+  "locationDisabledBody": "A localização está desligada neste celular. Ative nos ajustes ou simplesmente escolha sua cidade na lista.",
+  "locationDeniedForeverBody": "O acesso à localização está desativado para este app. Você pode permitir nos ajustes ou simplesmente escolher sua cidade na lista.",
+  "locationFailed": "Seu celular não conseguiu obter a localização agora. Escolha sua cidade na lista — leva só um instante.",
   "openSettings": "Abrir ajustes",
 
   "versesTitle": "Versículos",
@@ -254,5 +254,14 @@
   "srcFontBody": "© The Amiri Project Authors, SIL Open Font License 1.1.",
   "srcSound": "Som de notificação",
   "srcSoundBody": "O sino suave foi sintetizado para este app; não é gravação de terceiros.",
-  "srcAllLicenses": "Todas as licenças de código aberto"
+  "srcAllLicenses": "Todas as licenças de código aberto",
+
+  "locating": "Procurando sua localização…",
+  "locatingHint": "Pode levar alguns segundos",
+  "locationFound": "Encontrado: {place}",
+  "locationFoundHint": "Preparando seus horários…",
+  "locationDeniedTitle": "A localização não foi permitida",
+  "locationBlockedTitle": "Localização desativada para este app",
+  "locationNotFoundTitle": "Localização não encontrada",
+  "pickFromList": "Escolher na lista"
 }
