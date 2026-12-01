@@ -7,6 +7,7 @@ export 'src/app/router.dart' show fadeThroughPage, slideUpPage, routerProvider;
 export 'src/config/app_config.dart';
 export 'src/core_services.dart';
 export 'src/features/backup_page.dart';
+export 'src/features/language_picker.dart';
 export 'src/features/onboarding_page.dart';
 export 'src/features/paywall_page.dart';
 export 'src/features/settings_page.dart';

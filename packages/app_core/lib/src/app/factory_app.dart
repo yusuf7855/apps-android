@@ -75,6 +75,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
     final sessions = ref.read(sessionTrackerProvider).sessionCount;
     if (every <= 0 || sessions <= 1 || sessions % every != 0) return;
     if (ref.read(premiumProvider)) return;
+    if (!ref.read(premiumAvailableProvider)) return;
     if (!ref.read(purchaseServiceProvider).isAvailable) return;
     ref.read(routerProvider).push('/paywall?source=launch');
   }
@@ -130,7 +131,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
       ),
       themeMode: settings.themeMode,
       themeAnimationDuration: const Duration(milliseconds: 350),
-      locale: settings.locale,
+      locale: ref.watch(preferredLocaleProvider),
       supportedLocales: widget.effectiveLocales(config),
       localizationsDelegates: [
         ...widget.localizationsDelegates,

@@ -44,9 +44,20 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     ProductPeriod.other: 4,
   };
 
+  /// Premium isn't sold in this build (no store keys): every entry point
+  /// is hidden, but a stray link must not show a store that can't sell.
+  late final bool _notSold =
+      !ref.read(premiumAvailableProvider) && !ref.read(premiumProvider);
+
   @override
   void initState() {
     super.initState();
+    if (_notSold) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _close();
+      });
+      return;
+    }
     ref.track('paywall_view', {'source': widget.source});
     _load();
   }
@@ -131,6 +142,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_notSold) return const Scaffold(body: SizedBox.expand());
     final l10n = CoreLocalizations.of(context);
     final theme = Theme.of(context);
     final config = ref.watch(appConfigProvider);

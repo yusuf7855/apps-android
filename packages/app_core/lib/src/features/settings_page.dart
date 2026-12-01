@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../app/factory_app.dart';
 import '../l10n/gen/core_localizations.dart';
+import 'language_picker.dart';
 import '../providers.dart';
 import '../services/remote_config.dart';
 import '../theme/app_theme.dart';
@@ -16,20 +16,6 @@ import '../widgets/app_page.dart';
 import '../widgets/feedback.dart';
 import '../widgets/pressable.dart';
 import '../widgets/surfaces.dart';
-
-const Map<String, String> kLanguageNames = {
-  'en': 'English',
-  'tr': 'Türkçe',
-  'de': 'Deutsch',
-  'es': 'Español',
-  'fr': 'Français',
-  'pt': 'Português',
-  'it': 'Italiano',
-  'ru': 'Русский',
-  'ar': 'العربية',
-  'ja': '日本語',
-  'id': 'Bahasa Indonesia',
-};
 
 /// A titled group of settings rows inside one rounded card.
 class SettingsGroup extends StatelessWidget {
@@ -177,6 +163,9 @@ class SettingsPage extends ConsumerWidget {
     final config = ref.watch(appConfigProvider);
     final settings = ref.watch(settingsProvider);
     final isPremium = ref.watch(premiumProvider);
+    // No store keys in this build: nothing to buy, so no premium card,
+    // restore button or debug switch.
+    final sellsPremium = ref.watch(premiumAvailableProvider);
     final info = ref.watch(platformInfoProvider);
     final portfolio = ref
         .watch(remoteConfigProvider)
@@ -192,28 +181,32 @@ class SettingsPage extends ConsumerWidget {
       ThemeMode.dark => l10n.settingsThemeDark,
       ThemeMode.system => l10n.settingsThemeSystem,
     };
-    final languageLabel = settings.localeCode == null
-        ? l10n.settingsLanguageSystem
-        : kLanguageNames[settings.localeCode] ?? settings.localeCode!;
+    // "Dil · Language": findable by someone who doesn't read the language
+    // the app opened in.
+    final lang = Localizations.localeOf(context).languageCode;
+    final languageTitle = lang == 'en'
+        ? l10n.settingsLanguage
+        : '${l10n.settingsLanguage} · Language';
 
     final sections = <Widget>[
-      _PremiumCard(isPremium: isPremium),
+      if (sellsPremium || isPremium) _PremiumCard(isPremium: isPremium),
       SettingsGroup(
         title: l10n.settingsAppearance,
         children: [
+          SettingsTile(
+            key: const ValueKey('settings-language'),
+            icon: Icons.language_rounded,
+            color: const Color(0xFF3B82F6),
+            title: languageTitle,
+            trailing: _Value(languageLabel(context, ref)),
+            onTap: () => showLanguagePicker(context, ref, source: 'settings'),
+          ),
           SettingsTile(
             icon: Icons.palette_rounded,
             color: const Color(0xFF8B5CF6),
             title: l10n.settingsTheme,
             trailing: _Value(themeLabel),
             onTap: () => _pickTheme(context, ref),
-          ),
-          SettingsTile(
-            icon: Icons.translate_rounded,
-            color: const Color(0xFF3B82F6),
-            title: l10n.settingsLanguage,
-            trailing: _Value(languageLabel),
-            onTap: () => _pickLanguage(context, ref),
           ),
           SettingsSwitchTile(
             icon: Icons.vibration_rounded,
@@ -302,7 +295,7 @@ class SettingsPage extends ConsumerWidget {
             title: l10n.paywallTerms,
             onTap: () => launchUrl(Uri.parse(config.links.termsUrl)),
           ),
-          if (!isPremium)
+          if (sellsPremium && !isPremium)
             SettingsTile(
               icon: Icons.restore_rounded,
               color: const Color(0xFF64748B),
@@ -319,7 +312,7 @@ class SettingsPage extends ConsumerWidget {
             ),
         ],
       ),
-      if (kDebugMode)
+      if (kDebugMode && sellsPremium)
         SettingsGroup(
           title: l10n.settingsDebug,
           children: [
@@ -400,34 +393,6 @@ class SettingsPage extends ConsumerWidget {
     );
     if (picked != null) {
       await ref.read(settingsProvider.notifier).setThemeMode(picked);
-    }
-  }
-
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
-    final l10n = CoreLocalizations.of(context);
-    final config = ref.read(appConfigProvider);
-    final locales =
-        context.findAncestorWidgetOfExactType<FactoryApp>()?.effectiveLocales(
-          config,
-        ) ??
-        config.supportedLocales;
-    final current = ref.read(settingsProvider).localeCode ?? '';
-    final picked = await showAppSheet<String>(
-      context,
-      builder: (c) => _OptionSheet<String>(
-        title: l10n.settingsLanguage,
-        selected: current,
-        options: {
-          '': l10n.settingsLanguageSystem,
-          for (final l in locales)
-            l.languageCode: kLanguageNames[l.languageCode] ?? l.languageCode,
-        },
-      ),
-    );
-    if (picked != null) {
-      await ref
-          .read(settingsProvider.notifier)
-          .setLocale(picked.isEmpty ? null : picked);
     }
   }
 }
