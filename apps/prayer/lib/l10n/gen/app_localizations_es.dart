@@ -300,7 +300,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recentCities => 'Recientes';
 
   @override
-  String get popularCities => 'Populares';
+  String get popularCities => 'Ciudades principales';
 
   @override
   String get searchResults => 'Resultados';
@@ -863,4 +863,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pickFromList => 'Elegir de la lista';
+
+  @override
+  String get browseTurkeyTitle => 'Turquía por provincia y distrito';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provincias · $count distritos, como en la lista de Diyanet';
+  }
+
+  @override
+  String get provincesTitle => 'Elige una provincia';
+
+  @override
+  String get provinceSearchHint => 'Provincia o número de matrícula';
+
+  @override
+  String districtCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count distritos',
+      one: '1 distrito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get districtSearchHint => 'Buscar distrito';
+
+  @override
+  String get provinceCentre => 'Capital de la provincia';
+
+  @override
+  String get cityCentre => 'Centro de la ciudad';
+
+  @override
+  String get nearbyCities => 'En tu región';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Nada coincide con \"$query\".';
+  }
 }

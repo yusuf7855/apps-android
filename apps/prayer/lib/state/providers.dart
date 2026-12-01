@@ -12,6 +12,7 @@ import '../data/high_latitude.dart';
 import '../data/hijri.dart';
 import '../data/models.dart';
 import '../data/places.dart';
+import '../data/suggest.dart';
 import '../data/verses.dart';
 import '../services/location_service.dart';
 
@@ -138,6 +139,29 @@ final cityDatabaseProvider = FutureProvider<CityDatabase>((ref) async {
   );
   // Off the UI thread on phones (compute runs inline on the web).
   return compute(CityDatabase.parse, text);
+});
+
+/// The phone's region as a hint for city suggestions: its locale's country
+/// ("TR" from tr-TR) and its time zone. Tests override it.
+final deviceRegionProvider = FutureProvider<({String? country, String? zone})>(
+  (ref) async => (
+    country: PlatformDispatcher.instance.locale.countryCode,
+    zone: await deviceTimeZone(),
+  ),
+);
+
+/// Cities the picker offers before anything is typed (null while the
+/// database loads).
+final citySuggestionsProvider = Provider<CitySuggestions?>((ref) {
+  final db = ref.watch(cityDatabaseProvider).value;
+  if (db == null) return null;
+  final region = ref.watch(deviceRegionProvider).value;
+  return citySuggestions(
+    db,
+    language: ref.watch(languageProvider),
+    localeCountry: region?.country,
+    zone: region?.zone,
+  );
 });
 
 final verseBookProvider = FutureProvider<VerseBook>((ref) async {

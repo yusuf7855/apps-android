@@ -89,7 +89,7 @@
   "useMyLocation": "Gunakan lokasiku",
   "useMyLocationHint": "Sekali, perkiraan saja — hanya untuk menemukan kotamu",
   "recentCities": "Terakhir",
-  "popularCities": "Populer",
+  "popularCities": "Kota besar",
   "searchResults": "Hasil",
   "noCityFound": "Tidak ada tempat bernama \"{query}\". Coba kota besar terdekat.",
   "locationDenied": "Coba lagi, atau pilih kotamu dari daftar di bawah.",
@@ -263,5 +263,16 @@
   "locationDeniedTitle": "Lokasi tidak diizinkan",
   "locationBlockedTitle": "Lokasi dimatikan untuk aplikasi ini",
   "locationNotFoundTitle": "Lokasi tidak ditemukan",
-  "pickFromList": "Pilih dari daftar"
+  "pickFromList": "Pilih dari daftar",
+
+  "browseTurkeyTitle": "Turki per provinsi dan distrik",
+  "browseTurkeyBody": "81 provinsi · {count} distrik, seperti daftar Diyanet",
+  "provincesTitle": "Pilih provinsi",
+  "provinceSearchHint": "Provinsi atau nomor plat",
+  "districtCount": "{count} distrik",
+  "districtSearchHint": "Cari distrik",
+  "provinceCentre": "Ibu kota provinsi",
+  "cityCentre": "Pusat kota",
+  "nearbyCities": "Di wilayahmu",
+  "noDistrictFound": "Tidak ada yang cocok dengan \"{query}\"."
 }

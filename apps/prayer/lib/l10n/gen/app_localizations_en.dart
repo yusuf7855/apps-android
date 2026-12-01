@@ -300,7 +300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentCities => 'Recent';
 
   @override
-  String get popularCities => 'Popular';
+  String get popularCities => 'Largest cities';
 
   @override
   String get searchResults => 'Results';
@@ -861,4 +861,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickFromList => 'Pick from the list';
+
+  @override
+  String get browseTurkeyTitle => 'Turkey by province and district';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provinces · $count districts, as on Diyanet\'s list';
+  }
+
+  @override
+  String get provincesTitle => 'Choose a province';
+
+  @override
+  String get provinceSearchHint => 'Province or plate number';
+
+  @override
+  String districtCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count districts',
+      one: '1 district',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get districtSearchHint => 'Search districts';
+
+  @override
+  String get provinceCentre => 'Province centre';
+
+  @override
+  String get cityCentre => 'City centre';
+
+  @override
+  String get nearbyCities => 'In your region';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Nothing matches \"$query\".';
+  }
 }

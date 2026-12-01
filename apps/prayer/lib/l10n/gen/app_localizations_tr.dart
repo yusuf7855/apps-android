@@ -300,7 +300,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get recentCities => 'Son seçilenler';
 
   @override
-  String get popularCities => 'Popüler';
+  String get popularCities => 'Büyük şehirler';
 
   @override
   String get searchResults => 'Sonuçlar';
@@ -861,4 +861,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pickFromList => 'Listeden seç';
+
+  @override
+  String get browseTurkeyTitle => 'İl ve ilçe seçin';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 il · $count ilçe, Diyanet\'in listesindeki gibi';
+  }
+
+  @override
+  String get provincesTitle => 'İl seçin';
+
+  @override
+  String get provinceSearchHint => 'İl adı ya da plaka kodu';
+
+  @override
+  String districtCount(int count) {
+    return '$count ilçe';
+  }
+
+  @override
+  String get districtSearchHint => 'İlçe ara';
+
+  @override
+  String get provinceCentre => 'İl merkezi';
+
+  @override
+  String get cityCentre => 'Şehir merkezi';
+
+  @override
+  String get nearbyCities => 'Bulunduğunuz bölgede';
+
+  @override
+  String noDistrictFound(String query) {
+    return '\"$query\" ile eşleşen bir yer yok.';
+  }
 }

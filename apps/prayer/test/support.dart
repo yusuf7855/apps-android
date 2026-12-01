@@ -137,6 +137,7 @@ Future<ProviderContainer> launchApp(
   /// The language picked in settings; null = none picked (Vakit's
   /// default, Turkish).
   Locale? locale = const Locale('en'),
+  ({String? country, String? zone}) region = (country: null, zone: null),
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
@@ -151,6 +152,8 @@ Future<ProviderContainer> launchApp(
         appRoutesProvider.overrideWithValue(appRoutes),
         clockProvider.overrideWithValue(clock.call),
         locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
+        // The phone's region (city suggestions): none unless a test says.
+        deviceRegionProvider.overrideWithValue(AsyncData(region)),
       ],
       child: const FactoryApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

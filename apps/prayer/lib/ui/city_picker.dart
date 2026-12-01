@@ -5,20 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/places.dart';
+import '../data/suggest.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/locate.dart';
 import '../state/providers.dart';
-
-/// Popular places per app language, offered before anything is typed.
-const _suggestions = <String, List<String>>{
-  'tr': ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Konya', 'Antalya'],
-  'de': ['Berlin', 'Hamburg', 'München', 'Köln', 'Frankfurt am Main'],
-  'en': ['London', 'Birmingham', 'Manchester', 'New York City', 'Toronto'],
-  'fr': ['Paris', 'Marseille', 'Lyon', 'Bruxelles', 'Strasbourg'],
-  'es': ['Madrid', 'Barcelona', 'Valencia', 'Sevilla'],
-  'pt': ['Lisboa', 'Porto', 'São Paulo', 'Rio de Janeiro'],
-  'id': ['Jakarta', 'Surabaya', 'Bandung', 'Medan', 'Makassar'],
-};
+import 'province_picker.dart';
 
 /// Search field, "use my location", recent places and results. Calls
 /// [onPicked] after the place is saved.
@@ -143,19 +134,21 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
     final lang = ref.watch(languageProvider);
     final recents = ref.watch(recentPlacesProvider).value ?? const [];
     final query = _query.text.trim();
-    ref.listen(locateProvider, (before, now) => unawaited(_onLocate(before, now)));
+    ref.listen(
+      locateProvider,
+      (before, now) => unawaited(_onLocate(before, now)),
+    );
     final locationSupported = ref.watch(locationServiceProvider).isSupported;
+    final suggestions = ref.watch(citySuggestionsProvider);
     final List<Place> results;
     if (db.value == null) {
       results = const [];
     } else if (query.isEmpty) {
-      results = [
-        for (final name in _suggestions[lang] ?? _suggestions['en']!)
-          ...db.value!.search(name, limit: 1),
-      ];
+      results = suggestions?.popular ?? const [];
     } else {
       results = db.value!.search(query);
     }
+    final nearby = query.isEmpty ? suggestions?.nearby ?? const [] : const [];
     final children = <Widget>[
       TextField(
         key: const ValueKey('city-search'),
@@ -176,9 +169,16 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
                 ),
         ),
       ),
-      if (locationSupported) ...[
+      if (locationSupported) ...[const Gap(Space.sm), const LocationCard()],
+      if (query.isEmpty && (suggestions?.turkey ?? false)) ...[
         const Gap(Space.sm),
-        const LocationCard(),
+        _BrowseCard(
+          districts: _districtCount(db.value),
+          onTap: () async {
+            final place = await pickTurkishDistrict(context);
+            if (place != null && mounted) await _pick(place, 'browse');
+          },
+        ),
       ],
       if (query.isEmpty && recents.isNotEmpty) ...[
         _Header(l10n.recentCities),
@@ -190,7 +190,12 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
             onTap: () => _pick(r.place, 'recent'),
           ),
       ],
-      _Header(query.isEmpty ? l10n.popularCities : l10n.searchResults),
+      _Header(
+        query.isEmpty
+            ? '${flagOf(suggestions?.country ?? '')}  ${l10n.popularCities}'
+                  .trim()
+            : l10n.searchResults,
+      ),
       if (db.isLoading)
         const Padding(
           padding: EdgeInsets.all(Space.xl),
@@ -211,6 +216,11 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
           lang: lang,
           onTap: () => _pick(p, query.isEmpty ? 'suggested' : 'search'),
         ),
+      if (nearby.isNotEmpty) ...[
+        _Header('${flagOf(suggestions!.nearbyCountry!)}  ${l10n.nearbyCities}'),
+        for (final p in nearby)
+          _PlaceTile(place: p, lang: lang, onTap: () => _pick(p, 'nearby')),
+      ],
     ];
     if (widget.shrinkWrap) {
       return Column(
@@ -227,6 +237,59 @@ class _CityPickerBodyState extends ConsumerState<CityPickerBody> {
       ),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: children,
+    );
+  }
+}
+
+int _districtCount(CityDatabase? db) => db == null
+    ? 973
+    : db.turkishProvinces.fold(0, (n, p) => n + p.districtCount);
+
+/// Turkey the way Diyanet lists it: province, then district.
+class _BrowseCard extends StatelessWidget {
+  const _BrowseCard({required this.districts, required this.onTap});
+
+  final int districts;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return AppCard(
+      key: const ValueKey('browse-turkey'),
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.md,
+        vertical: Space.sm,
+      ),
+      child: Row(
+        children: [
+          SizedBox.square(
+            dimension: 38,
+            child: Center(
+              child: Text(flagOf('TR'), style: const TextStyle(fontSize: 24)),
+            ),
+          ),
+          const Gap(Space.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.browseTurkeyTitle, style: theme.textTheme.titleSmall),
+                Text(
+                  l10n.browseTurkeyBody(districts),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -451,18 +514,13 @@ class _PlaceTile extends StatelessWidget {
                 ],
               ),
             ),
-            Text(_flag(place.country), style: const TextStyle(fontSize: 20)),
+            Text(flagOf(place.country), style: const TextStyle(fontSize: 20)),
           ],
         ),
       ),
     );
   }
 }
-
-/// Regional-indicator flag for an ISO country code.
-String _flag(String cc) => cc.length != 2
-    ? ''
-    : String.fromCharCodes(cc.toUpperCase().codeUnits.map((c) => c + 127397));
 
 /// The full-screen picker (from home or settings).
 class CityPickerPage extends StatelessWidget {

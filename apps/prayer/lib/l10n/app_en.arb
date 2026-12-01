@@ -104,7 +104,7 @@
   "useMyLocation": "Use my location",
   "useMyLocationHint": "Once, approximately — only to find your city",
   "recentCities": "Recent",
-  "popularCities": "Popular",
+  "popularCities": "Largest cities",
   "searchResults": "Results",
   "noCityFound": "No place called \"{query}\". Try a nearby bigger city.",
   "@noCityFound": {"placeholders": {"query": {"type": "String"}}},
@@ -297,5 +297,19 @@
   "locationDeniedTitle": "Location wasn't allowed",
   "locationBlockedTitle": "Location is off for this app",
   "locationNotFoundTitle": "Couldn't find your location",
-  "pickFromList": "Pick from the list"
+  "pickFromList": "Pick from the list",
+
+  "browseTurkeyTitle": "Turkey by province and district",
+  "browseTurkeyBody": "81 provinces · {count} districts, as on Diyanet's list",
+  "@browseTurkeyBody": {"placeholders": {"count": {"type": "int"}}},
+  "provincesTitle": "Choose a province",
+  "provinceSearchHint": "Province or plate number",
+  "districtCount": "{count, plural, =1{1 district} other{{count} districts}}",
+  "@districtCount": {"placeholders": {"count": {"type": "int"}}},
+  "districtSearchHint": "Search districts",
+  "provinceCentre": "Province centre",
+  "cityCentre": "City centre",
+  "nearbyCities": "In your region",
+  "noDistrictFound": "Nothing matches \"{query}\".",
+  "@noDistrictFound": {"placeholders": {"query": {"type": "String"}}}
 }

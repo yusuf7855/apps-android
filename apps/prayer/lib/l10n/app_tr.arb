@@ -89,7 +89,7 @@
   "useMyLocation": "Konumumu kullan",
   "useMyLocationHint": "Bir kez, yaklaşık olarak — yalnızca şehrinizi bulmak için",
   "recentCities": "Son seçilenler",
-  "popularCities": "Popüler",
+  "popularCities": "Büyük şehirler",
   "searchResults": "Sonuçlar",
   "noCityFound": "\"{query}\" adında bir yer yok. Yakındaki büyük bir şehri deneyin.",
   "locationDenied": "Tekrar deneyebilir ya da şehrinizi aşağıdaki listeden seçebilirsiniz.",
@@ -263,5 +263,16 @@
   "locationDeniedTitle": "Konum izni verilmedi",
   "locationBlockedTitle": "Konum izni kapalı",
   "locationNotFoundTitle": "Konum bulunamadı",
-  "pickFromList": "Listeden seç"
+  "pickFromList": "Listeden seç",
+
+  "browseTurkeyTitle": "İl ve ilçe seçin",
+  "browseTurkeyBody": "81 il · {count} ilçe, Diyanet'in listesindeki gibi",
+  "provincesTitle": "İl seçin",
+  "provinceSearchHint": "İl adı ya da plaka kodu",
+  "districtCount": "{count} ilçe",
+  "districtSearchHint": "İlçe ara",
+  "provinceCentre": "İl merkezi",
+  "cityCentre": "Şehir merkezi",
+  "nearbyCities": "Bulunduğunuz bölgede",
+  "noDistrictFound": "\"{query}\" ile eşleşen bir yer yok."
 }

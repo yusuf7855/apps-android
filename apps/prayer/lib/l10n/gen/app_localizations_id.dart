@@ -300,7 +300,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get recentCities => 'Terakhir';
 
   @override
-  String get popularCities => 'Populer';
+  String get popularCities => 'Kota besar';
 
   @override
   String get searchResults => 'Hasil';
@@ -864,4 +864,40 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pickFromList => 'Pilih dari daftar';
+
+  @override
+  String get browseTurkeyTitle => 'Turki per provinsi dan distrik';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provinsi · $count distrik, seperti daftar Diyanet';
+  }
+
+  @override
+  String get provincesTitle => 'Pilih provinsi';
+
+  @override
+  String get provinceSearchHint => 'Provinsi atau nomor plat';
+
+  @override
+  String districtCount(int count) {
+    return '$count distrik';
+  }
+
+  @override
+  String get districtSearchHint => 'Cari distrik';
+
+  @override
+  String get provinceCentre => 'Ibu kota provinsi';
+
+  @override
+  String get cityCentre => 'Pusat kota';
+
+  @override
+  String get nearbyCities => 'Di wilayahmu';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Tidak ada yang cocok dengan \"$query\".';
+  }
 }

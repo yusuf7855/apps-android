@@ -591,7 +591,7 @@ abstract class AppLocalizations {
   /// No description provided for @popularCities.
   ///
   /// In en, this message translates to:
-  /// **'Popular'**
+  /// **'Largest cities'**
   String get popularCities;
 
   /// No description provided for @searchResults.
@@ -1595,6 +1595,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick from the list'**
   String get pickFromList;
+
+  /// No description provided for @browseTurkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey by province and district'**
+  String get browseTurkeyTitle;
+
+  /// No description provided for @browseTurkeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'81 provinces · {count} districts, as on Diyanet\'s list'**
+  String browseTurkeyBody(int count);
+
+  /// No description provided for @provincesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a province'**
+  String get provincesTitle;
+
+  /// No description provided for @provinceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Province or plate number'**
+  String get provinceSearchHint;
+
+  /// No description provided for @districtCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 district} other{{count} districts}}'**
+  String districtCount(int count);
+
+  /// No description provided for @districtSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search districts'**
+  String get districtSearchHint;
+
+  /// No description provided for @provinceCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Province centre'**
+  String get provinceCentre;
+
+  /// No description provided for @cityCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'City centre'**
+  String get cityCentre;
+
+  /// No description provided for @nearbyCities.
+  ///
+  /// In en, this message translates to:
+  /// **'In your region'**
+  String get nearbyCities;
+
+  /// No description provided for @noDistrictFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches \"{query}\".'**
+  String noDistrictFound(String query);
 }
 
 class _AppLocalizationsDelegate

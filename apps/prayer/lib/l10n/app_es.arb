@@ -89,7 +89,7 @@
   "useMyLocation": "Usar mi ubicación",
   "useMyLocationHint": "Una vez y de forma aproximada, solo para encontrar tu ciudad",
   "recentCities": "Recientes",
-  "popularCities": "Populares",
+  "popularCities": "Ciudades principales",
   "searchResults": "Resultados",
   "noCityFound": "No hay ningún lugar llamado «{query}». Prueba con una ciudad grande cercana.",
   "locationDenied": "Vuelve a intentarlo o elige tu ciudad en la lista de abajo.",
@@ -263,5 +263,16 @@
   "locationDeniedTitle": "No se permitió la ubicación",
   "locationBlockedTitle": "Ubicación desactivada para esta app",
   "locationNotFoundTitle": "No se encontró tu ubicación",
-  "pickFromList": "Elegir de la lista"
+  "pickFromList": "Elegir de la lista",
+
+  "browseTurkeyTitle": "Turquía por provincia y distrito",
+  "browseTurkeyBody": "81 provincias · {count} distritos, como en la lista de Diyanet",
+  "provincesTitle": "Elige una provincia",
+  "provinceSearchHint": "Provincia o número de matrícula",
+  "districtCount": "{count, plural, =1{1 distrito} other{{count} distritos}}",
+  "districtSearchHint": "Buscar distrito",
+  "provinceCentre": "Capital de la provincia",
+  "cityCentre": "Centro de la ciudad",
+  "nearbyCities": "En tu región",
+  "noDistrictFound": "Nada coincide con \"{query}\"."
 }
