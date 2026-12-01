@@ -106,7 +106,8 @@ final freePlansProvider = Provider<Set<String>>((ref) {
 
 final planUnlockedProvider = Provider.family<bool, String>(
   (ref, id) =>
-      ref.watch(premiumProvider) || ref.watch(freePlansProvider).contains(id),
+      ref.watch(premiumUnlockedProvider) ||
+      ref.watch(freePlansProvider).contains(id),
 );
 
 /// The plan new fasts use. A premium plan picked earlier falls back to the

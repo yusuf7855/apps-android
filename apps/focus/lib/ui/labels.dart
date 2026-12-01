@@ -448,7 +448,7 @@ class ManageLabelsSheet extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final custom = ref.watch(customLabelsProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final free = ref.watch(freeCustomLabelsProvider);
 
     Widget row(FocusLabel label, [Widget? trailing]) => Padding(

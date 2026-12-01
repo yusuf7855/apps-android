@@ -36,6 +36,8 @@ ProviderContainer _container({
     overrides: [
       remoteConfigProvider.overrideWith(() => _Config(remote)),
       premiumProvider.overrideWith(() => _Premium(premium)),
+      // A build with store keys (premium is sold).
+      premiumAvailableProvider.overrideWithValue(true),
     ],
   );
   addTearDown(c.dispose);

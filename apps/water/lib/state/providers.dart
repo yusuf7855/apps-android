@@ -107,7 +107,7 @@ class DrinksUnlockNotifier extends Notifier<bool> {
 
   @override
   bool build() {
-    if (ref.watch(premiumProvider)) return true;
+    if (ref.watch(premiumUnlockedProvider)) return true;
     final until = ref.watch(kvStoreProvider).getDate(_key);
     if (until == null || until.isBefore(DateTime.now())) return false;
     final timer = Timer(until.difference(DateTime.now()), ref.invalidateSelf);

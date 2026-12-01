@@ -66,7 +66,7 @@ class _TodayPageState extends ConsumerState<TodayPage> {
 
   /// Long-press on a quick-add button: premium users pick their own size.
   Future<void> _customizeSize(int index) async {
-    if (!ref.read(premiumProvider)) {
+    if (!ref.read(premiumUnlockedProvider)) {
       await context.push('/paywall?source=cup_sizes');
       return;
     }

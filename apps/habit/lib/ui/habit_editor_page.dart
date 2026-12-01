@@ -173,7 +173,7 @@ class _HabitEditorPageState extends ConsumerState<HabitEditorPage> {
     final l10n = AppLocalizations.of(context);
     final core = CoreLocalizations.of(context);
     final theme = Theme.of(context);
-    final isPremium = ref.watch(premiumProvider);
+    final isPremium = ref.watch(premiumUnlockedProvider);
     final color = Color(_color);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final nameMissing = _showErrors && _name.text.trim().isEmpty;

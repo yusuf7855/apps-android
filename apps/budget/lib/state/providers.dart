@@ -322,13 +322,14 @@ final canAddCustomCategoryProvider = Provider<bool>(
   (ref) => canAddCustomCategory(
     customCount: ref.watch(customCategoriesProvider).length,
     free: ref.watch(freeCustomCategoriesProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );
 
 /// Per-category monthly limits are premium; without it they are kept but
 /// not shown.
 final categoryLimitsProvider = Provider<Map<String, int>>(
-  (ref) =>
-      ref.watch(premiumProvider) ? ref.watch(profileProvider).limits : const {},
+  (ref) => ref.watch(premiumUnlockedProvider)
+      ? ref.watch(profileProvider).limits
+      : const {},
 );

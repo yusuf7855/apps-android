@@ -144,7 +144,7 @@ class _CategorySheetState extends ConsumerState<CategorySheet> {
   }
 
   Future<void> _editLimit(Category category) async {
-    if (!ref.read(premiumProvider)) {
+    if (!ref.read(premiumUnlockedProvider)) {
       await context.push('/paywall?source=category_limit');
       return;
     }
@@ -171,7 +171,7 @@ class _CategorySheetState extends ConsumerState<CategorySheet> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final existing = widget.category;
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final limit = ref.watch(profileProvider).limits[existing?.id];
     final money = moneyOf(context, ref);
     final preview = Category(id: '', emoji: _emoji, color: _color);
@@ -359,7 +359,7 @@ class CategoriesPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final money = moneyOf(context, ref);
     final custom = ref.watch(customCategoriesProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final free = ref.watch(freeCustomCategoriesProvider);
     final totals = ref.watch(currentTotalsProvider).byCategory;
     final limits = ref.watch(categoryLimitsProvider);

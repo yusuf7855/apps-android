@@ -314,7 +314,7 @@ class ManageTagsSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final profile = ref.watch(currentProfileProvider);
     final custom = ref.watch(customTagsProvider).value ?? const <MoodTag>[];
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final freeTags = ref.watch(freeTagsProvider);
     final hidden = profile.hiddenTags.toSet();
     final repo = ref.read(moodRepositoryProvider);

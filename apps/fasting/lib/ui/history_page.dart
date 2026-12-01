@@ -44,7 +44,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final past = ref.watch(pastFastsProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final today = ref.watch(todayProvider);
     final plan = ref.watch(activePlanProvider);
     final streak = ref.watch(streakProvider);

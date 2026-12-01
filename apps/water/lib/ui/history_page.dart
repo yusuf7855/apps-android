@@ -35,7 +35,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
     final profile = ref.watch(currentProfileProvider);
     final totals = ref.watch(dailyTotalsProvider);
     final today = ref.watch(todayProvider);
-    final isPremium = ref.watch(premiumProvider);
+    final isPremium = ref.watch(premiumUnlockedProvider);
     String vol(int ml) => formatVolume(ml, profile.unit, locale);
 
     final week = Dates.lastDays(7, end: today);
