@@ -4,9 +4,9 @@
   "type": "open_android",
   "app": "prayer",
   "notes": "Sahibi şu an bilgisayarın başında, uygulamayı baştan sona kendisi deneyecek. Yayın sürümü (release APK), ilk açılış ekranından başlasın. Bu işi kuyruktaki diğer işlerden önce yap; docs/PC_CALISANI.md'deki yeni open_android tarifi için önce main'i çek.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-12-01T06:15:27Z",
   "started_at": "2026-12-01T06:18:24Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T06:25:42Z",
+  "summary": "Açık, deneyebilirsin. Vakit (prayer) release APK, main 51e1c12; emülatörde (appfactory, API 36) önce kaldırıldı, sıfırdan kuruldu ve ilk açılış ekranından başlatıldı, ön planda. Emülatör açık bırakıldı (force-stop yok). Not: 'tell application \"qemu-system-aarch64\" to activate' bu Mac'te çalışmadı; pencere System Events ile öne getirildi."
 }
