@@ -4,9 +4,9 @@
   "type": "install_device",
   "app": "prayer",
   "notes": "Sahibi Vakit'i Xiaomi telefonunda yeniden deneyecek. main'in son halini çek (konum: son bilinen konum → dengeli istek → Android LocationManager yedeği). Telefonda eski Vakit varsa önce kaldır (adb uninstall com.appfactory.prayer) ki ilk açılıştan başlasın; sonra 'flutter install --release' (ya da build apk --release + adb install). Kurduktan sonra uygulamayı aç ve sahibine 'Konumumu kullan'ı denemesini söyle; denerken 'adb logcat' ile FlutterGeolocator / LocationManager satırlarını kaydet ve sonucu (konum bulundu mu, kaç saniyede) summary'ye yaz. Telefon bağlı değilse 'hata: telefon bağlı değil' yaz.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-12-01T11:36:25Z",
   "started_at": "2026-12-01T11:43:10Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T12:16:15Z",
+  "summary": "Yeni Vakit (main a01446e) sahibinin Xiaomi POCO X3 (Android 12) telefonuna sıfırdan kuruldu. Düzeltme ÇALIŞIYOR: uygulama artık gerçekten konum istiyor (fused BALANCED @5s, 15 sn; 'Tekrar dene' ile ikinci istek). Ama konum BULUNAMADI ('Konum bulunamadı — Listeden seç'): telefonda SIM yok, Wi-Fi bağlı değildi (çevrimdışı), tüm sağlayıcılarda last location=null. Uygulama yalnızca COARSE izin istediği için Android isteği LOW_POWER @10dk'ya kısıyor ve GPS'i hiç çalıştırmıyor; çevrimdışı telefonda ağ konumu da yok → hiçbir COARSE uygulama konum alamaz. 'Çevrimdışı her yerde çalışır' iddiasıyla çelişiyor; öneri: FINE (hassas) izni de isteyip GPS'e izin vermek ya da zaman aşımında buna yönlendirmek. Sahibi sonra Wi-Fi'ye bağladı; internetli yeni deneme bu kayıttan sonra yapılmadı (sonuç gelirse ayrıca yazılacak). Bildirimler: namaz vakti ve sabah 09:00 ayet alarmları doğru zamanlanmış; sahibinin özellik istekleri results/owner-vakit-phone/README.md'de. Ham loglar gizlilik için yalnızca PC'de."
 }
