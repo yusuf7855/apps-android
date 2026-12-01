@@ -138,6 +138,14 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Plays [seconds] of the level at once (demo builds: a store shot of a
+  /// level in mid-play or right after the munch, whatever the frame rate).
+  void fastForward(double seconds) {
+    while (time < seconds) {
+      advance(1 / 60);
+    }
+  }
+
   void _autoplay() {
     if (!autoplay) return;
     final moves = level.solution;

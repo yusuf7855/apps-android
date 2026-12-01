@@ -34,8 +34,12 @@ final snackRoutes = <RouteBase>[
           key: ValueKey(s.pathParameters['id']),
           world: level.world,
           index: level.index,
-          // Demo/screenshot builds can replay a level's own solution.
+          // Demo/screenshot builds can replay a level's own solution,
+          // starting some seconds in (?demo=1&t=3.5).
           autoplay: Env.isDemo && s.uri.queryParameters['demo'] == '1',
+          skipTo: Env.isDemo
+              ? double.tryParse(s.uri.queryParameters['t'] ?? '') ?? 0
+              : 0,
         ),
       );
     },

@@ -549,6 +549,8 @@ class GamePainter extends CustomPainter {
         canvas.drawCircle(Offset(hx, hy), 10 + phase * 50, _line);
       }
     }
+    // A soft glow so the hand reads on any scenery.
+    paintGlow(canvas, hx + 6, hy + 22, 30, appear);
     canvas.save();
     canvas.translate(hx, hy);
     canvas.scale(1 - 0.12 * press);

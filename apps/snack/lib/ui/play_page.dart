@@ -24,6 +24,7 @@ class PlayPage extends ConsumerStatefulWidget {
     required this.world,
     required this.index,
     this.autoplay = false,
+    this.skipTo = 0,
   });
 
   final int world;
@@ -31,6 +32,9 @@ class PlayPage extends ConsumerStatefulWidget {
 
   /// Plays the level's own solution (demo builds only).
   final bool autoplay;
+
+  /// Starts this many seconds into the level (demo builds only).
+  final double skipTo;
 
   @override
   ConsumerState<PlayPage> createState() => _PlayPageState();
@@ -65,6 +69,7 @@ class _PlayPageState extends ConsumerState<PlayPage> {
           ..onWin = _won
           ..onLose = () => _overlay.value = _Overlay.lost;
     _game.addListener(_watchStuck);
+    if (widget.skipTo > 0) _game.fastForward(widget.skipTo);
     unawaited(
       ArtCache.instance.load(levelArt(_game.level)).then((_) {
         if (mounted) setState(() => _ready = true);

@@ -754,3 +754,16 @@ void paintHalo(Canvas canvas, double x, double y, double r, double alpha) {
   canvas.drawCircle(Offset(x, y), r, _fill);
   _fill.shader = null;
 }
+
+/// A soft white glow (behind the pointing hand).
+void paintGlow(Canvas canvas, double x, double y, double r, double alpha) {
+  _fill.color = const Color(0xFFFFFFFF);
+  _fill.shader = RadialGradient(
+    colors: [
+      Colors.white.withValues(alpha: 0.75 * alpha),
+      Colors.white.withValues(alpha: 0),
+    ],
+  ).createShader(Rect.fromCircle(center: Offset(x, y), radius: r));
+  canvas.drawCircle(Offset(x, y), r, _fill);
+  _fill.shader = null;
+}

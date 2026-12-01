@@ -103,5 +103,17 @@
       {"route": "/count", "theme": "light", "caption": {"tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully", "de": "Spielerisch zählen lernen", "es": "Aprende a contar jugando", "fr": "Apprends à compter en jouant", "pt": "Aprenda a contar brincando", "id": "Belajar berhitung sambil bermain"}},
       {"route": "/feed", "theme": "light", "caption": {"tr": "Hayvanları besle", "en": "Feed the animals", "de": "Füttere die Tiere", "es": "Alimenta a los animales", "fr": "Nourris les animaux", "pt": "Alimente os animais", "id": "Beri makan hewan"}}
     ]
+  },
+  "snack": {
+    "font": "apps/snack/assets/fonts/Baloo2-ExtraBold.ttf",
+    "captionColor": "#12385E",
+    "captionScale": 1.15,
+    "shots": [
+      {"route": "/play/1-2?t=2", "theme": "light", "wait": 2000, "caption": {"tr": "Sarmaşığı kes, atıştırmalık uçsun 🍎", "en": "Snip the vine, watch it fly 🍎", "de": "Ranke durch, der Snack fliegt 🍎", "es": "Corta la liana y ¡a volar! 🍎", "fr": "Coupe la liane, ça s'envole 🍎", "pt": "Corte o cipó e veja voar 🍎", "id": "Potong sulur, camilan terbang 🍎"}},
+      {"route": "/play/1-9?demo=1&t=4.6", "theme": "light", "wait": 2600, "caption": {"tr": "Hapır hupur! Üç yıldız ⭐", "en": "Yum! Three stars ⭐", "de": "Mjam! Drei Sterne ⭐", "es": "¡Ñam! Tres estrellas ⭐", "fr": "Miam ! Trois étoiles ⭐", "pt": "Nham! Três estrelas ⭐", "id": "Nyam! Tiga bintang ⭐"}},
+      {"route": "/map?world=2", "theme": "light", "caption": {"tr": "Üç dünya, 36 seviye", "en": "Three worlds, 36 levels", "de": "Drei Welten, 36 Level", "es": "Tres mundos, 36 niveles", "fr": "Trois mondes, 36 niveaux", "pt": "Três mundos, 36 níveis", "id": "Tiga dunia, 36 level"}},
+      {"route": "/play/3-7?demo=1&t=3.3", "theme": "light", "wait": 1500, "caption": {"tr": "Balon, tahterevalli, köpük 🫧", "en": "Balloons, see-saws, bubbles 🫧", "de": "Ballons, Wippen, Seifenblasen 🫧", "es": "Globos, balancines, pompas 🫧", "fr": "Ballons, balançoires, bulles 🫧", "pt": "Balões, gangorras, bolhas 🫧", "id": "Balon, jungkat-jungkit, gelembung 🫧"}},
+      {"route": "/parents", "theme": "light", "caption": {"tr": "Reklamsız, ebeveyn kapılı", "en": "Ad-free, with a parental gate", "de": "Werbefrei, mit Elternsperre", "es": "Sin anuncios, con control parental", "fr": "Sans pub, avec contrôle parental", "pt": "Sem anúncios, com controle dos pais", "id": "Tanpa iklan, dengan gerbang orang tua"}}
+    ]
   }
 }
