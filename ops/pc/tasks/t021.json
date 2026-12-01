@@ -4,9 +4,9 @@
   "type": "ios_sim",
   "app": "prayer",
   "notes": "Yeni ezan vakti uygulaması. Açılışta çökme var mı, karşılama ekranında şehir seçimi düzgün mü, Arapça ayet metni doğru (sağdan sola, harekeli) görünüyor mu bak.",
-  "status": "bekliyor",
+  "status": "yapiliyor",
   "created_at": "2026-11-30T19:49:42Z",
-  "started_at": null,
+  "started_at": "2026-12-01T05:24:13Z",
   "finished_at": null,
   "summary": null
 }
