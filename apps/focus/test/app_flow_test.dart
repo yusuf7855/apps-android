@@ -455,6 +455,10 @@ void main() {
     // Paused, then the label sheet.
     await tap(tester, find.text('Pausieren'));
     expect(find.text('Fortsetzen'), findsOneWidget);
+    // From the top: shortly after midnight (the demo's earlier sessions
+    // fall on yesterday) the page sat lower after pausing and the label
+    // ended up just above the screen, so the tap missed.
+    await scrollToTop(tester);
     await tap(tester, find.text('Thesis').first, 12);
     expect(find.text('Woran arbeitest du?'), findsOneWidget);
     await tester.tapAt(const Offset(180, 20)); // outside: close
