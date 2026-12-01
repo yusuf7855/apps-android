@@ -300,9 +300,10 @@ void main() {
         ),
         DateTime(2026, 2, 27),
       );
-      // Everything logged for two months: the first candidate after all.
+      // A whole week logged: the first candidate after all, not a night
+      // from weeks ago.
       final all = {
-        for (var i = 0; i < 70; i++)
+        for (var i = 0; i < 8; i++)
           Dates.dayKey(Dates.addDays(DateTime(2026, 12, 1), -i)),
       };
       expect(

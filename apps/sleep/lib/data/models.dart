@@ -264,8 +264,9 @@ DateTime upcomingBedtime(DateTime now, int bedMinutes) {
 /// unless it is logged already or still going on (before 05:00), then the
 /// night before — and further back past nights already in [loggedDays]
 /// (day keys), so the sheet doesn't open on a night that is there already
-/// ("overlaps another night" before anything was touched). Gives up after
-/// [kMissedNightSearchDays] and offers the first candidate.
+/// ("overlaps another night" before anything was touched). Looks back a
+/// week ([kMissedNightSearchDays]): a daily logger is offered last night
+/// again (a nap, a second sleep) rather than one from a month ago.
 DateTime missedNightDay(
   DateTime now, {
   required bool loggedToday,
@@ -281,7 +282,7 @@ DateTime missedNightDay(
 }
 
 /// How far back [missedNightDay] looks for a night not logged yet.
-const kMissedNightSearchDays = 60;
+const kMissedNightSearchDays = 7;
 
 /// When a forgotten night probably ended: the first usual wake-up after
 /// [bedtime] when that makes a plausible night (3–14 hours), else bedtime
