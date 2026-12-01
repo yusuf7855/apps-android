@@ -1,0 +1,12 @@
+{
+  "id": "t039",
+  "title": "Vakit stres testi (4000 rastgele dokunuş)",
+  "type": "monkey_android",
+  "app": "prayer",
+  "notes": "main'in son hali. Play'in ön yayın testine benzer.",
+  "status": "bekliyor",
+  "created_at": "2026-12-01T08:33:32Z",
+  "started_at": null,
+  "finished_at": null,
+  "summary": null
+}

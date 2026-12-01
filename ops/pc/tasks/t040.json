@@ -1,0 +1,12 @@
+{
+  "id": "t040",
+  "title": "Vakit'i sahibinin denemesi için sıfırdan aç ve açık bırak",
+  "type": "open_android",
+  "app": "prayer",
+  "notes": "Sahibi yeniden kontrol edecek. Emülatör dilini değiştirme. En son bu işi yap ki uygulama sahibine açık kalsın.",
+  "status": "bekliyor",
+  "created_at": "2026-12-01T08:33:32Z",
+  "started_at": null,
+  "finished_at": null,
+  "summary": null
+}

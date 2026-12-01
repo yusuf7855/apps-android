@@ -1,0 +1,12 @@
+{
+  "id": "t038",
+  "title": "Vakit'in yeni konum akışını izin ver / reddet / kalıcı reddet / konum kapalı ile dene",
+  "type": "repro_android",
+  "app": "prayer",
+  "notes": "main'in son hali (527190c veya sonrası). Bu sürümde 'Konumumu kullan' kartı her durumda bir mesaj göstermeli. Adımlar: 1) 'adb emu geo fix 28.9784 41.0082'. 2) Sıfırdan kur, aç: ilk ekran Türkçe olmalı ve sol üstte '🌐 Türkçe' dil düğmesi olmalı (ekran görüntüsü). 'Atla'. 3) 'Konumumu kullan' → izin penceresinde 'Uygulamayı kullanırken' → kartta 'Bulundu: …' ve ana ekran gelmeli. 4) Kaldır-kur; bu kez 'İzin verme' → kartta açıklama ve 'Tekrar dene' görünmeli. 5) Tekrar dene → ikinci kez reddet → üçüncü dokunuşta 'Ayarları aç' penceresi çıkmalı. 6) Konumu kapat (adb shell settings put secure location_mode 0), kaldır-kur, dokun → 'Konum kapalı'/'Ayarları aç' görünmeli; sonra konumu geri aç (location_mode 3). 7) 'İl ve ilçe seçin' → İstanbul → Kadıköy seç → ana ekran. 8) Uygulamadan geri tuşuyla çık, logcat'te 'Service not registered' / FATAL var mı bak. Her adımın ekran görüntüsü ve logcat.",
+  "status": "bekliyor",
+  "created_at": "2026-12-01T08:33:32Z",
+  "started_at": null,
+  "finished_at": null,
+  "summary": null
+}
