@@ -1,4 +1,3 @@
-import 'package:app_core/app_core.dart';
 import 'package:budget_app/data/models.dart';
 import 'package:budget_app/l10n/gen/app_localizations.dart';
 import 'package:budget_app/state/providers.dart';

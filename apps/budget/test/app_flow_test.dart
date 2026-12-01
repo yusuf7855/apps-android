@@ -180,11 +180,11 @@ void main() {
     // in for months without any.
     await tester.tap(find.text('Settings'));
     await pumpFrames(tester, 16);
-    expect(find.text("What you plan to spend in a month"), findsOneWidget);
+    expect(find.text('What you plan to spend in a month'), findsOneWidget);
     await tap(tester, find.text('Count down from income'));
     expect(container.read(profileProvider).incomeBased, isTrue);
     expect(find.text('Used in months without income'), findsOneWidget);
-    expect(find.text("What you plan to spend in a month"), findsNothing);
+    expect(find.text('What you plan to spend in a month'), findsNothing);
     await tester.tap(find.text('Home'));
     await pumpFrames(tester, 16);
     await scrollToTop(tester);
