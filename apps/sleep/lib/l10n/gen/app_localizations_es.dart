@@ -268,6 +268,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteNight => 'Eliminar noche';
 
   @override
+  String get discardChangesTitle => '¿Descartar los cambios?';
+
+  @override
+  String get discardBody => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
+  String get discardNewNightTitle => '¿Descartar esta noche?';
+
+  @override
   String get deleteNightTitle => '¿Eliminar esta noche?';
 
   @override
@@ -462,6 +477,27 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'A las $time si no registraste anoche';
+  }
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están desactivadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › $app › Notificaciones.';
   }
 
   @override

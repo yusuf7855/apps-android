@@ -268,6 +268,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deleteNight => 'Nacht löschen';
 
   @override
+  String get discardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardBody => 'Deine Eingaben werden nicht gespeichert.';
+
+  @override
+  String get discard => 'Verwerfen';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get discardNewNightTitle => 'Diese Nacht verwerfen?';
+
+  @override
   String get deleteNightTitle => 'Diese Nacht löschen?';
 
   @override
@@ -462,6 +477,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'Um $time, falls die letzte Nacht fehlt';
+  }
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App aus';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
   }
 
   @override

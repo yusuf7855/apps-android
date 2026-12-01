@@ -9,6 +9,9 @@ import 'state/providers.dart';
 final sleepConfig = AppConfig(
   appId: 'sleep',
   appName: 'Drift',
+  // As on the home screen (factory.json displayName): Settings' footer
+  // and the share text said "Drift" in Turkish.
+  appNames: const {'tr': 'Uyku'},
   seedColor: const Color(0xFF4F46E5),
   gradient: const [Color(0xFF6366F1), Color(0xFF1E3A8A)],
   ads: const AdConfig(),

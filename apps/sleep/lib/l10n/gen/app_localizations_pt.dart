@@ -267,6 +267,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deleteNight => 'Excluir noite';
 
   @override
+  String get discardChangesTitle => 'Descartar as alterações?';
+
+  @override
+  String get discardBody => 'O que você digitou não será salvo.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Continuar editando';
+
+  @override
+  String get discardNewNightTitle => 'Descartar esta noite?';
+
+  @override
   String get deleteNightTitle => 'Excluir esta noite?';
 
   @override
@@ -460,6 +475,26 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'Às $time se a última noite não foi registrada';
+  }
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão desativadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'O lembrete precisa de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › $app › Notificações.';
   }
 
   @override

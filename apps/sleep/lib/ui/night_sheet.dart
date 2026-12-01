@@ -35,7 +35,7 @@ Map<String, Object?> nightProps(Night n) => {
 /// Edits a finished night (times, quality, tags, note) or deletes it with
 /// undo.
 Future<void> editNight(BuildContext context, WidgetRef ref, Night night) async {
-  final result = await showAppSheet<NightEdit>(
+  final result = await showEditorSheet<NightEdit>(
     context,
     builder: (_) => NightSheet(night: night),
   );
@@ -60,7 +60,7 @@ Future<Night?> logNight(
   WidgetRef ref, {
   required DateTime wakeDay,
 }) async {
-  final result = await showAppSheet<NightEdit>(
+  final result = await showEditorSheet<NightEdit>(
     context,
     builder: (_) => NightSheet(wakeDay: wakeDay),
   );
@@ -158,6 +158,26 @@ class _NightSheetState extends ConsumerState<NightSheet> {
       _wake = usual.wake;
       _field = _Field.bed;
     }
+    _initial = _candidate;
+    // Typing can make the sheet dirty: rebuild so back asks first.
+    _note.addListener(_noteChanged);
+  }
+
+  /// The night as the sheet opened: anything different is unsaved.
+  late final Night _initial;
+  bool _wasDirty = false;
+
+  bool get _dirty => _candidate != _initial;
+
+  void _noteChanged() {
+    if (_dirty != _wasDirty) setState(() {});
+  }
+
+  /// Back or a tap outside with something unsaved: asks first.
+  Future<void> _confirmLeave() async {
+    final isNew = widget.night == null;
+    final discard = await confirmDiscard(context, isNew: isNew);
+    if (discard && mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -225,191 +245,198 @@ class _NightSheetState extends ConsumerState<NightSheet> {
     final editing = widget.night != null && !widget.night!.isOpen;
     final picked = _field == _Field.bed ? _bed : _wake;
     final canGoForward = _wakeDay.isBefore(today);
+    final dirty = _wasDirty = _dirty;
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              widget.title ??
-                  (editing ? l10n.editNightTitle : l10n.newNightTitle),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge,
-            ),
-            const Gap(Space.xs),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: l10n.previousDay,
-                  onPressed: () => _moveDay(-1),
-                  icon: const Icon(Icons.chevron_left_rounded),
-                ),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Text(
-                        l10n.wokeUpOn,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      Text(
-                        DateFormat.MMMMEEEEd(locale).format(_wakeDay),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleSmall,
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.nextDay,
-                  onPressed: canGoForward ? () => _moveDay(1) : null,
-                  icon: const Icon(Icons.chevron_right_rounded),
-                ),
-              ],
-            ),
-            const Gap(Space.xs),
-            SegmentedButton<_Field>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: _Field.bed,
-                  icon: const Icon(Icons.bedtime_rounded, size: 18),
-                  label: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${l10n.bedtime} ${formatClock(context, _bed)}',
-                    ),
-                  ),
-                ),
-                ButtonSegment(
-                  value: _Field.wake,
-                  icon: const Icon(Icons.wb_sunny_rounded, size: 18),
-                  label: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${l10n.wakeUp} ${formatClock(context, _wake)}',
-                    ),
-                  ),
-                ),
-              ],
-              selected: {_field},
-              onSelectionChanged: (v) => setState(() => _field = v.first),
-            ),
-            SizedBox(
-              height: 150,
-              child: cupertino.CupertinoTheme(
-                data: cupertino.CupertinoThemeData(
-                  brightness: theme.brightness,
-                  textTheme: cupertino.CupertinoTextThemeData(
-                    dateTimePickerTextStyle: theme.textTheme.titleLarge,
-                  ),
-                ),
-                child: cupertino.CupertinoDatePicker(
-                  key: ValueKey(_field),
-                  mode: cupertino.CupertinoDatePickerMode.time,
-                  initialDateTime: DateTime(
-                    2000,
-                    1,
-                    1,
-                    picked ~/ 60,
-                    picked % 60,
-                  ),
-                  use24hFormat: use24h(context),
-                  onDateTimeChanged: (v) {
-                    Haptics.selection();
-                    setState(() {
-                      if (_field == _Field.bed) {
-                        _bed = minutesOfDay(v);
-                      } else {
-                        _wake = minutesOfDay(v);
-                      }
-                    });
-                  },
-                ),
+    return PopScope<NightEdit>(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                widget.title ??
+                    (editing ? l10n.editNightTitle : l10n.newNightTitle),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge,
               ),
-            ),
-            const Gap(Space.xs),
-            AnimatedSwitcher(
-              duration: Motion.fast,
-              child: problem != null
-                  ? Text(
-                      problemText(l10n, problem),
-                      key: ValueKey(problem),
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.error,
-                      ),
-                    )
-                  : Wrap(
-                      key: const ValueKey('summary'),
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: Space.xs,
-                      runSpacing: Space.xxs,
+              const Gap(Space.xs),
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: l10n.previousDay,
+                    onPressed: () => _moveDay(-1),
+                    icon: const Icon(Icons.chevron_left_rounded),
+                  ),
+                  Expanded(
+                    child: Column(
                       children: [
                         Text(
-                          formatDuration(l10n, candidate.duration()),
-                          style: theme.textTheme.titleMedium,
+                          l10n.wokeUpOn,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
-                        GoalPill(slept: candidate.duration(), goal: goal),
+                        Text(
+                          DateFormat.MMMMEEEEd(locale).format(_wakeDay),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleSmall,
+                        ),
                       ],
                     ),
-            ),
-            SectionHeader(l10n.howDidYouSleep),
-            QualityPicker(
-              selected: _quality,
-              moonSize: 38,
-              pulseKey: _pulse,
-              onSelected: (q) {
-                Haptics.medium();
-                setState(() {
-                  _quality = q.value;
-                  _pulse++;
-                });
-              },
-            ),
-            SectionHeader(l10n.tagsTitle),
-            TagWrap(
-              selected: _tags,
-              onToggle: (id) => setState(() => _tags = toggleTag(_tags, id)),
-            ),
-            const Gap(Space.md),
-            TextField(
-              controller: _note,
-              minLines: 1,
-              maxLines: 4,
-              maxLength: kMaxNoteLength,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                hintText: l10n.noteHint,
-                counterText: '',
-                prefixIcon: const Icon(Icons.edit_note_rounded),
+                  ),
+                  IconButton(
+                    tooltip: l10n.nextDay,
+                    onPressed: canGoForward ? () => _moveDay(1) : null,
+                    icon: const Icon(Icons.chevron_right_rounded),
+                  ),
+                ],
               ),
-            ),
-            const Gap(Space.md),
-            GradientButton(
-              label: core.commonSave,
-              icon: Icons.check_rounded,
-              onPressed: problem != null
-                  ? null
-                  : () => Navigator.of(context).pop(NightSaved(_candidate)),
-            ),
-            if (editing) ...[
               const Gap(Space.xs),
-              TextButton.icon(
-                onPressed: _delete,
-                style: TextButton.styleFrom(
-                  foregroundColor: theme.colorScheme.error,
-                ),
-                icon: const Icon(Icons.delete_outline_rounded),
-                label: Text(l10n.deleteNight),
+              SegmentedButton<_Field>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: _Field.bed,
+                    icon: const Icon(Icons.bedtime_rounded, size: 18),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${l10n.bedtime} ${formatClock(context, _bed)}',
+                      ),
+                    ),
+                  ),
+                  ButtonSegment(
+                    value: _Field.wake,
+                    icon: const Icon(Icons.wb_sunny_rounded, size: 18),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${l10n.wakeUp} ${formatClock(context, _wake)}',
+                      ),
+                    ),
+                  ),
+                ],
+                selected: {_field},
+                onSelectionChanged: (v) => setState(() => _field = v.first),
               ),
+              SizedBox(
+                height: 150,
+                child: cupertino.CupertinoTheme(
+                  data: cupertino.CupertinoThemeData(
+                    brightness: theme.brightness,
+                    textTheme: cupertino.CupertinoTextThemeData(
+                      dateTimePickerTextStyle: theme.textTheme.titleLarge,
+                    ),
+                  ),
+                  child: cupertino.CupertinoDatePicker(
+                    key: ValueKey(_field),
+                    mode: cupertino.CupertinoDatePickerMode.time,
+                    initialDateTime: DateTime(
+                      2000,
+                      1,
+                      1,
+                      picked ~/ 60,
+                      picked % 60,
+                    ),
+                    use24hFormat: use24h(context),
+                    onDateTimeChanged: (v) {
+                      Haptics.selection();
+                      setState(() {
+                        if (_field == _Field.bed) {
+                          _bed = minutesOfDay(v);
+                        } else {
+                          _wake = minutesOfDay(v);
+                        }
+                      });
+                    },
+                  ),
+                ),
+              ),
+              const Gap(Space.xs),
+              AnimatedSwitcher(
+                duration: Motion.fast,
+                child: problem != null
+                    ? Text(
+                        problemText(l10n, problem),
+                        key: ValueKey(problem),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.error,
+                        ),
+                      )
+                    : Wrap(
+                        key: const ValueKey('summary'),
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: Space.xs,
+                        runSpacing: Space.xxs,
+                        children: [
+                          Text(
+                            formatDuration(l10n, candidate.duration()),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          GoalPill(slept: candidate.duration(), goal: goal),
+                        ],
+                      ),
+              ),
+              SectionHeader(l10n.howDidYouSleep),
+              QualityPicker(
+                selected: _quality,
+                moonSize: 38,
+                pulseKey: _pulse,
+                onSelected: (q) {
+                  Haptics.medium();
+                  setState(() {
+                    _quality = q.value;
+                    _pulse++;
+                  });
+                },
+              ),
+              SectionHeader(l10n.tagsTitle),
+              TagWrap(
+                selected: _tags,
+                onToggle: (id) => setState(() => _tags = toggleTag(_tags, id)),
+              ),
+              const Gap(Space.md),
+              TextField(
+                controller: _note,
+                minLines: 1,
+                maxLines: 4,
+                maxLength: kMaxNoteLength,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  hintText: l10n.noteHint,
+                  counterText: '',
+                  prefixIcon: const Icon(Icons.edit_note_rounded),
+                ),
+              ),
+              const Gap(Space.md),
+              GradientButton(
+                label: core.commonSave,
+                icon: Icons.check_rounded,
+                onPressed: problem != null
+                    ? null
+                    : () => Navigator.of(context).pop(NightSaved(_candidate)),
+              ),
+              if (editing) ...[
+                const Gap(Space.xs),
+                TextButton.icon(
+                  onPressed: _delete,
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  label: Text(l10n.deleteNight),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

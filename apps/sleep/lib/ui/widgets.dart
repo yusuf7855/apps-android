@@ -808,3 +808,50 @@ List<String> toggleTag(List<String> tags, String id) => tags.contains(id)
           if (t != id) t,
       ]
     : [...tags, id];
+
+/// A bottom sheet for editing something: like [showAppSheet], but it can't
+/// be dragged away (a swipe would throw away what was entered without the
+/// "discard?" question the sheet asks on back and on a tap outside).
+Future<T?> showEditorSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+}) {
+  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+  return showModalBottomSheet<T>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    enableDrag: false,
+    builder: (c) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),
+      child: builder(c),
+    ),
+  );
+}
+
+/// Asks before a sheet with unsaved input closes; true to throw it away.
+Future<bool> confirmDiscard(BuildContext context, {required bool isNew}) async {
+  final l10n = AppLocalizations.of(context);
+  final discard = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(isNew ? l10n.discardNewNightTitle : l10n.discardChangesTitle),
+      content: Text(l10n.discardBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(false),
+          child: Text(l10n.keepEditing),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(c).pop(true),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(c).colorScheme.error,
+          ),
+          child: Text(l10n.discard),
+        ),
+      ],
+    ),
+  );
+  return discard ?? false;
+}
