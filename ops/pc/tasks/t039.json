@@ -4,9 +4,9 @@
   "type": "monkey_android",
   "app": "prayer",
   "notes": "main'in son hali. Play'in ön yayın testine benzer.",
-  "status": "yapiliyor",
+  "status": "bitti",
   "created_at": "2026-12-01T08:33:32Z",
   "started_at": "2026-12-01T10:54:15Z",
-  "finished_at": null,
-  "summary": null
+  "finished_at": "2026-12-01T10:56:58Z",
+  "summary": "4000 olayda çökme/ANR yok. Vakit release APK (main ca8dcad), emülatör API 36; 'monkey -p com.appfactory.prayer --pct-syskeys 0 --pct-appswitch 5 --throttle 120 -s 42 -v 4000': Events injected 4000, düşen olay yok (yalnızca 7 flip). Test sonunda uygulama hâlâ çalışıyordu (pidof 18838). Logcat: FATAL EXCEPTION 0, 'ANR in com.appfactory.prayer' 0, E/flutter 0. Son ekran: results/t039/last-screen.png; uygulama satırları: results/t039/logcat.txt"
 }

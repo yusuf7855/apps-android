@@ -1,0 +1,3 @@
+Events injected: 4000
+:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0
+// Monkey finished
