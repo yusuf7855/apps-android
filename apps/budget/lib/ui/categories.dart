@@ -38,7 +38,8 @@ Future<String?> createCustomCategory(
   ref.track('category_created');
   Haptics.success();
   if (context.mounted) {
-    showToast(
+    // At the top: on the add screen a toast would sit on the Save button.
+    showConfirmation(
       context,
       AppLocalizations.of(context).categoryCreated(category.name!),
     );

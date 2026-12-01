@@ -35,8 +35,9 @@ final class EntryDeleted extends EntryResult {
   final Entry entry;
 }
 
-/// Opens the add screen (or [entry]'s editor) and follows up: a toast
-/// after saving, undo after a delete. Never an ad: saving is the core
+/// Opens the add screen (or [entry]'s editor) and follows up: a short
+/// confirmation at the top after saving (the row lights up on Home), undo
+/// after a delete. Never an ad: saving is the core
 /// action.
 Future<void> openEntry(
   BuildContext context,
@@ -62,14 +63,15 @@ Future<void> openEntry(
               l10n,
               displayCategory(saved, ref.read(categoriesByIdProvider)),
             );
-      showToast(
+      ref.read(justSavedProvider.notifier).mark(saved.id);
+      showConfirmation(
         context,
         l10n.entryAdded(name, money.format(saved.amount)),
-        icon: Icons.check_circle_rounded,
       );
       _maybeAskForReview(ref);
-    case EntrySaved():
-      showToast(context, l10n.entryUpdated);
+    case EntrySaved(entry: final saved):
+      ref.read(justSavedProvider.notifier).mark(saved.id);
+      showConfirmation(context, l10n.entryUpdated);
     case EntryDeleted(entry: final deleted):
       final repo = ref.read(budgetRepositoryProvider);
       ScaffoldMessenger.of(context)

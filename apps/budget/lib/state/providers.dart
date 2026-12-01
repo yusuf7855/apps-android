@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:app_core/app_core.dart';
@@ -254,6 +255,26 @@ final currentDaysProvider = Provider<List<EntryDay>>((ref) {
     ref.watch(allEntriesProvider).where((e) => period.contains(e.day)),
   );
 });
+
+/// The entry just saved: Home lights it up and scrolls it above the add
+/// button. Cleared after a moment.
+final justSavedProvider = NotifierProvider<JustSaved, String?>(JustSaved.new);
+
+class JustSaved extends Notifier<String?> {
+  Timer? _clear;
+
+  @override
+  String? build() {
+    ref.onDispose(() => _clear?.cancel());
+    return null;
+  }
+
+  void mark(String id) {
+    _clear?.cancel();
+    state = id;
+    _clear = Timer(const Duration(seconds: 3), () => state = null);
+  }
+}
 
 /// The category used last (the add screen starts with it).
 final lastCategoryProvider = Provider<String>((ref) {
