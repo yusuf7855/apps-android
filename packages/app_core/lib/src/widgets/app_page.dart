@@ -40,11 +40,11 @@ class AppPage extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottom,
       body: AuroraBackground(
+        // The platform's own physics: clamped with a stretch on Android,
+        // bouncing on iOS. (Forced bouncing let an Android page be dragged
+        // far off screen.)
         child: CustomScrollView(
           controller: controller,
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
           slivers: [
             SliverSafeArea(
               bottom: false,
