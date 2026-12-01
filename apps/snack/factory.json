@@ -1,0 +1,26 @@
+{
+  "appId": "snack",
+  "bundleId": "com.appfactory.snack",
+  "defaultLocale": "en",
+  "displayName": {
+    "en": "Yum Drop",
+    "tr": "Hapır Hupur",
+    "es": "Ñam Ñam",
+    "pt": "Nham Nham",
+    "de": "Happs Happs",
+    "fr": "Miam Miam",
+    "id": "Nyam Nyam"
+  },
+  "ads": false,
+  "icon": {
+    "glyph": "snack",
+    "colors": [
+      "#58C7FF",
+      "#7DDB5A"
+    ]
+  },
+  "splash": {
+    "light": "#BFE8FF",
+    "dark": "#BFE8FF"
+  }
+}

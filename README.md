@@ -16,6 +16,7 @@ app_factory/
 ├── apps/budget/            Uygulama 8: Kumbara — Bütçe ve harcama takibi
 ├── apps/prayer/            Uygulama 9: Vakit — Namaz vakitleri, vakit bildirimi, günün ayeti, Ramazan
 ├── apps/tesbih/            Uygulama 10: Tesbih — Dijital tesbih ve zikirmatik
+├── apps/snack/             Uygulama 11: Hapır Hupur — 4-8 yaş fizik bulmacası (reklamsız)
 ├── backend/                Dart sunucu + MongoDB (uzak ayar, çapraz tanıtım, analitik, şifreli yedek)
 ├── tools/                  new_app / configure_app / generate_icons
 ├── deploy/                 Caddy (otomatik HTTPS)
@@ -41,8 +42,9 @@ app_factory/
 | **Kumbara / Thrift** | Bütçe ve harcama: üç dokunuşla harcama (büyük tuş takımı, son kategori seçili), gelir, geçmiş güne kayıt, bütçeye karşı halka + "günde X harcayabilirsin", maaş gününe göre ay (1–28), kategoriye göre dağılım, son 6 ay grafiği, geçen ayın aynı günleriyle karşılaştırma, 10 hazır + özel kategori, akşam hatırlatıcısı, her para birimi (kesirsiz IDR/JPY dahil) | Reklam + abonelik/ömür boyu (sınırsız özel kategori, kategori başına aylık limit) |
 | **Vakit / Salah** | Namaz vakitleri (Diyanet dahil 21 yöntem, cihazda, internetsiz), sonraki vakte geri sayım ve günün saatine göre gökyüzü, vakit bildirimleri + ön hatırlatma, Ramazan modu (iftar/sahur geri sayımı, imsakiye, sahur alarmı, iftar duası, bayram), günün ayeti (Arapça + meal), canlı kıble pusulası, dini günler (kandil/bayram hatırlatması) ve Cuma hatırlatması, Türkiye'nin 81 il / 973 ilçesi + 35 bin şehirlik çevrimdışı arama; varsayılan dil Türkçe | Yalnızca ikincil sayfalarda banner + abonelik/ömür boyu (sınırsız favori ayet, günde 3 ayet, reklamsız); vakitler, bildirimler ve Ramazan her zaman ücretsiz |
 | **Tesbih / Tasbih** | Dijital tesbih: alt yarının tamamı tek dokunma alanı (dokunma anında sayar, hızlı dokunuşta sayım kaçmaz), her sayımda hafif, her turda güçlü, hedefte çift titreşim, isteğe bağlı tık sesi, geri al / onaylı sıfırla, hedef 33/99/100/özel/∞, namaz sonrası tesbihat (33·33·33 kendiliğinden ilerler, yüze tamamlayan tehlil), 12 hazır zikir (harekeli Arapça + her dilde okunuş ve anlam), kendi zikrin, günlük hedef + seri, 7/30 gün grafiği, Ramazan günü ve Kadir Gecesi duası, günlük hatırlatıcı | Banner yalnızca liste ve istatistikte (sayaçta asla, geçiş reklamı hiç yok) + abonelik/ömür boyu (tesbih temaları, sınırsız kendi zikrin, tüm geçmiş ve 30 gün istatistik) |
+| **Hapır Hupur / Yum Drop** | 4–8 yaş için fizik bulmacası: atıştırmalığı aç arkadaşa ulaştır. Sarmaşığı kaydırarak kes, tahtaya dokun, balonu ve sabun köpüğünü patlat, bulutu üflet; zıp zıp mantar ve tahterevalli. 3 dünya × 12 seviye (Çayır: hamster, Şeker Bulutlar: kuzu, Kumsal: fok), seviye başına 3 yıldız, parmakla gösterilen ipuçları, süre/can/ceza yok. Kendi deterministik fizik motoru, kodla çizilen canlı arkadaşlar ve manzaralar, sentez sesler | Reklamsız; ebeveyn kapısı arkasında tek seferlik "tüm dünyalar" (ödeme yapılandırılmamışsa satın alma arayüzü yok, her şey açık) |
 
-Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara, Vakit ve Tesbih 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
+Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara, Vakit, Tesbih ve Hapır Hupur 7 dilde (TR, EN, ES, PT, DE, FR, ID); Pofuduk TR + EN (sesli anlatımlı).
 
 ![Pofuduk](docs/screenshots/kids_overview.png)
 
@@ -73,6 +75,10 @@ Seri, Damla, Pencere, Hal, Uyku, Odak, Kumbara, Vakit ve Tesbih 7 dilde (TR, EN,
 ![Tesbih](docs/screenshots/tesbih_overview.png)
 
 *Tesbih: sayaç, namaz sonrası tesbihat, istatistik (açık, EN) ve zikirler (koyu, TR). Sayım parmağın kalkmasını beklemeden dokunma anında olur (her parmak ayrı); durum anında değişir, yazma en geç 250 ms sonra tek seferde ve uygulama arka plana geçerken hemen yapılır (önce sayaç), böylece uygulama öldürülse de ekrandaki sayı kaybolmaz. Her zikir kendi sayısını korur; gün toplamları dokunuşun gününe yazılır (gece yarısını geçen tur ikiye bölünür). Arapça metinler Tanzil "simple" yazımıyla harekeli; testler harf iskeletini ikinci bir kopyayla ve hareke kurallarını denetler. Ramazan 1448 tarihleri tek, testli bir tabloda. Banner yalnızca zikir listesi ve istatistikte; `ads.onAction` hiç çağrılmaz, uzak ayar varsayılanı `ads.interstitial: false`, `ads.appOpen: false`. Ücretsiz kendi zikir sayısı ve geçmiş günleri uzaktan ayarlanır (`tesbih.freeCustomDhikr`, `tesbih.freeHistoryDays`). Gün toplamları, kendi zikirler ve ayarlar cihazda ve şifreli yedekte; analitiğe zikrin adı, metni ya da dokunuş başına sayım gitmez.*
+
+![Hapır Hupur](docs/screenshots/snack_overview.png)
+
+*Hapır Hupur / Yum Drop: başlık ekranı, iki sarmaşık ve parmak ipucu, üç yıldızlı "Delicious!" kartı (EN) ve Şeker Bulutlar haritası, tahterevalliyle fırlayan kurabiye, köpükte süzülen çilek (TR). Fizik motoru saf Dart (`apps/snack/lib/physics/`, eklentisiz: web derlemesi çalışır): konum tabanlı dinamik, sabit 1/120 sn adım, uzamayan ipler (bağlı uzun menzilli bağ + kesilen ucun tek yönlü bağı, nereden kesilirse kesilsin uçuş aynı), balon ipi, durdurmalı tahterevalli (trigonometrisiz döndürme), hız sınırı (hiçbir şey tahtadan geçmez); aynı hamleler bit bit aynı sonucu verir. 36 seviyenin her birinin senaryolu çözümü testte başsız oynatılır: arkadaş yer, 3 yıldız toplanır, hiçbir şey yapmamak kazandırmaz. Seviye tasarımı için `apps/snack/tool/levels.dart` (zamanlama penceresi taraması, yol üstünde yıldız önerisi, çizim). Görseller Fluent Emoji (MIT), Baloo 2 (OFL), sesler sentez; kaynaklar `apps/snack/ASSETS.md`. Demo derlemesinde `/#/play/2-5?demo=1&t=1.5` seviyenin kendi çözümünü 1,5 sn'den oynatır.*
 
 ### Çocuk uygulamaları (`kidsMode`)
 App Store Kids kategorisi ve Google Play Families kuralları gereği `AppConfig(kidsMode: true)`: reklam SDK'sı yok (uygulama `app_ads`'e bağlı değil), analitik yok, değerlendirme isteği yok, tanıtım/paywall yok. Satın alma, dış bağlantı ve ayarlar **ebeveyn kapısı** arkasında (sayılar yazıyla gösterilir, rakamla girilir). `factory.json` → `"ads": false`. Ayrıntılar: `apps/kids/store/listing.md`.
@@ -153,6 +159,7 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 (cd apps/focus && TZ=Europe/Berlin flutter test test/timer_test.dart test/models_test.dart)   # + TZ=America/New_York: 01:50 + 25 dk = 03:15
 (cd apps/budget && flutter test)            # para (kuruş/IDR tam sayı, tuş takımı, biçim, para birimi değişimi), maaş günü dönemleri (ay uzunlukları, artık yıl, DST), toplamlar, günlük harcanabilir, aynı günlerle karşılaştırma, demo hikâyesi (7 dil × 7 gün), 7 dilde tüm anahtarlar + onboarding→paywall→hatırlatıcı, üç dokunuşla ekle→toplamlar, düzenle/sil/geri al, gelir + aşım, 3 ücretsiz özel kategori → paywall, limitler, istatistik + geçiş reklamı yeri, para birimi/maaş günü/hatırlatıcı, küçük ekran + büyük yazı + Almanca taşma yok
 (cd apps/prayer && flutter test)            # Diyanet motoru resmî 2026 cetvellerine karşı (25 şehir × 365 gün, ±1 dk), adhan-js test tabloları, yüksek enlem/kutup günleri, saat dilimleri, Hicri + Ramazan tablosu, şehir arama, günün ayeti, bildirim planlayıcı (iOS bütçesi, iftar, sahur, kimlikler), 7 dil eksiksiz + kurulum→şehir→bildirim izni→ayet→favori sınırı → paywall akışları
+(cd apps/snack && flutter test)             # fizik (entegrasyon, ip uzunluğu, tünelleme, tahterevalli, determinizm), 36 seviyenin çözümü + "hiçbir şey yapmamak kazanmaz", kesme/dokunma/köpük/üfleme kuralları, ilerleme ve kilitler, 7 dil, gerçek kaydırmayla seviye 1 → yeme → sonraki seviye, "hay aksi" + tek dokunuş, ebeveyn kapısı → kilit açma, ödemesiz sürümde satın alma arayüzü yok, küçük ekran + büyük yazı (en/de/tr)
 (cd apps/tesbih && flutter test)            # sayaç motoru (tur/hedef/∞, geri al, 10.000 hızlı dokunuş), tesbihat 33·33·33, gün toplamları + seri (gece yarısı, DST), yazma sırası + yeniden başlatma, Arapça harf/hareke denetimi, 7 dilde okunuş + anlam, Ramazan tablosu, demo hikâyesi (7 dil × 7 gün), onboarding→paywall→hatırlatıcı, 33 dokunuş→tur + titreşimler, hedef/∞/özel, tesbihat akışı, istatistik + premium kilitleri, 3 ücretsiz zikir → paywall, Ramazan, temalar, arka plana geçince kayıt, klavye, animasyonu azalt, tablet, küçük ekran + büyük yazı (de/fr/tr/id)
 (cd backend && MONGO_TEST_URL=mongodb://127.0.0.1:27017/portfolio_test dart test)
 
@@ -165,7 +172,7 @@ Bu komut: Flutter projesini oluşturur, çekirdeğe bağlar, TR/EN çevirileri, 
 | Kontrol | Sonuç |
 |---|---|
 | `flutter analyze` (core + 2 uygulama + araçlar) | ✅ 0 sorun |
-| Birim + widget testleri | ✅ core 32, Seri 9, Damla 9, Pencere 21, Hal 33, Uyku 40, Odak 54, Kumbara 84, Vakit 145, Tesbih 90 |
+| Birim + widget testleri | ✅ core 32, Seri 9, Damla 9, Pencere 21, Hal 33, Uyku 40, Odak 54, Kumbara 84, Vakit 145, Tesbih 90, Hapır Hupur 201 |
 | Arka uç entegrasyon testleri (gerçek MongoDB 8) | ✅ 12 |
 | İstemci ↔ sunucu sözleşme testi (yedek, analitik, uzak ayar) | ✅ 3 |
 | Android release APK (Seri + Damla + Pencere + Hal + Uyku + Odak + Vakit) | ✅ derlendi; manifest, izinler, AdMob kimliği, bildirim alıcıları, TR/EN adlar APK içinde doğrulandı |

@@ -370,6 +370,74 @@ def draw_beads(draw, size, color):
                   fill=clear, width=max(1, int(s * 0.009)))
 
 
+def draw_snack(draw, size, color):
+    """A hungry hamster looking up at an apple that drops into its open
+    mouth (physics snack games for kids). Like the bear it brings its own
+    palette and ignores [color]; the monochrome layer only uses the alpha:
+    the apple stays a separate shape above the head, so the silhouette
+    still reads as "a face waiting for a falling fruit" at 48 px."""
+    s = size
+
+    def ell(cx, cy, rx, ry, fill):
+        draw.ellipse([s * (cx - rx), s * (cy - ry), s * (cx + rx), s * (cy + ry)], fill=fill)
+
+    fur, fur_dark = (246, 160, 74, 255), (214, 120, 46, 255)
+    cream, pink, ink = (255, 236, 205, 255), (255, 150, 160, 255), (52, 30, 24, 255)
+    mouth, tongue = (150, 36, 52, 255), (255, 112, 128, 255)
+    white = (255, 255, 255, 255)
+    hy = 0.035  # the face sits a little low: the apple needs room above
+
+    # Ears behind the head.
+    for x in (0.24, 0.76):
+        ell(x, 0.43 + hy, 0.105, 0.1, fur_dark)
+        ell(x, 0.435 + hy, 0.062, 0.058, pink)
+    # Head: wide and chubby, a darker rim for depth.
+    ell(0.5, 0.66 + hy, 0.37, 0.3, fur_dark)
+    ell(0.5, 0.645 + hy, 0.355, 0.285, fur)
+    # Cream cheeks and muzzle.
+    ell(0.3, 0.74 + hy, 0.15, 0.13, cream)
+    ell(0.7, 0.74 + hy, 0.15, 0.13, cream)
+    ell(0.5, 0.77 + hy, 0.15, 0.14, cream)
+    # Eyes looking up at the apple, with highlights.
+    for x in (0.37, 0.63):
+        ell(x, 0.585 + hy, 0.052, 0.06, ink)
+        ell(x + 0.012, 0.562 + hy, 0.02, 0.022, white)
+    # Blush (opaque: drawing replaces pixels, it does not blend).
+    ell(0.235, 0.705 + hy, 0.045, 0.03, (255, 186, 170, 255))
+    ell(0.765, 0.705 + hy, 0.045, 0.03, (255, 186, 170, 255))
+    # Nose and the wide open mouth with a tongue.
+    ell(0.5, 0.665 + hy, 0.032, 0.022, pink)
+    draw.ellipse([s * 0.415, s * (0.69 + hy), s * 0.585, s * (0.875 + hy)], fill=mouth)
+    draw.ellipse([s * 0.44, s * (0.79 + hy), s * 0.56, s * (0.875 + hy)], fill=tongue)
+    # Two little front teeth.
+    draw.rounded_rectangle([s * 0.462, s * (0.69 + hy), s * 0.497, s * (0.735 + hy)], radius=s * 0.008, fill=white)
+    draw.rounded_rectangle([s * 0.503, s * (0.69 + hy), s * 0.538, s * (0.735 + hy)], radius=s * 0.008, fill=white)
+
+    # The apple above: two lobes on top with the stem in the notch, a
+    # rounder bottom, a leaf and a shine.
+    red, red_dark = (240, 52, 60, 255), (190, 26, 44, 255)
+    ax, ay = 0.5, 0.2
+    ell(ax - 0.05, ay - 0.012, 0.1, 0.095, red_dark)
+    ell(ax + 0.05, ay - 0.012, 0.1, 0.095, red_dark)
+    ell(ax, ay + 0.045, 0.125, 0.1, red_dark)
+    ell(ax - 0.048, ay - 0.02, 0.092, 0.085, red)
+    ell(ax + 0.048, ay - 0.02, 0.092, 0.085, red)
+    ell(ax, ay + 0.035, 0.115, 0.09, red)
+    ell(ax - 0.075, ay - 0.025, 0.026, 0.036, (255, 150, 150, 255))
+    brown = (120, 72, 40, 255)
+    draw.line([(s * ax, s * (ay - 0.085)), (s * (ax + 0.02), s * (ay - 0.15))], fill=brown, width=max(1, int(s * 0.026)))
+    leaf = [(s * (ax + 0.025), s * (ay - 0.11)), (s * (ax + 0.09), s * (ay - 0.17)),
+            (s * (ax + 0.145), s * (ay - 0.14)), (s * (ax + 0.075), s * (ay - 0.095))]
+    draw.polygon(leaf, fill=(92, 190, 72, 255))
+    # Motion lines: it is falling.
+    for x, y0, y1 in ((0.28, 0.1, 0.2), (0.72, 0.1, 0.2), (0.25, 0.235, 0.295), (0.75, 0.235, 0.295)):
+        w = max(1, int(s * 0.024))
+        draw.line([(s * x, s * y0), (s * x, s * y1)], fill=(255, 255, 255, 255), width=w)
+        for y in (y0, y1):
+            d = w / 2
+            draw.ellipse([s * x - d, s * y - d, s * x + d, s * y + d], fill=(255, 255, 255, 255))
+
+
 GLYPHS = {
     'check': draw_check,
     'drop': draw_drop,
@@ -381,6 +449,7 @@ GLYPHS = {
     'piggy': draw_piggy,
     'mosque': draw_mosque,
     'beads': draw_beads,
+    'snack': draw_snack,
 }
 
 
