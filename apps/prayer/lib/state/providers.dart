@@ -109,10 +109,11 @@ final profileLoadedProvider = Provider<bool>(
   (ref) => ref.watch(profileStreamProvider).hasValue,
 );
 
-/// The app's language (the setting, else the device's).
+/// The app's language: the one picked, else the app's default (Turkish),
+/// else the device's.
 final languageProvider = Provider<String>(
   (ref) =>
-      ref.watch(settingsProvider).localeCode ??
+      ref.watch(preferredLocaleProvider)?.languageCode ??
       PlatformDispatcher.instance.locale.languageCode,
 );
 
@@ -326,7 +327,7 @@ class PrayerActions {
       await _repo.removeFavorite(verseRef);
       return FavoriteResult.removed;
     }
-    final premium = ref.read(premiumProvider);
+    final premium = ref.read(premiumUnlockedProvider);
     if (!premium && refs.length >= ref.read(freeFavoritesProvider)) {
       return FavoriteResult.limit;
     }

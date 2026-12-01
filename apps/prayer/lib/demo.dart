@@ -164,6 +164,11 @@ class DemoSetup {
       await repo.addRecent(p, start.subtract(Duration(days: i)));
     }
     await services.kv.set('settings_onboarding_done', true);
+    // Screenshots in the browser's language (the app itself starts in
+    // Turkish until a language is picked).
+    if (services.kv.getString('settings_locale') == null) {
+      await services.kv.set('settings_locale', lang);
+    }
     // Clean screenshots: no permission cards.
     await services.kv.set(Dismissed.notifications, true);
     await services.kv.set(Dismissed.exact, true);

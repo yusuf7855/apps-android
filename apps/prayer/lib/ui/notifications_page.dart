@@ -24,7 +24,7 @@ class NotificationsPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final prefs = ref.watch(profileProvider.select((p) => p.notifications));
     final access = ref.watch(notificationAccessProvider).value;
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final until = ref.watch(notificationsUntilProvider);
     final calc = ref.watch(calculatorProvider);
     final ios = ref.watch(platformInfoProvider).isIos;

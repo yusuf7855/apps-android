@@ -42,6 +42,9 @@ final appConfig = AppConfig(
   // the first question (notifications are asked once it's chosen).
   showPaywallAfterOnboarding: false,
   askNotificationsInOnboarding: false,
+  // Made for Turkey first: Turkish until the user picks another language
+  // (the onboarding's language pill, or Settings → Dil · Language).
+  defaultLocale: const Locale('tr'),
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [

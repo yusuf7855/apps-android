@@ -152,7 +152,7 @@ final notificationSyncProvider = Provider<void>((ref) {
 
   void schedule() => unawaited(run());
   ref.listen(profileProvider, (_, _) => schedule());
-  ref.listen(premiumProvider, (_, _) => schedule());
+  ref.listen(premiumUnlockedProvider, (_, _) => schedule());
   ref.listen(languageProvider, (_, _) => schedule());
   ref.listen(verseBookProvider, (_, _) => schedule());
   ref.listen(dataRestoredProvider, (_, _) => schedule());
@@ -218,7 +218,7 @@ Future<void> syncNotifications(Ref ref) async {
     verses: ref.read(verseBookProvider).value,
     meal: profile.mealFor(lang),
     languageCode: lang,
-    premium: ref.read(premiumProvider),
+    premium: ref.read(premiumUnlockedProvider),
     ios: ref.read(platformInfoProvider).isIos,
   ).plan(ref.read(clockProvider)());
   final next = <String, Object?>{
