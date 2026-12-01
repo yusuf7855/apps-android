@@ -156,6 +156,12 @@ abstract class AppLocalizations {
   /// **'of {amount}'**
   String ofBudget(String amount);
 
+  /// No description provided for @ofIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount} income'**
+  String ofIncome(String amount);
+
   /// No description provided for @left.
   ///
   /// In en, this message translates to:
@@ -174,6 +180,12 @@ abstract class AppLocalizations {
   /// **'{amount} over budget'**
   String overBudget(String amount);
 
+  /// No description provided for @overIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over this month\'s income'**
+  String overIncome(String amount);
+
   /// No description provided for @overBudgetHint.
   ///
   /// In en, this message translates to:
@@ -185,6 +197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counting down from this month\'s income'**
   String get fromIncome;
+
+  /// No description provided for @budgetFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'No income logged this month: counting down from your budget'**
+  String get budgetFallback;
 
   /// No description provided for @noBudgetTitle.
   ///
@@ -203,6 +221,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set budget'**
   String get setBudget;
+
+  /// No description provided for @noIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No income this month yet'**
+  String get noIncomeTitle;
+
+  /// No description provided for @noIncomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this month\'s income to see what\'s left each day.'**
+  String get noIncomeBody;
+
+  /// No description provided for @addIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add income'**
+  String get addIncome;
 
   /// No description provided for @dayOfPeriod.
   ///
@@ -731,6 +767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you plan to spend in a month'**
   String get monthlyBudgetSub;
+
+  /// No description provided for @monthlyBudgetFallbackSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in months without income'**
+  String get monthlyBudgetFallbackSub;
 
   /// No description provided for @budgetSheetHint.
   ///

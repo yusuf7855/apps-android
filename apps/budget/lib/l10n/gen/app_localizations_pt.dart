@@ -36,6 +36,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'de $amount de renda';
+  }
+
+  @override
   String get left => 'Disponível';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount acima da renda do mês';
+  }
+
+  @override
   String get overBudgetHint => 'Tente pegar leve no resto do mês.';
 
   @override
   String get fromIncome => 'Contando a partir da renda deste mês';
+
+  @override
+  String get budgetFallback =>
+      'Nenhuma renda neste mês: contando a partir do seu orçamento';
 
   @override
   String get noBudgetTitle => 'Ainda sem orçamento';
@@ -69,6 +83,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get setBudget => 'Definir orçamento';
+
+  @override
+  String get noIncomeTitle => 'Ainda sem renda neste mês';
+
+  @override
+  String get noIncomeBody =>
+      'Adicione a renda do mês para ver quanto sobra a cada dia.';
+
+  @override
+  String get addIncome => 'Adicionar receita';
 
   @override
   String dayOfPeriod(int day, int days) {
@@ -368,6 +392,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get monthlyBudgetSub => 'Quanto você pretende gastar no mês';
+
+  @override
+  String get monthlyBudgetFallbackSub => 'Usado em meses sem renda';
 
   @override
   String get budgetSheetHint =>

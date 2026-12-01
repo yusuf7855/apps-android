@@ -88,7 +88,11 @@ class BudgetSettingsSection extends ConsumerWidget {
           icon: Icons.savings_rounded,
           color: const Color(0xFF0F766E),
           title: l10n.monthlyBudget,
-          subtitle: l10n.monthlyBudgetSub,
+          // Counting down from income, the budget only stands in for a
+          // month without any.
+          subtitle: profile.incomeBased
+              ? l10n.monthlyBudgetFallbackSub
+              : l10n.monthlyBudgetSub,
           trailing: _Trailing(
             Text(
               profile.hasBudget ? money.format(profile.budget) : l10n.none,

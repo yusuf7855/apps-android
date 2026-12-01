@@ -36,6 +36,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'de $amount de ingresos';
+  }
+
+  @override
   String get left => 'Disponible';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount por encima de los ingresos del mes';
+  }
+
+  @override
   String get overBudgetHint => 'Intenta gastar poco el resto del mes.';
 
   @override
   String get fromIncome => 'Contando desde los ingresos de este mes';
+
+  @override
+  String get budgetFallback =>
+      'Sin ingresos este mes: contando desde tu presupuesto';
 
   @override
   String get noBudgetTitle => 'Aún no hay presupuesto';
@@ -69,6 +83,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setBudget => 'Fijar presupuesto';
+
+  @override
+  String get noIncomeTitle => 'Aún no hay ingresos este mes';
+
+  @override
+  String get noIncomeBody =>
+      'Añade los ingresos del mes para ver cuánto te queda cada día.';
+
+  @override
+  String get addIncome => 'Añadir ingreso';
 
   @override
   String dayOfPeriod(int day, int days) {
@@ -368,6 +392,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get monthlyBudgetSub => 'Lo que piensas gastar en un mes';
+
+  @override
+  String get monthlyBudgetFallbackSub => 'Se usa en meses sin ingresos';
 
   @override
   String get budgetSheetHint =>

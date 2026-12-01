@@ -81,6 +81,12 @@ class _StatsPageState extends ConsumerState<StatsPage> {
     final periodEmpty = !entries.any((e) => period.contains(e.day));
 
     final totals = ref.watch(periodTotalsProvider(period));
+    // What this period counted down from: its income or the budget.
+    final fromIncome = countsFromIncome(profile, totals.income);
+    final base = budgetBase(profile, totals.income);
+    // The dashed line is the monthly budget, so only while the period
+    // counts down from it (incomes differ from month to month).
+    final budgetLine = profile.hasBudget && !fromIncome;
     final comparison = comparePeriods(entries, period, today, known: known);
     final periods = period.lastPeriods(kChartPeriods);
     final series = spentPerPeriod(entries, periods);
@@ -127,7 +133,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
             AnimatedBarChart(
               key: ValueKey('chart-${period.key}'),
               height: 180,
-              goal: profile.hasBudget ? money.toMajor(profile.budget) : null,
+              goal: budgetLine ? money.toMajor(profile.budget) : null,
               valueLabel: (v) => money.compact((v * money.scale).round()),
               bars: [
                 for (final (i, p) in periods.indexed)
@@ -138,7 +144,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                   ),
               ],
             ),
-            if (profile.hasBudget) ...[
+            if (budgetLine) ...[
               const Gap(Space.xs),
               Text(
                 l10n.chartLegend,
@@ -214,7 +220,8 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                     key: ValueKey('total-${period.key}'),
                     totals: totals,
                     comparison: comparison,
-                    budget: profile.budget,
+                    base: base,
+                    fromIncome: fromIncome,
                     money: money,
                   ),
                   const Gap(Space.sm),
@@ -274,13 +281,17 @@ class _TotalCard extends StatelessWidget {
     super.key,
     required this.totals,
     required this.comparison,
-    required this.budget,
+    required this.base,
+    required this.fromIncome,
     required this.money,
   });
 
   final PeriodTotals totals;
   final PeriodComparison comparison;
-  final int budget;
+
+  /// The budget (or the period's income) it counted down from; 0 = none.
+  final int base;
+  final bool fromIncome;
   final Money money;
 
   @override
@@ -330,12 +341,14 @@ class _TotalCard extends StatelessWidget {
               fontWeight: FontWeight.w800,
             ),
           ),
-          if (budget > 0) ...[
+          if (base > 0) ...[
             const Gap(Space.xs),
-            ThinBar(value: totals.spent / budget, color: brand.gradient.first),
+            ThinBar(value: totals.spent / base, color: brand.gradient.first),
             const Gap(Space.xxs),
             Text(
-              l10n.ofBudget(money.format(budget)),
+              fromIncome
+                  ? l10n.ofIncome(money.format(base))
+                  : l10n.ofBudget(money.format(base)),
               style: theme.textTheme.bodySmall,
             ),
           ],

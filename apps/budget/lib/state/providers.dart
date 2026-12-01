@@ -223,11 +223,13 @@ final currentTotalsProvider = Provider<PeriodTotals>(
 final budgetStatusProvider = Provider<BudgetStatus>((ref) {
   final totals = ref.watch(currentTotalsProvider);
   final period = ref.watch(currentPeriodProvider);
+  final profile = ref.watch(profileProvider);
   return budgetStatus(
-    base: budgetBase(ref.watch(profileProvider), totals.income),
+    base: budgetBase(profile, totals.income),
     spent: totals.spent,
     daysLeft: period.daysLeft(ref.watch(todayProvider)),
     scale: ref.watch(currencyScaleProvider),
+    fromIncome: countsFromIncome(profile, totals.income),
   );
 });
 

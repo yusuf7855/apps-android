@@ -36,6 +36,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'Gelir: $amount';
+  }
+
+  @override
   String get left => 'Kalan';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return 'Bu ayın gelirini $amount aştın';
+  }
+
+  @override
   String get overBudgetHint => 'Ayın geri kalanını hafif tutmaya çalış.';
 
   @override
   String get fromIncome => 'Bu ayın gelirinden geri sayılıyor';
+
+  @override
+  String get budgetFallback =>
+      'Bu ay gelir kaydı yok: bütçenden geri sayılıyor';
 
   @override
   String get noBudgetTitle => 'Henüz bütçe yok';
@@ -69,6 +83,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setBudget => 'Bütçe belirle';
+
+  @override
+  String get noIncomeTitle => 'Bu ay henüz gelir yok';
+
+  @override
+  String get noIncomeBody =>
+      'Her gün ne kaldığını görmek için bu ayın gelirini ekle.';
+
+  @override
+  String get addIncome => 'Gelir ekle';
 
   @override
   String dayOfPeriod(int day, int days) {
@@ -364,6 +388,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get monthlyBudgetSub => 'Bir ayda harcamayı planladığın tutar';
+
+  @override
+  String get monthlyBudgetFallbackSub => 'Gelir olmayan aylarda kullanılır';
 
   @override
   String get budgetSheetHint =>

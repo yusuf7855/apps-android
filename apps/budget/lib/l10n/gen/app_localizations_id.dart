@@ -36,6 +36,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'dari pemasukan $amount';
+  }
+
+  @override
   String get left => 'Sisa';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount melebihi pemasukan bulan ini';
+  }
+
+  @override
   String get overBudgetHint => 'Coba berhemat sampai akhir bulan.';
 
   @override
   String get fromIncome => 'Dihitung dari pemasukan bulan ini';
+
+  @override
+  String get budgetFallback =>
+      'Belum ada pemasukan bulan ini: dihitung dari anggaranmu';
 
   @override
   String get noBudgetTitle => 'Belum ada anggaran';
@@ -69,6 +83,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setBudget => 'Atur anggaran';
+
+  @override
+  String get noIncomeTitle => 'Belum ada pemasukan bulan ini';
+
+  @override
+  String get noIncomeBody =>
+      'Tambahkan pemasukan bulan ini untuk melihat sisa uangmu setiap hari.';
+
+  @override
+  String get addIncome => 'Tambah pemasukan';
 
   @override
   String dayOfPeriod(int day, int days) {
@@ -367,6 +391,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get monthlyBudgetSub => 'Yang ingin kamu belanjakan sebulan';
+
+  @override
+  String get monthlyBudgetFallbackSub => 'Dipakai di bulan tanpa pemasukan';
 
   @override
   String get budgetSheetHint =>

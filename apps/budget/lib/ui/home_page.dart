@@ -158,8 +158,6 @@ class _SummaryCard extends ConsumerWidget {
     final status = ref.watch(budgetStatusProvider);
     final period = ref.watch(currentPeriodProvider);
     final today = ref.watch(todayProvider);
-    final profile = ref.watch(profileProvider);
-    final income = ref.watch(currentTotalsProvider).income;
     final over = status.over;
     final warn = [brand.warning, Color.lerp(brand.warning, Colors.red, 0.4)!];
 
@@ -224,7 +222,9 @@ class _SummaryCard extends ConsumerWidget {
                     ),
                     if (status.hasBudget) ...[
                       Text(
-                        l10n.ofBudget(money.format(status.base)),
+                        status.fromIncome
+                            ? l10n.ofIncome(money.format(status.base))
+                            : l10n.ofBudget(money.format(status.base)),
                         style: theme.textTheme.bodySmall,
                       ),
                       const Gap(Space.sm),
@@ -244,40 +244,33 @@ class _SummaryCard extends ConsumerWidget {
             ],
           ),
           const Gap(Space.md),
-          _Hint(
-            status: status,
-            money: money,
-            daysLeft: status.daysLeft,
-            fromIncome: profile.incomeBased && income > 0,
-          ),
+          _Hint(status: status, money: money),
         ],
       ),
     );
   }
 }
 
-/// One line under the ring: the daily allowance, how far over budget,
-/// or a nudge to set a budget.
+/// One line under the ring: the daily allowance, how far over the budget
+/// (or income), or a nudge to set a budget (or, counting down from
+/// income, to add this month's).
 class _Hint extends ConsumerWidget {
-  const _Hint({
-    required this.status,
-    required this.money,
-    required this.daysLeft,
-    required this.fromIncome,
-  });
+  const _Hint({required this.status, required this.money});
 
   final BudgetStatus status;
   final Money money;
-  final int daysLeft;
-  final bool fromIncome;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final brand = BrandTheme.of(context);
+    final incomeBased = ref.watch(profileProvider).incomeBased;
 
     if (!status.hasBudget) {
+      final (title, body, action) = incomeBased
+          ? (l10n.noIncomeTitle, l10n.noIncomeBody, l10n.addIncome)
+          : (l10n.noBudgetTitle, l10n.noBudgetBody, l10n.setBudget);
       return Row(
         children: [
           const Text('🎯', style: TextStyle(fontSize: 22)),
@@ -286,8 +279,8 @@ class _Hint extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.noBudgetTitle, style: theme.textTheme.titleSmall),
-                Text(l10n.noBudgetBody, style: theme.textTheme.bodySmall),
+                Text(title, style: theme.textTheme.titleSmall),
+                Text(body, style: theme.textTheme.bodySmall),
               ],
             ),
           ),
@@ -298,8 +291,10 @@ class _Hint extends ConsumerWidget {
               minimumSize: const Size(0, 44),
               padding: const EdgeInsets.symmetric(horizontal: Space.md),
             ),
-            onPressed: () => editMonthlyBudget(context, ref),
-            child: Text(l10n.setBudget),
+            onPressed: incomeBased
+                ? () => openEntry(context, ref, kind: EntryKind.income)
+                : () => editMonthlyBudget(context, ref),
+            child: Text(action),
           ),
         ],
       );
@@ -308,14 +303,21 @@ class _Hint extends ConsumerWidget {
     final (emoji, title, body, color) = status.over
         ? (
             '⚠️',
-            l10n.overBudget(money.format(-status.remaining)),
+            status.fromIncome
+                ? l10n.overIncome(money.format(-status.remaining))
+                : l10n.overBudget(money.format(-status.remaining)),
             l10n.overBudgetHint,
             brand.warning,
           )
         : (
             '💡',
-            l10n.perDayHint(money.format(status.perDay), daysLeft),
-            fromIncome ? l10n.fromIncome : null,
+            l10n.perDayHint(money.format(status.perDay), status.daysLeft),
+            status.fromIncome
+                ? l10n.fromIncome
+                // Counting down from income, but none this month yet.
+                : incomeBased
+                ? l10n.budgetFallback
+                : null,
             brand.success,
           );
     return Container(
