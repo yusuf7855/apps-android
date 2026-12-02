@@ -1,5 +1,7 @@
 # Damla / Drop — mağaza metinleri
 
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: tüm içecekler, özel bardak boyutları ve 30 günlük trend herkese açık (reklam izleyip içecekleri 24 saat açma teklifi de görünmez), reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı, "reklam izle, 24 saat aç" maddesi ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
+
 ## Türkçe (tr-TR)
 
 **Uygulama adı (30):** Damla: Su İçme Hatırlatıcı
@@ -12,6 +14,7 @@ Gün boyu yeterli su içmeyi alışkanlık haline getir. Damla bunu zahmetsiz ha
 
 💧 TEK DOKUNUŞLA KAYDET
 • Bardak, şişe veya özel miktar — anında ekle
+• Sadece su değil: çay, kahve, meyve suyu gibi içecekler de hidrasyon oranıyla sayılır
 • Dalgalı su göstergesi hedefe yaklaştıkça yükselir
 • Yanlış mı ekledin? Kaydır ve sil, tek dokunuşla geri al
 
@@ -24,11 +27,9 @@ Gün boyu yeterli su içmeyi alışkanlık haline getir. Damla bunu zahmetsiz ha
 • Hedefe ulaştığın gün hatırlatmalar kendiliğinden durur
 
 📊 GEÇMİŞ
-• Son 7 gün grafiği, günlük ortalama, hedef serisi
+• Son 7 gün grafiği, 30 günlük trend, günlük ortalama, hedef serisi
 
-PREMIUM: Çay, kahve, meyve suyu gibi tüm içecekler (hidrasyon oranlarıyla), reklamsız kullanım ve 30 günlük trend.
-
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/water · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/water
+Koşullar: https://api.187-77-66-202.sslip.io/terms/water · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/water
 
 **Ekran görüntüsü başlıkları:**
 1. Günde bir dokunuşla daha sağlıklı 💧
@@ -49,14 +50,12 @@ Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsi
 **Description:**
 Make drinking enough water a daily habit. Drop makes it effortless.
 
-💧 ONE-TAP LOGGING — glass, bottle or custom amount; a live wave rises as you drink; swipe to delete with undo.
+💧 ONE-TAP LOGGING — glass, bottle or custom amount; tea, coffee, juice and more count by their hydration factor; a live wave rises as you drink; swipe to delete with undo.
 🎯 PERSONAL GOAL — suggested from your weight and activity; ml or oz.
 🔔 GENTLE REMINDERS — within your hours, at your interval; they stop once you hit your goal.
-📊 HISTORY — 7-day chart, daily average, goal streak.
+📊 HISTORY — 7-day chart, 30-day trend, daily average, goal streak.
 
-PREMIUM: All drink types (tea, coffee, juice… with hydration factors), no ads, 30-day trend.
-
-Subscriptions renew automatically unless cancelled 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/water · Privacy: https://api.187-77-66-202.sslip.io/privacy/water
+Terms: https://api.187-77-66-202.sslip.io/terms/water · Privacy: https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
@@ -72,6 +71,7 @@ Beber suficiente agua parece fácil, pero entre el trabajo, los estudios y las p
 
 💧 REGISTRA CON UN TOQUE
 • Vaso, botella o la cantidad que quieras: se añade al instante
+• Elige tus propios tamaños de vaso para los botones rápidos
 • Una ola animada sube a medida que te acercas a tu meta
 • ¿Te equivocaste? Desliza para borrar y deshazlo con un toque, o corrige la cantidad y la hora
 
@@ -84,12 +84,11 @@ Beber suficiente agua parece fácil, pero entre el trabajo, los estudios y las p
 • El día que cumples tu meta, los avisos se detienen solos
 
 📊 TU HISTORIAL
-• Gráfico de los últimos 7 días, promedio diario y racha de metas
+• Gráfico de los últimos 7 días, tendencia de 30 días, promedio diario y racha de metas
 • Tu mejor día y cuántos días cumpliste la meta
 
 🥤 TODAS TUS BEBIDAS
-• El agua siempre es gratis; té, café, jugo, leche y agua con gas cuentan según su factor de hidratación
-• ¿Quieres probarlas? Mira un anuncio y desbloquéalas durante 24 horas
+• Además del agua, el té, el café, el jugo, la leche y el agua con gas cuentan según su factor de hidratación
 
 🔒 TU PRIVACIDAD, PRIMERO
 • Sin cuenta: tus datos se quedan en tu dispositivo
@@ -101,9 +100,7 @@ Beber suficiente agua parece fácil, pero entre el trabajo, los estudios y las p
 
 Si sigues una dieta, entrenas o simplemente quieres beber más litros de agua al día, Drop te ayuda a llevar la cuenta de tus líquidos sin esfuerzo.
 
-PREMIUM: todas las bebidas (té, café, jugo… con su factor de hidratación), tus propios tamaños de vaso, sin anuncios, historial completo y tendencia de 30 días.
-
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/water · Privacidad: https://api.187-77-66-202.sslip.io/privacy/water
+Términos: https://api.187-77-66-202.sslip.io/terms/water · Privacidad: https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
@@ -119,6 +116,7 @@ Beber água suficiente parece fácil, mas na correria do dia a dia a gente sempr
 
 💧 REGISTRE COM UM TOQUE
 • Copo, garrafa ou a quantidade que quiser: adicionado na hora
+• Escolha seus próprios tamanhos de copo para os botões rápidos
 • Uma onda animada sobe conforme você se aproxima da meta
 • Errou? Deslize para apagar e desfaça com um toque, ou ajuste a quantidade e o horário
 
@@ -131,12 +129,11 @@ Beber água suficiente parece fácil, mas na correria do dia a dia a gente sempr
 • No dia em que você bate a meta, os lembretes param sozinhos
 
 📊 SEU HISTÓRICO
-• Gráfico dos últimos 7 dias, média diária e sequência de metas
+• Gráfico dos últimos 7 dias, tendência de 30 dias, média diária e sequência de metas
 • Seu melhor dia e quantos dias você bateu a meta
 
 🥤 TODAS AS BEBIDAS
-• Água é sempre grátis; chá, café, suco, leite e água com gás contam conforme o fator de hidratação
-• Quer experimentar? Assista a um anúncio e libere todas por 24 horas
+• Além da água, chá, café, suco, leite e água com gás contam conforme o fator de hidratação
 
 🔒 PRIVACIDADE EM PRIMEIRO LUGAR
 • Sem conta: seus dados ficam no seu aparelho
@@ -148,9 +145,7 @@ Beber água suficiente parece fácil, mas na correria do dia a dia a gente sempr
 
 Seja para acompanhar a dieta, o treino ou só para beber mais litros de água por dia, o Drop ajuda você a controlar os líquidos sem esforço.
 
-PREMIUM: todas as bebidas (chá, café, suco… com fator de hidratação), tamanhos de copo personalizados, sem anúncios, histórico completo e tendência de 30 dias.
-
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/water · Privacidade: https://api.187-77-66-202.sslip.io/privacy/water
+Termos: https://api.187-77-66-202.sslip.io/terms/water · Privacidade: https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
@@ -166,6 +161,7 @@ Genug Wasser trinken klingt einfach – im Alltag geht es aber schnell unter. Dr
 
 💧 PER TIPP ERFASSEN
 • Glas, Flasche oder eigene Menge – sofort eingetragen
+• Eigene Glasgrößen für die Schnellauswahl festlegen
 • Eine animierte Welle steigt, je näher du deinem Ziel kommst
 • Vertippt? Zum Löschen wischen und mit einem Tipp rückgängig machen – oder Menge und Uhrzeit korrigieren
 
@@ -178,12 +174,11 @@ Genug Wasser trinken klingt einfach – im Alltag geht es aber schnell unter. Dr
 • Hast du dein Ziel erreicht, ist für den Tag Ruhe
 
 📊 DEIN VERLAUF
-• Diagramm der letzten 7 Tage, Tagesdurchschnitt und Ziel-Serie
+• Diagramm der letzten 7 Tage, 30-Tage-Trend, Tagesdurchschnitt und Ziel-Serie
 • Dein bester Tag und deine Zieltage im Überblick
 
 🥤 ALLE GETRÄNKE
-• Wasser ist immer gratis; Tee, Kaffee, Saft, Milch und Sprudel zählen mit ihrem Hydrationsfaktor
-• Neugierig? Werbung ansehen und alle Getränke 24 Stunden lang nutzen
+• Nicht nur Wasser: Tee, Kaffee, Saft, Milch und Sprudel zählen mit ihrem Hydrationsfaktor
 
 🔒 PRIVATSPHÄRE ZUERST
 • Kein Konto: Deine Daten bleiben auf deinem Gerät
@@ -195,9 +190,7 @@ Genug Wasser trinken klingt einfach – im Alltag geht es aber schnell unter. Dr
 
 Ob im Büro, beim Sport oder während einer Diät: Mit Drop, deinem einfachen Trink-Tracker, weißt du jederzeit, wie viele Liter du heute schon getrunken hast.
 
-PREMIUM: Alle Getränke (Tee, Kaffee, Saft … mit Hydrationsfaktor), eigene Glasgrößen, keine Werbung, kompletter Verlauf und 30-Tage-Trend.
-
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/water · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/water
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/water · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
@@ -213,6 +206,7 @@ Boire assez d'eau, ça paraît simple… jusqu'à ce que la journée s'emballe. 
 
 💧 UN GESTE POUR NOTER
 • Verre, bouteille ou quantité perso : c'est ajouté tout de suite
+• Choisis tes propres tailles de verre pour les boutons rapides
 • Une vague animée monte à mesure que tu approches de ton objectif
 • Une erreur ? Glisse pour supprimer et annule d'un geste, ou corrige la quantité et l'heure
 
@@ -225,12 +219,11 @@ Boire assez d'eau, ça paraît simple… jusqu'à ce que la journée s'emballe. 
 • Le jour où tu atteins ton objectif, les rappels s'arrêtent d'eux-mêmes
 
 📊 TON HISTORIQUE
-• Graphique des 7 derniers jours, moyenne par jour et série d'objectifs
+• Graphique des 7 derniers jours, tendance sur 30 jours, moyenne par jour et série d'objectifs
 • Ton meilleur jour et tes jours réussis
 
 🥤 TOUTES TES BOISSONS
-• L'eau est toujours gratuite ; thé, café, jus, lait et eau gazeuse comptent selon leur facteur d'hydratation
-• Envie d'essayer ? Regarde une pub et débloque toutes les boissons pendant 24 h
+• En plus de l'eau, thé, café, jus, lait et eau gazeuse comptent selon leur facteur d'hydratation
 
 🔒 TA VIE PRIVÉE D'ABORD
 • Pas de compte : tes données restent sur ton appareil
@@ -242,9 +235,7 @@ Boire assez d'eau, ça paraît simple… jusqu'à ce que la journée s'emballe. 
 
 Au bureau, au sport ou pendant un régime : Drop t'aide à savoir combien de litres tu as bus aujourd'hui, sans effort.
 
-PREMIUM : toutes les boissons (thé, café, jus… avec leur facteur d'hydratation), tes propres tailles de verre, aucune pub, historique complet et tendance sur 30 jours.
-
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/water · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/water
+Conditions d'utilisation : https://api.187-77-66-202.sslip.io/terms/water · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/water
 
 ---
 
@@ -260,6 +251,7 @@ Minum air putih yang cukup kedengarannya gampang, tapi di tengah kesibukan serin
 
 💧 CATAT SEKALI KETUK
 • Gelas, botol, atau jumlah sesukamu, langsung tercatat
+• Atur sendiri ukuran gelas untuk tombol cepat
 • Gelombang air beranimasi naik seiring kamu mendekati target
 • Salah catat? Geser untuk menghapus dan batalkan sekali ketuk, atau ubah jumlah dan jamnya
 
@@ -272,12 +264,11 @@ Minum air putih yang cukup kedengarannya gampang, tapi di tengah kesibukan serin
 • Begitu target hari ini tercapai, pengingat berhenti sendiri
 
 📊 RIWAYAT
-• Grafik 7 hari terakhir, rata-rata harian, dan runtunan target
+• Grafik 7 hari terakhir, tren 30 hari, rata-rata harian, dan runtunan target
 • Hari terbaikmu dan berapa hari targetmu tercapai
 
 🥤 SEMUA MINUMAN
-• Air putih selalu gratis; teh, kopi, jus, susu, dan air soda dihitung sesuai faktor hidrasinya
-• Mau coba? Tonton iklan dan buka semua minuman selama 24 jam
+• Selain air putih, teh, kopi, jus, susu, dan air soda juga dihitung sesuai faktor hidrasinya
 
 🔒 PRIVASI NOMOR SATU
 • Tanpa akun, datamu tetap di perangkatmu
@@ -289,6 +280,4 @@ Minum air putih yang cukup kedengarannya gampang, tapi di tengah kesibukan serin
 
 Di kantor, saat olahraga, atau sedang diet: Drop membantumu tahu sudah berapa liter cairan yang kamu minum hari ini, tanpa ribet.
 
-PREMIUM: semua jenis minuman (teh, kopi, jus… dengan faktor hidrasi), ukuran gelas sendiri, tanpa iklan, riwayat lengkap, dan tren 30 hari.
-
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/water · Privasi: https://api.187-77-66-202.sslip.io/privacy/water
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/water · Privasi: https://api.187-77-66-202.sslip.io/privacy/water

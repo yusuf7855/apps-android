@@ -79,7 +79,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get emptyBody =>
-      'Küçük günlük adımlar büyük sonuçlar doğurur. Sadece bir tane ile başla.';
+      'Küçük günlük adımlar büyük sonuçlar doğurur. İşe tek bir alışkanlıkla başla.';
 
   @override
   String get addHabit => 'Alışkanlık ekle';
@@ -147,14 +147,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deleteHabit => 'Alışkanlığı sil';
 
   @override
-  String get deleteConfirm =>
-      'Bu işlem alışkanlığı ve tüm geçmişini siler. Geri alınamaz.';
+  String get deleteConfirm => 'Alışkanlık ve tüm geçmişi silinecek.';
 
   @override
   String get archive => 'Arşivle';
 
   @override
-  String get unarchive => 'Geri al';
+  String get unarchive => 'Arşivden çıkar';
 
   @override
   String get archived => 'Arşivlenen alışkanlıklar';
@@ -180,17 +179,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String limitBody(int limit) {
-    return 'Ücretsiz planda $limit aktif alışkanlık hakkın var. Sınırsız alışkanlık için Premium\'a geç ya da kısa bir reklam izleyerek bir slot daha aç.';
+    return 'Ücretsiz planda $limit aktif alışkanlık hakkın var. Sınırsız alışkanlık için Premium\'a geç ya da kısa bir reklam izleyip bir alışkanlık hakkı daha kazan.';
   }
 
   @override
-  String get limitPremium => 'Sınırsız ol';
+  String get limitPremium => 'Premium ile sınırsız';
 
   @override
-  String get limitWatchAd => 'Reklam izle: +1 slot';
+  String get limitWatchAd => 'Reklam izle: +1 alışkanlık';
 
   @override
-  String get slotUnlocked => 'Yeni slot açıldı!';
+  String get slotUnlocked => 'Bir alışkanlık hakkı daha kazandın!';
 
   @override
   String get currentStreak => 'Mevcut seri';
@@ -228,7 +227,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lastSevenDays => 'Son 7 gün';
 
   @override
-  String get consistency => 'En tutarlılar';
+  String get consistency => 'En istikrarlı alışkanlıklar';
 
   @override
   String get statToday => 'Bugün';
@@ -243,10 +242,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statTotal => 'Tamamlanan';
 
   @override
-  String get trendTitle => '30 günlük trend';
+  String get trendTitle => '30 günlük gidişat';
 
   @override
-  String get unlockStats => 'Detaylı istatistikleri Premium ile aç';
+  String get unlockStats => 'Premium ile detaylı istatistik';
 
   @override
   String milestone(int count) {
@@ -263,7 +262,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get progressReset => 'İlerleme sıfırlandı';
 
   @override
-  String get reminderBody => 'Alışkanlık zamanı! Serini canlı tut.';
+  String get reminderBody => 'Alışkanlık zamanı! Serini sürdür.';
 
   @override
   String get eveningTitle => 'Serini bozma 🔥';
@@ -294,7 +293,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboarding2Body =>
-      'Akıllı hatırlatıcılar seni doğru zamanda ve sadece gerektiğinde dürter.';
+      'Akıllı hatırlatıcılar sana doğru zamanda, yalnızca gerektiğinde haber verir.';
 
   @override
   String get onboarding3Title => 'Ne kadar yol aldığını gör';
@@ -307,13 +306,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallF1 => 'Sınırsız alışkanlık';
 
   @override
-  String get paywallF2 => 'Hiç reklam yok';
+  String get paywallF2 => 'Reklamsız';
 
   @override
   String get paywallF3 => 'Detaylı istatistik ve trendler';
 
   @override
-  String get paywallF4 => 'Tüm renklerin kilidi açık';
+  String get paywallF4 => 'Tüm renkler';
 
   @override
   String get tplWater => 'Su iç';
@@ -344,4 +343,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tplLanguage => 'Dil pratiği yap';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String get discardHabitTitle => 'Bu alışkanlıktan vazgeçilsin mi?';
+
+  @override
+  String get discardChangesTitle => 'Değişikliklerden vazgeçilsin mi?';
+
+  @override
+  String get discardBody => 'Girdiklerin kaydedilmeyecek.';
+
+  @override
+  String get discard => 'Vazgeç';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
+  String get habitDeleted => 'Alışkanlık silindi';
+
+  @override
+  String get habitArchived => 'Alışkanlık arşivlendi';
+
+  @override
+  String get backToToday => 'Bugüne dön';
 }

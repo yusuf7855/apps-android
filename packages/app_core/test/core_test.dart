@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:app_core/app_core.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -384,6 +385,215 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Sheet'), findsOneWidget);
     expect(find.text('Saved'), findsNothing);
+  });
+
+  testWidgets('progress ring announces percent the locale way', (tester) async {
+    Future<String?> valueIn(Locale locale) async {
+      await tester.pumpWidget(
+        Localizations(
+          locale: locale,
+          delegates: const [DefaultWidgetsLocalizations.delegate],
+          child: const Directionality(
+            textDirection: TextDirection.ltr,
+            child: ProgressRing(
+              progress: 0.25,
+              colors: [Colors.teal, Colors.indigo],
+            ),
+          ),
+        ),
+      );
+      return tester.getSemantics(find.byType(ProgressRing)).value;
+    }
+
+    expect(await valueIn(const Locale('tr')), '%25');
+    expect(await valueIn(const Locale('en')), '25%');
+  });
+
+  testWidgets('settings values never squeeze the title on small screens', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: Scaffold(
+            body: SettingsTile(
+              icon: Icons.language_rounded,
+              color: Colors.teal,
+              title: 'Dil · Language',
+              trailing: const Text(
+                'Bahasa Indonesia',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final value = tester.getSize(find.text('Bahasa Indonesia'));
+    final title = tester.getSize(find.text('Dil · Language'));
+    expect(value.width, lessThan(title.width));
+  });
+
+  testWidgets('a settings title that fills its line keeps clear of the '
+      'value', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SettingsTile(
+            icon: Icons.bedtime_rounded,
+            color: Colors.indigo,
+            // Long enough to wrap: its first line fills the title's width.
+            title: 'Hedef yatış saati hedef yatış saati',
+            trailing: const Text('23:00'),
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+    final title = tester.getRect(find.textContaining('Hedef'));
+    final value = tester.getRect(find.text('23:00'));
+    // Was 0: "saati23:00".
+    expect(value.left - title.right, greaterThanOrEqualTo(8));
+  });
+
+  testWidgets('a short settings value is shown whole at large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 640),
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: SettingsTile(
+                icon: Icons.language_rounded,
+                color: Colors.teal,
+                title: 'Theme',
+                // Five letters at 14 × 1.3 in the test font: 91 px.
+                trailing: const Text(
+                  'Light',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14),
+                ),
+                onTap: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    // At 40% of the row it was cut ("Sistem" showed as "Siste…").
+    final value = tester.renderObject<RenderParagraph>(find.text('Light'));
+    expect(value.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('a settings title word longer than the line shrinks instead '
+      'of breaking in the middle', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: Scaffold(
+            body: Column(
+              children: [
+                SettingsTile(
+                  icon: Icons.privacy_tip_rounded,
+                  color: Colors.teal,
+                  title: 'Datenschutzerklärung',
+                  onTap: () {},
+                ),
+                SettingsTile(
+                  icon: Icons.privacy_tip_rounded,
+                  color: Colors.teal,
+                  title: 'Kurz',
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    double lines(String text) {
+      final p = tester.renderObject<RenderParagraph>(find.text(text));
+      return p.size.height /
+          p.getFullHeightForCaret(const TextPosition(offset: 0));
+    }
+
+    // One line ("Datenschutzerkläru" / "ng" before).
+    expect(lines('Datenschutzerklärung'), lessThan(1.5));
+    // Titles that fit keep the user's text size.
+    expect(
+      tester.widget<Text>(find.text('Kurz')).textScaler,
+      isNull,
+    );
+  });
+
+  testWidgets('bar labels shrink to fit instead of losing letters', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(
+          seed: Colors.teal,
+          gradient: const [Colors.teal, Colors.indigo],
+          brightness: Brightness.light,
+        ),
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 210,
+              child: AnimatedBarChart(
+                bars: [
+                  for (final l in ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'])
+                    BarDatum(label: l, value: 1),
+                  const BarDatum(label: 'Paz', value: 1, highlight: true),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    // Each label is laid out on one line, whole ("Cum" showed as "Cu").
+    for (final p in tester.renderObjectList<RenderParagraph>(
+      find.descendant(
+        of: find.byType(AnimatedBarChart),
+        matching: find.byType(RichText),
+      ),
+    )) {
+      expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
+    }
+    final cell = tester.getSize(find.byType(AnimatedBarChart)).width / 7;
+    expect(tester.getRect(find.text('Cum')).width, lessThanOrEqualTo(cell));
   });
 
   test('portfolio links point at the backend legal pages', () {

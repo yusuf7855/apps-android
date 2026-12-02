@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'ui/adjustments_page.dart';
 import 'ui/city_picker.dart';
 import 'ui/home_page.dart';
+import 'ui/holy_days_page.dart';
 import 'ui/home_shell.dart';
 import 'ui/notifications_page.dart';
 import 'ui/qibla_page.dart';
@@ -74,5 +75,6 @@ final appRoutes = <RouteBase>[
     builder: (c, s) => const AdjustmentsPage(),
   ),
   GoRoute(path: '/qibla', builder: (c, s) => const QiblaPage()),
+  GoRoute(path: '/holy-days', builder: (c, s) => const HolyDaysPage()),
   GoRoute(path: '/sources', builder: (c, s) => const SourcesPage()),
 ];

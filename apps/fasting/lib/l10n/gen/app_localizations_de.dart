@@ -430,4 +430,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Keine Werbung';
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App blockiert';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Fasten-Hinweise brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Fasten-Hinweise erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Fasten-Hinweise erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Fasten gestartet. Mitteilungen sind aus, also kein Hinweis um $time.';
+  }
 }

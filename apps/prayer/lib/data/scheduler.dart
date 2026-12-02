@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import 'calc/prayer_times.dart';
 import 'hijri.dart';
+import 'holy_days.dart';
 import 'models.dart';
 import 'verses.dart';
 
@@ -29,6 +30,12 @@ abstract class NotificationTexts {
   String renewTitle();
   String renewBody(String until);
 
+  /// "Bu gece Berat Kandili" (a night) / "Yarın Kurban Bayramı" (a day).
+  String holyDayTitle(HolyDay day);
+  String holyDayBody(HolyDay day);
+  String fridayTitle();
+  String fridayBody(String time, String place);
+
   /// Android channel names / descriptions (system settings).
   String channelPrayer();
   String channelPrayerDescription();
@@ -38,10 +45,22 @@ abstract class NotificationTexts {
   String channelRamadanDescription();
   String channelVerse();
   String channelVerseDescription();
+  String channelHolyDays();
+  String channelHolyDaysDescription();
 }
 
 /// What kind of notification an id is (slots inside a day).
-enum PlanKind { prayer, preAlert, sahur, iftar, verse, eid, renew }
+enum PlanKind {
+  prayer,
+  preAlert,
+  sahur,
+  iftar,
+  verse,
+  eid,
+  holyDay,
+  friday,
+  renew,
+}
 
 /// Notification ids: 7 000 000 + day × 100 + slot, day counted from
 /// 1 Jan 2026. Stable: the same notification always has the same id, so
@@ -59,6 +78,9 @@ abstract final class PlanIds {
   static int iftar(DateTime date) => of(date, 21);
   static int verse(DateTime date, int slot) => of(date, 30 + slot);
   static int eid(DateTime date) => of(date, 40);
+  static int holyDay(DateTime date, HolyDayKind kind) =>
+      of(date, 50 + kind.index);
+  static int friday(DateTime date) => of(date, 70);
   static int renew(DateTime date) => of(date, 90);
 
   /// Ours (the planner owns this whole range).
@@ -120,6 +142,7 @@ class NotificationPlanner {
     this.premium = false,
     this.ios = false,
     this.ramadans,
+    this.holyDays,
   });
 
   final PrayerCalculator calculator;
@@ -132,6 +155,15 @@ class NotificationPlanner {
   final bool premium;
   final bool ios;
   final List<RamadanPeriod>? ramadans;
+
+  /// Diyanet's calendar ([kHolyDays] unless a test says).
+  final List<HolyDay>? holyDays;
+
+  /// A kandil's "tonight" comes this long before Maghrib.
+  static const holyNightLead = Duration(minutes: 60);
+
+  /// A holy day's "tomorrow" comes at 20:00 the evening before.
+  static const holyEveHour = 20;
 
   static const androidDays = 14;
   static const androidRichDays = 7;
@@ -170,6 +202,12 @@ class NotificationPlanner {
     id: 'ramadan',
     name: texts.channelRamadan(),
     description: texts.channelRamadanDescription(),
+  );
+
+  NotificationChannel get _holyChannel => NotificationChannel(
+    id: 'holy_days',
+    name: texts.channelHolyDays(),
+    description: texts.channelHolyDaysDescription(),
   );
 
   NotificationChannel get _verseChannel => NotificationChannel(
@@ -284,6 +322,52 @@ class NotificationPlanner {
               body: texts.eidBody(),
               channel: _ramadanChannel,
               payload: 'eid',
+            ),
+          ),
+        );
+      }
+      if (prefs.holyDays) {
+        for (final h in holyDays ?? kHolyDays) {
+          final DateTime at;
+          if (h.kind.isNight && Dates.isSameDay(h.date, date)) {
+            at = day[Prayer.maghrib].subtract(holyNightLead);
+          } else if (!h.kind.isNight &&
+              Dates.isSameDay(Dates.addDays(h.date, -1), date)) {
+            at = calculator.at(date, holyEveHour);
+          } else {
+            continue;
+          }
+          essential.add(
+            PlannedNotification(
+              PlanKind.holyDay,
+              AppNotification(
+                id: PlanIds.holyDay(date, h.kind),
+                at: at,
+                title: texts.holyDayTitle(h),
+                body: texts.holyDayBody(h),
+                channel: _holyChannel,
+                payload: 'holy:${h.kind.name}',
+              ),
+            ),
+          );
+        }
+      }
+      if (prefs.friday && date.weekday == DateTime.friday) {
+        final dhuhr = day[Prayer.dhuhr];
+        essential.add(
+          PlannedNotification(
+            PlanKind.friday,
+            prayer: Prayer.dhuhr,
+            AppNotification(
+              id: PlanIds.friday(date),
+              at: dhuhr.subtract(Duration(minutes: prefs.fridayMinutes)),
+              title: texts.fridayTitle(),
+              body: texts.fridayBody(
+                texts.time(calculator.local(dhuhr)),
+                placeName,
+              ),
+              channel: _holyChannel,
+              payload: 'friday',
             ),
           ),
         );

@@ -76,12 +76,47 @@ class _NumberChoiceState extends State<NumberChoice> {
   late int? _value = widget.initial;
   late final _field = TextEditingController(
     text: _custom ? '${widget.initial}' : '',
-  );
+  )..addListener(_cursorAtEnd);
+  late final _focus = FocusNode()..addListener(_selectAllOnFocus);
 
   @override
   void dispose() {
     _field.dispose();
+    _focus.dispose();
     super.dispose();
+  }
+
+  /// Focusing the field selects the number, so typing replaces it.
+  void _selectAllOnFocus() {
+    if (!_focus.hasFocus) return;
+    _field.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: _field.text.length,
+    );
+  }
+
+  /// A tap never leaves the cursor before or inside the number (centred,
+  /// a tap left of it put the cursor first: typing then went in front and
+  /// backspace did nothing): it goes to the end.
+  void _cursorAtEnd() {
+    final selection = _field.selection;
+    final end = _field.text.length;
+    if (selection.isValid &&
+        selection.isCollapsed &&
+        selection.baseOffset != end) {
+      _field.selection = TextSelection.collapsed(offset: end);
+    }
+  }
+
+  /// Why the typed number can't be used (null while empty or fine).
+  String? _error(AppLocalizations l10n) {
+    final n = int.tryParse(_field.text);
+    if (n == null) return null;
+    if (n < 1) return l10n.numberTooLow;
+    if (n > widget.max) {
+      return l10n.numberTooHigh(formatCount(context, widget.max));
+    }
+    return null;
   }
 
   void _pick(int v) {
@@ -135,6 +170,7 @@ class _NumberChoiceState extends State<NumberChoice> {
           const Gap(Space.md),
           TextField(
             controller: _field,
+            focusNode: _focus,
             autofocus: true,
             keyboardType: TextInputType.number,
             textAlign: TextAlign.center,
@@ -143,7 +179,12 @@ class _NumberChoiceState extends State<NumberChoice> {
               LengthLimitingTextInputFormatter('${widget.max}'.length),
             ],
             style: theme.textTheme.headlineSmall,
-            decoration: InputDecoration(hintText: l10n.customTargetHint),
+            decoration: InputDecoration(
+              hintText: l10n.customTargetHint,
+              // Says why Save is off ("0" is no target).
+              errorText: _error(l10n),
+              errorMaxLines: 2,
+            ),
             onChanged: _typed,
           ),
         ],
@@ -465,10 +506,31 @@ class _DhikrEditorState extends ConsumerState<DhikrEditor> {
     );
     if (!ok || !mounted) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    await ref.read(tesbihRepositoryProvider).removeCustom(d.id);
-    ref.read(counterProvider.notifier).forget(d.id);
+    final repo = ref.read(tesbihRepositoryProvider);
+    final counter = ref.read(counterProvider.notifier);
+    // What undo puts back: the dhikr, its count, and it being counted.
+    final state = ref.read(counterProvider);
+    final count = state.countOf(d.id);
+    final active = state.activeId == d.id;
+    await repo.removeCustom(d.id);
+    counter.forget(d.id);
     ref.track('custom_dhikr_deleted');
-    messenger?.showSnackBar(SnackBar(content: Text(l10n.dhikrDeleted)));
+    final analytics = ref.read(analyticsProvider);
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.dhikrDeleted),
+          action: SnackBarAction(
+            label: l10n.undo,
+            onPressed: () async {
+              await repo.saveCustom(d);
+              counter.bringBack(d.id, count: count, active: active);
+              unawaited(analytics.log('custom_dhikr_restored'));
+            },
+          ),
+        ),
+      );
     if (mounted) Navigator.of(context).pop();
   }
 

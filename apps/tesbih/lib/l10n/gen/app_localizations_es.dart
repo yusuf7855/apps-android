@@ -110,6 +110,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get customTargetHint => 'De 1 a 9999';
 
   @override
+  String get numberTooLow => 'Debe ser al menos 1';
+
+  @override
+  String numberTooHigh(String max) {
+    return 'Como máximo $max';
+  }
+
+  @override
   String get guidedShort => 'Tras la oración';
 
   @override
@@ -217,6 +225,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dhikrDeleted => 'Dhikr eliminado';
 
   @override
+  String get undo => 'Deshacer';
+
+  @override
   String get statsTitle => 'Estadísticas';
 
   @override
@@ -315,8 +326,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themesTitle => 'Temas del tasbih';
 
   @override
-  String get themesBody =>
-      'El modo claro y el oscuro siguen a tu teléfono. Los temas de cuentas vienen con Premium.';
+  String get themesBody => 'El modo claro y el oscuro siguen a tu teléfono.';
+
+  @override
+  String get themesPremiumNote => 'Los temas de cuentas vienen con Premium.';
 
   @override
   String get themeInUse => 'En uso';
@@ -367,6 +380,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hora del recordatorio';
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
 
   @override
   String get reminderTitle => 'Tasbih';

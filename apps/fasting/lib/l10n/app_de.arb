@@ -282,5 +282,11 @@
   "paywallF1": "Alle Pläne: 18:6, 20:4 und OMAD",
   "paywallF2": "Eigene Fastenzeiten",
   "paywallF3": "Vollständiger Verlauf und Statistiken",
-  "paywallF4": "Keine Werbung"
+  "paywallF4": "Keine Werbung",
+  "reminderBlocked": "Mitteilungen sind für diese App blockiert",
+  "reminderNeedsPermission": "Fasten-Hinweise brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.",
+  "notificationsOffTitle": "Mitteilungen sind aus",
+  "notificationsOffAndroid": "Dein Handy fragt nicht mehr. Für Fasten-Hinweise erlaube Mitteilungen unter Einstellungen › Apps › {app} › Benachrichtigungen.",
+  "notificationsOffIos": "Dein Handy fragt nicht mehr. Für Fasten-Hinweise erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
+  "fastStartedNoAlerts": "Fasten gestartet. Mitteilungen sind aus, also kein Hinweis um {time}."
 }

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
+import 'stat_grid.dart';
 
 /// What the plan sheet returns: a plan to use, or a locked plan was tapped.
 typedef PlanChoice = ({FastingPlan? plan, bool locked});
@@ -70,6 +73,12 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
     final theme = Theme.of(context);
     final active = ref.watch(activePlanProvider);
     final customUnlocked = ref.watch(planUnlockedProvider(kCustomPlanId));
+    // Text width inside a card (bottom sheets are at most 640 wide; less
+    // the card's padding, its 1 px border and a little rounding room):
+    // long single words shrink to fit it rather than break.
+    final sheet = math.min(MediaQuery.sizeOf(context).width, 640.0);
+    const cardInset = 2 * Space.md + 2 + 4;
+    final cardText = (sheet - 2 * Space.lg - Space.sm) / 2 - cardInset;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
@@ -83,13 +92,9 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
               style: theme.textTheme.titleLarge,
             ),
             const Gap(Space.md),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: Space.sm,
-              crossAxisSpacing: Space.sm,
-              childAspectRatio: 1.75,
+            // Rows as tall as their tallest card: a fixed-ratio grid cut
+            // the plan details off at large text sizes.
+            StatGrid(
               children: [
                 for (final (i, plan) in kPresetPlans.indexed)
                   _PlanCard(
@@ -98,6 +103,7 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
                         detail: planSummary(l10n, plan),
                         selected: !active.isCustom && active.id == plan.id,
                         locked: !ref.watch(planUnlockedProvider(plan.id)),
+                        textWidth: cardText,
                         onTap: () => _pick(plan),
                       )
                       .animate()
@@ -117,6 +123,7 @@ class _PlanSheetState extends ConsumerState<PlanSheet> {
                   : l10n.stageRange(kMinCustomHours, kMaxCustomHours),
               selected: active.isCustom || _customOpen,
               locked: !customUnlocked,
+              textWidth: sheet - 2 * Space.lg - cardInset,
               onTap: () {
                 if (!customUnlocked) {
                   _pick(planFor(kCustomPlanId));
@@ -175,6 +182,7 @@ class _PlanCard extends StatelessWidget {
     required this.detail,
     required this.selected,
     required this.locked,
+    required this.textWidth,
     required this.onTap,
   });
 
@@ -183,6 +191,9 @@ class _PlanCard extends StatelessWidget {
   final String detail;
   final bool selected;
   final bool locked;
+
+  /// Width of the card's text, for [WholeWordsText].
+  final double textWidth;
   final VoidCallback onTap;
 
   @override
@@ -225,15 +236,14 @@ class _PlanCard extends StatelessWidget {
                 ),
             ],
           ),
-          Text(
+          WholeWordsText(
             subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            maxWidth: textWidth,
             style: theme.textTheme.labelLarge?.copyWith(color: onColor),
           ),
           Text(
             detail,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(color: subColor),
           ),

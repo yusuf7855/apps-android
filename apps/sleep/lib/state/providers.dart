@@ -140,7 +140,7 @@ final freeHistoryDaysProvider = Provider<int>(
 /// `sleep.freeImpacts`).
 final impactsUnlockedProvider = Provider<bool>(
   (ref) =>
-      ref.watch(premiumProvider) ||
+      ref.watch(premiumUnlockedProvider) ||
       ref
           .watch(remoteConfigProvider)
           .value<bool>('sleep.freeImpacts', kDefaultFreeImpacts),
@@ -150,6 +150,6 @@ final rangeUnlockedProvider = Provider.family<bool, InsightRange>(
   (ref, range) => isRangeUnlocked(
     range,
     freeDays: ref.watch(freeHistoryDaysProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );

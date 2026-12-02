@@ -11,6 +11,7 @@ import '../data/habit.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'habit_actions.dart';
+import 'stat_grid.dart';
 
 class HabitDetailPage extends ConsumerStatefulWidget {
   const HabitDetailPage({super.key, required this.habitId});
@@ -70,6 +71,7 @@ class _HabitDetailPageState extends ConsumerState<HabitDetailPage> {
         emoji: '✅',
         label: l10n.totalDone,
         value: stats.totalCompletions,
+        formatter: (v) => formatCount(context, v),
         color: color,
       ),
     ];
@@ -136,13 +138,7 @@ class _HabitDetailPageState extends ConsumerState<HabitDetailPage> {
                     ],
                   ).animate().fadeIn().slideY(begin: 0.1),
                   const Gap(Space.lg),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: Space.sm,
-                    crossAxisSpacing: Space.sm,
-                    childAspectRatio: 1.45,
+                  StatGrid(
                     children: [
                       for (var i = 0; i < tiles.length; i++)
                         tiles[i]
@@ -170,9 +166,14 @@ class _HabitDetailPageState extends ConsumerState<HabitDetailPage> {
                   const Gap(Space.xl),
                   OutlinedButton.icon(
                     onPressed: () async {
-                      await ref
-                          .read(habitRepositoryProvider)
-                          .save(habit.copyWith(archived: !habit.archived));
+                      if (habit.archived) {
+                        await ref
+                            .read(habitRepositoryProvider)
+                            .save(habit.copyWith(archived: false));
+                      } else {
+                        // Says so, with Undo, on the screen below.
+                        await archiveHabit(context, ref, habit);
+                      }
                       if (context.mounted) context.pop();
                     },
                     icon: Icon(
@@ -218,10 +219,13 @@ class _StatTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(emoji, style: const TextStyle(fontSize: 22)),
+          const Gap(Space.xs),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
                 child: AnimatedCount(
                   value: value,
                   format: formatter,
@@ -274,22 +278,39 @@ class HabitHeatmap extends StatelessWidget {
         monthLabels[w] = DateFormat.MMM(locale).format(first);
       }
     }
+    final labelStyle = theme.textTheme.labelSmall;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 3.0;
         final cell = (constraints.maxWidth - gap * (weeks - 1)) / weeks;
+        final placed = placeMonthLabels([
+          for (final e in monthLabels.entries)
+            (
+              x: e.key * (cell + gap),
+              width: (TextPainter(
+                text: TextSpan(text: e.value, style: labelStyle),
+                textDirection: direction,
+                textScaler: scaler,
+                maxLines: 1,
+              )..layout()).width,
+              text: e.value,
+            ),
+        ], maxWidth: constraints.maxWidth);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 16,
+              height: scaler.scale(16),
               child: Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  for (final e in monthLabels.entries)
+                  for (final l in placed)
                     Positioned(
-                      left: e.key * (cell + gap),
-                      child: Text(e.value, style: theme.textTheme.labelSmall),
+                      left: l.x,
+                      child: Text(l.text, maxLines: 1, style: labelStyle),
                     ),
                 ],
               ),
@@ -344,6 +365,28 @@ class HabitHeatmap extends StatelessWidget {
       },
     );
   }
+}
+
+typedef MonthLabel = ({double x, double width, String text});
+
+/// Month names over the heatmap's weeks, left to right: none runs past
+/// [maxWidth] (it moves left) or over the one before it (it is dropped).
+/// The first label marks a partial month, so it gives way to the next.
+List<MonthLabel> placeMonthLabels(
+  List<MonthLabel> labels, {
+  required double maxWidth,
+  double spacing = 4,
+}) {
+  final out = <MonthLabel>[];
+  for (final (i, l) in labels.indexed) {
+    final x = math.max(0.0, math.min(l.x, maxWidth - l.width));
+    if (i == 0 && labels.length > 1 && x + l.width + spacing > labels[1].x) {
+      continue;
+    }
+    if (out.isNotEmpty && x < out.last.x + out.last.width + spacing) continue;
+    out.add((x: x, width: l.width, text: l.text));
+  }
+  return out;
 }
 
 class _HeatmapPainter extends CustomPainter {

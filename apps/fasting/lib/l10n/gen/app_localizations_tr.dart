@@ -62,7 +62,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get goalReached => 'Hedefe ulaştın! 🎉';
 
   @override
-  String get started => 'Başlangıç';
+  String get started => 'Başladı';
 
   @override
   String get goal => 'Hedef';
@@ -207,7 +207,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String planChangedToast(String plan) {
-    return 'Plan $plan olarak değişti';
+    return 'Plan $plan olarak değiştirildi';
   }
 
   @override
@@ -347,7 +347,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fastingSection => 'Oruç';
 
   @override
-  String get notifyComplete => 'Oruç tamamlandı bildirimi';
+  String get notifyComplete => 'Hedef bildirimi';
 
   @override
   String get notifyCompleteSub => 'Hedefine ulaştığında';
@@ -420,4 +420,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Reklamsız';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Oruç bildirimleri için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Oruç bildirimleri için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Oruç bildirimleri için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Oruç başladı. Bildirimler kapalı, hedef saatinde ($time) uyarı gelmeyecek.';
+  }
 }

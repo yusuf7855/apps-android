@@ -190,8 +190,8 @@ String renderPrivacy(Map<String, dynamic> appDoc, String lang, LegalInfo info) {
   if (app.location) {
     add(tr ? 'Konum' : 'Location', [
       tr
-          ? 'Konumunu yalnızca sen "Konumumu kullan" dersen ve izin verirsen, yaklaşık (şehir düzeyinde) olarak bir kez alırız. Bu konum vakitleri hesaplamak için **sadece cihazında** kullanılır, en yakın şehre çevrilir ve bize ya da reklam ağlarına gönderilmez. İstersen konum izni vermeden şehrini listeden seçebilirsin.'
-          : 'Only if you tap "Use my location" and allow it, the app reads your approximate (city-level) location once. It is used **only on your device** to calculate times, snapped to the nearest city, and never sent to us or to ad networks. You can pick your city from the list instead, without location permission.',
+          ? 'Konumunu yalnızca sen "Konumumu kullan" dersen ve izin verirsen, bir kez alırız (internet yoksa telefonun GPS\'i ile; hassas konuma izin vermezsen yaklaşık konumla). Bu konum vakitleri hesaplamak için **sadece cihazında** kullanılır, en yakın şehre çevrilir ve bize ya da reklam ağlarına gönderilmez. İstersen konum izni vermeden şehrini listeden seçebilirsin.'
+          : 'Only if you tap "Use my location" and allow it, the app reads your location once (with the phone\'s GPS when there is no internet; approximately if you allow only approximate location). It is used **only on your device** to calculate times, snapped to the nearest city, and never sent to us or to ad networks. You can pick your city from the list instead, without location permission.',
     ]);
   }
 

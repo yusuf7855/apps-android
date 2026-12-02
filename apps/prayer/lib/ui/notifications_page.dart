@@ -24,7 +24,7 @@ class NotificationsPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final prefs = ref.watch(profileProvider.select((p) => p.notifications));
     final access = ref.watch(notificationAccessProvider).value;
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     final until = ref.watch(notificationsUntilProvider);
     final calc = ref.watch(calculatorProvider);
     final ios = ref.watch(platformInfoProvider).isIos;
@@ -148,6 +148,56 @@ class NotificationsPage extends ConsumerWidget {
             title: l10n.notifEid,
             value: prefs.eid,
             onChanged: (v) => save(prefs.copyWith(eid: v)),
+          ),
+        ],
+      ),
+      SettingsGroup(
+        title: l10n.holyDaysTitle,
+        children: [
+          SettingsSwitchTile(
+            icon: Icons.mode_night_rounded,
+            color: kGoldDeep,
+            title: l10n.holyDaysNotify,
+            subtitle: l10n.holyDaysNotifyHint,
+            value: prefs.holyDays,
+            onChanged: (v) => save(prefs.copyWith(holyDays: v)),
+          ),
+          SettingsSwitchTile(
+            icon: Icons.mosque_rounded,
+            color: const Color(0xFF0F766E),
+            title: l10n.fridayNotify,
+            subtitle: l10n.fridayNotifyHint(prefs.fridayMinutes),
+            value: prefs.friday,
+            onChanged: (v) => save(prefs.copyWith(friday: v)),
+          ),
+          if (prefs.friday)
+            SettingsTile(
+              icon: Icons.timer_outlined,
+              color: const Color(0xFF0F766E),
+              title: l10n.notifSahurBefore,
+              trailing: _Value(l10n.minutesShort(prefs.fridayMinutes)),
+              onTap: () async {
+                final picked = await showAppSheet<int>(
+                  context,
+                  builder: (c) => _OptionSheet<int>(
+                    title: l10n.fridayNotify,
+                    options: {
+                      for (final m in const [30, 45, 60, 90, 120])
+                        m: l10n.minutesBefore(m),
+                    },
+                    selected: prefs.fridayMinutes,
+                  ),
+                );
+                if (picked != null) {
+                  await save(prefs.copyWith(fridayMinutes: picked));
+                }
+              },
+            ),
+          SettingsTile(
+            icon: Icons.event_note_rounded,
+            color: const Color(0xFF16A34A),
+            title: l10n.holyDaysAll,
+            onTap: () => context.push('/holy-days'),
           ),
         ],
       ),

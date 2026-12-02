@@ -542,6 +542,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una notificación al terminar una sesión o pausa, incluso con la app cerrada.';
 
   @override
+  String get alertsBlocked =>
+      'Las notificaciones de esta app están desactivadas';
+
+  @override
+  String get alertsNeedPermission =>
+      'Los avisos de sesión necesitan notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir los avisos de sesión, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir los avisos de sesión, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Notificaciones desactivadas: no habrá aviso cuando acabe el tiempo.';
+
+  @override
+  String get allowNotifications => 'Permitir';
+
+  @override
   String get alertFocusDoneTitle => 'Sesión de enfoque hecha ✓';
 
   @override

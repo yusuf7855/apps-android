@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models.dart';
 import '../data/timer.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/notification_access.dart';
 import '../state/providers.dart';
 import 'dial.dart';
 import 'format.dart';
@@ -63,6 +64,9 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     setState(() => _busy = true);
     Haptics.medium();
     await _timer.start();
+    // The first session with alerts on is when notifications are worth
+    // asking for (if onboarding was skipped or the phone never asked).
+    if (ref.read(profileProvider).alerts) unawaited(askForAlertsOnce(ref));
     if (!mounted) return;
     _tick();
     setState(() => _busy = false);
@@ -109,7 +113,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     _tick();
     final logged = update.logged.where((x) => !x.completed).firstOrNull;
     if (logged != null) {
-      showToast(
+      showConfirmation(
         context,
         l10n.savedPartial(formatDuration(l10n, logged.duration)),
       );
@@ -206,6 +210,16 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                       ),
               ),
               const Gap(Space.lg),
+              // Alerts on, notifications refused: the session still runs,
+              // but nothing will ring at its end. Say so, with a way out.
+              if (!state.isIdle &&
+                  profile.alerts &&
+                  ref.watch(notificationsAllowedProvider).value == false) ...[
+                _SilentHint(
+                  onAllow: () => allowNotificationsForAlerts(context, ref),
+                ),
+                const Gap(Space.md),
+              ],
               _Controls(
                 state: state,
                 busy: _busy,
@@ -285,19 +299,22 @@ class _PhaseSwitcher extends StatelessWidget {
                           : null,
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      phaseName(l10n, p),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: p == phase
-                            ? scheme.onSurface
-                            : scheme.onSurfaceVariant.withValues(
-                                alpha: enabled ? 1 : 0.6,
-                              ),
-                        fontWeight: p == phase
-                            ? FontWeight.w800
-                            : FontWeight.w600,
+                    // Shrinks rather than "Kurze Pa…" (German, large text).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        phaseName(l10n, p),
+                        maxLines: 1,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: p == phase
+                              ? scheme.onSurface
+                              : scheme.onSurfaceVariant.withValues(
+                                  alpha: enabled ? 1 : 0.6,
+                                ),
+                          fontWeight: p == phase
+                              ? FontWeight.w800
+                              : FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -516,5 +533,47 @@ class _AwayCard extends ConsumerWidget {
         ],
       ),
     ).animate().fadeIn(duration: Motion.normal).slideY(begin: -0.1);
+  }
+}
+
+/// "Notifications are off, so no alert when time is up." · Allow
+class _SilentHint extends StatelessWidget {
+  const _SilentHint({required this.onAllow});
+
+  final VoidCallback onAllow;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AppCard(
+      color: scheme.errorContainer.withValues(alpha: 0.5),
+      padding: const EdgeInsets.fromLTRB(
+        Space.md,
+        Space.xs,
+        Space.xs,
+        Space.xs,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.notifications_off_rounded,
+            size: 20,
+            color: scheme.onErrorContainer,
+          ),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(
+              l10n.silentSessionHint,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onErrorContainer,
+              ),
+            ),
+          ),
+          TextButton(onPressed: onAllow, child: Text(l10n.allowNotifications)),
+        ],
+      ),
+    ).animate().fadeIn(duration: Motion.normal);
   }
 }

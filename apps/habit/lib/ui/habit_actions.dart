@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +13,11 @@ import '../state/providers.dart';
 String formatPercent(BuildContext context, double ratio) =>
     NumberFormat.percentPattern(Localizations.localeOf(context).toLanguageTag())
         .format(ratio);
+
+/// A count with the language's grouping (`1.234` in Turkish).
+String formatCount(BuildContext context, num value) =>
+    NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag())
+        .format(value.round());
 
 /// Opens the editor, or the limit sheet when the free plan is full.
 Future<void> startAddHabit(BuildContext context, WidgetRef ref) async {
@@ -171,18 +178,55 @@ Future<void> showHabitActions(
     ),
   );
   if (!context.mounted || action == null) return;
-  final repo = ref.read(habitRepositoryProvider);
   switch (action) {
     case 'details':
       await context.push('/habit/${habit.id}');
     case 'edit':
       await context.push('/habit/${habit.id}/edit');
     case 'archive':
-      await repo.save(habit.copyWith(archived: true));
-      ref.track('habit_archived');
+      await archiveHabit(context, ref, habit);
     case 'delete':
       await confirmDeleteHabit(context, ref, habit);
   }
+}
+
+/// A toast with Undo. It goes to the app-wide messenger, so it stays on
+/// screen when the page that showed it closes (the shell lifts the add
+/// button above it).
+void showUndoToast(
+  ScaffoldMessengerState messenger, {
+  required String message,
+  required String undoLabel,
+  required VoidCallback onUndo,
+}) {
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        action: SnackBarAction(label: undoLabel, onPressed: onUndo),
+      ),
+    );
+}
+
+/// Archives [habit] (it leaves Today and Stats, its history stays) and
+/// offers Undo.
+Future<void> archiveHabit(
+  BuildContext context,
+  WidgetRef ref,
+  Habit habit,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final repo = ref.read(habitRepositoryProvider);
+  await repo.save(habit.copyWith(archived: true));
+  ref.track('habit_archived');
+  showUndoToast(
+    messenger,
+    message: l10n.habitArchived,
+    undoLabel: l10n.undo,
+    onUndo: () => unawaited(repo.save(habit.copyWith(archived: false))),
+  );
 }
 
 Future<bool> confirmDeleteHabit(
@@ -199,8 +243,23 @@ Future<bool> confirmDeleteHabit(
     confirmLabel: core.commonDelete,
     destructive: true,
   );
-  if (!ok) return false;
-  await ref.read(habitRepositoryProvider).delete(habit.id);
+  if (!ok || !context.mounted) return false;
+  final messenger = ScaffoldMessenger.of(context);
+  final repo = ref.read(habitRepositoryProvider);
+  // Kept for Undo: the habit and every check-in it had.
+  final counts = {...?ref.read(habitLogsProvider).value?[habit.id]};
+  // Read now: the page (and its ref) may be gone when Undo is tapped.
+  final analytics = ref.read(analyticsProvider);
+  await repo.delete(habit.id);
   ref.track('habit_deleted');
+  showUndoToast(
+    messenger,
+    message: l10n.habitDeleted,
+    undoLabel: l10n.undo,
+    onUndo: () {
+      unawaited(analytics.log('habit_delete_undone', const {}));
+      unawaited(repo.restore(habit, counts));
+    },
+  );
   return true;
 }

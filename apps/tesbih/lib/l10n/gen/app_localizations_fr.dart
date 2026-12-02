@@ -111,6 +111,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customTargetHint => 'De 1 à 9999';
 
   @override
+  String get numberTooLow => 'Au moins 1';
+
+  @override
+  String numberTooHigh(String max) {
+    return '$max au maximum';
+  }
+
+  @override
   String get guidedShort => 'Après la prière';
 
   @override
@@ -219,6 +227,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dhikrDeleted => 'Dhikr supprimé';
 
   @override
+  String get undo => 'Annuler';
+
+  @override
   String get statsTitle => 'Statistiques';
 
   @override
@@ -318,8 +329,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themesTitle => 'Thèmes du tasbih';
 
   @override
-  String get themesBody =>
-      'Clair et sombre suivent ton téléphone. Les thèmes de perles viennent avec Premium.';
+  String get themesBody => 'Clair et sombre suivent ton téléphone.';
+
+  @override
+  String get themesPremiumNote => 'Les thèmes de perles viennent avec Premium.';
 
   @override
   String get themeInUse => 'Utilisé';
@@ -370,6 +383,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Heure du rappel';
+
+  @override
+  String get reminderBlocked => 'Les notifications de cette app sont bloquées';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › $app › Notifications.';
+  }
 
   @override
   String get reminderTitle => 'Tasbih';

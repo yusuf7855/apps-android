@@ -282,5 +282,11 @@
   "paywallF1": "Semua rencana: 18:6, 20:4, dan OMAD",
   "paywallF2": "Jam puasa kustom",
   "paywallF3": "Riwayat dan statistik lengkap",
-  "paywallF4": "Tanpa iklan"
+  "paywallF4": "Tanpa iklan",
+  "reminderBlocked": "Notifikasi untuk aplikasi ini diblokir",
+  "reminderNeedsPermission": "Peringatan puasa butuh notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima peringatan puasa, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima peringatan puasa, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
+  "fastStartedNoAlerts": "Puasa dimulai. Notifikasi nonaktif, jadi tidak ada peringatan pukul {time}."
 }

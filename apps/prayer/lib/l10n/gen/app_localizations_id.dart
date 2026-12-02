@@ -22,7 +22,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get navSettings => 'Pengaturan';
 
   @override
-  String get onboarding1Title => 'Jadwal sholat yang bisa dipercaya';
+  String get onboarding1Title => 'Jadwal sholat selalu bersamamu';
 
   @override
   String get onboarding1Body =>
@@ -36,11 +36,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Notifikasi lembut tepat waktu, pengingat sebelumnya bila mau, dan setiap hari satu ayat Al-Qur\'an.';
 
   @override
-  String get onboarding3Title => 'Teman Ramadanmu';
+  String get onboarding3Title => 'Satu ayat setiap hari';
 
   @override
   String get onboarding3Body =>
-      'Hitung mundur berbuka dan sahur, jadwal imsakiyah lengkap, dan satu ayat untuk setiap hari di bulan Ramadan.';
+      'Setiap pagi, ayat Al-Qur\'an yang berbeda di layar kunci, dalam bahasa Arab beserta artinya — dan di bulan Ramadan, satu ayat untuk setiap harinya.';
 
   @override
   String get paywallF1 => 'Ayat favorit tanpa batas';
@@ -165,7 +165,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Sudut diukur searah jarum jam dari utara sejati. Temukan utara dengan aplikasi kompas di ponselmu (atau matahari), lalu hadaplah sudut ini. Kompas langsung di dalam aplikasi segera hadir.';
+      'Sudut diukur searah jarum jam dari utara sejati. Perangkat ini tidak punya kompas: temukan utara dengan kompas (atau matahari), lalu hadaplah sudut ini.';
 
   @override
   String get notifPromptTitle => 'Mau diberi tahu saat waktu sholat tiba?';
@@ -300,7 +300,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get recentCities => 'Terakhir';
 
   @override
-  String get popularCities => 'Populer';
+  String get popularCities => 'Kota besar';
 
   @override
   String get searchResults => 'Hasil';
@@ -312,22 +312,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Lokasi tidak diizinkan. Pilih kotamu dari daftar saja.';
+      'Coba lagi, atau pilih kotamu dari daftar di bawah.';
 
   @override
-  String get locationOffTitle => 'Lokasi mati';
+  String get locationOffTitle => 'Layanan lokasi mati';
 
   @override
   String get locationDisabledBody =>
-      'Layanan lokasi di ponsel ini mati. Aktifkan di pengaturan atau pilih kotamu dari daftar.';
+      'Layanan lokasi di ponsel ini mati. Nyalakan di pengaturan, atau cukup pilih kotamu dari daftar.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Akses lokasi untuk aplikasi ini ditolak. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.';
+      'Akses lokasi dimatikan untuk aplikasi ini. Kamu bisa mengizinkannya di pengaturan, atau cukup pilih kotamu dari daftar.';
 
   @override
   String get locationFailed =>
-      'Lokasimu tidak bisa didapat. Pilih kotamu dari daftar.';
+      'Ponselmu belum bisa mendapatkan lokasi. Pilih kotamu dari daftar saja, cuma sebentar.';
 
   @override
   String get openSettings => 'Buka pengaturan';
@@ -838,4 +838,240 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Semua lisensi sumber terbuka';
+
+  @override
+  String get locating => 'Mencari lokasimu…';
+
+  @override
+  String get locatingHint => 'Bisa butuh beberapa detik';
+
+  @override
+  String locationFound(String place) {
+    return 'Ditemukan: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Menyiapkan jadwal sholatmu…';
+
+  @override
+  String get locationDeniedTitle => 'Lokasi tidak diizinkan';
+
+  @override
+  String get locationBlockedTitle => 'Lokasi dimatikan untuk aplikasi ini';
+
+  @override
+  String get locationNotFoundTitle => 'Lokasi tidak ditemukan';
+
+  @override
+  String get pickFromList => 'Pilih dari daftar';
+
+  @override
+  String get browseTurkeyTitle => 'Turki per provinsi dan distrik';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 provinsi · $count distrik';
+  }
+
+  @override
+  String get provincesTitle => 'Pilih provinsi';
+
+  @override
+  String get provinceSearchHint => 'Provinsi atau nomor plat';
+
+  @override
+  String districtCount(int count) {
+    return '$count distrik';
+  }
+
+  @override
+  String get districtSearchHint => 'Cari distrik';
+
+  @override
+  String get provinceCentre => 'Ibu kota provinsi';
+
+  @override
+  String get cityCentre => 'Pusat kota';
+
+  @override
+  String get nearbyCities => 'Di wilayahmu';
+
+  @override
+  String noDistrictFound(String query) {
+    return 'Tidak ada yang cocok dengan \"$query\".';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Pegang ponselmu mendatar dan berputarlah perlahan sampai Ka\'bah mencapai penanda di atas. Ponsel bergetar lembut saat kamu menghadap kiblat.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Putar $degrees° ke kanan';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Putar $degrees° ke kiri';
+  }
+
+  @override
+  String get qiblaAligned => 'Kamu menghadap kiblat';
+
+  @override
+  String get qiblaWaiting => 'Menyalakan kompas…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Kiblat $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Kalibrasi kompas: gerakkan ponselmu membentuk angka 8 beberapa kali.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Mungkin ada logam atau magnet di dekatmu (casing, meja, mobil). Menjauhlah sedikit.';
+
+  @override
+  String get qiblaHoldFlat => 'Pegang ponselmu mendatar.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Deklinasi magnetik di sini ($degrees°) sudah diperhitungkan.';
+  }
+
+  @override
+  String get holyThreeMonths => 'Awal tiga bulan mulia';
+
+  @override
+  String get holyRegaip => 'Malam Raghaib';
+
+  @override
+  String get holyMirac => 'Malam Isra Mi\'raj';
+
+  @override
+  String get holyBerat => 'Malam Nisfu Syakban';
+
+  @override
+  String get holyRamadanStart => 'Hari pertama Ramadan';
+
+  @override
+  String get holyQadr => 'Lailatul Qadar';
+
+  @override
+  String get holyEidFitr => 'Idulfitri';
+
+  @override
+  String get holyEidAdha => 'Iduladha';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Tahun Baru Islam $year';
+  }
+
+  @override
+  String get holyAshura => 'Hari Asyura';
+
+  @override
+  String get holyMawlid => 'Malam Maulid Nabi';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Malam ini: $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Besok: $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Semoga malam ini penuh berkah dan doamu dikabulkan.';
+
+  @override
+  String get holyQadrBody =>
+      'Lebih baik dari seribu bulan. Semoga doamu dikabulkan.';
+
+  @override
+  String get holyEidBody => 'Selamat hari raya, mohon maaf lahir dan batin.';
+
+  @override
+  String get holyRamadanBody => 'Sahur pertama malam ini. Marhaban ya Ramadan!';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Rajab, Syakban, dan Ramadan: semoga penuh berkah.';
+
+  @override
+  String get holyDayBody => 'Semoga membawa kebaikan.';
+
+  @override
+  String get fridayTitle => 'Jumat Berkah';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Dzuhur pukul $time ($city): saat yang baik untuk bersiap sholat Jumat.';
+  }
+
+  @override
+  String get channelHolyDays => 'Hari besar dan Jumat';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Malam mulia, hari raya, dan pengingat Jumat';
+
+  @override
+  String get holyDaysTitle => 'Hari besar Islam';
+
+  @override
+  String get holyDaysSubtitle => 'Malam mulia, hari raya, Tahun Baru Islam';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lagi',
+      one: 'Besok',
+      zero: 'Hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Malam ini';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date, malam';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Tanggal menurut kalender keagamaan Diyanet (Kepresidenan Urusan Agama Turki). Pengumuman setempat bisa berbeda sehari.';
+
+  @override
+  String get holyDaysEmpty =>
+      'Itu saja di kalender saat ini. Pembaruan akan membawa tahun berikutnya.';
+
+  @override
+  String get holyDaysNotify => 'Ingatkan malam mulia dan hari raya';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Sebelum Maghrib di malam mulia; sehari sebelum hari raya atau hari besar';
+
+  @override
+  String get fridayNotify => 'Pengingat Jumat';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Setiap Jumat, $minutes menit sebelum Dzuhur';
+  }
+
+  @override
+  String get holyDaysAll => 'Semua hari besar';
 }

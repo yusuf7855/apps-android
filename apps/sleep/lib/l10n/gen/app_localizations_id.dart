@@ -261,6 +261,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get deleteNight => 'Hapus malam';
 
   @override
+  String get discardChangesTitle => 'Buang perubahan?';
+
+  @override
+  String get discardBody => 'Yang kamu isi tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
+  String get discardNewNightTitle => 'Buang malam ini?';
+
+  @override
   String get deleteNightTitle => 'Hapus malam ini?';
 
   @override
@@ -455,6 +470,26 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String morningNudgeSub(String time) {
     return 'Pukul $time jika tadi malam belum dicatat';
+  }
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini nonaktif';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
   }
 
   @override

@@ -428,4 +428,29 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Tanpa iklan';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Peringatan puasa butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima peringatan puasa, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima peringatan puasa, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Puasa dimulai. Notifikasi nonaktif, jadi tidak ada peringatan pukul $time.';
+  }
 }

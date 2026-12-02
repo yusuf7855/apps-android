@@ -289,7 +289,7 @@ class _Row extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: Space.xs),
       padding: EdgeInsets.symmetric(
-        horizontal: Space.sm,
+        horizontal: small ? Space.xs : Space.sm,
         vertical: small ? 6 : 8,
       ),
       decoration: BoxDecoration(
@@ -314,13 +314,18 @@ class _Row extends StatelessWidget {
                   // The seven narrow month columns shrink a long word
                   // rather than cut it ("Maghrib", "10 mer."); the wider
                   // imsakiye titles may wrap ("Suhoor ends"), cells never.
+                  // A little air on each side, so neighbours never touch
+                  // on a narrow phone ("İmsakGüneş").
                   child: small
-                      ? FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: i == 0
-                              ? AlignmentDirectional.centerStart
-                              : Alignment.center,
-                          child: Text(cells[i], maxLines: 1, style: style),
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: i == 0
+                                ? AlignmentDirectional.centerStart
+                                : Alignment.center,
+                            child: Text(cells[i], maxLines: 1, style: style),
+                          ),
                         )
                       : Text(
                           cells[i],

@@ -111,6 +111,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get customTargetHint => 'De 1 a 9999';
 
   @override
+  String get numberTooLow => 'Precisa ser pelo menos 1';
+
+  @override
+  String numberTooHigh(String max) {
+    return 'No máximo $max';
+  }
+
+  @override
   String get guidedShort => 'Após a oração';
 
   @override
@@ -219,6 +227,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dhikrDeleted => 'Dhikr excluído';
 
   @override
+  String get undo => 'Desfazer';
+
+  @override
   String get statsTitle => 'Estatísticas';
 
   @override
@@ -316,8 +327,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themesTitle => 'Temas do tasbih';
 
   @override
-  String get themesBody =>
-      'Claro e escuro seguem o seu celular. Os temas de contas vêm com o Premium.';
+  String get themesBody => 'Claro e escuro seguem o seu celular.';
+
+  @override
+  String get themesPremiumNote => 'Os temas de contas vêm com o Premium.';
 
   @override
   String get themeInUse => 'Em uso';
@@ -368,6 +381,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reminderTime => 'Horário do lembrete';
+
+  @override
+  String get reminderBlocked => 'As notificações deste app estão bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'O lembrete precisa de notificações. Permita quando o celular perguntar.';
+
+  @override
+  String get notificationsOffTitle => 'Notificações desativadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Configurações › Apps › $app › Notificações.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Seu celular não vai perguntar de novo. Para receber o lembrete, permita as notificações em Ajustes › $app › Notificações.';
+  }
 
   @override
   String get reminderTitle => 'Tasbih';

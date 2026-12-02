@@ -174,6 +174,12 @@ abstract class CoreLocalizations {
   /// **'Try again'**
   String get commonRetry;
 
+  /// Button that opens the system settings for this app (e.g. to allow notifications).
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get commonOpenSettings;
+
   /// No description provided for @commonCopy.
   ///
   /// In en, this message translates to:

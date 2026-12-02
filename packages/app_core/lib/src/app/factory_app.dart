@@ -8,6 +8,7 @@ import '../config/app_config.dart';
 import '../l10n/gen/core_localizations.dart';
 import '../providers.dart';
 import '../theme/app_theme.dart';
+import '../widgets/status_bar_scrim.dart';
 import 'router.dart';
 
 /// Root widget shared by every app: theme, localization, routing and app
@@ -75,6 +76,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
     final sessions = ref.read(sessionTrackerProvider).sessionCount;
     if (every <= 0 || sessions <= 1 || sessions % every != 0) return;
     if (ref.read(premiumProvider)) return;
+    if (!ref.read(premiumAvailableProvider)) return;
     if (!ref.read(purchaseServiceProvider).isAvailable) return;
     ref.read(routerProvider).push('/paywall?source=launch');
   }
@@ -130,7 +132,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
       ),
       themeMode: settings.themeMode,
       themeAnimationDuration: const Duration(milliseconds: 350),
-      locale: settings.locale,
+      locale: ref.watch(preferredLocaleProvider),
       supportedLocales: widget.effectiveLocales(config),
       localizationsDelegates: [
         ...widget.localizationsDelegates,
@@ -150,12 +152,7 @@ class _FactoryAppState extends ConsumerState<FactoryApp>
         final media = MediaQuery.of(context);
         final dark = Theme.of(context).brightness == Brightness.dark;
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
-              .copyWith(
-                statusBarColor: Colors.transparent,
-                systemNavigationBarColor: Colors.transparent,
-                systemNavigationBarContrastEnforced: false,
-              ),
+          value: statusBarStyleFor(dark ? Brightness.dark : Brightness.light),
           child: MediaQuery(
             data: media.copyWith(
               textScaler: media.textScaler.clamp(maxScaleFactor: 1.35),

@@ -270,6 +270,18 @@ abstract class AppLocalizations {
   /// **'1 to 9999'**
   String get customTargetHint;
 
+  /// No description provided for @numberTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least 1'**
+  String get numberTooLow;
+
+  /// No description provided for @numberTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max}'**
+  String numberTooHigh(String max);
+
   /// No description provided for @guidedShort.
   ///
   /// In en, this message translates to:
@@ -444,6 +456,12 @@ abstract class AppLocalizations {
   /// **'Dhikr deleted'**
   String get dhikrDeleted;
 
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
   /// No description provided for @statsTitle.
   ///
   /// In en, this message translates to:
@@ -591,8 +609,14 @@ abstract class AppLocalizations {
   /// No description provided for @themesBody.
   ///
   /// In en, this message translates to:
-  /// **'Light and dark follow your phone. The bead themes come with Premium.'**
+  /// **'Light and dark follow your phone.'**
   String get themesBody;
+
+  /// No description provided for @themesPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The bead themes come with Premium.'**
+  String get themesPremiumNote;
 
   /// No description provided for @themeInUse.
   ///
@@ -689,6 +713,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder time'**
   String get reminderTime;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this app'**
+  String get reminderBlocked;
+
+  /// No description provided for @reminderNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder needs notifications. Allow them when your phone asks.'**
+  String get reminderNeedsPermission;
+
+  /// No description provided for @notificationsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOffTitle;
+
+  /// No description provided for @notificationsOffAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › {app} › Notifications.'**
+  String notificationsOffAndroid(String app);
+
+  /// No description provided for @notificationsOffIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › {app} › Notifications.'**
+  String notificationsOffIos(String app);
 
   /// No description provided for @reminderTitle.
   ///

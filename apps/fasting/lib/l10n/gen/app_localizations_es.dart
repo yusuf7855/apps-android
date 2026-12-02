@@ -429,4 +429,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Sin anuncios';
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Los avisos de ayuno necesitan notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir los avisos de ayuno, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir los avisos de ayuno, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Ayuno iniciado. Las notificaciones están desactivadas, así que no habrá aviso a las $time.';
+  }
 }

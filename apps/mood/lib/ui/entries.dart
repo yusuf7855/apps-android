@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,7 @@ import 'mood_face.dart';
 import 'mood_picker.dart';
 import 'mood_style.dart';
 import 'tags.dart';
+import 'widgets.dart';
 
 /// One check-in in a list: face, mood, time, activities and note.
 class EntryTile extends ConsumerWidget {
@@ -130,12 +132,15 @@ final class EntryDeleted extends EntryEdit {
 }
 
 /// Edits a check-in (mood, time, activities, note) or deletes it with undo.
+/// From inside another sheet, [onDeleted] shows the undo there instead (a
+/// toast would be hidden under that sheet).
 Future<void> editEntry(
   BuildContext context,
   WidgetRef ref,
-  MoodEntry entry,
-) async {
-  final result = await showAppSheet<EntryEdit>(
+  MoodEntry entry, {
+  ValueChanged<MoodEntry>? onDeleted,
+}) async {
+  final result = await showEditorSheet<EntryEdit>(
     context,
     builder: (_) => EntrySheet(entry: entry, day: entry.at),
   );
@@ -150,10 +155,19 @@ Future<void> editEntry(
         'tag_count': edited.tags.length,
       });
       await repo.save(edited);
-      if (context.mounted) showToast(context, l10n.entryUpdated);
+      if (context.mounted) showConfirmation(context, l10n.entryUpdated);
+    case EntryDeleted() when onDeleted != null:
+      await _remove(ref, entry);
+      onDeleted(entry);
     case EntryDeleted():
       await deleteEntryWithUndo(context, ref, entry);
   }
+}
+
+Future<void> _remove(WidgetRef ref, MoodEntry entry) async {
+  ref.track('entry_deleted');
+  await ref.read(moodRepositoryProvider).remove(entry.id);
+  Haptics.light();
 }
 
 Future<void> deleteEntryWithUndo(
@@ -163,9 +177,7 @@ Future<void> deleteEntryWithUndo(
 ) async {
   final l10n = AppLocalizations.of(context);
   final repo = ref.read(moodRepositoryProvider);
-  ref.track('entry_deleted');
-  await repo.remove(entry.id);
-  Haptics.light();
+  await _remove(ref, entry);
   if (!context.mounted) return;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -187,7 +199,7 @@ Future<void> addEntryOn(
   WidgetRef ref,
   DateTime day,
 ) async {
-  final result = await showAppSheet<EntryEdit>(
+  final result = await showEditorSheet<EntryEdit>(
     context,
     builder: (_) => EntrySheet(day: day),
   );
@@ -201,7 +213,7 @@ Future<void> addEntryOn(
   });
   Haptics.success();
   if (context.mounted) {
-    showToast(context, AppLocalizations.of(context).entrySaved);
+    showConfirmation(context, AppLocalizations.of(context).entrySaved);
   }
 }
 
@@ -222,6 +234,37 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
   late final _note = TextEditingController(text: widget.entry?.note ?? '');
   late DateTime _at = widget.entry?.at ?? _defaultTime();
   int _pulse = 0;
+
+  /// Whether closing now would lose something: anything picked or typed
+  /// for a new check-in, any change to one being edited.
+  bool get _dirty {
+    final e = widget.entry;
+    final note = _note.text.trim();
+    if (e == null) return _mood != null || _tags.isNotEmpty || note.isNotEmpty;
+    return _mood != e.mood ||
+        !listEquals(_tags, e.tags) ||
+        note != e.note.trim() ||
+        _at != e.at;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Typing can make the sheet dirty: rebuild so back asks first.
+    _note.addListener(_noteChanged);
+  }
+
+  bool _wasDirty = false;
+
+  void _noteChanged() {
+    if (_dirty != _wasDirty) setState(() {});
+  }
+
+  /// Back or a tap outside with something unsaved: asks first.
+  Future<void> _confirmLeave() async {
+    final discard = await confirmDiscard(context, isNew: widget.entry == null);
+    if (discard && mounted) Navigator.of(context).pop();
+  }
 
   DateTime _defaultTime() {
     final now = DateTime.now();
@@ -273,103 +316,110 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
     final core = CoreLocalizations.of(context);
     final theme = Theme.of(context);
     final date = DateFormat.yMMMMEEEEd(localeTag(context)).format(_at);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              widget.entry == null ? l10n.newEntryTitle : l10n.editEntryTitle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge,
-            ),
-            Text(
-              date,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+    final dirty = _wasDirty = _dirty;
+    return PopScope<EntryEdit>(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                widget.entry == null ? l10n.newEntryTitle : l10n.editEntryTitle,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge,
               ),
-            ),
-            const Gap(Space.md),
-            MoodPicker(
-              selected: _mood,
-              faceSize: 46,
-              pulseKey: _pulse,
-              onSelected: (m) {
-                Haptics.medium();
-                setState(() {
-                  _mood = m.value;
-                  _pulse++;
-                });
-              },
-            ),
-            const Gap(Space.sm),
-            Center(
-              child: ActionChip(
-                avatar: const Icon(Icons.schedule_rounded, size: 18),
-                label: Text('${l10n.time} · ${formatTime(context, _at)}'),
-                onPressed: _pickTime,
+              Text(
+                date,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            if (_future)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
-                child: Text(
-                  l10n.errorFuture,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
+              const Gap(Space.md),
+              MoodPicker(
+                selected: _mood,
+                faceSize: 46,
+                pulseKey: _pulse,
+                onSelected: (m) {
+                  Haptics.medium();
+                  setState(() {
+                    _mood = m.value;
+                    _pulse++;
+                  });
+                },
+              ),
+              const Gap(Space.sm),
+              Center(
+                child: ActionChip(
+                  avatar: const Icon(Icons.schedule_rounded, size: 18),
+                  label: Text('${l10n.time} · ${formatTime(context, _at)}'),
+                  onPressed: _pickTime,
+                ),
+              ),
+              if (_future)
+                Padding(
+                  padding: const EdgeInsets.only(top: Space.xs),
+                  child: Text(
+                    l10n.errorFuture,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
                   ),
                 ),
+              SectionHeader(l10n.tagsTitle),
+              TagWrap(
+                selected: _tags,
+                onToggle: (id) => setState(() {
+                  _tags = _tags.contains(id)
+                      ? [
+                          for (final t in _tags)
+                            if (t != id) t,
+                        ]
+                      : [..._tags, id];
+                }),
+                onAdd: () async {
+                  final id = await createCustomTag(context, ref);
+                  if (id != null && mounted) {
+                    setState(() => _tags = [..._tags, id]);
+                  }
+                },
               ),
-            SectionHeader(l10n.tagsTitle),
-            TagWrap(
-              selected: _tags,
-              onToggle: (id) => setState(() {
-                _tags = _tags.contains(id)
-                    ? [
-                        for (final t in _tags)
-                          if (t != id) t,
-                      ]
-                    : [..._tags, id];
-              }),
-              onAdd: () async {
-                final id = await createCustomTag(context, ref);
-                if (id != null && mounted) {
-                  setState(() => _tags = [..._tags, id]);
-                }
-              },
-            ),
-            const Gap(Space.md),
-            TextField(
-              controller: _note,
-              minLines: 2,
-              maxLines: 5,
-              maxLength: kMaxNoteLength,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(hintText: l10n.noteHint),
-            ),
-            const Gap(Space.sm),
-            GradientButton(
-              label: core.commonSave,
-              icon: Icons.check_rounded,
-              onPressed: _mood == null || _future ? null : _save,
-            ),
-            if (widget.entry != null) ...[
-              const Gap(Space.xs),
-              TextButton.icon(
-                onPressed: () =>
-                    Navigator.of(context).pop(const EntryDeleted()),
-                style: TextButton.styleFrom(
-                  foregroundColor: theme.colorScheme.error,
+              const Gap(Space.md),
+              TextField(
+                controller: _note,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: kMaxNoteLength,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(hintText: l10n.noteHint),
+              ),
+              const Gap(Space.sm),
+              GradientButton(
+                label: core.commonSave,
+                icon: Icons.check_rounded,
+                onPressed: _mood == null || _future ? null : _save,
+              ),
+              if (widget.entry != null) ...[
+                const Gap(Space.xs),
+                TextButton.icon(
+                  onPressed: () =>
+                      Navigator.of(context).pop(const EntryDeleted()),
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  label: Text(l10n.deleteEntry),
                 ),
-                icon: const Icon(Icons.delete_outline_rounded),
-                label: Text(l10n.deleteEntry),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

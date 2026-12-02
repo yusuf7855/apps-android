@@ -4,6 +4,7 @@
 > Metinlerde tıbbi veya ruh sağlığı iddiası yok (teşhis, tedavi, depresyon/kaygı "iyileştirme" vaat edilmez).
 > Uygulama içindeki ve açıklamadaki "tıbbi bir araç değildir" notu mağaza incelemesi için kalmalı.
 > Gizlilik etiketi: günlük içeriği (ruh hali, etkinlikler, notlar) cihazda kalır; analitik yalnızca içeriksiz olay sayıları.
+> Ödeme sistemi (RevenueCat) kurulana kadar uygulamada premium yok: tüm geçmiş ve piksel piksel yıl, "seni ne iyi hissettiriyor" analizi, 90 günlük ve yıllık eğilimler ve sınırsız özel etkinlik herkese açık, reklamlar yerinde. Metinlerde premium/abonelik geçmez; premium açılınca açıklamalara "PREMIUM: …" paragrafı ve abonelik cümlesi geri eklenir (önceki metin git geçmişinde: 55614cc).
 
 ## Türkçe (tr-TR)
 
@@ -23,10 +24,11 @@ Nasıl hissettiğini fark etmek, kendine iyi bakmanın ilk adımı. Hal ile gün
 
 🗓️ RENKLİ TAKVİM
 • Her gün ruh haline göre renklenir
-• Kaydırılabilir ay görünümü ve piksel piksel yılın
+• Tüm geçmişine uzanan kaydırılabilir ay görünümü ve piksel piksel yılın
 
 📈 ÖRÜNTÜLERİNİ GÖR
 • Seri, haftalık grafik, zaman içinde ruh halin, günlere göre ortalama, ruh hali dağılımı
+• 30 günlük, 90 günlük ya da yıllık eğilimler
 • Seni ne iyi hissettiriyor? Her etkinlik varken ve yokken ortalama ruh halin
 
 🏷️ SANA ÖZEL ETKİNLİKLER
@@ -46,11 +48,9 @@ Nasıl hissettiğini fark etmek, kendine iyi bakmanın ilk adımı. Hal ile gün
 • Animasyonlu, modern tasarım; açık ve koyu tema
 • 7 dil: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca ve Endonezce
 
-PREMIUM: tüm geçmişin renkli takvimde ve piksel piksel yıl, "seni ne iyi hissettiriyor" analizi, 90 günlük ve yıllık eğilimler, sınırsız özel etkinlik, reklamsız kullanım.
-
 Hal kişisel bir günlüktür; tıbbi bir araç değildir, teşhis veya tedavi sunmaz. Zor zamanlar geçiriyorsan lütfen güvendiğin biriyle ya da bir sağlık uzmanıyla konuş.
 
-Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsin. Koşullar: https://api.187-77-66-202.sslip.io/terms/mood · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/mood
+Koşullar: https://api.187-77-66-202.sslip.io/terms/mood · Gizlilik: https://api.187-77-66-202.sslip.io/privacy/mood
 
 **Ekran görüntüsü başlıkları:**
 1. Nasıl hissettiğini tek dokunuşla kaydet 🙂
@@ -72,17 +72,15 @@ Abonelikler otomatik yenilenir; dönem bitiminden 24 saat önce iptal edebilirsi
 Noticing how you feel is the first step to taking care of yourself. Hue lets you check in with your mood in seconds, add what you did, and over time see what lifts you up.
 
 🙂 ONE-TAP CHECK-IN — tap one of five friendly faces and it is saved; add activities (slept well, exercise, friends, nature…) and a short note if you like; several check-ins a day, the day's mood is their average; catch up on missed days, edit or delete entries.
-🗓️ YOUR DAYS IN COLOR — every day colored by mood; a swipeable month view and your year in pixels.
-📈 SEE YOUR PATTERNS — streaks, this week, mood over time, by weekday, mood mix; what lifts your mood: your average with and without each activity.
+🗓️ YOUR DAYS IN COLOR — every day colored by mood; a swipeable month view that goes back through your whole history, and your year in pixels.
+📈 SEE YOUR PATTERNS — streaks, this week, mood over time (30 days, 90 days or a year), by weekday, mood mix; what lifts your mood: your average with and without each activity.
 🏷️ YOUR ACTIVITIES — 14 built in, hide the ones you don't need, add your own with an emoji.
 🔔 GENTLE REMINDER — one nudge a day at the time you choose, skipped when you already checked in; small celebrations for streak milestones.
 🔒 PRIVATE BY DESIGN — no account, your journal stays on your device; your moods, activities and notes are never sent to analytics; move everything to a new phone with an encrypted backup code.
 
-PREMIUM: your full history in color and the year in pixels, "what lifts your mood", 90-day and yearly trends, unlimited custom activities, no ads.
-
 Hue is a personal journal, not a medical or mental-health tool, and does not diagnose or treat anything. If you're struggling, please reach out to someone you trust or a health professional.
 
-Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Terms: https://api.187-77-66-202.sslip.io/terms/mood · Privacy: https://api.187-77-66-202.sslip.io/privacy/mood
+Terms: https://api.187-77-66-202.sslip.io/terms/mood · Privacy: https://api.187-77-66-202.sslip.io/privacy/mood
 
 **Screenshot captions:**
 1. Check in with one tap 🙂
@@ -111,10 +109,11 @@ Darte cuenta de cómo te sientes es el primer paso para cuidarte. Con Hue regist
 
 🗓️ TUS DÍAS EN COLOR
 • Cada día se colorea según tu estado de ánimo
-• Vista mensual que puedes deslizar y tu año en píxeles
+• Vista mensual que puedes deslizar por todo tu historial y tu año en píxeles
 
 📈 DESCUBRE TUS PATRONES
 • Racha, esta semana, tu ánimo a lo largo del tiempo, por día de la semana y reparto de ánimos
+• Tendencias de 30 días, 90 días o un año
 • Qué te sube el ánimo: tu promedio con y sin cada actividad
 
 🏷️ TUS ACTIVIDADES
@@ -136,11 +135,9 @@ Darte cuenta de cómo te sientes es el primer paso para cuidarte. Con Hue regist
 
 De los días de más felicidad a los más grises, todos cuentan. Regálate un momento al día de bienestar y autocuidado: anota tus emociones, cómo dormiste o qué te causó estrés, y mira cómo tu calendario se llena de color.
 
-PREMIUM: todo tu historial en color y el año en píxeles, «Qué te sube el ánimo», tendencias de 90 días y anuales, actividades personalizadas ilimitadas, sin anuncios.
-
 Hue es un diario personal, no una herramienta médica ni de salud mental, y no diagnostica ni trata nada. Si estás pasando por un momento difícil, habla con alguien de confianza o con un profesional de la salud.
 
-Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. Términos: https://api.187-77-66-202.sslip.io/terms/mood · Privacidad: https://api.187-77-66-202.sslip.io/privacy/mood
+Términos: https://api.187-77-66-202.sslip.io/terms/mood · Privacidad: https://api.187-77-66-202.sslip.io/privacy/mood
 
 ---
 
@@ -162,10 +159,11 @@ Perceber como você se sente é o primeiro passo para se cuidar. Com o Hue, voc�
 
 🗓️ SEUS DIAS EM CORES
 • Cada dia ganha a cor do seu humor
-• Calendário mensal para deslizar e seu ano em pixels
+• Calendário mensal para deslizar por todo o seu histórico e seu ano em pixels
 
 📈 DESCUBRA SEUS PADRÕES
 • Sequência, esta semana, humor ao longo do tempo, por dia da semana e mistura de humores
+• Tendências de 30 dias, 90 dias ou um ano
 • O que melhora seu humor: sua média com e sem cada atividade
 
 🏷️ SUAS ATIVIDADES
@@ -187,11 +185,9 @@ Perceber como você se sente é o primeiro passo para se cuidar. Com o Hue, voc�
 
 Dos dias de felicidade aos mais cinzentos, todos contam. Reserve um minutinho por dia para o seu bem-estar e autocuidado: registre seus sentimentos, como foi seu sono ou o que trouxe estresse, e veja seu calendário ganhar cor.
 
-PREMIUM: todo o histórico em cores e o ano em pixels, "O que melhora seu humor", tendências de 90 dias e anuais, atividades personalizadas ilimitadas, sem anúncios.
-
 O Hue é um diário pessoal, não uma ferramenta médica ou de saúde mental, e não diagnostica nem trata nada. Se você estiver passando por um momento difícil, procure alguém de confiança ou um profissional de saúde.
 
-As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Termos: https://api.187-77-66-202.sslip.io/terms/mood · Privacidade: https://api.187-77-66-202.sslip.io/privacy/mood
+Termos: https://api.187-77-66-202.sslip.io/terms/mood · Privacidade: https://api.187-77-66-202.sslip.io/privacy/mood
 
 ---
 
@@ -213,10 +209,11 @@ Wahrzunehmen, wie es dir geht, ist der erste Schritt, gut für dich zu sorgen. M
 
 🗓️ DEINE TAGE IN FARBE
 • Jeder Tag leuchtet in der Farbe deiner Stimmung
-• Monatskalender zum Wischen und dein Jahr in Pixeln
+• Monatskalender zum Wischen durch deinen ganzen Verlauf und dein Jahr in Pixeln
 
 📈 ERKENNE DEINE MUSTER
 • Serie, diese Woche, Stimmung im Verlauf, nach Wochentag und dein Stimmungsmix
+• Trends über 30 Tage, 90 Tage oder ein Jahr
 • Was deine Stimmung hebt: dein Durchschnitt mit und ohne jede Aktivität
 
 🏷️ DEINE AKTIVITÄTEN
@@ -238,11 +235,9 @@ Wahrzunehmen, wie es dir geht, ist der erste Schritt, gut für dich zu sorgen. M
 
 Ein kleiner Moment Achtsamkeit und Selbstfürsorge am Tag: Halte deine Gefühle und Emotionen fest, notiere, wie du geschlafen hast oder was dir Stress gemacht hat, und sieh zu, wie dein Kalender immer bunter wird.
 
-PREMIUM: Dein ganzer Verlauf in Farbe und das Jahr in Pixeln, „Was deine Stimmung hebt“, 90-Tage- und Jahrestrends, unbegrenzt eigene Aktivitäten, keine Werbung.
-
 Hue ist ein persönliches Tagebuch, kein medizinisches Hilfsmittel und kein Werkzeug für die psychische Gesundheit; es stellt keine Diagnosen und behandelt nichts. Wenn es dir gerade schwerfällt, wende dich bitte an einen Menschen, dem du vertraust, oder an eine medizinische Fachperson.
 
-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/mood · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/mood
+Nutzungsbedingungen: https://api.187-77-66-202.sslip.io/terms/mood · Datenschutz: https://api.187-77-66-202.sslip.io/privacy/mood
 
 ---
 
@@ -264,10 +259,11 @@ Prendre conscience de ce que tu ressens, c’est le premier pas pour prendre soi
 
 🗓️ TES JOURS EN COULEUR
 • Chaque jour prend la couleur de ton humeur
-• Une vue mensuelle à faire défiler et ton année en pixels
+• Une vue mensuelle à faire défiler sur tout ton historique et ton année en pixels
 
 📈 REPÈRE TES TENDANCES
 • Série, cette semaine, ton humeur dans le temps, par jour de la semaine et la répartition de tes humeurs
+• Tendances sur 30 jours, 90 jours ou un an
 • Ce qui te remonte le moral : ta moyenne avec et sans chaque activité
 
 🏷️ TES ACTIVITÉS
@@ -289,11 +285,9 @@ Prendre conscience de ce que tu ressens, c’est le premier pas pour prendre soi
 
 Un petit moment de bien-être chaque jour : note tes émotions et tes sentiments, ton sommeil, ton stress ou un instant de gratitude, et regarde ton calendrier se colorer.
 
-PREMIUM : tout ton historique en couleur et l’année en pixels, « Ce qui te remonte le moral », tendances sur 90 jours et sur l’année, activités personnalisées illimitées, aucune pub.
-
 Hue est un journal personnel, pas un outil médical ni de santé mentale : il ne pose aucun diagnostic et ne soigne rien. Si tu traverses une période difficile, parles-en à une personne de confiance ou à un professionnel de santé.
 
-Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/mood · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/mood
+Conditions d’utilisation : https://api.187-77-66-202.sslip.io/terms/mood · Confidentialité : https://api.187-77-66-202.sslip.io/privacy/mood
 
 ---
 
@@ -315,10 +309,11 @@ Menyadari apa yang kamu rasakan adalah langkah pertama untuk merawat diri. Denga
 
 🗓️ HARI-HARIMU BERWARNA
 • Setiap hari diberi warna sesuai suasana hatimu
-• Kalender bulanan yang bisa digeser dan setahunmu dalam piksel
+• Kalender bulanan yang bisa digeser sampai ke seluruh riwayatmu, dan setahunmu dalam piksel
 
 📈 LIHAT POLAMU
 • Runtunan, minggu ini, suasana hati dari waktu ke waktu, per hari, dan sebaran suasana hati
+• Tren 30 hari, 90 hari, atau setahun
 • Yang membuatmu lebih baik: rata-rata suasana hatimu dengan dan tanpa setiap aktivitas
 
 🏷️ AKTIVITASMU SENDIRI
@@ -340,8 +335,6 @@ Menyadari apa yang kamu rasakan adalah langkah pertama untuk merawat diri. Denga
 
 Dari hari yang bahagia sampai hari yang berat, semuanya berarti. Luangkan sebentar setiap hari untuk mencatat perasaan dan emosimu, tidurmu, atau apa yang bikin stres, lalu lihat kalendermu jadi penuh warna.
 
-PREMIUM: seluruh riwayat dalam kalender berwarna dan setahun dalam piksel, "Yang membuatmu lebih baik", tren 90 hari dan tahunan, aktivitas kustom tanpa batas, tanpa iklan.
-
 Hue adalah jurnal pribadi, bukan alat medis atau alat kesehatan mental, dan tidak mendiagnosis atau mengobati apa pun. Jika kamu sedang melewati masa sulit, bicarakan dengan orang yang kamu percaya atau tenaga kesehatan profesional.
 
-Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Ketentuan: https://api.187-77-66-202.sslip.io/terms/mood · Privasi: https://api.187-77-66-202.sslip.io/privacy/mood
+Ketentuan: https://api.187-77-66-202.sslip.io/terms/mood · Privasi: https://api.187-77-66-202.sslip.io/privacy/mood

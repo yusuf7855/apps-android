@@ -93,5 +93,7 @@
 	<string>Your location is used once, approximately, to find your city for its prayer times. It is not stored or shared.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Your location is used once, approximately, to find your city for its prayer times. It is not stored or shared.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>The Qibla compass reads the phone's compass and motion sensors. Nothing is stored or shared.</string>
 </dict>
 </plist>

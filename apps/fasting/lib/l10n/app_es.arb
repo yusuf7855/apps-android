@@ -282,5 +282,11 @@
   "paywallF1": "Todos los planes: 18:6, 20:4 y OMAD",
   "paywallF2": "Horas de ayuno personalizadas",
   "paywallF3": "Historial y estadísticas completos",
-  "paywallF4": "Sin anuncios"
+  "paywallF4": "Sin anuncios",
+  "reminderBlocked": "Las notificaciones de esta app están bloqueadas",
+  "reminderNeedsPermission": "Los avisos de ayuno necesitan notificaciones. Permítelas cuando tu teléfono pregunte.",
+  "notificationsOffTitle": "Las notificaciones están desactivadas",
+  "notificationsOffAndroid": "Tu teléfono ya no volverá a preguntar. Para recibir los avisos de ayuno, permite las notificaciones en Ajustes › Aplicaciones › {app} › Notificaciones.",
+  "notificationsOffIos": "Tu teléfono ya no volverá a preguntar. Para recibir los avisos de ayuno, permite las notificaciones en Ajustes › {app} › Notificaciones.",
+  "fastStartedNoAlerts": "Ayuno iniciado. Las notificaciones están desactivadas, así que no habrá aviso a las {time}."
 }

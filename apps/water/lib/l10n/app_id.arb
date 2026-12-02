@@ -135,5 +135,12 @@
   "paywallF3": "Riwayat lengkap & tren",
   "paywallF4": "Dukung pengembang independen",
   "quickAddHint": "Tekan lama gelas untuk mengubah ukurannya",
-  "paywallF5": "Ukuran gelas pilihanmu"
+  "paywallF5": "Ukuran gelas pilihanmu",
+  "reminderBlocked": "Notifikasi untuk aplikasi ini diblokir",
+  "reminderNeedsPermission": "Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.",
+  "notificationsOffTitle": "Notifikasi nonaktif",
+  "notificationsOffAndroid": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › {app} › Notifikasi.",
+  "notificationsOffIos": "Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › {app} › Notifikasi.",
+  "reminderWindowInvalid": "Waktu mulai harus sebelum waktu selesai.",
+  "entryTimeFuture": "Jam itu belum tiba."
 }

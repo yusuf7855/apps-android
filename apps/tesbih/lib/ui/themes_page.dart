@@ -8,6 +8,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'format.dart';
 import 'palette_theme.dart';
+import 'widgets.dart';
 
 /// The looks: the free rose-gold one and the premium bead themes, each
 /// previewed in the current brightness.
@@ -19,7 +20,7 @@ class ThemesPage extends ConsumerWidget {
     WidgetRef ref,
     TesbihPalette p,
   ) async {
-    if (!p.free && !ref.read(premiumProvider)) {
+    if (!p.free && !ref.read(premiumUnlockedProvider)) {
       ref.track('theme_locked', {'theme': p.name});
       await context.push('/paywall?source=themes');
       return;
@@ -35,7 +36,7 @@ class ThemesPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final current = ref.watch(paletteProvider);
-    final premium = ref.watch(premiumProvider);
+    final premium = ref.watch(premiumUnlockedProvider);
     return AppPage(
       title: l10n.themesTitle,
       leading: CircleIconButton(
@@ -52,7 +53,12 @@ class ThemesPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  l10n.themesBody,
+                  // "…come with Premium" only where premium can be bought
+                  // and isn't owned (no payments: every theme is open).
+                  ref.watch(premiumAvailableProvider) &&
+                          !ref.watch(premiumProvider)
+                      ? '${l10n.themesBody} ${l10n.themesPremiumNote}'
+                      : l10n.themesBody,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -138,7 +144,7 @@ class _PaletteCard extends StatelessWidget {
                   ),
                 ),
                 child: Center(
-                  child: ProgressRing(
+                  child: PercentRing(
                     progress: 0.7,
                     size: 72,
                     stroke: 8,
@@ -176,7 +182,7 @@ class _PaletteCard extends StatelessWidget {
             ),
             if (selected)
               Text(l10n.themeInUse, style: theme.textTheme.bodySmall)
-            else if (!palette.free)
+            else if (locked)
               const Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: PremiumBadge(),

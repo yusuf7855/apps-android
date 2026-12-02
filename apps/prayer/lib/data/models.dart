@@ -31,6 +31,9 @@ class NotificationPrefs {
     this.sahurMinutes = 45,
     this.iftar = true,
     this.eid = true,
+    this.holyDays = true,
+    this.friday = false,
+    this.fridayMinutes = 60,
   });
 
   /// Notification when the time comes, per time.
@@ -58,6 +61,14 @@ class NotificationPrefs {
   /// A greeting on the first morning of Eid.
   final bool eid;
 
+  /// Holy nights and days (Diyanet's calendar): "tonight" before Maghrib
+  /// of a kandil, "tomorrow" the evening before an Eid or holy day.
+  final bool holyDays;
+
+  /// On Fridays, a reminder [fridayMinutes] before Dhuhr (Cuma namazı).
+  final bool friday;
+  final int fridayMinutes;
+
   bool isOn(Prayer p) => atTime[p] ?? false;
 
   int preAlertOf(Prayer p) => preAlert[p] ?? 0;
@@ -73,6 +84,9 @@ class NotificationPrefs {
     int? sahurMinutes,
     bool? iftar,
     bool? eid,
+    bool? holyDays,
+    bool? friday,
+    int? fridayMinutes,
   }) => NotificationPrefs(
     atTime: atTime ?? this.atTime,
     preAlert: preAlert ?? this.preAlert,
@@ -84,6 +98,9 @@ class NotificationPrefs {
     sahurMinutes: sahurMinutes ?? this.sahurMinutes,
     iftar: iftar ?? this.iftar,
     eid: eid ?? this.eid,
+    holyDays: holyDays ?? this.holyDays,
+    friday: friday ?? this.friday,
+    fridayMinutes: fridayMinutes ?? this.fridayMinutes,
   );
 
   NotificationPrefs withAtTime(Prayer p, bool on) =>
@@ -104,6 +121,9 @@ class NotificationPrefs {
     'sahurMinutes': sahurMinutes,
     'iftar': iftar,
     'eid': eid,
+    'holyDays': holyDays,
+    'friday': friday,
+    'fridayMinutes': fridayMinutes,
   };
 
   factory NotificationPrefs.fromMap(Map<String, Object?> map) {
@@ -136,6 +156,13 @@ class NotificationPrefs {
           .clamp(10, 120),
       iftar: map['iftar'] as bool? ?? d.iftar,
       eid: map['eid'] as bool? ?? d.eid,
+      holyDays: map['holyDays'] as bool? ?? d.holyDays,
+      friday: map['friday'] as bool? ?? d.friday,
+      fridayMinutes:
+          ((map['fridayMinutes'] as num?)?.toInt() ?? d.fridayMinutes).clamp(
+            15,
+            120,
+          ),
     );
   }
 
@@ -152,7 +179,10 @@ class NotificationPrefs {
       other.sahur == sahur &&
       other.sahurMinutes == sahurMinutes &&
       other.iftar == iftar &&
-      other.eid == eid;
+      other.eid == eid &&
+      other.holyDays == holyDays &&
+      other.friday == friday &&
+      other.fridayMinutes == fridayMinutes;
 
   @override
   int get hashCode => Object.hash(
@@ -166,6 +196,9 @@ class NotificationPrefs {
     sahurMinutes,
     iftar,
     eid,
+    holyDays,
+    friday,
+    fridayMinutes,
   );
 }
 

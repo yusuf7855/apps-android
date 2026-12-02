@@ -265,4 +265,31 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Ukuran gelas pilihanmu';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini diblokir';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
+
+  @override
+  String get reminderWindowInvalid =>
+      'Waktu mulai harus sebelum waktu selesai.';
+
+  @override
+  String get entryTimeFuture => 'Jam itu belum tiba.';
 }

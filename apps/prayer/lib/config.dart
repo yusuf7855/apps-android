@@ -8,6 +8,16 @@ import 'state/providers.dart';
 final appConfig = AppConfig(
   appId: 'prayer',
   appName: 'Salah',
+  // As on the home screen (factory.json displayName).
+  appNames: const {
+    'en': 'Salah',
+    'tr': 'Vakit',
+    'id': 'Sholat',
+    'de': 'Gebetszeit',
+    'fr': 'Prière',
+    'es': 'Oración',
+    'pt': 'Oração',
+  },
   seedColor: const Color(0xFF0F766E),
   gradient: const [Color(0xFF0F766E), Color(0xFF312E81)],
   ads: const AdConfig(),
@@ -42,6 +52,9 @@ final appConfig = AppConfig(
   // the first question (notifications are asked once it's chosen).
   showPaywallAfterOnboarding: false,
   askNotificationsInOnboarding: false,
+  // Made for Turkey first: Turkish until the user picks another language
+  // (the onboarding's language pill, or Settings → Dil · Language).
+  defaultLocale: const Locale('tr'),
   onboarding: (context) {
     final l10n = AppLocalizations.of(context);
     return [
@@ -56,7 +69,7 @@ final appConfig = AppConfig(
         body: l10n.onboarding2Body,
       ),
       OnboardingPageData(
-        emoji: '🌙',
+        emoji: '📖',
         title: l10n.onboarding3Title,
         body: l10n.onboarding3Body,
       ),

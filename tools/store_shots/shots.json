@@ -8,7 +8,8 @@
       {"route": "/imsakiye", "theme": "light", "defines": {"DEMO_NOW": "2027-02-20T16:40"}, "scroll": 600, "caption": {"tr": "Ramazan imsakiyesi cebinde", "en": "Your Ramadan timetable", "de": "Dein Ramadan-Kalender", "es": "Tu calendario de Ramadán", "fr": "Ton calendrier du Ramadan", "pt": "Seu calendário do Ramadã", "id": "Jadwal imsakiyah di genggaman"}},
       {"route": "/verse/94:5-6", "theme": "light", "caption": {"tr": "Her gün Kur'an'dan bir ayet", "en": "A verse of the Quran every day", "de": "Jeden Tag ein Vers aus dem Koran", "es": "Cada día una aleya del Corán", "fr": "Chaque jour un verset du Coran", "pt": "Todo dia um versículo do Alcorão", "id": "Setiap hari satu ayat Al-Qur'an"}},
       {"route": "/settings/notifications", "theme": "dark", "caption": {"tr": "Vakit girince nazikçe haber verir", "en": "A gentle reminder at every prayer", "de": "Sanft erinnert zu jedem Gebet", "es": "Un aviso suave en cada oración", "fr": "Un doux rappel à chaque prière", "pt": "Um lembrete suave a cada oração", "id": "Pengingat lembut di setiap sholat"}},
-      {"route": "/qibla", "theme": "light", "caption": {"tr": "Kıble yönü ve Kâbe'ye mesafe", "en": "Qibla direction and distance", "de": "Qibla-Richtung und Entfernung", "es": "Dirección y distancia de la alquibla", "fr": "Direction et distance de la qibla", "pt": "Direção e distância da qibla", "id": "Arah kiblat dan jaraknya"}}
+      {"route": "/qibla", "theme": "light", "caption": {"tr": "Canlı Kıble pusulası 🧭", "en": "A live Qibla compass 🧭", "de": "Live-Qibla-Kompass 🧭", "es": "Brújula de alquibla en vivo 🧭", "fr": "Boussole de qibla en direct 🧭", "pt": "Bússola da qibla ao vivo 🧭", "id": "Kompas kiblat langsung 🧭"}},
+      {"route": "/holy-days", "theme": "dark", "caption": {"tr": "Kandiller ve bayramlar, hiçbirini kaçırma", "en": "Holy nights and Eids, never missed", "de": "Heilige Nächte und Feste im Blick", "es": "Noches sagradas y Eid, siempre a tiempo", "fr": "Nuits saintes et Aïds, rien n'est oublié", "pt": "Noites sagradas e Eids, sem esquecer", "id": "Malam mulia dan hari raya, selalu ingat"}}
     ]
   },
   "habit": {
@@ -19,7 +20,7 @@
       {"route": "/habit/demo-read", "theme": "light", "caption": {"tr": "İlerlemeni ısı haritasında gör", "en": "See your progress on a heatmap", "de": "Dein Fortschritt als Heatmap", "es": "Tu progreso en un mapa de calor", "fr": "Ta progression en carte de chaleur", "pt": "Seu progresso em um mapa de calor", "id": "Lihat kemajuanmu di peta panas"}},
       {"route": "/stats", "theme": "dark", "caption": {"tr": "Haftalık ve aylık istatistikler", "en": "Weekly and monthly insights", "de": "Wochen- und Monatsstatistiken", "es": "Estadísticas semanales y mensuales", "fr": "Statistiques de la semaine et du mois", "pt": "Estatísticas semanais e mensais", "id": "Statistik mingguan dan bulanan"}},
       {"route": "/habit/demo-read/edit", "theme": "light", "caption": {"tr": "Simge, renk ve sıklık senin elinde", "en": "Pick icons, colors and schedule", "de": "Symbole, Farben und Rhythmus wählen", "es": "Elige iconos, colores y frecuencia", "fr": "Choisis icônes, couleurs et rythme", "pt": "Escolha ícones, cores e frequência", "id": "Pilih ikon, warna, dan jadwal"}, "scroll": 1400},
-      {"route": "/settings", "theme": "dark", "caption": {"tr": "Karanlık tema, yedekleme ve fazlası", "en": "Dark mode, backup and more", "de": "Dunkelmodus, Backup und mehr", "es": "Modo oscuro, copia de seguridad y más", "fr": "Mode sombre, sauvegarde et plus", "pt": "Modo escuro, backup e mais", "id": "Mode gelap, cadangan, dan lainnya"}}
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Karanlık tema, yedekleme ve fazlası", "en": "Dark mode, backup and more", "de": "Dunkelmodus, Backup und mehr", "es": "Modo oscuro, copia de seguridad y más", "fr": "Mode sombre, sauvegarde et plus", "pt": "Modo escuro, backup e mais", "id": "Mode gelap, cadangan, dan lainnya"}, "scroll": 1550}
     ]
   },
   "water": {
@@ -28,7 +29,7 @@
       {"route": "/", "theme": "light", "caption": {"tr": "Günde bir dokunuşla daha sağlıklı 💧", "en": "Healthier, one tap at a time 💧", "de": "Gesünder, Schluck für Schluck 💧", "es": "Más sano, un toque a la vez 💧", "fr": "Plus en forme, gorgée après gorgée 💧", "pt": "Mais saúde, um toque de cada vez 💧", "id": "Lebih sehat dengan sekali ketuk 💧"}},
       {"route": "/", "theme": "dark", "caption": {"tr": "Hedefine yaklaşmanı izle", "en": "Watch yourself reach your goal", "de": "Sieh zu, wie du dein Ziel erreichst", "es": "Mira cómo llegas a tu meta", "fr": "Regarde-toi atteindre ton objectif", "pt": "Veja você chegar à sua meta", "id": "Lihat dirimu mencapai target"}},
       {"route": "/history", "theme": "light", "caption": {"tr": "Gelişimini gör", "en": "See how you're doing", "de": "Behalte deinen Verlauf im Blick", "es": "Mira cómo vas", "fr": "Suis tes progrès", "pt": "Acompanhe seu progresso", "id": "Pantau perkembanganmu"}},
-      {"route": "/settings", "theme": "light", "caption": {"tr": "Sana özel hedef ve hatırlatıcılar", "en": "Your own goal and reminders", "de": "Dein eigenes Ziel und Erinnerungen", "es": "Tu propia meta y recordatorios", "fr": "Ton objectif et tes rappels", "pt": "Sua meta e seus lembretes", "id": "Target dan pengingatmu sendiri"}}
+      {"route": "/settings", "theme": "light", "caption": {"tr": "Sana özel hedef ve hatırlatıcılar", "en": "Your own goal and reminders", "de": "Dein eigenes Ziel und Erinnerungen", "es": "Tu propia meta y recordatorios", "fr": "Ton objectif et tes rappels", "pt": "Sua meta e seus lembretes", "id": "Target dan pengingatmu sendiri"}, "scroll": 1550}
     ]
   },
   "fasting": {
@@ -38,7 +39,7 @@
       {"route": "/", "theme": "dark", "caption": {"tr": "Hedefine ne kadar kaldığını gör", "en": "See how close you are", "de": "Sieh, wie nah du dran bist", "es": "Mira cuánto te falta", "fr": "Vois combien il te reste", "pt": "Veja quanto falta", "id": "Lihat seberapa dekat targetmu"}},
       {"route": "/", "theme": "light", "caption": {"tr": "16:8, 18:6 ya da günde tek öğün", "en": "16:8, 18:6 or one meal a day", "de": "16:8, 18:6 oder eine Mahlzeit am Tag", "es": "16:8, 18:6 o una comida al día", "fr": "16:8, 18:6 ou un repas par jour", "pt": "16:8, 18:6 ou uma refeição por dia", "id": "16:8, 18:6 atau sekali makan sehari"}, "clicks": [[333, 60]], "wait": 2500},
       {"route": "/history", "theme": "light", "caption": {"tr": "Serini ve gelişimini izle", "en": "Grow your streak", "de": "Bau deine Serie aus", "es": "Haz crecer tu racha", "fr": "Fais grandir ta série", "pt": "Aumente sua sequência", "id": "Perpanjang streak-mu"}},
-      {"route": "/settings", "theme": "dark", "caption": {"tr": "Hedefe ulaşınca haber verir", "en": "Know when your goal is reached", "de": "Erfahre, wann dein Ziel erreicht ist", "es": "Te avisa al llegar a tu meta", "fr": "Sois prévenu quand l'objectif est atteint", "pt": "Saiba quando bater a meta", "id": "Diberi tahu saat target tercapai"}}
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Hedefe ulaşınca haber verir", "en": "Know when your goal is reached", "de": "Erfahre, wann dein Ziel erreicht ist", "es": "Te avisa al llegar a tu meta", "fr": "Sois prévenu quand l'objectif est atteint", "pt": "Saiba quando bater a meta", "id": "Diberi tahu saat target tercapai"}, "scroll": 1550}
     ]
   },
   "mood": {
@@ -89,7 +90,7 @@
       {"route": "/tesbihat", "theme": "dark", "caption": {"tr": "Namaz tesbihatı kendiliğinden ilerler", "en": "After-prayer tasbihat, step by step", "de": "Tasbihat nach dem Gebet, Schritt für Schritt", "es": "Tasbihat tras la oración, paso a paso", "fr": "Tasbihat après la prière, pas à pas", "pt": "Tasbihat após a oração, passo a passo", "id": "Dzikir setelah salat, langkah demi langkah"}},
       {"route": "/stats", "theme": "dark", "caption": {"tr": "Serini ve günlük hedefini gör", "en": "Your streak and daily goal", "de": "Deine Serie und dein Tagesziel", "es": "Tu racha y tu meta diaria", "fr": "Ta série et ton objectif du jour", "pt": "Sua sequência e sua meta diária", "id": "Hari beruntun dan target harianmu"}},
       {"route": "/dhikr", "theme": "light", "caption": {"tr": "Arapçası, okunuşu ve anlamıyla", "en": "Arabic, transliteration and meaning", "de": "Arabisch, Umschrift und Bedeutung", "es": "Árabe, transliteración y significado", "fr": "Arabe, translittération et sens", "pt": "Árabe, transliteração e significado", "id": "Teks Arab, latin, dan artinya"}, "scroll": 560},
-      {"route": "/themes", "theme": "light", "caption": {"tr": "Zeytin ağacından geceye temalar", "en": "Bead themes from olive wood to night", "de": "Perlen-Designs von Olivenholz bis Nacht", "es": "Temas de madera de olivo a noche", "fr": "Des thèmes du bois d'olivier à la nuit", "pt": "Temas de madeira de oliveira a noite", "id": "Tema dari kayu zaitun hingga malam"}}
+      {"route": "/settings", "theme": "dark", "caption": {"tr": "Seçtiğin saatte nazik bir hatırlatma", "en": "A gentle reminder, at your time", "de": "Eine sanfte Erinnerung zu deiner Zeit", "es": "Un recordatorio amable, a tu hora", "fr": "Un doux rappel, à l'heure de ton choix", "pt": "Um lembrete gentil, na hora que você quiser", "id": "Pengingat lembut di jam pilihanmu"}, "scroll": 1550}
     ]
   },
   "kids": {
@@ -102,6 +103,18 @@
       {"route": "/balloons", "theme": "light", "caption": {"tr": "Balonları patlat, renkleri öğren", "en": "Pop balloons, learn colors", "de": "Ballons platzen lassen, Farben lernen", "es": "Revienta globos, aprende colores", "fr": "Éclate des ballons, apprends les couleurs", "pt": "Estoure balões, aprenda as cores", "id": "Pecahkan balon, belajar warna"}, "wait": 9000},
       {"route": "/count", "theme": "light", "caption": {"tr": "Eğlenerek saymayı öğren", "en": "Learn to count, playfully", "de": "Spielerisch zählen lernen", "es": "Aprende a contar jugando", "fr": "Apprends à compter en jouant", "pt": "Aprenda a contar brincando", "id": "Belajar berhitung sambil bermain"}},
       {"route": "/feed", "theme": "light", "caption": {"tr": "Hayvanları besle", "en": "Feed the animals", "de": "Füttere die Tiere", "es": "Alimenta a los animales", "fr": "Nourris les animaux", "pt": "Alimente os animais", "id": "Beri makan hewan"}}
+    ]
+  },
+  "snack": {
+    "font": "apps/snack/assets/fonts/Baloo2-ExtraBold.ttf",
+    "captionColor": "#12385E",
+    "captionScale": 1.15,
+    "shots": [
+      {"route": "/play/1-2?t=2", "theme": "light", "wait": 2000, "caption": {"tr": "Sarmaşığı kes, atıştırmalık uçsun 🍎", "en": "Snip the vine, watch it fly 🍎", "de": "Ranke durch, der Snack fliegt 🍎", "es": "Corta la liana y ¡a volar! 🍎", "fr": "Coupe la liane, ça s'envole 🍎", "pt": "Corte o cipó e veja voar 🍎", "id": "Potong sulur, camilan terbang 🍎"}},
+      {"route": "/play/1-9?demo=1&t=4.6", "theme": "light", "wait": 2600, "caption": {"tr": "Hapır hupur! Üç yıldız ⭐", "en": "Yum! Three stars ⭐", "de": "Mjam! Drei Sterne ⭐", "es": "¡Ñam! Tres estrellas ⭐", "fr": "Miam ! Trois étoiles ⭐", "pt": "Nham! Três estrelas ⭐", "id": "Nyam! Tiga bintang ⭐"}},
+      {"route": "/map?world=2", "theme": "light", "caption": {"tr": "Üç dünya, 36 seviye", "en": "Three worlds, 36 levels", "de": "Drei Welten, 36 Level", "es": "Tres mundos, 36 niveles", "fr": "Trois mondes, 36 niveaux", "pt": "Três mundos, 36 níveis", "id": "Tiga dunia, 36 level"}},
+      {"route": "/play/3-7?demo=1&t=3.3", "theme": "light", "wait": 1500, "caption": {"tr": "Balon, tahterevalli, köpük 🫧", "en": "Balloons, see-saws, bubbles 🫧", "de": "Ballons, Wippen, Seifenblasen 🫧", "es": "Globos, balancines, pompas 🫧", "fr": "Ballons, balançoires, bulles 🫧", "pt": "Balões, gangorras, bolhas 🫧", "id": "Balon, jungkat-jungkit, gelembung 🫧"}},
+      {"route": "/play/2-2?demo=1&t=3", "theme": "light", "wait": 2000, "caption": {"tr": "Şeker Bulutlar'da balon yolculuğu 🎈", "en": "A balloon ride over Candy Clouds 🎈", "de": "Mit dem Ballon über die Zuckerwolken 🎈", "es": "En globo por las Nubes de Azúcar 🎈", "fr": "En ballon dans les Nuages sucrés 🎈", "pt": "De balão pelas Nuvens de Açúcar 🎈", "id": "Naik balon di Awan Permen 🎈"}}
     ]
   }
 }

@@ -36,6 +36,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'of $amount income';
+  }
+
+  @override
   String get left => 'Left';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount over this month\'s income';
+  }
+
+  @override
   String get overBudgetHint => 'Try to keep the rest of the month light.';
 
   @override
   String get fromIncome => 'Counting down from this month\'s income';
+
+  @override
+  String get budgetFallback =>
+      'No income logged this month: counting down from your budget';
 
   @override
   String get noBudgetTitle => 'No budget yet';
@@ -71,6 +85,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setBudget => 'Set budget';
 
   @override
+  String get noIncomeTitle => 'No income this month yet';
+
+  @override
+  String get noIncomeBody =>
+      'Add this month\'s income to see what\'s left each day.';
+
+  @override
+  String get addIncome => 'Add income';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Day $day of $days';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'This week';
+
+  @override
+  String get incomeMinusSpent => 'Income − spent';
 
   @override
   String get incomeThisMonth => 'Income';
@@ -159,6 +186,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addCategory => 'New';
 
   @override
+  String get discardExpenseTitle => 'Discard this expense?';
+
+  @override
+  String get discardIncomeTitle => 'Discard this income?';
+
+  @override
+  String get discardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get discardBody => 'What you entered won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
   String get statsTitle => 'Stats';
 
   @override
@@ -210,6 +255,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Your spending by category and month shows up here once you log a few expenses.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Nothing logged this month yet';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'This month\'s numbers show up here as you add expenses.';
+
+  @override
+  String get statsEmptyPastTitle => 'Nothing logged that month';
+
+  @override
+  String get statsEmptyPastBody => 'Use the arrows to see other months.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -355,6 +413,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyBudgetSub => 'What you plan to spend in a month';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Used in months without income';
+
+  @override
   String get budgetSheetHint =>
       'Everything you plan to spend in a month, rent and bills included.';
 
@@ -399,6 +460,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTime => 'Reminder time';
+
+  @override
+  String get reminderBlocked => 'Notifications are blocked for this app';
+
+  @override
+  String get reminderNeedsPermission =>
+      'The reminder needs notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › $app › Notifications.';
+  }
 
   @override
   String get reminderTitle => 'Anything spent today? 🐷';

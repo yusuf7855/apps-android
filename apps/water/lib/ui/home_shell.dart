@@ -21,29 +21,34 @@ class HomeShell extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const BannerAdSlot(placement: 'home'),
-          NavigationBar(
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: (i) {
-              Haptics.selection();
-              shell.goBranch(i, initialLocation: i == shell.currentIndex);
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.water_drop_outlined),
-                selectedIcon: const Icon(Icons.water_drop_rounded),
-                label: l10n.navToday,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.bar_chart_outlined),
-                selectedIcon: const Icon(Icons.bar_chart_rounded),
-                label: l10n.navHistory,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings_rounded),
-                label: l10n.navSettings,
-              ),
-            ],
+          // Tab labels grow with the text size only so far ("Einstellungen"
+          // would break over two lines).
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.1,
+            child: NavigationBar(
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) {
+                Haptics.selection();
+                shell.goBranch(i, initialLocation: i == shell.currentIndex);
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.water_drop_outlined),
+                  selectedIcon: const Icon(Icons.water_drop_rounded),
+                  label: l10n.navToday,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.bar_chart_outlined),
+                  selectedIcon: const Icon(Icons.bar_chart_rounded),
+                  label: l10n.navHistory,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_rounded),
+                  label: l10n.navSettings,
+                ),
+              ],
+            ),
           ),
         ],
       ),

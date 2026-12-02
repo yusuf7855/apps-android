@@ -19,6 +19,9 @@ class RevenueCatPurchaseService extends BasePurchaseService {
   bool _available = false;
 
   @override
+  bool get isConfigured => _config.keyForPlatform?.isNotEmpty ?? false;
+
+  @override
   bool get isAvailable => _available;
 
   @override

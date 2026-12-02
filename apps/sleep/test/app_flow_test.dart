@@ -308,9 +308,11 @@ void main() {
     expect(find.text('No nights yet'), findsOneWidget);
     await _tap(tester, find.byTooltip('Log a night'), 12);
     expect(find.text('Log a night'), findsWidgets);
-    // The wheels start at the usual (target) times: 23:00 → 07:00.
-    expect(find.text('8 h'), findsWidgets);
+    // One day back the whole night is in the past, so the wheels show the
+    // usual (target) times, 23:00 → 07:00, whatever the time is now (last
+    // night's would stop at "now" before 07:00).
     await _tap(tester, find.byTooltip('Previous day'));
+    expect(find.text('8 h'), findsWidgets);
     await _tap(tester, _quality('Great', within: NightSheet));
     await _tap(tester, find.text('Save'), 12);
     final night = container.read(pastNightsProvider).single;
@@ -543,8 +545,15 @@ void main() {
     await _tap(tester, find.byType(NightTile).first, 12);
     expect(find.text('Nacht bearbeiten'), findsOneWidget);
     await scrollThrough();
-    await tester.tapAt(const Offset(180, 20)); // outside: close
+    // A sheet taller than this small screen leaves no barrier to tap:
+    // close it the way the back gesture does. Scrolling through may have
+    // turned a wheel: then back asks first.
+    await tester.binding.handlePopRoute();
     await _pump(tester, 12);
+    if (find.text('Änderungen verwerfen?').evaluate().isNotEmpty) {
+      await _tap(tester, find.text('Verwerfen'), 12);
+    }
+    expect(find.text('Nacht bearbeiten'), findsNothing);
     await scrollBack();
 
     for (final tab in ['Verlauf', 'Einblicke', 'Optionen']) {

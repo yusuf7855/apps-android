@@ -135,5 +135,14 @@
   "paywallF3": "Full history & trends",
   "paywallF4": "Support an independent developer",
   "quickAddHint": "Long-press a cup to change its size",
-  "paywallF5": "Your own cup sizes"
+  "paywallF5": "Your own cup sizes",
+  "reminderBlocked": "Notifications are blocked for this app",
+  "reminderNeedsPermission": "Reminders need notifications. Allow them when your phone asks.",
+  "notificationsOffTitle": "Notifications are off",
+  "notificationsOffAndroid": "Your phone won't ask again. To get reminders, allow notifications in Settings › Apps › {app} › Notifications.",
+  "@notificationsOffAndroid": {"placeholders": {"app": {"type": "String"}}},
+  "notificationsOffIos": "Your phone won't ask again. To get reminders, allow notifications in Settings › {app} › Notifications.",
+  "@notificationsOffIos": {"placeholders": {"app": {"type": "String"}}},
+  "reminderWindowInvalid": "The start must be before the end.",
+  "entryTimeFuture": "That time hasn't come yet."
 }

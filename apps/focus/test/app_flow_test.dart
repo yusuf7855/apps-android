@@ -455,6 +455,10 @@ void main() {
     // Paused, then the label sheet.
     await tap(tester, find.text('Pausieren'));
     expect(find.text('Fortsetzen'), findsOneWidget);
+    // From the top: shortly after midnight (the demo's earlier sessions
+    // fall on yesterday) the page sat lower after pausing and the label
+    // ended up just above the screen, so the tap missed.
+    await scrollToTop(tester);
     await tap(tester, find.text('Thesis').first, 12);
     expect(find.text('Woran arbeitest du?'), findsOneWidget);
     await tester.tapAt(const Offset(180, 20)); // outside: close
@@ -472,7 +476,9 @@ void main() {
     await tap(tester, find.byType(SessionTile).first, 12);
     expect(find.text('Sitzung bearbeiten'), findsOneWidget);
     await scrollThrough();
-    await tester.tapAt(const Offset(180, 20));
+    // A sheet taller than this small screen leaves no barrier to tap:
+    // close it the way the back gesture does.
+    await tester.binding.handlePopRoute();
     await pumpFrames(tester, 12);
 
     // Premium stats over 90 days, and the durations sheet.

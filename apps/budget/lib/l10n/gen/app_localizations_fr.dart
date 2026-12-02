@@ -36,6 +36,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'sur $amount de revenus';
+  }
+
+  @override
   String get left => 'Reste';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount au-dessus des revenus du mois';
+  }
+
+  @override
   String get overBudgetHint => 'Essaie de rester léger le reste du mois.';
 
   @override
   String get fromIncome => 'Calculé à partir des revenus du mois';
+
+  @override
+  String get budgetFallback =>
+      'Aucun revenu noté ce mois-ci : calculé à partir de ton budget';
 
   @override
   String get noBudgetTitle => 'Pas encore de budget';
@@ -71,6 +85,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setBudget => 'Fixer un budget';
 
   @override
+  String get noIncomeTitle => 'Pas encore de revenu ce mois-ci';
+
+  @override
+  String get noIncomeBody =>
+      'Ajoute les revenus du mois pour voir ce qu\'il te reste chaque jour.';
+
+  @override
+  String get addIncome => 'Ajouter un revenu';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Jour $day sur $days';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Cette semaine';
+
+  @override
+  String get incomeMinusSpent => 'Revenus − dépenses';
 
   @override
   String get incomeThisMonth => 'Revenus';
@@ -160,6 +187,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addCategory => 'Nouvelle';
 
   @override
+  String get discardExpenseTitle => 'Abandonner cette dépense ?';
+
+  @override
+  String get discardIncomeTitle => 'Abandonner ce revenu ?';
+
+  @override
+  String get discardChangesTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get discardBody => 'Ce que tu as saisi ne sera pas enregistré.';
+
+  @override
+  String get discard => 'Abandonner';
+
+  @override
+  String get keepEditing => 'Continuer la saisie';
+
+  @override
   String get statsTitle => 'Statistiques';
 
   @override
@@ -211,6 +256,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Ajoute quelques dépenses pour voir ici tes catégories et tes mois.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Rien de noté ce mois-ci';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Les chiffres du mois apparaissent ici dès que tu ajoutes des dépenses.';
+
+  @override
+  String get statsEmptyPastTitle => 'Rien de noté ce mois-là';
+
+  @override
+  String get statsEmptyPastBody =>
+      'Utilise les flèches pour voir d\'autres mois.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -357,6 +416,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyBudgetSub => 'Ce que tu prévois de dépenser par mois';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Utilisé les mois sans revenu';
+
+  @override
   String get budgetSheetHint =>
       'Tout ce que tu prévois de dépenser en un mois, loyer et factures compris.';
 
@@ -401,6 +463,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Heure du rappel';
+
+  @override
+  String get reminderBlocked => 'Les notifications de cette app sont bloquées';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Le rappel a besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir le rappel, autorise les notifications dans Réglages › $app › Notifications.';
+  }
 
   @override
   String get reminderTitle => 'Des dépenses aujourd\'hui ? 🐷';

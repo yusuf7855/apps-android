@@ -36,6 +36,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String ofIncome(String amount) {
+    return 'de $amount de ingresos';
+  }
+
+  @override
   String get left => 'Disponible';
 
   @override
@@ -55,10 +60,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String overIncome(String amount) {
+    return '$amount por encima de los ingresos del mes';
+  }
+
+  @override
   String get overBudgetHint => 'Intenta gastar poco el resto del mes.';
 
   @override
   String get fromIncome => 'Contando desde los ingresos de este mes';
+
+  @override
+  String get budgetFallback =>
+      'Sin ingresos este mes: contando desde tu presupuesto';
 
   @override
   String get noBudgetTitle => 'Aún no hay presupuesto';
@@ -71,6 +85,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setBudget => 'Fijar presupuesto';
 
   @override
+  String get noIncomeTitle => 'Aún no hay ingresos este mes';
+
+  @override
+  String get noIncomeBody =>
+      'Añade los ingresos del mes para ver cuánto te queda cada día.';
+
+  @override
+  String get addIncome => 'Añadir ingreso';
+
+  @override
   String dayOfPeriod(int day, int days) {
     return 'Día $day de $days';
   }
@@ -80,6 +104,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spentThisWeek => 'Esta semana';
+
+  @override
+  String get incomeMinusSpent => 'Ingresos − gastos';
 
   @override
   String get incomeThisMonth => 'Ingresos';
@@ -160,6 +187,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addCategory => 'Nueva';
 
   @override
+  String get discardExpenseTitle => '¿Descartar este gasto?';
+
+  @override
+  String get discardIncomeTitle => '¿Descartar este ingreso?';
+
+  @override
+  String get discardChangesTitle => '¿Descartar los cambios?';
+
+  @override
+  String get discardBody => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
   String get statsTitle => 'Estadísticas';
 
   @override
@@ -211,6 +256,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get emptyStatsBody =>
       'Cuando registres algunos gastos, verás aquí tus categorías y meses.';
+
+  @override
+  String get statsEmptyCurrentTitle => 'Aún no hay nada este mes';
+
+  @override
+  String get statsEmptyCurrentBody =>
+      'Las cifras de este mes aparecerán aquí cuando añadas gastos.';
+
+  @override
+  String get statsEmptyPastTitle => 'Nada registrado ese mes';
+
+  @override
+  String get statsEmptyPastBody => 'Usa las flechas para ver otros meses.';
 
   @override
   String ofLimit(String spent, String limit) {
@@ -357,6 +415,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get monthlyBudgetSub => 'Lo que piensas gastar en un mes';
 
   @override
+  String get monthlyBudgetFallbackSub => 'Se usa en meses sin ingresos';
+
+  @override
   String get budgetSheetHint =>
       'Todo lo que piensas gastar en un mes, alquiler y facturas incluidos.';
 
@@ -402,6 +463,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hora del recordatorio';
+
+  @override
+  String get reminderBlocked =>
+      'Las notificaciones de esta app están bloqueadas';
+
+  @override
+  String get reminderNeedsPermission =>
+      'El recordatorio necesita notificaciones. Permítelas cuando tu teléfono pregunte.';
+
+  @override
+  String get notificationsOffTitle => 'Las notificaciones están desactivadas';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › Aplicaciones › $app › Notificaciones.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Tu teléfono ya no volverá a preguntar. Para recibir el recordatorio, permite las notificaciones en Ajustes › $app › Notificaciones.';
+  }
 
   @override
   String get reminderTitle => '¿Has gastado algo hoy? 🐷';

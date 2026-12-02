@@ -109,6 +109,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get customTargetHint => '1 ile 9999 arası';
 
   @override
+  String get numberTooLow => 'Hedef en az 1 olmalı';
+
+  @override
+  String numberTooHigh(String max) {
+    return 'En fazla $max olabilir';
+  }
+
+  @override
   String get guidedShort => 'Namaz tesbihatı';
 
   @override
@@ -215,6 +223,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dhikrDeleted => 'Zikir silindi';
 
   @override
+  String get undo => 'Geri al';
+
+  @override
   String get statsTitle => 'İstatistik';
 
   @override
@@ -310,8 +321,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themesTitle => 'Tesbih temaları';
 
   @override
-  String get themesBody =>
-      'Açık ve koyu tema telefonuna uyar. Tesbih temaları Premium ile gelir.';
+  String get themesBody => 'Açık ve koyu tema telefonuna uyar.';
+
+  @override
+  String get themesPremiumNote => 'Tesbih temaları Premium ile gelir.';
 
   @override
   String get themeInUse => 'Kullanılıyor';
@@ -362,6 +375,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reminderTime => 'Hatırlatma saati';
+
+  @override
+  String get reminderBlocked => 'Bu uygulamanın bildirimleri engelli';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Hatırlatıcı için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Hatırlatıcı için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
 
   @override
   String get reminderTitle => 'Tesbih';

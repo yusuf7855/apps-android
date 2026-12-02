@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:intl/intl.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -28,8 +30,12 @@ class ProgressRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final gradient = colors ?? BrandTheme.of(context).gradient;
+    // "%25" in Turkish, "25%" in English: the locale's own percent pattern.
+    final percent = NumberFormat.percentPattern(
+      Localizations.maybeLocaleOf(context)?.toLanguageTag(),
+    ).format(progress.clamp(0, 1));
     return Semantics(
-      value: '${(progress.clamp(0, 1) * 100).round()}%',
+      value: percent,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: progress.clamp(0.0, 1.0)),
         duration: duration,
@@ -262,11 +268,15 @@ class AnimatedBarChart extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: labelSpace,
-                                child: Center(
+                                // Shrinks to fit rather than wrapping out of
+                                // sight: "Cum" (Friday in Turkish) showed as
+                                // "Cu" at large text.
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
                                   child: Text(
                                     bars[i].label,
                                     maxLines: 1,
-                                    overflow: TextOverflow.clip,
+                                    softWrap: false,
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: bars[i].highlight
                                           ? theme.colorScheme.onSurface

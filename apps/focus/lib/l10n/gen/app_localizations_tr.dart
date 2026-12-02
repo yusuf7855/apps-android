@@ -79,12 +79,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String sessionOfSet(int number, int total) {
-    return '$total oturumdan $number.';
+    return 'Oturum $number/$total';
   }
 
   @override
   String setProgress(int done, int total) {
-    return '$total oturumdan $done tamam';
+    return '$done/$total oturum tamam';
   }
 
   @override
@@ -154,7 +154,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String goalProgress(int done, int goal) {
-    return '$goal oturumdan $done';
+    return '$done/$goal oturum';
   }
 
   @override
@@ -259,8 +259,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Hazır etiketler + $count tane senin',
-      zero: 'Hazır etiketler, kendininkini ekle',
+      other: 'Hazır etiketler ve $count etiketin',
+      zero: 'Hazır etiketler; kendi etiketini de ekle',
     );
     return '$_temp0';
   }
@@ -292,7 +292,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteLabelBody =>
-      'Oturumları süresini korur ve etiketsiz görünür.';
+      'Bu etiketteki oturumlar silinmez, etiketsiz görünür.';
 
   @override
   String get labelDeleted => 'Etiket silindi';
@@ -510,6 +510,33 @@ class AppLocalizationsTr extends AppLocalizations {
       'Oturum ya da mola bitince bildirim, uygulama kapalıyken bile.';
 
   @override
+  String get alertsBlocked => 'Bu uygulamanın bildirimleri kapalı';
+
+  @override
+  String get alertsNeedPermission =>
+      'Oturum bildirimleri için bildirim izni gerekiyor. Telefon sorduğunda izin ver.';
+
+  @override
+  String get notificationsOffTitle => 'Bildirimler kapalı';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › Uygulamalar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Telefonun artık sormayacak. Oturum bildirimleri için Ayarlar › $app › Bildirimler\'den bildirimlere izin ver.';
+  }
+
+  @override
+  String get silentSessionHint =>
+      'Bildirimler kapalı: süre bitince bildirim gelmeyecek.';
+
+  @override
+  String get allowNotifications => 'İzin ver';
+
+  @override
   String get alertFocusDoneTitle => 'Odak oturumu tamam ✓';
 
   @override
@@ -517,7 +544,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String alertProgress(int done, int goal) {
-    return 'Bugün $goal oturumdan $done tamam.';
+    return 'Bugün $done/$goal oturum tamam.';
   }
 
   @override

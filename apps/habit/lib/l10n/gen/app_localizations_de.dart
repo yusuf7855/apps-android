@@ -149,7 +149,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteConfirm =>
-      'Die Gewohnheit und ihr gesamter Verlauf werden gelöscht. Das lässt sich nicht rückgängig machen.';
+      'Die Gewohnheit und ihr gesamter Verlauf werden gelöscht.';
 
   @override
   String get archive => 'Archivieren';
@@ -360,4 +360,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tplLanguage => 'Eine Sprache üben';
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App blockiert';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Die Erinnerung braucht Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für die Erinnerung erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
+
+  @override
+  String get discardHabitTitle => 'Diese Gewohnheit verwerfen?';
+
+  @override
+  String get discardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardBody => 'Deine Eingaben werden nicht gespeichert.';
+
+  @override
+  String get discard => 'Verwerfen';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get habitDeleted => 'Gewohnheit gelöscht';
+
+  @override
+  String get habitArchived => 'Gewohnheit archiviert';
+
+  @override
+  String get backToToday => 'Zurück zu heute';
 }

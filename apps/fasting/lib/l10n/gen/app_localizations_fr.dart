@@ -430,4 +430,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallF4 => 'Sans publicité';
+
+  @override
+  String get reminderBlocked => 'Les notifications de cette app sont bloquées';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Les alertes de jeûne ont besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les alertes de jeûne, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les alertes de jeûne, autorise les notifications dans Réglages › $app › Notifications.';
+  }
+
+  @override
+  String fastStartedNoAlerts(String time) {
+    return 'Jeûne commencé. Les notifications sont désactivées : pas d\'alerte à $time.';
+  }
 }

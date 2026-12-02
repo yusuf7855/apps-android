@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:app_core/app_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -11,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
+import 'stat_grid.dart';
 
 class HistoryPage extends ConsumerStatefulWidget {
   const HistoryPage({super.key});
@@ -35,7 +35,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
     final profile = ref.watch(currentProfileProvider);
     final totals = ref.watch(dailyTotalsProvider);
     final today = ref.watch(todayProvider);
-    final isPremium = ref.watch(premiumProvider);
+    final isPremium = ref.watch(premiumUnlockedProvider);
     String vol(int ml) => formatVolume(ml, profile.unit, locale);
 
     final week = Dates.lastDays(7, end: today);
@@ -49,11 +49,12 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
     final best = monthValues.fold<int>(0, math.max);
     final streak = goalStreak(totals, profile.goalMl, today);
 
+    // Nothing logged yet: a dash, not an average of "0 ml".
     final tiles = [
-      ('📊', l10n.average, vol(average)),
+      ('📊', l10n.average, tracked.isEmpty ? '–' : vol(average)),
       ('🎯', l10n.goalDays, '$goalDays'),
       ('🔥', l10n.streak, l10n.days(streak)),
-      ('🏆', l10n.bestDay, vol(best)),
+      ('🏆', l10n.bestDay, best == 0 ? '–' : vol(best)),
     ];
 
     return AppPage(
@@ -64,13 +65,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
           sliver: SliverList.list(
             children: [
               const Gap(Space.md),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.sm,
-                crossAxisSpacing: Space.sm,
-                childAspectRatio: 1.6,
+              StatGrid(
                 children: [
                   for (var i = 0; i < tiles.length; i++)
                     AppCard(
@@ -82,7 +77,10 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                             tiles[i].$1,
                             style: const TextStyle(fontSize: 20),
                           ),
+                          const Gap(Space.xs),
                           FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
                             child: Text(
                               tiles[i].$3,
                               style: theme.textTheme.headlineSmall,
@@ -111,9 +109,10 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                 ),
               ),
               SectionHeader(l10n.trendTitle),
-              _Locked(
+              PremiumLock(
                 locked: !isPremium,
                 label: l10n.unlockStats,
+                onUnlock: () => context.push('/paywall?source=history_trend'),
                 child: AppCard(
                   child: AnimatedBarChart(
                     height: 150,
@@ -133,66 +132,6 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _Locked extends StatelessWidget {
-  const _Locked({
-    required this.locked,
-    required this.label,
-    required this.child,
-  });
-
-  final bool locked;
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!locked) return child;
-    return ClipRRect(
-      borderRadius: Radii.lgAll,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-            child: IgnorePointer(child: child),
-          ),
-          Pressable(
-            onTap: () => context.push('/paywall?source=history_trend'),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: BrandTheme.of(context).linearGradient,
-                borderRadius: BorderRadius.circular(Radii.pill),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Space.lg,
-                  vertical: Space.sm,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.lock_rounded,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                    const Gap(Space.xs),
-                    Text(
-                      label,
-                      style: Theme.of(context).textTheme.labelLarge
-                          ?.copyWith(color: Colors.white),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

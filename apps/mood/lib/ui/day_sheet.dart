@@ -4,23 +4,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/models.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
 import 'entries.dart';
 import 'mood_face.dart';
 import 'mood_style.dart';
+import 'widgets.dart';
 
 /// Opens one day: its check-ins (tap to edit) and a button to add one.
 Future<void> openDay(BuildContext context, DateTime day) =>
     showAppSheet<void>(context, builder: (_) => DaySheet(day: day));
 
-class DaySheet extends ConsumerWidget {
+class DaySheet extends ConsumerStatefulWidget {
   const DaySheet({super.key, required this.day});
 
   final DateTime day;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DaySheet> createState() => _DaySheetState();
+}
+
+class _DaySheetState extends ConsumerState<DaySheet> {
+  /// The check-in just deleted, offered back right here: a toast would
+  /// show on the screen under this sheet.
+  MoodEntry? _deleted;
+
+  Future<void> _undo() async {
+    final entry = _deleted;
+    if (entry == null) return;
+    setState(() => _deleted = null);
+    await ref.read(moodRepositoryProvider).save(entry);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final day = widget.day;
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final dayMood = ref.watch(daysProvider)[Dates.dayKey(day)];
@@ -65,13 +84,27 @@ class DaySheet extends ConsumerWidget {
               ],
             ),
             const Gap(Space.md),
+            if (_deleted case final deleted?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.xs),
+                child: UndoRow(
+                  key: ValueKey(deleted.id),
+                  message: l10n.entryDeleted,
+                  onUndo: _undo,
+                ),
+              ),
             for (final (i, e) in entries.reversed.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.xs),
                 child: EntryTile(
                   key: ValueKey(e.id),
                   entry: e,
-                  onTap: () => editEntry(context, ref, e),
+                  onTap: () => editEntry(
+                    context,
+                    ref,
+                    e,
+                    onDeleted: (gone) => setState(() => _deleted = gone),
+                  ),
                 ).animate().fadeIn(delay: Motion.stagger * i),
               ),
             if (!future) ...[

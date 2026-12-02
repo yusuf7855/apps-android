@@ -21,8 +21,10 @@ void main() {
   final template = arb('en');
   final keys = template.keys.where((k) => !k.startsWith('@')).toSet();
 
+  // Placeholders, not the words of a plural branch ("=0{Today}").
   Set<String> placeholders(String message) => {
-    for (final m in RegExp(r'\{(\w+)[,}]').allMatches(message)) m[1]!,
+    for (final m in RegExp(r'(?<![=\w])\{(\w+)[,}]').allMatches(message))
+      m[1]!,
   };
 
   test('the app speaks seven languages', () {

@@ -78,6 +78,9 @@ class LocalNotificationService implements NotificationService {
       priority: Priority.high,
       icon: _androidIcon,
       category: AndroidNotificationCategory.reminder,
+      // Reminders, prayer times and verses: nothing private, so the full
+      // text shows on the lock screen too.
+      visibility: NotificationVisibility.public,
     ),
     iOS: const DarwinNotificationDetails(
       presentAlert: true,
@@ -100,6 +103,7 @@ class LocalNotificationService implements NotificationService {
         priority: Priority.high,
         icon: _androidIcon,
         category: AndroidNotificationCategory.reminder,
+        visibility: NotificationVisibility.public,
         playSound: !silent,
         enableVibration: !silent,
         sound: sound == null || silent
@@ -142,6 +146,24 @@ class LocalNotificationService implements NotificationService {
             sound: true,
           ) ??
           false;
+    } catch (e, st) {
+      Log.e('notifications', e, st);
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> openSettings() async {
+    await initialize();
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        return await _androidPlugin?.openAppNotificationSettings() ?? false;
+      }
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      return await ios?.openAppNotificationSettings() ?? false;
     } catch (e, st) {
       Log.e('notifications', e, st);
       return false;
@@ -330,6 +352,23 @@ class LocalNotificationService implements NotificationService {
     final when = tz.TZDateTime.from(at, tz.local);
     if (!when.isAfter(tz.TZDateTime.now(tz.local))) return;
     await _schedule(id: id, at: when, title: title, body: body);
+  }
+
+  @override
+  Future<void> show(AppNotification notification) async {
+    await initialize();
+    if (!_ready) return;
+    try {
+      await _plugin.show(
+        id: notification.id,
+        title: notification.title,
+        body: notification.body,
+        notificationDetails: _detailsFor(notification),
+        payload: notification.payload,
+      );
+    } catch (e, st) {
+      Log.e('notifications', e, st);
+    }
   }
 
   @override

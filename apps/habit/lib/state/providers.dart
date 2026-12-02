@@ -76,7 +76,7 @@ final dayProgressProvider = Provider.family<DayProgress, DateTime>((ref, day) {
 /// Free plan habit limit (remote-configurable) + slots earned via
 /// rewarded ads. Premium is unlimited.
 final habitLimitProvider = Provider<int?>((ref) {
-  if (ref.watch(premiumProvider)) return null;
+  if (ref.watch(premiumUnlockedProvider)) return null;
   final base = ref.watch(remoteConfigProvider).value('habit.freeLimit', 4);
   final bonus = ref.watch(bonusSlotsProvider);
   return base + bonus;

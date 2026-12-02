@@ -148,8 +148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteHabit => 'Delete habit';
 
   @override
-  String get deleteConfirm =>
-      'This deletes the habit and its whole history. This cannot be undone.';
+  String get deleteConfirm => 'This deletes the habit and its whole history.';
 
   @override
   String get archive => 'Archive';
@@ -357,4 +356,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tplLanguage => 'Practice a language';
+
+  @override
+  String get reminderBlocked => 'Notifications are blocked for this app';
+
+  @override
+  String get reminderNeedsPermission =>
+      'The reminder needs notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › $app › Notifications.';
+  }
+
+  @override
+  String get discardHabitTitle => 'Discard this habit?';
+
+  @override
+  String get discardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get discardBody => 'What you entered won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get habitDeleted => 'Habit deleted';
+
+  @override
+  String get habitArchived => 'Habit archived';
+
+  @override
+  String get backToToday => 'Back to today';
 }

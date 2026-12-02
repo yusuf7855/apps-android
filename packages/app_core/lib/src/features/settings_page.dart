@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../app/factory_app.dart';
 import '../l10n/gen/core_localizations.dart';
+import 'language_picker.dart';
 import '../providers.dart';
 import '../services/remote_config.dart';
 import '../theme/app_theme.dart';
@@ -16,20 +16,6 @@ import '../widgets/app_page.dart';
 import '../widgets/feedback.dart';
 import '../widgets/pressable.dart';
 import '../widgets/surfaces.dart';
-
-const Map<String, String> kLanguageNames = {
-  'en': 'English',
-  'tr': 'Türkçe',
-  'de': 'Deutsch',
-  'es': 'Español',
-  'fr': 'Français',
-  'pt': 'Português',
-  'it': 'Italiano',
-  'ru': 'Русский',
-  'ar': 'العربية',
-  'ja': '日本語',
-  'id': 'Bahasa Indonesia',
-};
 
 /// A titled group of settings rows inside one rounded card.
 class SettingsGroup extends StatelessWidget {
@@ -96,44 +82,108 @@ class SettingsTile extends StatelessWidget {
           horizontal: Space.md,
           vertical: Space.sm,
         ),
-        child: Row(
-          children: [
-            IconBubble(icon: icon, color: color, size: 36, filled: true),
-            const Gap(Space.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final trailingMax = (constraints.maxWidth - 36 - Space.md) * 0.45;
+            return Row(
+              children: [
+                IconBubble(icon: icon, color: color, size: 36, filled: true),
+                const Gap(Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _WholeWordsText(
+                        title,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (subtitle != null)
+                        Text(subtitle!, style: theme.textTheme.bodySmall),
+                    ],
                   ),
-                  if (subtitle != null)
-                    Text(subtitle!, style: theme.textTheme.bodySmall),
-                ],
-              ),
-            ),
-            if (trailing != null)
-              // A long value ("Bahasa Indonesia" at large text sizes) must
-              // not push the row past the screen edge.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.sizeOf(context).width * 0.42,
                 ),
-                child: trailing!,
-              )
-            else if (onTap != null)
-              Icon(
-                Icons.chevron_right_rounded,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-          ],
+                // A title that fills its line ("Hedef yatış saati" at large
+                // text) must not run into the value ("saati23:00").
+                if (trailing != null) const Gap(Space.sm),
+                if (trailing != null)
+                  // A long value ("Bahasa Indonesia" at large text sizes) must
+                  // neither push the row past the screen edge nor squeeze the
+                  // title: the value gets at most 45% of the row's text width
+                  // and ellipsizes beyond that (at 40% even "Sistem" was cut
+                  // to "Siste…" on a 360 dp phone at large text; a title word
+                  // that no longer fits shrinks, see _WholeWordsText).
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: trailingMax),
+                    child: trailing!,
+                  )
+                else if (onTap != null)
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
+}
+
+/// Text whose longest word always fits on a line: a word wider than the
+/// room (German "Datenschutzerklärung" at large text on a small phone)
+/// makes the whole text a little smaller instead of breaking mid-word.
+///
+/// A [LayoutBuilder] inside: not for intrinsic layouts (IntrinsicHeight).
+class _WholeWordsText extends StatelessWidget {
+  const _WholeWordsText(this.text, {this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  Text _text({TextScaler? scaler}) =>
+      Text(text, style: style, textScaler: scaler);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final room = constraints.maxWidth;
+      if (!room.isFinite) return _text();
+      final resolved = DefaultTextStyle.of(context).style.merge(style);
+      final direction = Directionality.of(context);
+      double widthOf(String word, TextScaler scaler) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: resolved),
+          textDirection: direction,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        final width = painter.width;
+        painter.dispose();
+        return width;
+      }
+
+      final scaler = MediaQuery.textScalerOf(context);
+      var widest = '';
+      var width = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        final w = word.isEmpty ? 0.0 : widthOf(word, scaler);
+        if (w > width) (widest, width) = (word, w);
+      }
+      if (width <= room) return _text();
+      // Letter spacing doesn't scale with the text, so close in on the
+      // size that fits in a few steps.
+      final size = resolved.fontSize ?? 14;
+      var factor = scaler.scale(size) / size;
+      for (var i = 0; i < 4 && width > room; i++) {
+        factor *= room / width * 0.99;
+        width = widthOf(widest, TextScaler.linear(factor));
+      }
+      return _text(scaler: TextScaler.linear(factor));
+    },
+  );
 }
 
 class SettingsSwitchTile extends StatelessWidget {
@@ -177,6 +227,9 @@ class SettingsPage extends ConsumerWidget {
     final config = ref.watch(appConfigProvider);
     final settings = ref.watch(settingsProvider);
     final isPremium = ref.watch(premiumProvider);
+    // No store keys in this build: nothing to buy, so no premium card,
+    // restore button or debug switch.
+    final sellsPremium = ref.watch(premiumAvailableProvider);
     final info = ref.watch(platformInfoProvider);
     final portfolio = ref
         .watch(remoteConfigProvider)
@@ -192,28 +245,32 @@ class SettingsPage extends ConsumerWidget {
       ThemeMode.dark => l10n.settingsThemeDark,
       ThemeMode.system => l10n.settingsThemeSystem,
     };
-    final languageLabel = settings.localeCode == null
-        ? l10n.settingsLanguageSystem
-        : kLanguageNames[settings.localeCode] ?? settings.localeCode!;
+    // "Dil · Language": findable by someone who doesn't read the language
+    // the app opened in.
+    final lang = Localizations.localeOf(context).languageCode;
+    final languageTitle = lang == 'en'
+        ? l10n.settingsLanguage
+        : '${l10n.settingsLanguage} · Language';
 
     final sections = <Widget>[
-      _PremiumCard(isPremium: isPremium),
+      if (sellsPremium || isPremium) _PremiumCard(isPremium: isPremium),
       SettingsGroup(
         title: l10n.settingsAppearance,
         children: [
+          SettingsTile(
+            key: const ValueKey('settings-language'),
+            icon: Icons.language_rounded,
+            color: const Color(0xFF3B82F6),
+            title: languageTitle,
+            trailing: _Value(languageLabel(context, ref)),
+            onTap: () => showLanguagePicker(context, ref, source: 'settings'),
+          ),
           SettingsTile(
             icon: Icons.palette_rounded,
             color: const Color(0xFF8B5CF6),
             title: l10n.settingsTheme,
             trailing: _Value(themeLabel),
             onTap: () => _pickTheme(context, ref),
-          ),
-          SettingsTile(
-            icon: Icons.translate_rounded,
-            color: const Color(0xFF3B82F6),
-            title: l10n.settingsLanguage,
-            trailing: _Value(languageLabel),
-            onTap: () => _pickLanguage(context, ref),
           ),
           SettingsSwitchTile(
             icon: Icons.vibration_rounded,
@@ -257,7 +314,10 @@ class SettingsPage extends ConsumerWidget {
                 ref.track('share_app');
                 SharePlus.instance.share(
                   ShareParams(
-                    text: l10n.settingsShareText(config.appName, storeUrl),
+                    text: l10n.settingsShareText(
+                      config.nameFor(lang),
+                      storeUrl,
+                    ),
                   ),
                 );
               },
@@ -302,7 +362,7 @@ class SettingsPage extends ConsumerWidget {
             title: l10n.paywallTerms,
             onTap: () => launchUrl(Uri.parse(config.links.termsUrl)),
           ),
-          if (!isPremium)
+          if (sellsPremium && !isPremium)
             SettingsTile(
               icon: Icons.restore_rounded,
               color: const Color(0xFF64748B),
@@ -319,7 +379,7 @@ class SettingsPage extends ConsumerWidget {
             ),
         ],
       ),
-      if (kDebugMode)
+      if (kDebugMode && sellsPremium)
         SettingsGroup(
           title: l10n.settingsDebug,
           children: [
@@ -337,7 +397,7 @@ class SettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.only(top: Space.xxl),
         child: Center(
           child: Text(
-            '${config.appName} · ${l10n.settingsVersion(info.fullVersion)}',
+            '${config.nameFor(lang)} · ${l10n.settingsVersion(info.fullVersion)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -400,34 +460,6 @@ class SettingsPage extends ConsumerWidget {
     );
     if (picked != null) {
       await ref.read(settingsProvider.notifier).setThemeMode(picked);
-    }
-  }
-
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
-    final l10n = CoreLocalizations.of(context);
-    final config = ref.read(appConfigProvider);
-    final locales =
-        context.findAncestorWidgetOfExactType<FactoryApp>()?.effectiveLocales(
-          config,
-        ) ??
-        config.supportedLocales;
-    final current = ref.read(settingsProvider).localeCode ?? '';
-    final picked = await showAppSheet<String>(
-      context,
-      builder: (c) => _OptionSheet<String>(
-        title: l10n.settingsLanguage,
-        selected: current,
-        options: {
-          '': l10n.settingsLanguageSystem,
-          for (final l in locales)
-            l.languageCode: kLanguageNames[l.languageCode] ?? l.languageCode,
-        },
-      ),
-    );
-    if (picked != null) {
-      await ref
-          .read(settingsProvider.notifier)
-          .setLocale(picked.isEmpty ? null : picked);
     }
   }
 }

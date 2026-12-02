@@ -11,6 +11,7 @@ import '../theme/tokens.dart';
 import '../utils/haptics.dart';
 import '../widgets/aurora_background.dart';
 import '../widgets/buttons.dart';
+import 'language_picker.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -60,6 +61,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final purchases = ref.read(purchaseServiceProvider);
     final showPaywall =
         config.showPaywallAfterOnboarding &&
+        ref.read(premiumAvailableProvider) &&
         purchases.isAvailable &&
         !ref.read(premiumProvider);
     context.go(showPaywall ? '/paywall?source=onboarding' : '/');
@@ -70,6 +72,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final l10n = CoreLocalizations.of(context);
     final pages = ref.watch(appConfigProvider).onboarding(context);
     final isLast = _index == pages.length - 1;
+    // The language first: an app that opens in a language you don't read
+    // must show at once where to change it.
+    final languages = offeredLocales(context, ref).length > 1;
     return Scaffold(
       body: AuroraBackground(
         intensity: 1.5,
@@ -78,15 +83,32 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             children: [
               SizedBox(
                 height: 52,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: AnimatedOpacity(
-                    opacity: isLast ? 0 : 1,
-                    duration: Motion.normal,
-                    child: TextButton(
-                      onPressed: isLast ? null : () => _finish(skipped: true),
-                      child: Text(l10n.commonSkip),
-                    ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: Space.md),
+                  child: Row(
+                    children: [
+                      // All the room the skip button leaves: half of it cut
+                      // "Deutsch" to "De…" at large text.
+                      if (languages)
+                        const Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: LanguagePill(),
+                          ),
+                        )
+                      else
+                        const Spacer(),
+                      AnimatedOpacity(
+                        opacity: isLast ? 0 : 1,
+                        duration: Motion.normal,
+                        child: TextButton(
+                          onPressed: isLast
+                              ? null
+                              : () => _finish(skipped: true),
+                          child: Text(l10n.commonSkip),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

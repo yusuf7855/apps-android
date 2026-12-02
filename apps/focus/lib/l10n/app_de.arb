@@ -150,6 +150,13 @@
   "autoStartFocusSub": "Die nächste Sitzung beginnt nach der Pause, solange die App offen ist.",
   "alerts": "Sitzungs-Hinweise",
   "alertsSub": "Eine Mitteilung, wenn eine Sitzung oder Pause endet, auch bei geschlossener App.",
+  "alertsBlocked": "Mitteilungen sind für diese App aus",
+  "alertsNeedPermission": "Sitzungs-Hinweise brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.",
+  "notificationsOffTitle": "Mitteilungen sind aus",
+  "notificationsOffAndroid": "Dein Handy fragt nicht mehr. Für Sitzungs-Hinweise erlaube Mitteilungen unter Einstellungen › Apps › {app} › Benachrichtigungen.",
+  "notificationsOffIos": "Dein Handy fragt nicht mehr. Für Sitzungs-Hinweise erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
+  "silentSessionHint": "Mitteilungen sind aus: kein Hinweis, wenn die Zeit um ist.",
+  "allowNotifications": "Erlauben",
 
   "alertFocusDoneTitle": "Fokussitzung geschafft ✓",
   "alertGoalTitle": "Tagesziel erreicht! 🎉",

@@ -172,7 +172,7 @@ final freeHistoryMonthsProvider = Provider<int>(
 );
 
 final canAddCustomTagProvider = Provider<bool>((ref) {
-  if (ref.watch(premiumProvider)) return true;
+  if (ref.watch(premiumUnlockedProvider)) return true;
   final custom = ref.watch(customTagsProvider).value ?? const <MoodTag>[];
   return custom.length < ref.watch(freeTagsProvider);
 });
@@ -183,6 +183,6 @@ final monthUnlockedProvider = Provider.family<bool, DateTime>(
     month,
     ref.watch(todayProvider),
     freeMonths: ref.watch(freeHistoryMonthsProvider),
-    premium: ref.watch(premiumProvider),
+    premium: ref.watch(premiumUnlockedProvider),
   ),
 );

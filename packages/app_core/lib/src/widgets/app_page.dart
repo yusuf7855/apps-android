@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../providers.dart';
 import '../theme/tokens.dart';
 import 'aurora_background.dart';
+import 'status_bar_scrim.dart';
 
 /// Standard screen: aurora background, large animated title, slivers.
 class AppPage extends StatelessWidget {
@@ -40,13 +41,17 @@ class AppPage extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottom,
       body: AuroraBackground(
+        // The platform's own physics: clamped with a stretch on Android,
+        // bouncing on iOS. (Forced bouncing let an Android page be dragged
+        // far off screen.)
         child: CustomScrollView(
           controller: controller,
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
           slivers: [
+            // The status bar's height, with a background once content
+            // scrolls under it (never a title on top of the clock).
+            const SliverStatusBarScrim(),
             SliverSafeArea(
+              top: false,
               bottom: false,
               sliver: SliverToBoxAdapter(
                 child: Padding(

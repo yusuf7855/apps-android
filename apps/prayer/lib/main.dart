@@ -29,7 +29,9 @@ Future<void> main() async {
     overrides: [if (demo != null) clockProvider.overrideWithValue(demo.clock)],
     onServicesReady: (services) async {
       unawaited(installNotificationSounds());
-      if (demo != null) await demo.seed(services);
+      // DEMO_FRESH=true: a first launch (welcome, language, city) to
+      // walk through; the demo clock still runs.
+      if (demo != null && !DemoSetup.fresh) await demo.seed(services);
     },
   );
 }

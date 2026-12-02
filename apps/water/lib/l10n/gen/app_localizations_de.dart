@@ -267,4 +267,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Deine eigenen Bechergrößen';
+
+  @override
+  String get reminderBlocked => 'Mitteilungen sind für diese App blockiert';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Erinnerungen brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.';
+
+  @override
+  String get notificationsOffTitle => 'Mitteilungen sind aus';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Erinnerungen erlaube Mitteilungen unter Einstellungen › Apps › $app › Benachrichtigungen.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Dein Handy fragt nicht mehr. Für Erinnerungen erlaube Mitteilungen unter Einstellungen › $app › Mitteilungen.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'Der Beginn muss vor dem Ende liegen.';
+
+  @override
+  String get entryTimeFuture => 'Diese Uhrzeit liegt noch in der Zukunft.';
 }

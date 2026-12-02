@@ -252,9 +252,14 @@ class QualityPicker extends StatelessWidget {
                                       : theme.colorScheme.onSurfaceVariant,
                                 ),
                         // Long words shrink a little instead of being cut.
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(qualityLabel(l10n, q), maxLines: 1),
+                        // A little air on both sides: shrunk to the full
+                        // width, neighbours ran together ("FurchtbarSchlecht").
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(qualityLabel(l10n, q), maxLines: 1),
+                          ),
                         ),
                       ),
                     ],

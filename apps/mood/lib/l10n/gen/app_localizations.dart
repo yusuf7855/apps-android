@@ -366,6 +366,36 @@ abstract class AppLocalizations {
   /// **'Delete check-in'**
   String get deleteEntry;
 
+  /// No description provided for @discardEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this check-in?'**
+  String get discardEntryTitle;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered won\'t be saved.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
   /// No description provided for @tagSleep.
   ///
   /// In en, this message translates to:
@@ -785,6 +815,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder time'**
   String get reminderTime;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for this app'**
+  String get reminderBlocked;
+
+  /// No description provided for @reminderNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder needs notifications. Allow them when your phone asks.'**
+  String get reminderNeedsPermission;
+
+  /// No description provided for @notificationsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOffTitle;
+
+  /// No description provided for @notificationsOffAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › Apps › {app} › Notifications.'**
+  String notificationsOffAndroid(String app);
+
+  /// No description provided for @notificationsOffIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To get the reminder, allow notifications in Settings › {app} › Notifications.'**
+  String notificationsOffIos(String app);
 
   /// No description provided for @notMedicalTitle.
   ///

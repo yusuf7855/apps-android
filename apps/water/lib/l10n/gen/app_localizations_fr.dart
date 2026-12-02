@@ -270,4 +270,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Tes propres tailles de verre';
+
+  @override
+  String get reminderBlocked => 'Les notifications de cette app sont bloquées';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Les rappels ont besoin des notifications. Autorise-les quand ton téléphone le demande.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications désactivées';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les rappels, autorise les notifications dans Paramètres › Applications › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ton téléphone ne le demandera plus. Pour recevoir les rappels, autorise les notifications dans Réglages › $app › Notifications.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'Le début doit être avant la fin.';
+
+  @override
+  String get entryTimeFuture => 'Cette heure n\'est pas encore arrivée.';
 }

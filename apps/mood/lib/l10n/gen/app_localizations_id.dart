@@ -155,6 +155,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get deleteEntry => 'Hapus catatan';
 
   @override
+  String get discardEntryTitle => 'Buang catatan ini?';
+
+  @override
+  String get discardChangesTitle => 'Buang perubahan?';
+
+  @override
+  String get discardBody => 'Yang kamu isi tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
   String get tagSleep => 'Tidur nyenyak';
 
   @override
@@ -401,6 +416,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reminderTime => 'Waktu pengingat';
+
+  @override
+  String get reminderBlocked => 'Notifikasi untuk aplikasi ini nonaktif';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Pengingat butuh notifikasi. Izinkan saat ponselmu bertanya.';
+
+  @override
+  String get notificationsOffTitle => 'Notifikasi nonaktif';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Setelan › Aplikasi › $app › Notifikasi.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Ponselmu tidak akan bertanya lagi. Untuk menerima pengingat, izinkan notifikasi di Pengaturan › $app › Notifikasi.';
+  }
 
   @override
   String get notMedicalTitle => 'Bukan alat medis';

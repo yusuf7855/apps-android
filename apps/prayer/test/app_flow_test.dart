@@ -24,10 +24,10 @@ void main() {
     final container = await launchApp(tester, services, clock: clock);
 
     // Three welcome slides, no paywall, no permission dialog yet.
-    expect(find.text('Prayer times you can trust'), findsOneWidget);
+    expect(find.text('Prayer times, always with you'), findsOneWidget);
     await tap(tester, find.text('Continue'));
     await tap(tester, find.text('Continue'));
-    expect(find.text('Your Ramadan companion'), findsOneWidget);
+    expect(find.text('A verse every day'), findsOneWidget);
     await tap(tester, find.text('Get started'), 20);
 
     // The city is the first question.

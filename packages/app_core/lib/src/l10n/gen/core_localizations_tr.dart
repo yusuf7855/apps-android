@@ -43,6 +43,9 @@ class CoreLocalizationsTr extends CoreLocalizations {
   String get commonRetry => 'Tekrar dene';
 
   @override
+  String get commonOpenSettings => 'Ayarları aç';
+
+  @override
   String get commonCopy => 'Kopyala';
 
   @override

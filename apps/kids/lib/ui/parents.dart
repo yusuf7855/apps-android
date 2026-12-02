@@ -271,6 +271,7 @@ class _ParentsPageState extends ConsumerState<ParentsPage> {
     final progress = ref.watch(progressProvider);
     final settings = ref.watch(settingsProvider);
     final purchases = ref.watch(purchaseServiceProvider);
+    final sellsUnlock = ref.watch(premiumAvailableProvider);
     final config = ref.watch(appConfigProvider);
     const title = TextStyle(
       fontFamily: kKidsFont,
@@ -305,55 +306,57 @@ class _ParentsPageState extends ConsumerState<ParentsPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          card(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Art(unlocked ? 'crown' : 'gift', size: 48),
-                    const SizedBox(width: 10),
-                    Expanded(child: Text(l10n.unlockTitle, style: title)),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(unlocked ? l10n.unlocked : l10n.unlockBody),
-                const SizedBox(height: 14),
-                if (!unlocked) ...[
-                  if (_loading)
-                    const Center(child: CircularProgressIndicator())
-                  else if (!purchases.isAvailable || _product == null)
-                    Text(core.paywallUnavailable)
-                  else
-                    SizedBox(
-                      width: double.infinity,
-                      child: BubblyButton(
-                        color: const Color(0xFF7C4DFF),
-                        semanticLabel: l10n.unlockCta(_product!.priceString),
-                        onTap: _busy ? null : _buy,
-                        child: Center(
-                          child: _busy
-                              ? const SizedBox.square(
-                                  dimension: 26,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
+          // No store keys in this build: nothing to buy, nothing to show.
+          if (sellsUnlock || ref.watch(premiumProvider))
+            card(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Art(unlocked ? 'crown' : 'gift', size: 48),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(l10n.unlockTitle, style: title)),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(unlocked ? l10n.unlocked : l10n.unlockBody),
+                  const SizedBox(height: 14),
+                  if (!unlocked) ...[
+                    if (_loading)
+                      const Center(child: CircularProgressIndicator())
+                    else if (!purchases.isAvailable || _product == null)
+                      Text(core.paywallUnavailable)
+                    else
+                      SizedBox(
+                        width: double.infinity,
+                        child: BubblyButton(
+                          color: const Color(0xFF7C4DFF),
+                          semanticLabel: l10n.unlockCta(_product!.priceString),
+                          onTap: _busy ? null : _buy,
+                          child: Center(
+                            child: _busy
+                                ? const SizedBox.square(
+                                    dimension: 26,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : KidText(
+                                    l10n.unlockCta(_product!.priceString),
+                                    size: 24,
                                   ),
-                                )
-                              : KidText(
-                                  l10n.unlockCta(_product!.priceString),
-                                  size: 24,
-                                ),
+                          ),
                         ),
                       ),
+                    TextButton(
+                      onPressed: _busy ? null : _restore,
+                      child: Text(l10n.restore),
                     ),
-                  TextButton(
-                    onPressed: _busy ? null : _restore,
-                    child: Text(l10n.restore),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
           card(
             Column(
               children: [

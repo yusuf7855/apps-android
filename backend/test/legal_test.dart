@@ -63,6 +63,16 @@ void main() {
     );
   });
 
+  test('a kids app with backups: no ads, but the backup is disclosed', () {
+    final en = renderPrivacy(app('snack'), 'en', none);
+    expect(en, contains('Designed for children'));
+    expect(en, isNot(contains('AdMob')));
+    expect(en, isNot(contains('Anonymous usage statistics')));
+    expect(en, contains('Encrypted backup'));
+    expect(en, contains('game progress and settings'));
+    expect(renderPrivacy(app('snack'), 'tr', none), contains('Reklam yoktur'));
+  });
+
   test('ad-supported apps disclose AdMob, statistics and backups', () {
     final html = renderPrivacy(app('habit'), 'en', none);
     expect(html, contains('AdMob'));

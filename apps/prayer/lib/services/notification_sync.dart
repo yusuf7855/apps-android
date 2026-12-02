@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/calc/prayer_times.dart';
 import '../data/high_latitude.dart';
+import '../data/holy_days.dart';
 import '../data/scheduler.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/providers.dart';
@@ -97,6 +98,39 @@ class L10nNotificationTexts implements NotificationTexts {
 
   @override
   String channelVerseDescription() => l10n.channelVerseDescription;
+
+  @override
+  String holyDayTitle(HolyDay day) {
+    final name = holyDayName(l10n, day);
+    return day.kind.isNight
+        ? l10n.holyTonightTitle(name)
+        : l10n.holyTomorrowTitle(name);
+  }
+
+  @override
+  String holyDayBody(HolyDay day) => switch (day.kind) {
+    HolyDayKind.qadr => l10n.holyQadrBody,
+    HolyDayKind.regaip ||
+    HolyDayKind.mirac ||
+    HolyDayKind.berat ||
+    HolyDayKind.mawlid => l10n.holyNightBody,
+    HolyDayKind.eidFitr || HolyDayKind.eidAdha => l10n.holyEidBody,
+    HolyDayKind.ramadanStart => l10n.holyRamadanBody,
+    HolyDayKind.threeMonths => l10n.holyThreeMonthsBody,
+    HolyDayKind.hijriNewYear || HolyDayKind.ashura => l10n.holyDayBody,
+  };
+
+  @override
+  String fridayTitle() => l10n.fridayTitle;
+
+  @override
+  String fridayBody(String time, String place) => l10n.fridayBody(time, place);
+
+  @override
+  String channelHolyDays() => l10n.channelHolyDays;
+
+  @override
+  String channelHolyDaysDescription() => l10n.channelHolyDaysDescription;
 }
 
 /// AppLocalizations for the app's language, outside the widget tree.
@@ -152,7 +186,7 @@ final notificationSyncProvider = Provider<void>((ref) {
 
   void schedule() => unawaited(run());
   ref.listen(profileProvider, (_, _) => schedule());
-  ref.listen(premiumProvider, (_, _) => schedule());
+  ref.listen(premiumUnlockedProvider, (_, _) => schedule());
   ref.listen(languageProvider, (_, _) => schedule());
   ref.listen(verseBookProvider, (_, _) => schedule());
   ref.listen(dataRestoredProvider, (_, _) => schedule());
@@ -210,7 +244,7 @@ Future<void> syncNotifications(Ref ref) async {
   final l10n = l10nFor(lang);
   // Date formats outside the widget tree (normally loaded by the app).
   await initializeDateFormatting(l10n.localeName);
-  final plan = NotificationPlanner(
+  final planner = NotificationPlanner(
     calculator: calc,
     prefs: profile.notifications,
     texts: L10nNotificationTexts(l10n, l10n.localeName),
@@ -218,9 +252,11 @@ Future<void> syncNotifications(Ref ref) async {
     verses: ref.read(verseBookProvider).value,
     meal: profile.mealFor(lang),
     languageCode: lang,
-    premium: ref.read(premiumProvider),
+    premium: ref.read(premiumUnlockedProvider),
     ios: ref.read(platformInfoProvider).isIos,
-  ).plan(ref.read(clockProvider)());
+  );
+  final now = ref.read(clockProvider)();
+  final plan = planner.plan(now);
   final next = <String, Object?>{
     for (final n in plan.notifications) '${n.id}': fingerprint(n),
   };
@@ -239,7 +275,48 @@ Future<void> syncNotifications(Ref ref) async {
     }
   }
   await kv.set(_kvPlan, next);
+  if (profile.notifications.verse && await svc.areEnabled()) {
+    await _verseToday(svc, kv, planner, calc, plan, now);
+  }
   if (ref.mounted) {
     await ref.read(notificationsUntilProvider.notifier).set(plan.until);
   }
+}
+
+/// Day key (yyyyMMdd) of the last day whose verse was scheduled or shown.
+const _kvVerseDay = 'verse_day';
+
+/// Today's verse right away when the system will not bring it: the first
+/// time notifications or verses are turned on after the morning verse time
+/// (otherwise the first verse would only come tomorrow). Once a day at most.
+Future<void> _verseToday(
+  NotificationService svc,
+  KvStore kv,
+  NotificationPlanner planner,
+  PrayerCalculator calc,
+  NotificationPlan plan,
+  DateTime now,
+) async {
+  final today = calc.dateAt(now);
+  final key = Dates.dayKey(today);
+  final covered = kv.getString(_kvVerseDay) ?? '';
+  var last = covered;
+  var plannedToday = false;
+  for (final item in plan.items) {
+    if (item.kind != PlanKind.verse) continue;
+    final day = Dates.dayKey(calc.dateAt(item.at));
+    if (day == key) plannedToday = true;
+    if (day.compareTo(last) > 0) last = day;
+  }
+  if (covered.compareTo(key) < 0 && !plannedToday) {
+    final id = PlanIds.verse(today, 0);
+    for (final item in planner.plan(calc.at(today, 0, 0)).items) {
+      if (item.kind == PlanKind.verse && item.id == id) {
+        await svc.show(item.notification);
+        if (key.compareTo(last) > 0) last = key;
+        break;
+      }
+    }
+  }
+  if (last != covered) await kv.set(_kvVerseDay, last);
 }

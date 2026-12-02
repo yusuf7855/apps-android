@@ -22,25 +22,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navSettings => 'Ayarlar';
 
   @override
-  String get onboarding1Title => 'Güvenebileceğin namaz vakitleri';
+  String get onboarding1Title => 'Namaz vakitleri her an yanınızda';
 
   @override
   String get onboarding1Body =>
-      'Diyanet, Müslüman Dünya Birliği, Kemenag ve diğer yöntemlerle telefonunda hesaplanır. İnternetsiz, dünyanın her yerinde çalışır.';
+      'Diyanet, Müslüman Dünya Birliği, Kemenag ve diğer yöntemlerle telefonunuzda hesaplanır. İnternet olmadan, dünyanın her yerinde çalışır.';
 
   @override
-  String get onboarding2Title => 'Hiçbir vakti kaçırma';
+  String get onboarding2Title => 'Hiçbir vakti kaçırmayın';
 
   @override
   String get onboarding2Body =>
-      'Vakit girince nazik bir bildirim, istersen öncesinde hatırlatma ve her gün Kur\'an\'dan bir ayet.';
+      'Vakit girince nazik bir bildirim, isterseniz öncesinde bir hatırlatma ve her gün Kur\'an\'dan bir ayet.';
 
   @override
-  String get onboarding3Title => 'Ramazan\'da yanında';
+  String get onboarding3Title => 'Her gün bir ayet';
 
   @override
   String get onboarding3Body =>
-      'İftar ve sahur geri sayımı, ayın tam imsakiyesi ve her gün için bir ayet.';
+      'Her sabah kilit ekranınıza Kur\'an\'dan farklı bir ayet gelsin; Arapçası ve mealiyle. Ramazan\'da ise ayın her günü için ayrı bir ayet.';
 
   @override
   String get paywallF1 => 'Sınırsız favori ayet';
@@ -165,7 +165,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Açı, gerçek kuzeyden saat yönünde ölçülür. Telefonunuzun pusula uygulamasıyla (ya da güneşle) kuzeyi bulun, sonra bu açıya dönün. Uygulama içi canlı pusula yakında.';
+      'Açı, gerçek kuzeyden saat yönünde ölçülür. Bu cihazda pusula bulunamadı; kuzeyi bir pusulayla (ya da güneşle) bulup bu açıya dönün.';
 
   @override
   String get notifPromptTitle => 'Vakit girince haber verelim mi?';
@@ -300,7 +300,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get recentCities => 'Son seçilenler';
 
   @override
-  String get popularCities => 'Popüler';
+  String get popularCities => 'Büyük şehirler';
 
   @override
   String get searchResults => 'Sonuçlar';
@@ -312,22 +312,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'Konum izni verilmedi. Şehrinizi listeden seçebilirsiniz.';
+      'Tekrar deneyebilir ya da şehrinizi aşağıdaki listeden seçebilirsiniz.';
 
   @override
-  String get locationOffTitle => 'Konum kapalı';
+  String get locationOffTitle => 'Konum servisi kapalı';
 
   @override
   String get locationDisabledBody =>
-      'Bu telefonda konum servisleri kapalı. Ayarlardan açabilir ya da şehrinizi listeden seçebilirsiniz.';
+      'Telefonunuzun konum servisi kapalı. Ayarlar\'dan açabilir ya da şehrinizi listeden seçebilirsiniz.';
 
   @override
   String get locationDeniedForeverBody =>
-      'Bu uygulamanın konum izni reddedilmiş. Ayarlardan izin verebilir ya da şehrinizi listeden seçebilirsiniz.';
+      'Bu uygulamanın konum izni kapalı. Ayarlar\'dan izin verebilir ya da şehrinizi listeden seçebilirsiniz.';
 
   @override
   String get locationFailed =>
-      'Konumunuz alınamadı. Şehrinizi listeden seçebilirsiniz.';
+      'Telefonunuz şu an konum bilgisi alamadı. Şehrinizi listeden seçmeniz yeterli, bir dakikanızı bile almaz.';
 
   @override
   String get openSettings => 'Ayarları aç';
@@ -729,7 +729,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifSahurBody(int minutes, String time, String city) {
-    return 'İmsaka $minutes dakika kaldı: $time ($city).';
+    return 'İmsaka $minutes dakika kaldı; $city için imsak saat $time. Hayırlı sahurlar!';
   }
 
   @override
@@ -750,7 +750,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifRenewBody(String until) {
-    return '$until tarihine kadar ayarlı. Sonraki günler için uygulamayı açın.';
+    return 'Bildirimler $until tarihine kadar ayarlı. Devam etmeleri için uygulamayı bir kez açmanız yeterli.';
   }
 
   @override
@@ -835,4 +835,239 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get srcAllLicenses => 'Tüm açık kaynak lisansları';
+
+  @override
+  String get locating => 'Konumunuz bulunuyor…';
+
+  @override
+  String get locatingHint => 'Birkaç saniye sürebilir';
+
+  @override
+  String locationFound(String place) {
+    return 'Bulundu: $place';
+  }
+
+  @override
+  String get locationFoundHint => 'Vakitleriniz hazırlanıyor…';
+
+  @override
+  String get locationDeniedTitle => 'Konum izni verilmedi';
+
+  @override
+  String get locationBlockedTitle => 'Konum izni kapalı';
+
+  @override
+  String get locationNotFoundTitle => 'Konum bulunamadı';
+
+  @override
+  String get pickFromList => 'Listeden seç';
+
+  @override
+  String get browseTurkeyTitle => 'İl ve ilçe seçin';
+
+  @override
+  String browseTurkeyBody(int count) {
+    return '81 il · $count ilçe';
+  }
+
+  @override
+  String get provincesTitle => 'İl seçin';
+
+  @override
+  String get provinceSearchHint => 'İl adı ya da plaka kodu';
+
+  @override
+  String districtCount(int count) {
+    return '$count ilçe';
+  }
+
+  @override
+  String get districtSearchHint => 'İlçe ara';
+
+  @override
+  String get provinceCentre => 'İl merkezi';
+
+  @override
+  String get cityCentre => 'Şehir merkezi';
+
+  @override
+  String get nearbyCities => 'Bulunduğunuz bölgede';
+
+  @override
+  String noDistrictFound(String query) {
+    return '\"$query\" ile eşleşen bir yer yok.';
+  }
+
+  @override
+  String get qiblaLiveHowTo =>
+      'Telefonu yere paralel tutun ve Kâbe simgesi üstteki işarete gelene kadar yavaşça dönün. Kıbleye döndüğünüzde telefon hafifçe titrer.';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return '$degrees° sağa dönün';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return '$degrees° sola dönün';
+  }
+
+  @override
+  String get qiblaAligned => 'Kıbleye dönüksünüz';
+
+  @override
+  String get qiblaWaiting => 'Pusula hazırlanıyor…';
+
+  @override
+  String qiblaAngle(int degrees, String direction) {
+    return 'Kıble açısı $degrees° ($direction)';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Pusulayı kalibre edin: telefonu havada birkaç kez 8 çizer gibi hareket ettirin.';
+
+  @override
+  String get qiblaDisturbed =>
+      'Yakında metal ya da mıknatıs olabilir (kılıf, masa, araç). Biraz uzaklaşın.';
+
+  @override
+  String get qiblaHoldFlat => 'Telefonu yere paralel tutun.';
+
+  @override
+  String qiblaDeclination(String degrees) {
+    return 'Buradaki manyetik sapma ($degrees°) hesaba katılır.';
+  }
+
+  @override
+  String get holyThreeMonths => 'Üç ayların başlangıcı';
+
+  @override
+  String get holyRegaip => 'Regaip Kandili';
+
+  @override
+  String get holyMirac => 'Miraç Kandili';
+
+  @override
+  String get holyBerat => 'Berat Kandili';
+
+  @override
+  String get holyRamadanStart => 'Ramazan\'ın ilk günü';
+
+  @override
+  String get holyQadr => 'Kadir Gecesi';
+
+  @override
+  String get holyEidFitr => 'Ramazan Bayramı';
+
+  @override
+  String get holyEidAdha => 'Kurban Bayramı';
+
+  @override
+  String holyHijriNewYear(int year) {
+    return 'Hicri yılbaşı ($year)';
+  }
+
+  @override
+  String get holyAshura => 'Aşure Günü';
+
+  @override
+  String get holyMawlid => 'Mevlid Kandili';
+
+  @override
+  String holyTonightTitle(String name) {
+    return 'Bu gece $name';
+  }
+
+  @override
+  String holyTomorrowTitle(String name) {
+    return 'Yarın $name';
+  }
+
+  @override
+  String get holyNightBody =>
+      'Kandiliniz mübarek olsun; dualarınız kabul olsun.';
+
+  @override
+  String get holyQadrBody => 'Bin aydan hayırlı gece. Dualarınız kabul olsun.';
+
+  @override
+  String get holyEidBody => 'Bayramınız şimdiden mübarek olsun.';
+
+  @override
+  String get holyRamadanBody => 'İlk sahur bu gece. Hayırlı Ramazanlar!';
+
+  @override
+  String get holyThreeMonthsBody =>
+      'Recep, Şaban ve Ramazan: üç aylarınız mübarek olsun.';
+
+  @override
+  String get holyDayBody => 'Hayırlara vesile olsun.';
+
+  @override
+  String get fridayTitle => 'Hayırlı Cumalar';
+
+  @override
+  String fridayBody(String time, String city) {
+    return 'Öğle vakti saat $time ($city). Cuma namazına hazırlanmak için güzel bir zaman.';
+  }
+
+  @override
+  String get channelHolyDays => 'Dini günler ve Cuma';
+
+  @override
+  String get channelHolyDaysDescription =>
+      'Kandiller, bayramlar ve Cuma hatırlatması';
+
+  @override
+  String get holyDaysTitle => 'Dini günler';
+
+  @override
+  String get holyDaysSubtitle => 'Kandiller, bayramlar, Hicri yılbaşı';
+
+  @override
+  String holyIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün sonra',
+      one: 'Yarın',
+      zero: 'Bugün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holyTonight => 'Bu gece';
+
+  @override
+  String holyNightOf(String date) {
+    return '$date akşamı';
+  }
+
+  @override
+  String get holyDaysSource =>
+      'Tarihler Diyanet İşleri Başkanlığı\'nın dini günler takvimine göredir.';
+
+  @override
+  String get holyDaysEmpty =>
+      'Takvimdeki günler bu kadar. Gelecek yılınkiler bir güncellemeyle gelecek.';
+
+  @override
+  String get holyDaysNotify => 'Kandil ve bayramları hatırlat';
+
+  @override
+  String get holyDaysNotifyHint =>
+      'Kandil gecelerinde akşam ezanından önce; bayram ve özel günlerde bir akşam önceden';
+
+  @override
+  String get fridayNotify => 'Cuma hatırlatması';
+
+  @override
+  String fridayNotifyHint(int minutes) {
+    return 'Cuma günleri öğleden $minutes dakika önce';
+  }
+
+  @override
+  String get holyDaysAll => 'Tüm dini günler';
 }

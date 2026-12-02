@@ -263,4 +263,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallF5 => 'Your own cup sizes';
+
+  @override
+  String get reminderBlocked => 'Notifications are blocked for this app';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Reminders need notifications. Allow them when your phone asks.';
+
+  @override
+  String get notificationsOffTitle => 'Notifications are off';
+
+  @override
+  String notificationsOffAndroid(String app) {
+    return 'Your phone won\'t ask again. To get reminders, allow notifications in Settings › Apps › $app › Notifications.';
+  }
+
+  @override
+  String notificationsOffIos(String app) {
+    return 'Your phone won\'t ask again. To get reminders, allow notifications in Settings › $app › Notifications.';
+  }
+
+  @override
+  String get reminderWindowInvalid => 'The start must be before the end.';
+
+  @override
+  String get entryTimeFuture => 'That time hasn\'t come yet.';
 }

@@ -60,13 +60,15 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       context,
       builder: (_) => CustomAmountSheet(unit: profile.unit),
     );
-    if (ml != null && ml > 0) await _add(ml);
+    // Closing the sheet without adding is no break for an ad.
+    if (ml == null || ml <= 0) return;
+    await _add(ml);
     await ref.read(adsServiceProvider).onAction('custom_add');
   }
 
   /// Long-press on a quick-add button: premium users pick their own size.
   Future<void> _customizeSize(int index) async {
-    if (!ref.read(premiumProvider)) {
+    if (!ref.read(premiumUnlockedProvider)) {
       await context.push('/paywall?source=cup_sizes');
       return;
     }

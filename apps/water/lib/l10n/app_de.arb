@@ -135,5 +135,12 @@
   "paywallF3": "Kompletter Verlauf & Trends",
   "paywallF4": "Unterstütze einen unabhängigen Entwickler",
   "quickAddHint": "Halte einen Becher gedrückt, um die Größe zu ändern",
-  "paywallF5": "Deine eigenen Bechergrößen"
+  "paywallF5": "Deine eigenen Bechergrößen",
+  "reminderBlocked": "Mitteilungen sind für diese App blockiert",
+  "reminderNeedsPermission": "Erinnerungen brauchen Mitteilungen. Erlaube sie, wenn dein Handy fragt.",
+  "notificationsOffTitle": "Mitteilungen sind aus",
+  "notificationsOffAndroid": "Dein Handy fragt nicht mehr. Für Erinnerungen erlaube Mitteilungen unter Einstellungen › Apps › {app} › Benachrichtigungen.",
+  "notificationsOffIos": "Dein Handy fragt nicht mehr. Für Erinnerungen erlaube Mitteilungen unter Einstellungen › {app} › Mitteilungen.",
+  "reminderWindowInvalid": "Der Beginn muss vor dem Ende liegen.",
+  "entryTimeFuture": "Diese Uhrzeit liegt noch in der Zukunft."
 }

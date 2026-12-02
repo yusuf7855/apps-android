@@ -46,6 +46,8 @@ ProviderContainer _container({
     overrides: [
       remoteConfigProvider.overrideWith(() => _Config(remote)),
       premiumProvider.overrideWith(() => _Premium(premium)),
+      // A build with store keys (premium is sold).
+      premiumAvailableProvider.overrideWithValue(true),
       customDhikrProvider.overrideWithValue([
         for (var i = 0; i < custom; i++)
           Dhikr(id: '$kCustomDhikrPrefix$i', name: '$i'),

@@ -135,7 +135,14 @@ class CircleIconButton extends StatelessWidget {
           shape: BoxShape.circle,
           border: Border.all(color: BrandTheme.of(context).cardBorder),
         ),
-        child: Icon(icon, size: size * 0.5, color: scheme.onSurface),
+        child: Icon(
+          icon,
+          size: size * 0.5,
+          // Disabled (no onPressed): faded, like Material's disabled icons.
+          color: onPressed == null
+              ? scheme.onSurface.withValues(alpha: 0.32)
+              : scheme.onSurface,
+        ),
       ),
     );
     return tooltip == null ? button : Tooltip(message: tooltip, child: button);
