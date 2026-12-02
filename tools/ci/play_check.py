@@ -29,7 +29,7 @@ MIN_TARGET_SDK = 35
 RESTRICTED = {
     'USE_EXACT_ALARM': 'only for alarm-clock/calendar apps (use SCHEDULE_EXACT_ALARM)',
     'ACCESS_BACKGROUND_LOCATION': 'needs a Play declaration and video',
-    'ACCESS_FINE_LOCATION': 'not needed: city-level (coarse) location is enough',
+    'ACCESS_FINE_LOCATION': 'not declared: set "location": {"precise": true} in factory.json',
     'QUERY_ALL_PACKAGES': 'restricted by Play',
     'REQUEST_INSTALL_PACKAGES': 'restricted by Play',
     'MANAGE_EXTERNAL_STORAGE': 'restricted by Play',
@@ -66,6 +66,8 @@ def check(aab: str, app: str):
     problems, notes = [], []
     factory = json.load(open(f'apps/{app}/factory.json', encoding='utf-8'))
     kids = factory.get('ads', True) is False
+    location = factory.get('location')
+    precise = isinstance(location, dict) and location.get('precise') is True
     with zipfile.ZipFile(aab) as z:
         manifest = z.read('base/manifest/AndroidManifest.xml')
         libs = {n: z.read(n) for n in z.namelist()
@@ -85,7 +87,9 @@ def check(aab: str, app: str):
         rb'(?:android|com\.google\.android\.gms)[a-z.]*\.permission\.[A-Z_0-9]+', manifest)})
     notes.append('permissions: ' + ' '.join(perms))
     for p in perms:
-        if p in RESTRICTED:
+        if p == 'ACCESS_FINE_LOCATION' and precise and not kids:
+            pass  # foreground GPS for an offline phone; no Play declaration needed
+        elif p in RESTRICTED:
             problems.append(f'permission {p}: {RESTRICTED[p]}')
         if p.startswith('FOREGROUND_SERVICE_'):
             problems.append(f'permission {p}: typed foreground service needs a Play declaration')

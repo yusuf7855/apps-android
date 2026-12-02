@@ -74,7 +74,7 @@ class LocateNotifier extends Notifier<LocateState> {
   static const confirmFor = Duration(milliseconds: 900);
 
   /// A platform that never answers must not leave a spinner forever.
-  static const giveUpAfter = Duration(seconds: 60);
+  static const giveUpAfter = Duration(seconds: 80);
 
   bool _settingsOpened = false;
 

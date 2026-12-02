@@ -61,6 +61,10 @@ abstract class NotificationService {
   /// what was pending under it.
   Future<void> schedule(AppNotification notification);
 
+  /// Posts [notification] right now (its `at` is ignored), replacing any
+  /// shown notification with the same id.
+  Future<void> show(AppNotification notification);
+
   /// Whether [AppNotification.exact] notifications can fire on the minute.
   Future<ExactAlarms> exactAlarms();
 
@@ -249,6 +253,13 @@ class NoopNotificationService implements NotificationService {
   @override
   Future<void> schedule(AppNotification notification) async =>
       _ids.add(notification.id);
+
+  /// Notifications posted with [show], oldest first.
+  final List<AppNotification> shown = [];
+
+  @override
+  Future<void> show(AppNotification notification) async =>
+      shown.add(notification);
 
   @override
   Future<ExactAlarms> exactAlarms() async => ExactAlarms.unsupported;

@@ -37,7 +37,7 @@ paylaşır*; amaçlar: reklam, analiz, dolandırıcılığı önleme; hepsi TLS 
 
 | Veri türü (Play kategorisi) | Toplanıyor | Paylaşılıyor | İsteğe bağlı mı | Amaçlar | Neden |
 | --- | --- | --- | --- | --- | --- |
-| Konum → **Yaklaşık konum** | Evet | Evet | Hayır | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | AdMob IP adresinden yaklaşık konum çıkarır. *Uygulamanın kendi konum kullanımı cihazda kalır, sunucuya gitmez; o beyan edilmez.* |
+| Konum → **Yaklaşık konum** | Evet | Evet | Hayır | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | AdMob IP adresinden yaklaşık konum çıkarır. *Uygulamanın kendi konum kullanımı (yaklaşık; internet yoksa ve kullanıcı hassas konuma izin verdiyse GPS) cihazda kalır, sunucuya gitmez; o beyan edilmez.* |
 | Uygulama etkinliği → **Uygulama etkileşimleri** | Evet | Evet | Hayır | Analiz, Reklam veya pazarlama, Dolandırıcılığı önleme | AdMob + kendi anonim istatistiğimiz ("uygulama açıldı" gibi olaylar). |
 | Uygulama bilgileri ve performans → **Kilitlenme günlükleri**, **Teşhis** | Evet | Evet | Hayır | Analiz, Dolandırıcılığı önleme | AdMob teşhis bilgisi + uygulamanın kendi hata olayları (`app_error`). |
 | **Cihaz veya diğer kimlikler** | Evet | Evet | Hayır | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | AdMob reklam kimliği + bizim rastgele kurulum kimliğimiz. |

@@ -355,6 +355,23 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
+  Future<void> show(AppNotification notification) async {
+    await initialize();
+    if (!_ready) return;
+    try {
+      await _plugin.show(
+        id: notification.id,
+        title: notification.title,
+        body: notification.body,
+        notificationDetails: _detailsFor(notification),
+        payload: notification.payload,
+      );
+    } catch (e, st) {
+      Log.e('notifications', e, st);
+    }
+  }
+
+  @override
   Future<void> schedule(AppNotification notification) async {
     await initialize();
     final when = tz.TZDateTime.from(notification.at, tz.local);

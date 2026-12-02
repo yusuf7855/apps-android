@@ -16,7 +16,9 @@
 //     system settings; without it the app falls back to inexact timing.
 //     Never USE_EXACT_ALARM: Play only allows it for alarm/calendar apps.
 //   * `"location": {"usageDescription": "…"}` → ACCESS_COARSE_LOCATION
-//     (approximate, one-shot: enough to find the city); the location
+//     (approximate, one-shot: enough to find the city); with
+//     `"precise": true` also ACCESS_FINE_LOCATION, so an offline phone
+//     (no Wi-Fi/SIM: no network location) can still get a GPS fix; the location
 //     plugin's service keeps its declaration (the plugin binds to it) but
 //     loses its location foreground-service type
 //   * `"notificationSounds": ["chime"]` → keeps res/raw/chime.* through
@@ -100,6 +102,12 @@ class AppFactoryConfig {
     if (location is! Map) return null;
     return location['usageDescription'] as String? ??
         'Your location is used to find your city.';
+  }
+
+  /// `"location": {"precise": true}`: also ACCESS_FINE_LOCATION (GPS).
+  bool get locationPrecise {
+    final location = json['location'];
+    return location is Map && location['precise'] == true;
   }
 
   /// `"motion": {"usageDescription": "…"}`: the iOS purpose string for
@@ -245,6 +253,8 @@ plugins {''');
       if (cfg.exactAlarms) 'android.permission.SCHEDULE_EXACT_ALARM',
       if (cfg.locationUsage != null)
         'android.permission.ACCESS_COARSE_LOCATION',
+      if (cfg.locationUsage != null && cfg.locationPrecise)
+        'android.permission.ACCESS_FINE_LOCATION',
     ];
     for (final p in permissions) {
       if (!s.contains('"$p"')) {

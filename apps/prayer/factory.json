@@ -18,6 +18,7 @@
   "trackingDescription": "Allowing tracking keeps the app free by showing more relevant ads. The app works the same if you decline.",
   "exactAlarms": true,
   "location": {
+    "precise": true,
     "usageDescription": "Your location is used once, approximately, to find your city for its prayer times. It is not stored or shared."
   },
   "motion": {
